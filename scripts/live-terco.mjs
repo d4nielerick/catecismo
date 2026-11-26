@@ -69,17 +69,31 @@ async function principal() {
   const b = await api('POST', 'youtube/v3/liveBroadcasts', { part: 'snippet,status,contentDetails' }, {
     snippet: { title: titulo, description: fs.readFileSync(DESCRICAO, 'utf8'), scheduledStartTime: inicio.toISOString() },
     status: { privacyStatus: process.argv.includes('--nao-listado') ? 'unlisted' : 'public', selfDeclaredMadeForKids: false },
-    contentDetails: { enableAutoStart: true, enableAutoStop: true, enableDvr: true, recordFromStart: true, latencyPreference: 'normal' } });
+    contentDetails: { enableAutoStart: true, enableAutoStop: false, enableDvr: true, recordFromStart: true, latencyPreference: 'normal' } });
   log('transmissão criada', `https://youtu.be/${b.id}`, titulo);
   await api('POST', 'youtube/v3/liveBroadcasts/bind', { part: 'id', id: b.id, streamId: stream.id });
   try { await api('POST', 'upload/youtube/v3/thumbnails/set', { videoId: b.id }, fs.readFileSync(CAPA), 'image/jpeg'); }
   catch (e) { log('capa não aplicada:', e.message); }
   const ing = stream.cdn.ingestionInfo;
   await espera(Math.max(0, inicio - Date.now() - 15e3));
-  log('transmitindo');
-  const ff = spawn('ffmpeg', ['-v', 'error', '-re', '-i', VIDEO, '-c', 'copy', '-f', 'flv', `${ing.ingestionAddress}/${ing.streamName}`], { stdio: ['ignore', 'inherit', 'inherit'] });
-  const cod = await new Promise(r => ff.on('close', r));
-  if (cod !== 0) throw new Error(`ffmpeg saiu com ${cod}`);
+  // sem autoStop: uma queda curta do RTMP não encerra a live (26/11, 3h: o YouTube derrubou a conexão aos 8 min e a
+  // live acabou ali). Se o ffmpeg cair, volta a transmitir do ponto em que parou (5 s antes), até 6 vezes; no fim, o
+  // script encerra a transmissão.
+  let pos = 0, tentativas = 0, cod;
+  while (true) {
+    log(pos ? `retomando em ${pos.toFixed(0)} s (tentativa ${tentativas})` : 'transmitindo');
+    const ini = Date.now();
+    const ff = spawn('ffmpeg', ['-v', 'error', ...(pos ? ['-ss', pos.toFixed(1)] : []), '-re', '-i', VIDEO, '-c', 'copy', '-f', 'flv',
+      `${ing.ingestionAddress}/${ing.streamName}`], { stdio: ['ignore', 'inherit', 'inherit'] });
+    cod = await new Promise(r => ff.on('close', r));
+    if (cod === 0 || ++tentativas > 6) break;
+    pos = Math.max(0, pos + (Date.now() - ini) / 1e3 - 5);
+    await espera(5e3);
+  }
+  await espera(20e3);   // deixa o YouTube receber o fim antes de encerrar
+  try { await api('POST', 'youtube/v3/liveBroadcasts/transition', { broadcastStatus: 'complete', id: b.id, part: 'status' }); }
+  catch (e) { log('não encerrou pela API:', e.message); }
+  if (cod !== 0) throw new Error(`ffmpeg saiu com ${cod} depois de ${tentativas - 1} retomadas`);
   log('fim da transmissão', `https://youtu.be/${b.id}`);
 }
 
