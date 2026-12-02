@@ -8,6 +8,7 @@
  *
  * Saída em DADOS_AGENTES (padrão /var/lib/openbot-dados), grupo `openbot`, só leitura para o grupo:
  *   site.json        Umami: visitas por dia (28 dias, com e sem Lorena), páginas, origens, cidades, aparelhos, eventos
+ *   instagram.json   @liturgia_hoje pela API: conta por dia (28 dias), últimos 40 posts com métricas, público
  *   semanal.txt      resumo-semanal.mjs --ensaio (visitas 7 dias, push, Instagram, conteúdo pronto até)
  *   redes.txt        resumo-diario.mjs --ensaio (Instagram e YouTube de ontem)
  *   saude.txt        saude-liturgia.mjs --ensaio
@@ -76,6 +77,87 @@ try {
   grava('site.json', JSON.stringify(site, null, 1));
 } catch (e) {
   grava('site.json', JSON.stringify({ geradoEm: new Date().toISOString(), erro: `não consegui ler o Umami: ${String(e.message).split('\n')[0]}` }));
+}
+
+// ── Instagram @liturgia_hoje (API oficial, com o token do publicador; o token não sai daqui) ──
+try {
+  const tok = process.env.IG_LITURGIA_TOKEN
+    || fs.readFileSync('/opt/mediaserver/.env', 'utf8').match(/^IG_LITURGIA_TOKEN=["']?([^"'\n]+)/m)?.[1];
+  if (!tok) throw new Error('sem IG_LITURGIA_TOKEN');
+  const API = 'https://graph.instagram.com/v23.0';
+  const get = async (rota, params = {}) => {
+    const r = await fetch(`${API}${rota}?${new URLSearchParams({ ...params, access_token: tok })}`);
+    const j = await r.json();
+    if (!r.ok || j.error) throw new Error(j.error?.message || `HTTP ${r.status}`);
+    return j;
+  };
+  const valor = x => x.total_value?.value ?? x.values?.[0]?.value ?? null;
+  const diaBr = t => new Date(t).toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
+  const conta = await get('/me', { fields: 'username,followers_count,follows_count,media_count' });
+
+  // conta por dia (28 dias); dias com mais de 3 dias não mudam mais: ficam num cache
+  const CACHE = '/var/lib/exporta-dados-agentes-ig.json';
+  let cache = {};
+  try { cache = JSON.parse(fs.readFileSync(CACHE, 'utf8')); } catch { /* primeiro uso */ }
+  const metricas = 'reach,views,profile_views,accounts_engaged,total_interactions,likes,comments,shares,saves,follows_and_unfollows,website_clicks';
+  const porDia = [];
+  for (let i = 28; i >= 1; i--) {
+    const dia = diaBr(Date.now() - i * 864e5);
+    if (!cache[dia] || i <= 3) {
+      const desde = Math.floor(new Date(`${dia}T03:00:00Z`) / 1000);
+      try {
+        const { data } = await get('/me/insights', { metric: metricas, period: 'day', metric_type: 'total_value', since: String(desde), until: String(desde + 86400) });
+        cache[dia] = Object.fromEntries(data.map(x => [x.name, valor(x)]));
+      } catch (e) { cache[dia] = { erro: e.message }; }
+    }
+    porDia.push({ dia, ...cache[dia] });
+  }
+  for (const d of Object.keys(cache)) if (d < porDia[0].dia) delete cache[d];
+  fs.writeFileSync(CACHE, JSON.stringify(cache));
+  try {   // seguidores novos por dia (a Meta só dá os últimos 30 dias)
+    const ate = Math.floor(Date.now() / 1000);
+    const { data } = await get('/me/insights', { metric: 'follower_count', period: 'day', since: String(ate - 29 * 86400), until: String(ate) });
+    for (const v of data[0]?.values || []) {
+      const d = porDia.find(x => x.dia === diaBr(new Date(v.end_time) - 864e5));
+      if (d) d.novosSeguidores = v.value;
+    }
+  } catch { /* indisponível */ }
+
+  // posts recentes, com as métricas de cada um
+  const { data: midias = [] } = await get('/me/media', { fields: 'id,timestamp,media_type,media_product_type,caption,permalink,like_count,comments_count', limit: '40' });
+  const posts = [];
+  for (const m of midias) {
+    const reel = m.media_product_type === 'REELS';
+    let ins = {};
+    try {
+      const { data } = await get(`/${m.id}/insights`, { metric: reel
+        ? 'reach,views,saved,shares,total_interactions,ig_reels_avg_watch_time'
+        : 'reach,views,saved,shares,total_interactions,profile_visits,follows' });
+      ins = Object.fromEntries(data.map(x => [x.name, valor(x)]));
+    } catch { /* métrica indisponível para este tipo */ }
+    if (ins.ig_reels_avg_watch_time != null) { ins.tempoMedioAssistidoSeg = +(ins.ig_reels_avg_watch_time / 1000).toFixed(1); delete ins.ig_reels_avg_watch_time; }
+    posts.push({ quando: new Date(m.timestamp).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }), tipo: reel ? 'Reel' : m.media_type === 'CAROUSEL_ALBUM' ? 'carrossel' : 'card',
+      legenda: (m.caption || '').split('\n')[0].slice(0, 90), link: m.permalink, curtidas: m.like_count, comentarios: m.comments_count, ...ins });
+  }
+
+  // público (seguidores): cidade, idade, gênero
+  const publico = {};
+  for (const b of ['city', 'age', 'gender']) {
+    try {
+      const { data } = await get('/me/insights', { metric: 'follower_demographics', period: 'lifetime', timeframe: 'this_month', metric_type: 'total_value', breakdown: b });
+      publico[b] = (data[0]?.total_value?.breakdowns?.[0]?.results || []).map(r => ({ [b]: r.dimension_values?.[0], seguidores: r.value }))
+        .sort((x, y) => y.seguidores - x.seguidores).slice(0, 15);
+    } catch { /* precisa de 100+ seguidores; indisponível às vezes */ }
+  }
+
+  grava('instagram.json', JSON.stringify({
+    geradoEm: new Date().toISOString(),
+    nota: 'Instagram @liturgia_hoje pela API oficial. porDia = conta inteira no dia (Brasília); posts = últimos 40, métricas acumuladas desde a publicação; tempoMedioAssistidoSeg só em Reels.',
+    conta: { usuario: conta.username, seguidores: conta.followers_count, seguindo: conta.follows_count, posts: conta.media_count },
+    porDia, posts, publico,
+  }, null, 1));
+} catch (e) {
+  grava('instagram.json', JSON.stringify({ geradoEm: new Date().toISOString(), erro: `não consegui ler o Instagram: ${e.message}` }));
 }
 
 // ── Resumos já existentes, em modo de ensaio (imprimem sem mandar ao Telegram) ──
