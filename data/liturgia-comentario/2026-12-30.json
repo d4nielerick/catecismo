@@ -1,0 +1,72 @@
+{
+  "data": "2026-12-30",
+  "evangelho": "Lc 2,36-40",
+  "leituras": "1Jo 2,12-17 | Sl 95(96),7-8a.8b-9.10 (R. 11a) | Lc 2,36-40",
+  "catena": [
+    {
+      "ev": "Lc",
+      "cap": 2,
+      "lectio": 11,
+      "versos": [
+        36,
+        38
+      ]
+    },
+    {
+      "ev": "Lc",
+      "cap": 2,
+      "lectio": 12,
+      "versos": [
+        39,
+        41
+      ]
+    }
+  ],
+  "catecismo": [],
+  "outrasLeituras": [
+    {
+      "rotulo": "1ª Leitura",
+      "referencia": "1Jo 2,12-17",
+      "catecismo": [
+        {
+          "numero": 377,
+          "comum": [
+            16
+          ],
+          "direto": false,
+          "ref": "1Jo 2,16",
+          "frase": "O homem era integrado e ordenado em todo o seu ser, porque livre da tríplice concupiscência, que o sujeita aos prazeres dos sentidos, à ambição dos bens terrenos e à afirmação de si contra os imperativos da razão.",
+          "texto": "O «domínio» do mundo, que Deus tinha concedido ao homem desde o princípio, realizava-se, antes de mais, no próprio homem como domínio de si. O homem era integrado e ordenado em todo o seu ser, porque livre da tríplice concupiscência, que o sujeita aos prazeres dos sentidos, à ambição dos bens terrenos e à afirmação de si contra os imperativos da razão.",
+          "local": "Creio em deus pai › «creio em deus pai todo-poderosocriador do céu e da terra»"
+        },
+        {
+          "numero": 2514,
+          "comum": [
+            16
+          ],
+          "direto": false,
+          "ref": "1Jo 2,16",
+          "frase": "São João distingue três espécies de cupidez ou concupiscência: a concupiscência da carne, a concupiscência dos olhos e a soberba da vida.",
+          "texto": "São João distingue três espécies de cupidez ou concupiscência: a concupiscência da carne, a concupiscência dos olhos e a soberba da vida. Segundo a tradição catequética católica, o nono mandamento proíbe a concupiscência carnal; e o décimo, a cobiça dos bens alheios.",
+          "local": "«amarás o teu próximo como a ti mesmo» › Artigo 9: o nono mandamento"
+        }
+      ]
+    }
+  ],
+  "padres": [],
+  "tema": "A viúva profetisa e o Menino que crescia em sabedoria",
+  "destaques": [
+    {
+      "lectio": 11,
+      "i": 0
+    },
+    {
+      "lectio": 12,
+      "i": 7
+    },
+    {
+      "lectio": 12,
+      "i": 8
+    }
+  ]
+}

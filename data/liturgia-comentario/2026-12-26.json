@@ -1,0 +1,80 @@
+{
+  "data": "2026-12-26",
+  "evangelho": "Mt 10,17-22",
+  "leituras": "At 6,8-10.7,54-59 | Sl 30(31),3cd-4.6 e 8ab.16bc e 17 (R. 6a) | Mt 10,17-22",
+  "catena": [
+    {
+      "ev": "Mt",
+      "cap": 10,
+      "lectio": 5,
+      "versos": [
+        16,
+        18
+      ]
+    },
+    {
+      "ev": "Mt",
+      "cap": 10,
+      "lectio": 6,
+      "versos": [
+        19,
+        20
+      ]
+    },
+    {
+      "ev": "Mt",
+      "cap": 10,
+      "lectio": 7,
+      "versos": [
+        21,
+        22
+      ]
+    }
+  ],
+  "catecismo": [
+    {
+      "numero": 728,
+      "comum": [
+        19,
+        20
+      ],
+      "direto": false,
+      "ref": "Mt 10,19-20",
+      "frase": "Aos seus discípulos, fala d'Ele abertamente a propósito da oração e do testemunho que devem dar.",
+      "texto": "Jesus não revela plenamente o Espírito Santo enquanto Ele próprio não for glorificado pela sua morte e ressurreição. No entanto, sugere-O pouco a pouco, mesmo no seu ensino às multidões, quando revela que a sua carne será alimento para a vida do mundo. Insinua-O também a Nicodemos, à samaritana e aos que tomam parte na festa dos Tabernáculos. Aos seus discípulos, fala d'Ele abertamente a propósito da oração e do testemunho que devem dar.",
+      "local": "Creio no espírito santo › «creio no espírito santo»"
+    },
+    {
+      "numero": 1821,
+      "comum": [
+        22
+      ],
+      "direto": false,
+      "ref": "Mt 10,22",
+      "frase": "Em todas as circunstâncias, cada qual deve esperar, com a graça de Deus, «permanecer firme até ao fim» e alcançar a alegria do céu, como eterna recompensa de Deus pelas boas obras realizadas com a graça de Cristo.",
+      "texto": "Podemos, portanto, esperar a glória do céu prometida por Deus àqueles que O amam e fazem a sua vontade. Em todas as circunstâncias, cada qual deve esperar, com a graça de Deus, «permanecer firme até ao fim» e alcançar a alegria do céu, como eterna recompensa de Deus pelas boas obras realizadas com a graça de Cristo. É na esperança que a Igreja pede que «todos os homens se salvem» (1 Tm 2, 4) e ela própria aspira a ficar, na glória do céu, unida a Cristo, seu Esposo: «Espera, espera, que não sabes quando virá o dia nem a hora. Vela com cuidado, que tudo passa com brevidade, embora o teu desejo faça o certo duvidoso e longo o tempo breve. Olha que quanto mais pelejares, mais mostrarás o amor que tens a teu Deus, e mais te regozijarás com teu Amado em gozo e deleite que não pode ter fim».",
+      "local": "A dignidade da pessoa humana › Artigo 7: as virtudes"
+    }
+  ],
+  "outrasLeituras": [],
+  "padres": [],
+  "tema": "O Espírito que fala nos perseguidos e a perseverança até o fim",
+  "destaques": [
+    {
+      "lectio": 6,
+      "i": 2
+    },
+    {
+      "lectio": 6,
+      "i": 4
+    },
+    {
+      "lectio": 7,
+      "i": 1
+    },
+    {
+      "lectio": 7,
+      "i": 3
+    }
+  ]
+}
