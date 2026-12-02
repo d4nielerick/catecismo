@@ -70,7 +70,8 @@ export function renderSalmo(texto) {
   const fechar = () => { if (estrofe) html += `<div class="salmo-estrofe">${estrofe}</div>`; estrofe = ''; };
   for (; i < linhas.length; i++) {
     const l = linhas[i].replace(/[*†]/g, '').trim();
-    if (!l) continue;
+    // linha só de pontuação: a fonte às vezes quebra o "R." em "R" + "." (25/11/2026 e mais 6 dias)
+    if (!l || !/[\p{L}\p{N}]/u.test(l)) continue;
     if (/^R\.?$/.test(l)) { fechar(); html += '<div class="salmo-r-sep">R.</div>'; continue; }
     if (/^R\.\s/.test(l)) { fechar(); html += `<div class="salmo-r-sep com-texto">R. ${esc(l.slice(2).trim())}</div>`; continue; }
     if (VERSO.test(l)) { estrofe += `<sup class="vers-num">${esc(l)}</sup>`; continue; }
