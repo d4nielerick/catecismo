@@ -917,24 +917,112 @@ function botoesDeCompartilhar(dt, dia, blocos, trechos) {
     botao.setAttribute('aria-label', `Compartilhar: ${leitura.rotulo}`);
     botao.title = 'Compartilhar';
     botao.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14V3.5M8 7.5l4-4 4 4"/><path d="M8.5 10.5H7a2 2 0 0 0-2 2V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5a2 2 0 0 0-2-2h-1.5"/></svg>';
-    botao.addEventListener('click', async () => {
-      const [{ abrirCard, escolherFotos }, catalogo] = await comEspera(botao, Promise.all([
+    const abrir = async (b, selecao) => {
+      const [{ abrirCard, escolherFotos }, catalogo] = await comEspera(b, Promise.all([
         import('/liturgiadiaria/compartilhar.mjs'),
         catalogoDeCards ??= buscarJson('/data/cards-imagens.json'),
       ]));
       const fotos = escolherFotos(catalogo, {
         tempo: dia.tempo, cor: dia.cor, dt, preferida: trechosValem ? trechos.imagens?.[leitura.referencia] : null,
       });
+      const referencia = leitura.referencia.replace(/\s*\(R\..*\)$/, '');
       lenis?.stop();
       abrirCard({
-        dt, trecho, referencia: leitura.referencia.replace(/\s*\(R\..*\)$/, ''), rotulo: leitura.rotulo,
-        celebracao: dia.celebracao, data: cab.dataLonga, dataCurta: cab.dataCurta, cor: dia.cor, fotos,
-        dia, referenciaCompleta: leitura.referencia,
+        dt, trecho: selecao?.texto || trecho, referencia: selecao ? refDaSelecao(referencia, selecao) : referencia,
+        rotulo: leitura.rotulo, celebracao: dia.celebracao, data: cab.dataLonga, dataCurta: cab.dataCurta, cor: dia.cor, fotos,
+        dia, referenciaCompleta: leitura.referencia, inicio: selecao ? 'trecho' : undefined,
       }, { aoFechar: () => lenis?.start() });
-    });
+    };
+    botao.addEventListener('click', () => abrir(botao));
+    card.lpCompartilharSelecao = abrir;   // usado pelo botão que aparece ao selecionar uma frase
     acoesDaLeitura(card)?.append(botao);
   }
 }
+
+// ── Compartilhar uma frase selecionada ───────────────────────────────────────
+// A pessoa seleciona qualquer pedaço do texto de uma leitura; aparece um botão "Compartilhar
+// frase" logo abaixo e o card sai com exatamente aquele texto (sem os números dos versículos).
+const MAX_SELECAO = 280;
+
+/** "Lc 1,26-38" + versículos 28 a 29 → "Lc 1,28-29". Referência de vários capítulos: fica a da leitura. */
+function refDaSelecao(referencia, { de, ate }) {
+  const m = referencia.match(/^(.*?\d+(?:\(\d+\))?),[^,–]*$/);
+  if (!m || !de) return referencia;
+  return `${m[1]},${de}${ate && ate !== de ? `-${ate}` : ''}`;
+}
+
+function lerSelecao() {
+  const sel = getSelection();
+  if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
+  const r = sel.getRangeAt(0).cloneRange();
+  // palavra cortada no meio vai inteira
+  const letra = c => /[\p{L}\p{N}-]/u.test(c || '');
+  if (r.startContainer.nodeType === 3) { let o = r.startOffset; while (o > 0 && letra(r.startContainer.data[o - 1])) o--; r.setStart(r.startContainer, o); }
+  if (r.endContainer.nodeType === 3) { let o = r.endOffset; while (o < r.endContainer.length && letra(r.endContainer.data[o])) o++; r.setEnd(r.endContainer, o); }
+  const no = n => (n.nodeType === 1 ? n : n.parentElement);
+  const texto0 = no(r.commonAncestorContainer)?.closest('.leitura-texto');
+  const card = texto0?.closest('.leitura-card');
+  if (!card?.lpCompartilharSelecao) return null;
+  const frag = r.cloneContents();
+  frag.querySelectorAll('sup, .salmo-r-label').forEach(e => e.remove());
+  let texto = frag.textContent.replace(/[*†]/g, '').replace(/\s+/g, ' ').trim()
+    .replace(/^[,;:.\s]+/, '').replace(/[,;:]$/, '.');
+  if ((texto.match(/"/g) || []).length % 2) texto = texto.replace(/"/g, '');
+  if (texto.length < 3) return null;
+  if (!/[.!?…"”')]$/.test(texto)) texto += '…';   // frase cortada no meio fica com reticências
+  // versículos: o último número antes do início da seleção e o último antes do fim
+  const nums = [...texto0.querySelectorAll('sup.vers-num')];
+  const antesDe = (container, offset) => {
+    const p = document.createRange(); p.setStart(container, offset); p.collapse(true);
+    return nums.filter(s => p.comparePoint(s, 0) < 0).pop();   // sups antes do ponto
+  };
+  // se a seleção começa logo antes de um número de versículo, o versículo é esse
+  const primeiroDentro = nums.find(x => r.comparePoint(x, 0) === 0);
+  const vazioAte = x => { const q = document.createRange(); q.setStart(r.startContainer, r.startOffset); q.setEnd(x, 0); return !q.toString().trim(); };
+  const a = primeiroDentro && vazioAte(primeiroDentro) ? primeiroDentro : antesDe(r.startContainer, r.startOffset);
+  const b = antesDe(r.endContainer, r.endOffset);
+  const v = s => s?.textContent.trim().split(',').pop();
+  return { card, texto: texto.charAt(0).toUpperCase() + texto.slice(1), de: v(a) || v(nums[0]), ate: v(b), rect: r.getBoundingClientRect() };
+}
+
+let botaoSelecao = null, selecaoAtual = null;
+function mostrarBotaoSelecao() {
+  const s = lerSelecao();
+  if (!s) { botaoSelecao && (botaoSelecao.hidden = true); selecaoAtual = null; return; }
+  selecaoAtual = s;
+  if (!botaoSelecao) {
+    botaoSelecao = document.createElement('button');
+    botaoSelecao.type = 'button';
+    botaoSelecao.className = 'lp-selecao-compartilhar';
+    botaoSelecao.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14V3.5M8 7.5l4-4 4 4"/><path d="M8.5 10.5H7a2 2 0 0 0-2 2V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5a2 2 0 0 0-2-2h-1.5"/></svg><span></span>';
+    // age já no toque: no iPhone, o toque fora do texto apaga a seleção e o "click" nem chega
+    const agir = e => {
+      e.preventDefault();
+      const s2 = selecaoAtual;
+      if (!s2 || s2.texto.length > MAX_SELECAO) return;
+      window.umami?.track('compartilhar-selecao', { letras: s2.texto.length });
+      botaoSelecao.hidden = true;
+      s2.card.lpCompartilharSelecao(botaoSelecao, s2);
+      getSelection()?.removeAllRanges();
+    };
+    botaoSelecao.addEventListener('pointerdown', agir);
+    botaoSelecao.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') agir(e); });
+    document.body.append(botaoSelecao);
+  }
+  const longo = s.texto.length > MAX_SELECAO;
+  botaoSelecao.classList.toggle('longo', longo);
+  botaoSelecao.querySelector('span').textContent = longo ? `Longo demais (${s.texto.length}/${MAX_SELECAO})` : 'Compartilhar frase';
+  botaoSelecao.hidden = false;
+  // abaixo da seleção (no iPhone o menu do sistema fica em cima); centrado e dentro da tela
+  const w = botaoSelecao.offsetWidth, x = Math.min(innerWidth - w - 8, Math.max(8, s.rect.left + s.rect.width / 2 - w / 2));
+  let y = s.rect.bottom + 12;
+  if (y + 52 > innerHeight) y = Math.max(8, s.rect.top - 56);
+  botaoSelecao.style.left = `${x}px`;
+  botaoSelecao.style.top = `${y}px`;
+}
+let esperaSelecao = 0;
+document.addEventListener('selectionchange', () => { clearTimeout(esperaSelecao); esperaSelecao = setTimeout(mostrarBotaoSelecao, 250); });
+addEventListener('scroll', () => { if (botaoSelecao && !botaoSelecao.hidden) mostrarBotaoSelecao(); }, { passive: true });
 
 let pedidoDeDia = 0;
 /** O endereço de cada dia é a página gerada dele (hoje é /liturgiadiaria/): o link copiado do navegador

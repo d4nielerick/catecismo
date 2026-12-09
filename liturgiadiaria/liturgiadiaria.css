@@ -1534,6 +1534,11 @@ html:has(.lp-ouvir[open]) { overflow: hidden; }
 @keyframes lp-versos-sobe { from { transform: translateY(40%); opacity: 0; } to { transform: none; opacity: 1; } }
 .lp-card-versos header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 1rem 0.55rem 1.1rem; }
 .lp-card-versos-titulo { margin: 0; font-family: var(--font-sans); font-size: 0.9rem; font-weight: 600; color: #f2ead8; }
+/* as duas dicas ocupam o mesmo lugar: a maior define a altura, e trocar uma pela outra não empurra o texto */
+.lp-card-versos-dica { display: grid; }
+.lp-card-versos-dica span { grid-area: 1 / 1; }
+.lp-card-versos-dica span:last-child, .lp-card-versos-dica.arrasto span:first-child { visibility: hidden; }
+.lp-card-versos-dica.arrasto span:last-child { visibility: visible; }
 .lp-card-versos-dica { margin: 0.15rem 0 0; font-family: var(--font-sans); font-size: 0.74rem; color: rgba(242, 234, 216, 0.6); }
 .lp-card-pronto {
   flex: none; border: 0; border-radius: 999px; padding: 0.5rem 1.1rem; cursor: pointer;
@@ -1550,19 +1555,35 @@ html:has(.lp-ouvir[open]) { overflow: hidden; }
   -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-tap-highlight-color: transparent;
 }
 .lp-verso sup { font-family: var(--font-sans); font-size: 0.62rem; font-weight: 600; color: #cb2e2e; margin-right: 0.2em; font-style: normal; }
-.lp-verso.sel { color: #fff; background: rgba(203, 46, 46, 0.3); }
-.lp-verso.sel sup { color: #f5b3a8; }
+.lp-pv { border-radius: 0; padding: 0.12em 0; transition: background 0.15s, color 0.15s; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.lp-pv.sel { color: #fff; background: rgba(203, 46, 46, 0.3); }
+.lp-verso sup.sel { color: #f5b3a8; background: rgba(203, 46, 46, 0.3); box-shadow: 0.25em 0 0 rgba(203, 46, 46, 0.3); padding: 0.35em 0; }
+.lp-arrastando .lp-verso sup.sel { background: rgba(203, 46, 46, 0.42); }
 .lp-verso:focus-visible { outline: 1px solid rgba(242, 234, 216, 0.6); outline-offset: 2px; }
-@media (hover: hover) { .lp-verso:not(.sel):hover { color: rgba(242, 234, 216, 0.85); } }
+@media (hover: hover) { .lp-pv:not(.sel):hover { color: rgba(242, 234, 216, 0.85); } }
+.lp-card-versos-corpo { flex: 1; min-height: 0; display: flex; }
+.lp-card-versos-corpo .lp-card-versos-lista { padding-right: 0.4rem; }
+/* setas à direita do texto, no meio da altura: sobe e desce de frase em frase */
+.lp-card-versos-setas { flex: none; display: flex; flex-direction: column; justify-content: center; gap: 0.45rem; padding: 0 0.6rem 0 0; }
+.lp-card-frase {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 999px; cursor: pointer;
+  background: rgba(242, 234, 216, 0.1); color: #f2ead8; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.lp-card-frase svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lp-card-setas-vao { height: 0.3rem; }
+.lp-card-frase:disabled { opacity: 0.3; cursor: default; }
+.lp-card-frase:active { background: rgba(242, 234, 216, 0.22); }
+.lp-versos-pisca .lp-pv.sel, .lp-versos-pisca sup.sel { animation: lp-verso-pego 0.45s ease-out; }
+@media (prefers-reduced-motion: reduce) { .lp-versos-pisca .lp-pv.sel, .lp-versos-pisca sup.sel { animation: none; } }
 .lp-card-versos-conta { margin: 0; padding: 0.45rem 1.1rem 0.75rem; font-family: var(--font-sans); font-size: 0.72rem; color: rgba(242, 234, 216, 0.5); }
 .lp-card-versos-conta.longo { color: #f09595; }
 @media (min-width: 761px) { .lp-card-versos { width: min(640px, calc(100% - 2rem)); margin-inline: auto; align-self: center; } }
 .lp-card-versos-lista { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-.lp-arrastando .lp-verso { transition: none; }
+.lp-arrastando .lp-pv { transition: none; }
 /* o versículo pego ao segurar pisca mais forte e assenta no marca-texto */
-.lp-verso.lp-verso-pego { animation: lp-verso-pego 0.45s ease-out; }
+.lp-pv.lp-verso-pego { animation: lp-verso-pego 0.45s ease-out; }
 @keyframes lp-verso-pego { 0% { background: rgba(203, 46, 46, 0.75); } 100% { background: rgba(203, 46, 46, 0.3); } }
-.lp-arrastando .lp-verso.sel { background: rgba(203, 46, 46, 0.42); }
+.lp-arrastando .lp-pv.sel { background: rgba(203, 46, 46, 0.42); }
 /* Título da leitura e, no fim da linha, os ícones de ouvir e compartilhar — no mesmo desenho
    dos ícones da barra de baixo (traço 2.1 arredondado, cinza #8c867e), vermelhos no toque */
 .lp-leitura-cabeca { display: flex; align-items: center; gap: 0.9rem; }
@@ -2668,3 +2689,18 @@ button.lp-menu-valor { border: 0; cursor: pointer; }
   .lp-tour-cena > div, .lp-tour-cena > div * { animation-play-state: paused !important; animation-delay: calc(-1 * var(--quadro, 0s)) !important; }
   .t-dedo { display: none; }
 }
+
+/* Botão que aparece ao selecionar uma frase de uma leitura (liturgiadiaria.js › mostrarBotaoSelecao) */
+.lp-selecao-compartilhar {
+  position: fixed; z-index: 60; display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 16px 9px 13px; border: 0; border-radius: 999px; cursor: pointer;
+  background: #2a1a16; color: #f6efe2; font: 600 14px/1 system-ui, -apple-system, sans-serif;
+  box-shadow: 0 6px 20px rgba(42, 26, 22, 0.28); -webkit-user-select: none; user-select: none;
+  animation: lp-selecao-entra .16s ease-out;
+}
+.lp-selecao-compartilhar[hidden] { display: none; }
+.lp-selecao-compartilhar svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.lp-selecao-compartilhar:hover { background: var(--lp-vermelho); }
+.lp-selecao-compartilhar.longo { background: #6b5a52; cursor: default; }
+@keyframes lp-selecao-entra { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .lp-selecao-compartilhar { animation: none; } }

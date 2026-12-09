@@ -366,10 +366,20 @@ function montarJanela() {
       <button type="button" class="lp-card-escolher" hidden>Escolher outro trecho</button>
       <section class="lp-card-versos" aria-label="Escolher o trecho" hidden>
         <header>
-          <div><p class="lp-card-versos-titulo">Escolha o trecho</p><p class="lp-card-versos-dica"></p></div>
+          <div><p class="lp-card-versos-titulo">Escolha o trecho</p><p class="lp-card-versos-dica"><span>Toque para pegar a frase inteira. Segure e arraste para marcar só as palavras que quiser.</span><span>Arraste até a última palavra</span></p></div>
           <button type="button" class="lp-card-pronto">Pronto</button>
         </header>
-        <div class="lp-card-versos-lista"></div>
+        <div class="lp-card-versos-corpo">
+          <div class="lp-card-versos-lista"></div>
+          <div class="lp-card-versos-setas">
+            <button type="button" class="lp-card-frase" data-passo="-1" aria-label="Frase anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+            <span class="lp-card-setas-vao"></span>
+            <button type="button" class="lp-card-frase" data-ajuste="-1" aria-label="Tirar a última frase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+            <button type="button" class="lp-card-frase" data-ajuste="1" aria-label="Juntar a próxima frase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
+            <span class="lp-card-setas-vao"></span>
+            <button type="button" class="lp-card-frase" data-passo="1" aria-label="Próxima frase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+          </div>
+        </div>
         <p class="lp-card-versos-conta"></p>
       </section>
       <div class="lp-card-acoes">
@@ -438,16 +448,40 @@ function montarJanela() {
   });
   dlg.querySelector('.lp-card-escolher').addEventListener('click', () => abrirVersos(true));
   dlg.querySelector('.lp-card-pronto').addEventListener('click', () => abrirVersos(false));
+  // + junta a frase seguinte ao trecho; − tira a última frase (com uma frase só, não faz nada)
+  dlg.querySelectorAll('.lp-card-frase[data-ajuste]').forEach(b => b.addEventListener('click', () => {
+    if (!palavras.length || selA < 0) return;
+    if (+b.dataset.ajuste > 0) {
+      if (selB >= palavras.length - 1) return;
+      tique();
+      escolherPalavras(selA, frase(selB + 1)[1], true);
+    } else {
+      const ini = frase(selB)[0];
+      if (ini <= selA) return;
+      tique();
+      escolherPalavras(selA, ini - 1, true);
+    }
+    dlg.querySelector(`.lp-pv[data-w="${selB}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }));
+  // setas: a frase anterior / a seguinte à escolhida
+  dlg.querySelectorAll('.lp-card-frase[data-passo]').forEach(b => b.addEventListener('click', () => {
+    if (!palavras.length) return;
+    const passo = +b.dataset.passo;
+    const k = selA < 0 ? 0 : passo > 0 ? Math.min(palavras.length - 1, selB + 1) : Math.max(0, selA - 1);
+    tique();
+    escolherPalavras(...frase(k), true);
+    dlg.querySelector(`.lp-pv[data-w="${selA}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }));
   const lista = dlg.querySelector('.lp-card-versos-lista');
-  // Tocar escolhe um versículo; segurar e arrastar escolhe vários (no toque, o segurar ~¼ s separa
-  // o arrasto da rolagem da lista; com o mouse, arrasta direto).
-  const versoEm = (x, y) => document.elementFromPoint(x, y)?.closest?.('.lp-verso');
+  // Tocar escolhe a frase daquela palavra; segurar e arrastar escolhe palavra por palavra (no toque,
+  // o segurar ~¼ s separa o arrasto da rolagem da lista; com o mouse, arrasta direto).
+  const palavraEm = (x, y) => document.elementFromPoint(x, y)?.closest?.('.lp-pv');
   let gesto = null;
   const soltar = () => { clearTimeout(gesto?.espera); gesto = null; lista.classList.remove('lp-arrastando'); };
   lista.addEventListener('pointerdown', e => {
-    const b = e.target.closest('[data-u]');
+    const b = e.target.closest('[data-w]');
     if (!b || e.button > 0) return;
-    const i = +b.dataset.u;
+    const i = +b.dataset.w;
     gesto = { i, x: e.clientX, y: e.clientY, arrastando: false, fim: i };
     const comecar = () => {
       if (!gesto) return;
@@ -456,9 +490,9 @@ function montarJanela() {
       tique();
       marcarFaixa(gesto.i, gesto.i);
       // o versículo pego pisca, e a dica troca: a pessoa sabe que a seleção começou
-      const v = lista.querySelector(`[data-u="${gesto.i}"]`);
+      const v = lista.querySelector(`[data-w="${gesto.i}"]`);
       v.classList.remove('lp-verso-pego'); void v.offsetWidth; v.classList.add('lp-verso-pego');
-      dlg.querySelector('.lp-card-versos-dica').textContent = 'Arraste até o último versículo';
+      dlg.querySelector('.lp-card-versos-dica').classList.add('arrasto');
     };
     if (e.pointerType === 'mouse') { gesto.mouse = comecar; lista.setPointerCapture(e.pointerId); }
     else gesto.espera = setTimeout(comecar, 260);
@@ -470,22 +504,23 @@ function montarJanela() {
       if (!longe) return;
       if (gesto.mouse) gesto.mouse(); else { soltar(); return; }   // mexeu antes de segurar: é rolagem
     }
-    const b = versoEm(e.clientX, e.clientY);
-    if (b && +b.dataset.u !== gesto.fim) { gesto.fim = +b.dataset.u; marcarFaixa(gesto.i, gesto.fim); tique(); }
+    const b = palavraEm(e.clientX, e.clientY);
+    if (b && +b.dataset.w !== gesto.fim) { gesto.fim = +b.dataset.w; marcarFaixa(gesto.i, gesto.fim); tique(); }
   });
   // enquanto arrasta, o dedo não rola a lista
   lista.addEventListener('touchmove', e => { if (gesto?.arrastando) e.preventDefault(); }, { passive: false });
   lista.addEventListener('pointerup', () => {
     if (!gesto) return;
-    const { i, fim } = gesto;
+    const { i, fim, arrastando } = gesto;
     soltar();
-    escolherVersos(Math.min(i, fim), Math.max(i, fim));
+    if (arrastando) escolherPalavras(Math.min(i, fim), Math.max(i, fim), true);
+    else { tique(); escolherPalavras(...frase(i), true); }
   });
   lista.addEventListener('pointercancel', soltar);
   lista.addEventListener('contextmenu', e => e.preventDefault());
   lista.addEventListener('keydown', e => {
     const b = e.target.closest('[data-u]');
-    if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); escolherVersos(+b.dataset.u, +b.dataset.u); }
+    if (b && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); escolherPalavras(...frase(primeiraDo(+b.dataset.u))); }
   });
   dlg.querySelector('.lp-card-acoes').addEventListener('click', e => {
     const destino = e.target.closest('[data-destino]')?.dataset.destino;
@@ -655,8 +690,10 @@ const PREVIA_L = 640;
 // imagem transparente do tamanho do card: enquanto ele não está desenhado, o <img> ocupa o mesmo
 // espaço e mostra o brilho de carregamento (fundo), em vez do ícone de imagem quebrada do Safari
 const vazia = (w, h) => `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'/%3E`;
+let pedidoDesenho = 0;
 function desenharTodos() {
   const imgs = dlg.querySelectorAll('.lp-card-slide img');
+  const vez = ++pedidoDesenho;   // toques rápidos: só a prévia do último pedido vai para a tela
   return Promise.all(telas.map((cv, i) => new Promise(pronto => {
     const ctx = cv.getContext('2d');
     ctx.clearRect(0, 0, cv.width, cv.height);
@@ -665,7 +702,7 @@ function desenharTodos() {
     const previa = Object.assign(document.createElement('canvas'), { width: PREVIA_L, height: Math.round(PREVIA_L * cv.height / cv.width) });
     previa.getContext('2d').drawImage(cv, 0, 0, previa.width, previa.height);
     previa.toBlob(b => {
-      if (!b) { pronto(); return; }
+      if (!b || vez !== pedidoDesenho) { pronto(); return; }
       const antigo = imgs[i].src;
       imgs[i].onload = imgs[i].onerror = () => pronto();
       imgs[i].src = URL.createObjectURL(b);
@@ -739,13 +776,14 @@ async function trocarModo(m) {
 // minúscula puxa o anterior: o card nunca sai com uma frase pela metade.
 const MAX_TRECHO = 280;
 let unidades = [];          // [{ n, cap, texto }] — n "R." é o refrão do salmo
+let palavras = [];          // [{ t, u }] — cada palavra da leitura e o versículo (índice em unidades) dela
 let livro = '';             // "Ecl ", "Sl "
 let selA = -1, selB = -1, escolhendo = false;
 
 const limparVerso = l => l.replace(/[*†+]/g, '').replace(/\s+/g, ' ').trim();
 
 function prepararVersos(c) {
-  unidades = []; selA = selB = -1;
+  unidades = []; palavras = []; selA = selB = -1;
   if (escolhendo) abrirVersos(false);
   dlg.querySelector('.lp-card-versos-lista').innerHTML = '';
   const leitura = c.dia?.missas?.[0]?.leituras?.find(l => l.referencia === c.referenciaCompleta);
@@ -785,50 +823,74 @@ function prepararVersos(c) {
     unidades.unshift({ n: 'R.', cap: '', texto: limparVerso(refrao.join(' ')), ref: refR });
   }
   if (!unidades.length) return;
-  // os versículos que contêm o trecho escolhido para o dia ficam marcados
+  palavras = unidades.flatMap((u, i) => u.texto.split(' ').filter(Boolean).map(t => ({ t, u: i })));
+  // as palavras do trecho já escolhido (o do dia ou a frase selecionada na página) ficam marcadas
   const norm = t => t.normalize('NFD').replace(/[^a-zA-Z]/g, '').toLowerCase();
+  let achou = false;
   if (conteudo.trecho) {
     const t = norm(conteudo.trecho);
-    const achar = pedaco => unidades.findIndex(u => norm(u.texto).includes(pedaco));
-    const a = achar(t.slice(0, 24)), b = achar(t.slice(-24));
-    if (a >= 0 && b >= a) { selA = a; selB = b; }
-  } else {
-    // dia sem trecho escolhido: começa pelo 1º versículo (no salmo, o refrão)
-    const [a, b] = efetivo(0, 0);
-    selA = a; selB = b;
-    conteudo.trecho = textoDe(a, b);
-    conteudo.referencia = refDe(a, b);
+    let corrido = ''; const dono = [];
+    palavras.forEach((p, k) => { for (const ch of norm(p.t)) { corrido += ch; dono.push(k); } });
+    // a mesma frase pode aparecer duas vezes (o refrão repete o 1º versículo): vale a do versículo da referência
+    const vRef = conteudo.referencia?.match(/,(\w+)[^,]*$/)?.[1];
+    let ini = -1;
+    for (let i = t ? corrido.indexOf(t) : -1; i >= 0; i = corrido.indexOf(t, i + 1)) {
+      if (ini < 0) ini = i;
+      if (unidades[palavras[dono[i]].u].n === vRef) { ini = i; break; }
+    }
+    if (ini >= 0) { selA = dono[ini]; selB = dono[ini + t.length - 1]; achou = true; conteudo.referencia = refDe(selA, selB); }
+  }
+  if (!achou && !conteudo.trecho) {
+    // dia sem trecho escolhido: começa pela 1ª frase (no salmo, o refrão)
+    [selA, selB] = frase(0);
+    conteudo.trecho = textoDe(selA, selB);
+    conteudo.referencia = refDe(selA, selB);
   }
   const lista = dlg.querySelector('.lp-card-versos-lista');
-  // o texto corrido, como na página: cada versículo é um pedaço tocável do parágrafo; o refrão
-  // do salmo vem num parágrafo próprio
-  // (o espaço entre um versículo e o outro fica dentro do pedaço: o marca-texto segue sem falha)
-  const verso = (u, i) => `<span class="lp-verso" role="button" tabindex="0" data-u="${i}"><sup>${u.n}</sup>${u.texto}${i < unidades.length - 1 ? ' ' : ''}</span>`;
+  // o texto corrido, como na página; cada palavra é tocável e o espaço fica dentro dela (o
+  // marca-texto segue sem falha). O refrão do salmo vem num parágrafo próprio.
+  const verso = (u, i) => `<span class="lp-verso" tabindex="0" data-u="${i}"><sup>${u.n}</sup>${
+    palavras.map((p, k) => (p.u === i ? `<span class="lp-pv" data-w="${k}">${p.t} </span>` : '')).join('')}</span>`;
   const abre = unidades[0].n === 'R.' ? `<p class="lp-versos-refrao">${verso(unidades[0], 0)}</p>` : '';
   lista.innerHTML = `${abre}<p>${unidades.map((u, i) => (u.n === 'R.' ? '' : verso(u, i))).join('')}</p>`;
   pintarVersos();
 }
 
-/** Estende a faixa até frases inteiras. O refrão fica sempre sozinho. */
-function efetivo(a, b) {
-  if (unidades[a].n === 'R.' || unidades[b].n === 'R.') return [a, a];
-  const primeiro = unidades[0].n === 'R.' ? 1 : 0;
-  while (b < unidades.length - 1 && !/[.!?…]["”']?$/.test(unidades[b].texto)) b++;
-  while (a > primeiro && /^["“']?[a-zà-ú]/.test(unidades[a].texto)) a--;
+const primeiraDo = u => palavras.findIndex(p => p.u === u);
+// ponto e vírgula também fecha (salmos e cartas encadeiam orações com ele); vírgula e dois-pontos, não
+const fimDeFrase = t => /[.!?…;]["”'’)]?$/.test(t);
+
+/** A frase que contém a palavra k (de ponto a ponto, atravessando versículos). O refrão vai inteiro. */
+function frase(k) {
+  const u = palavras[k].u;
+  if (unidades[u].n === 'R.') return [primeiraDo(u), palavras.findLastIndex(p => p.u === u)];
+  const primeiro = unidades[0].n === 'R.' ? primeiraDo(1) : 0;
+  let a = k, b = k;
+  while (a > primeiro && !fimDeFrase(palavras[a - 1].t)) a--;
+  while (b < palavras.length - 1 && !fimDeFrase(palavras[b].t)) b++;
+  return [a, b];
+}
+
+/** Faixa de palavras sem misturar o refrão com os versículos. */
+function limitar(a, b) {
+  const ua = palavras[a].u, ub = palavras[b].u;
+  if (unidades[ua].n === 'R.' && ub !== ua) return [a, palavras.findLastIndex(p => p.u === ua)];
+  if (unidades[ub].n === 'R.' && ub !== ua) return [primeiraDo(ub), b];
   return [a, b];
 }
 
 function textoDe(a, b) {
-  let t = unidades.slice(a, b + 1).map(u => u.texto).join(' ');
+  let t = palavras.slice(a, b + 1).map(p => p.t).join(' ');
+  t = t.replace(/^[,;:.\s—–-]+/, '').replace(/[;:]$/, '.').replace(/[,—–-]+$/, '').trim();
   if ((t.match(/"/g) || []).length % 2) t = t.replace(/"/g, '');   // aspas que abrem ou fecham fora do trecho
-  t = t.replace(/[,;:]$/, '.');
+  if (!/[.!?…"”'’)]$/.test(t)) t += '…';
   return maiuscula(t);
 }
 
 function refDe(a, b) {
-  const ua = unidades[a], ub = unidades[b];
+  const ua = unidades[palavras[a].u], ub = unidades[palavras[b].u];
   if (ua.n === 'R.') return ua.ref;
-  if (ua.cap === ub.cap) return `${livro}${ua.cap},${ua.n}${a === b ? '' : `-${ub.n}`}`;
+  if (ua.cap === ub.cap) return `${livro}${ua.cap},${ua.n}${ua === ub ? '' : `-${ub.n}`}`;
   return `${livro}${ua.cap},${ua.n}–${ub.cap},${ub.n}`;
 }
 
@@ -839,36 +901,52 @@ function abrirVersos(sim) {
   dlg.querySelector('.lp-card-escolher').hidden = sim || modo !== 'trecho' || !unidades.length;
   if (sim) {
     pintarVersos();
-    dlg.querySelector(`.lp-verso[data-u="${Math.max(0, selA)}"]`)?.scrollIntoView({ block: 'center' });
+    dlg.querySelector(`.lp-pv[data-w="${Math.max(0, selA)}"]`)?.scrollIntoView({ block: 'center' });
   }
 }
 
 // Toque tátil: vibrate onde existe (Android); no iPhone, que não tem vibrate, alternar um
 // <input switch> escondido faz o aparelho dar o "tique" do sistema (iOS 18+)
-let chave = null;
+// (um switch novo a cada vez, fora da tela e fora do diálogo, clicado e descartado: é o que o
+// Safari aceita; precisa vir de um gesto da pessoa, como toque ou clique)
 function tique() {
   if (navigator.vibrate) { navigator.vibrate(10); return; }
-  if (!chave) {
-    chave = document.createElement('label');
-    chave.setAttribute('aria-hidden', 'true');
-    chave.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden';
-    chave.innerHTML = '<input type="checkbox" switch tabindex="-1">';
-    dlg.append(chave);
-  }
-  chave.click();
+  const rotulo = document.createElement('label');
+  rotulo.setAttribute('aria-hidden', 'true');
+  rotulo.style.display = 'none';
+  const caixa = document.createElement('input');
+  caixa.type = 'checkbox';
+  caixa.setAttribute('switch', '');
+  rotulo.append(caixa);
+  document.head.append(rotulo);
+  rotulo.click();
+  rotulo.remove();
 }
 
 /** Durante o arrasto: só acende a faixa (o card se refaz ao soltar). */
 function marcarFaixa(a, b) {
   const [x, y] = [Math.min(a, b), Math.max(a, b)];
-  dlg.querySelectorAll('.lp-verso').forEach((v, k) => v.classList.toggle('sel', k >= x && k <= y));
+  pintarFaixa(x, y);
 }
 
-function escolherVersos(a, b) {
-  if (unidades[a].n === 'R.') b = a;   // o refrão (sempre o 1º) vai sozinho
-  [selA, selB] = efetivo(a, b);
+/** Acende as palavras da faixa e o número do versículo que fica no meio dela. */
+function pintarFaixa(x, y) {
+  dlg.querySelectorAll('.lp-pv').forEach((v, k) => v.classList.toggle('sel', k >= x && k <= y));
+  dlg.querySelectorAll('.lp-verso').forEach(v => {
+    const k = +v.querySelector('.lp-pv')?.dataset.w;
+    v.querySelector('sup')?.classList.toggle('sel', k > x && k <= y);
+  });
+}
+
+function escolherPalavras(a, b, piscar = false) {
+  [selA, selB] = limitar(a, b);
   const texto = textoDe(selA, selB);
   pintarVersos(texto);
+  if (piscar) {
+    // a faixa escolhida acende por um instante: a pessoa vê o que foi para o card
+    const lista = dlg.querySelector('.lp-card-versos-lista');
+    lista.classList.remove('lp-versos-pisca'); void lista.offsetWidth; lista.classList.add('lp-versos-pisca');
+  }
   if (texto.length > MAX_TRECHO) return;   // longo demais: o card fica com o último trecho que cabia
   conteudo.trecho = texto;
   conteudo.referencia = refDe(selA, selB);
@@ -876,10 +954,12 @@ function escolherVersos(a, b) {
 }
 
 function pintarVersos(texto = selA >= 0 ? textoDe(selA, selB) : '') {
-  dlg.querySelectorAll('.lp-verso').forEach((b, i) => {
-    b.classList.toggle('sel', i >= selA && i <= selB);
-  });
-  dlg.querySelector('.lp-card-versos-dica').textContent = 'Toque num versículo; para pegar vários, segure e arraste';
+  pintarFaixa(selA, selB);
+  // botões que não têm para onde ir ficam desativados
+  const pode = { '[data-passo="-1"]': selA > 0, '[data-passo="1"]': selB < palavras.length - 1,
+    '[data-ajuste="1"]': selA >= 0 && selB < palavras.length - 1, '[data-ajuste="-1"]': selA >= 0 && frase(selB)[0] > selA };
+  for (const [q, sim] of Object.entries(pode)) { const b = dlg.querySelector(`.lp-card-frase${q}`); if (b) b.disabled = !sim; }
+  dlg.querySelector('.lp-card-versos-dica').classList.remove('arrasto');
   const conta = dlg.querySelector('.lp-card-versos-conta');
   const longo = texto.length > MAX_TRECHO;
   conta.classList.toggle('longo', longo);
@@ -890,7 +970,7 @@ function pintarVersos(texto = selA >= 0 ? textoDe(selA, selB) : '') {
 
 /** c: { dt, trecho?, referencia, rotulo, celebracao, data, dataCurta, cor, fotos?, dia?, referenciaCompleta? }
  *  Com dia e referenciaCompleta, abre em "Esta leitura" (e há "Todas as leituras"); sem trecho,
- *  a aba "Trecho" some. O card do santo (selo) é só trecho. */
+ *  a aba "Trecho" some. O card do santo (selo) é só trecho. inicio: 'trecho' abre direto no card da frase. */
 export async function abrirCard(c, { aoFechar } = {}) {
   evento('compartilhar-abrir');
   if (!dlg) montarJanela();
@@ -912,7 +992,7 @@ export async function abrirCard(c, { aoFechar } = {}) {
   modos.querySelector('[data-modo="trecho"]').hidden = !conteudo.trecho;   // sem trecho do dia, vem o 1º versículo (prepararVersos)
   dlg.showModal();
   delete imagens.arte;
-  if (comPaginas) {
+  if (comPaginas && c.inicio !== 'trecho') {   // inicio 'trecho': veio de uma frase selecionada na página
     await trocarModo('leitura');
     // a pintura do trecho já vem carregada para quando a pessoa for à aba "Trecho"
     if (conteudo.trecho) { const f = c.fotos?.[0]; if (f) { const img = await carregarArte(f.src); if (img) imagens.arte = img; } }
