@@ -33,6 +33,7 @@ const CASCA_ARQUIVOS = [
   '/liturgiadiaria/liturgiadiaria.css',
   '/liturgiadiaria/render.mjs',
   '/liturgiadiaria/menu.mjs',
+  '/liturgiadiaria/convite-apoio.mjs',
   '/liturgiadiaria/metricas.mjs',
   '/liturgiadiaria/pwa.mjs',
   '/liturgiadiaria/icones-leituras.mjs',

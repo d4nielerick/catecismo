@@ -17,6 +17,7 @@ const SETA_PROX = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5
 export const ICONE_MENU = '<svg class="lp-hamb" viewBox="0 0 24 24" aria-hidden="true"><path class="lp-hamb-1" d="M5 8h14"/><path class="lp-hamb-2" d="M5 12h14"/><path class="lp-hamb-3" d="M5 16h9"/></svg>';
 
 import { evento } from '/liturgiadiaria/metricas.mjs';
+import { marcarDoacao } from '/liturgiadiaria/convite-apoio.mjs';
 import { modoInstalacao, aoMudarInstalacao, instalar, jaInstalado, noIphone, estadoAvisos, ligarAvisos, desligarAvisos } from '/liturgiadiaria/pwa.mjs';
 
 // Apoio: os links de pagamento e a meta ficam em data/apoio.json; o que já entrou no mês vem de /api/apoio
@@ -173,6 +174,8 @@ function pintarMeta({ arrecadado = 0, meta = apoio.meta }, oficial = true) {
   const el = dialogo?.querySelector('#lp-menu-meta');
   if (!el) return;
   if (oficial) arrecadadoAtual = arrecadado;
+  // "R$ 0 de R$ 150" mais desanima do que ajuda: a barra só aparece quando a meta já andou um bom pedaço
+  el.hidden = !meta || arrecadado < meta * 0.3 || !dialogo.querySelector('#lp-menu-valores') || $('#lp-menu-valores').hidden;
   el.style.setProperty('--p', String(meta ? Math.min(1, arrecadado / meta) : 0));
   el.setAttribute('aria-valuemax', String(meta));
   el.setAttribute('aria-valuenow', String(arrecadado));
@@ -186,15 +189,16 @@ const $ = sel => dialogo.querySelector(sel);
 
 function pararPix() { if (pix?.timer) clearInterval(pix.timer); if (pix) pix.timer = null; }
 
-function mostrarEtapa(etapa) {   // 'botao' | 'valores' | 'pix' | 'obrigado'
-  $('#lp-menu-doar').hidden = etapa === 'pix' || etapa === 'obrigado';
-  $('#lp-menu-valores').hidden = etapa !== 'valores';
+function mostrarEtapa(etapa) {   // 'valores' (ou 'botao', o início) | 'pix' | 'obrigado'
+  const valores = etapa === 'valores' || etapa === 'botao';
+  $('#lp-menu-valores').hidden = !valores;
+  $('.lp-menu-apoio-txt').hidden = !valores;
+  $('#lp-menu-valores-nota').hidden = !valores;
   $('#lp-menu-outro').hidden = true;
   $('#lp-menu-pix').hidden = etapa !== 'pix';
   $('#lp-menu-obrigado').hidden = etapa !== 'obrigado';
-  $('#lp-menu-doar').setAttribute('aria-expanded', String(etapa === 'valores'));
-  $('#lp-menu-doar').textContent = etapa === 'valores' ? 'Escolha o valor' : 'Apoiar o site';
-  if (CELULAR.matches && dialogo.open) { medirAlturas(); irPara(etapa === 'botao' ? medioH : Math.max(medioH, Math.min(cheioH, dialogo.scrollHeight))); }
+  pintarMeta({ arrecadado: arrecadadoAtual, meta: apoio.meta }, false);
+  if (CELULAR.matches && dialogo.open) { medirAlturas(); irPara(valores ? medioH : Math.max(medioH, Math.min(cheioH, dialogo.scrollHeight))); }
 }
 
 function estadoPix(texto, cor) {
@@ -271,7 +275,6 @@ function pintarInstalacao() {
   const modo = modoInstalacao();
   secao.hidden = modo === 'nada';
   secao.querySelector('.lp-menu-instalar').hidden = modo !== 'botao';
-  secao.querySelector('.lp-menu-app-ios').hidden = modo !== 'ios';
   secao.querySelector('.lp-menu-ver').hidden = modo !== 'ios';
 }
 
@@ -293,7 +296,7 @@ async function pintarAvisos(estado) {
   botao.classList.toggle('ligado', estado === 'ligado');
   botao.textContent = estado === 'ligado' ? 'Avisos ativados · desativar' : 'Ativar avisos';
   nota.hidden = !(iphoneSemApp || estado === 'bloqueado' || estado === 'erro');
-  nota.textContent = iphoneSemApp ? 'No iPhone, instale o app primeiro (seção acima).'
+  nota.textContent = iphoneSemApp ? 'No iPhone, os avisos chegam depois que o app estiver na tela de início.'
     : estado === 'bloqueado' ? 'Os avisos estão bloqueados nas configurações do navegador para este site.'
     : estado === 'erro' ? 'Não deu para ativar agora. Tente de novo mais tarde.' : '';
   // a nota aparece ou some: a folha acompanha, como em mostrarEtapa
@@ -365,6 +368,7 @@ async function abrirCartao(valor) {
 let arrecadadoAtual = 0;
 function agradecer(valor, via) {
   evento('apoio-concluido', { via, valor });
+  marcarDoacao();
   pararPix();
   pix = null;
   mostrarEtapa('obrigado');
@@ -392,10 +396,8 @@ async function carregarApoio() {
   // Enquanto os links forem de teste, o apoio só aparece fora do site de verdade (desenvolvimento e testes).
   const naProducao = /(^|\.)santadoutrina\.com$/.test(location.hostname);
   if (naProducao && apoio.modo !== 'producao') { dialogo.querySelector('.lp-menu-sec-apoio').hidden = true; return; }
-  const botao = dialogo.querySelector('#lp-menu-doar');
   const temLinks = apoio.valores.some(v => apoio.links?.[v]);
-  botao.disabled = !temLinks;
-  if (!temLinks) botao.textContent = 'Em breve';
+  if (!temLinks) { dialogo.querySelector('.lp-menu-sec-apoio').hidden = true; return; }
   const noSite = apoio.provedor === 'mercadopago';   // Pix na própria página; o cartão segue pelo link do provedor
   dialogo.querySelector('#lp-menu-valores').innerHTML = apoio.valores.filter(v => apoio.links?.[v])
     .map(v => noSite ? `<button type="button" class="lp-menu-valor" data-valor="${v}">${reais(v)}</button>`
@@ -406,6 +408,13 @@ async function carregarApoio() {
     const r = await fetch(API_APOIO);
     if (r.ok) pintarMeta(await r.json());
   } catch { /* offline ou API fora do ar: fica só a meta */ }
+}
+
+/** Abre o menu já na parte do apoio (o convite de convite-apoio.mjs leva para cá). */
+export function abrirApoio() {
+  if (!dialogo || dialogo.querySelector('.lp-menu-sec-apoio').hidden) return;
+  abrir(document.querySelector('.lp-menu-fab'));
+  evento('apoio-abrir', { via: 'convite' });
 }
 
 /** Monta a folha, o botão do desktop e os ouvintes. Chamada uma vez. */
@@ -421,13 +430,13 @@ export function iniciarMenu() {
       <section class="lp-menu-sec lp-menu-sec-apoio" aria-labelledby="lp-menu-h-apoio">
         <h3 id="lp-menu-h-apoio">Ajude a manter o site</h3>
         <div class="lp-menu-apoio" id="lp-menu-apoio">
-          <p>Para manter o site no ar temos algumas despesas. Contribua.</p>
-          <div class="lp-menu-meta" id="lp-menu-meta" role="progressbar" aria-label="Meta do mês" aria-valuemin="0" style="--p:0">
+          <p class="lp-menu-apoio-txt">A Liturgia Diária é gratuita e sem anúncios. Com a sua doação, o site, o áudio das leituras e os avisos diários continuam no ar.</p>
+          <div class="lp-menu-meta" id="lp-menu-meta" hidden role="progressbar" aria-label="Meta do mês" aria-valuemin="0" style="--p:0">
             <span class="lp-menu-meta-trilho"><i></i></span>
             <span class="lp-menu-meta-valores"><span data-arrecadado>R$ 0</span><span data-meta>R$ 150</span></span>
           </div>
-          <button type="button" class="lp-menu-doar" id="lp-menu-doar" aria-expanded="false">Apoiar o site</button>
-          <div class="lp-menu-valores" id="lp-menu-valores" hidden></div>
+          <div class="lp-menu-valores" id="lp-menu-valores" role="group" aria-label="Valor da doação por Pix"></div>
+          <p class="lp-menu-valores-nota" id="lp-menu-valores-nota">Escolha um valor para doar por Pix. Também dá para pagar com cartão, Apple Pay ou Google Pay.</p>
           <div class="lp-menu-outro" id="lp-menu-outro" hidden>
             <label for="lp-menu-outro-valor">R$</label>
             <input id="lp-menu-outro-valor" type="number" inputmode="numeric" min="1" max="1000" step="1" placeholder="Outro valor">
@@ -437,6 +446,7 @@ export function iniciarMenu() {
             <div class="lp-menu-pix-topo"><strong id="lp-menu-pix-valor"></strong><button type="button" data-acao="voltar">‹ Trocar valor</button></div>
             <div class="lp-menu-qr" id="lp-menu-qr"><span class="lp-menu-qr-espera"></span></div>
             <button type="button" class="lp-menu-copiar" data-acao="copiar" disabled>Copiar código Pix</button>
+            <p class="lp-menu-pix-dica">No celular: copie o código e cole no app do seu banco, em <b>Pix Copia e Cola</b>.</p>
             <p class="lp-menu-pix-estado" id="lp-menu-pix-estado"><i></i><span>Gerando o Pix…</span></p>
             <a class="lp-menu-cartao" id="lp-menu-cartao" href="#" rel="noopener">Prefere cartão? Pagar no Mercado Pago</a>
           </div>
@@ -463,7 +473,6 @@ export function iniciarMenu() {
         <h3 id="lp-menu-h-app">Instalar o app</h3>
         <p class="lp-menu-app-txt">Abra a liturgia direto da tela inicial, até sem internet.</p>
         <button type="button" class="lp-menu-instalar" data-acao="instalar" hidden>Instalar</button>
-        <p class="lp-menu-app-ios" hidden>No iPhone: toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.</p>
         <button type="button" class="lp-menu-instalar lp-menu-ver" data-acao="ver-instalar" hidden>Ver como fazer</button>
       </section>
       <section class="lp-menu-sec lp-menu-sec-avisos" id="lp-menu-avisos" aria-labelledby="lp-menu-h-avisos" hidden>
@@ -510,12 +519,6 @@ export function iniciarMenu() {
     if (acao === 'avisos') { alternarAvisos(e.target.closest('[data-acao]')); return; }
     if (acao === 'ver-instalar') { evento('pwa-ver-como'); fechar(); setTimeout(() => import('/liturgiadiaria/tour.mjs').then(t => t.abrirTour('instalar')), 320); return; }
     if (acao === 'cartao') { e.preventDefault(); abrirCartao(pix.valor); return; }
-    if (e.target.closest('#lp-menu-doar')) {
-      const aberto = $('#lp-menu-valores').hidden;
-      if (aberto) evento('apoio-abrir');
-      mostrarEtapa(aberto ? 'valores' : 'botao');
-      return;
-    }
     const btn = e.target.closest('[data-fonte]');
     if (btn) { aplicar(nivel + Number(btn.dataset.fonte)); gravar(nivel); return; }
     if (e.target.closest('a[href]')) setTimeout(fechar, 60);   // trocar de dia: a navegação roda e a folha desce

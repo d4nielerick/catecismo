@@ -52,9 +52,9 @@ try {
   const origens = sql(`select coalesce(nullif(e.referrer_domain, ''), '(direto)'), count(distinct e.session_id) n ${base}
     where ${semana(7, 0)} and e.event_type = 1 and ${fora} and e.referrer_domain not like '%santadoutrina%' group by 1 order by 2 desc limit 4;`);
   const eventos = sql(`select e.event_name, count(*), count(distinct e.session_id) filter (where ${fora}) ${base}
-    where ${semana(7, 0)} and e.event_type = 2 and e.event_name in ('compartilhar', 'push-ativar', 'pwa-instalado', 'apoio-abrir') group by 1;`);
+    where ${semana(7, 0)} and e.event_type = 2 and e.event_name in ('compartilhar', 'push-ativar', 'pwa-instalado', 'apoio-pix', 'apoio-cartao') group by 1;`);
   const ev = Object.fromEntries(eventos.map(([n, total, foraN]) => [n, { total: +total, fora: +foraN }]));
-  const linhasEv = [['compartilhar', 'compartilhamentos'], ['push-ativar', 'avisos ligados'], ['pwa-instalado', 'app instalado'], ['apoio-abrir', 'abriram o apoio']]
+  const linhasEv = [['compartilhar', 'compartilhamentos'], ['push-ativar', 'avisos ligados'], ['pwa-instalado', 'app instalado'], ['apoio-pix', 'geraram um Pix'], ['apoio-cartao', 'abriram o cartão']]
     .filter(([k]) => ev[k]).map(([k, nome]) => `${nome}: ${ev[k].total} (${ev[k].fora} de fora de Lorena)`);
   secoes.push([
     'Visitas (7 dias)',

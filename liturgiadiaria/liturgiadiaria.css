@@ -1890,6 +1890,18 @@ button.lp-menu-valor { border: 0; cursor: pointer; }
 }
 .lp-menu-copiar:active:not(:disabled) { transform: scale(0.98); }
 .lp-menu-copiar:disabled { opacity: 0.5; cursor: default; }
+.lp-menu-pix-dica { margin: 0.55rem 0 0 !important; text-align: center; font-family: var(--font-sans) !important; font-size: 0.8rem !important; line-height: 1.4 !important; color: var(--lp-suave) !important; }
+.lp-menu-apoio .lp-menu-valores-nota { margin: 0.6rem 0 0; font-family: var(--font-sans); font-size: 0.78rem; line-height: 1.4; color: var(--lp-suave); }
+.lp-menu-pix-dica b { color: var(--lp-tinta); font-weight: 600; }
+.lp-menu-valores:first-child, .lp-menu-apoio-txt[hidden] + .lp-menu-meta + .lp-menu-valores { margin-top: 0; }
+/* no celular quase ninguém consegue ler o QR da própria tela: o código para copiar vem antes */
+@media (max-width: 760px) {
+  .lp-menu-pix:not([hidden]) { display: flex; flex-direction: column; }
+  .lp-menu-pix-topo { order: -3; }
+  .lp-menu-copiar { order: -2; }
+  .lp-menu-pix-dica { order: -1; margin: 0.55rem 0 1rem !important; }
+  .lp-menu-qr { width: min(170px, 50vw); }
+}
 .lp-menu-pix-estado { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin: 0.8rem 0 0 !important; font-family: var(--font-sans) !important; font-size: 0.82rem !important; color: var(--lp-suave) !important; }
 .lp-menu-pix-estado i { width: 8px; height: 8px; border-radius: 50%; background: var(--lp-vermelho); animation: lp-pulsa 1.4s ease-in-out infinite; }
 .lp-menu-pix-estado[data-estado="erro"] i { animation: none; background: #b0a99f; }
@@ -1911,7 +1923,8 @@ button.lp-menu-valor { border: 0; cursor: pointer; }
 /* Avisos ligados: o botão vira um lembrete discreto, com um pontinho aceso */
 .lp-menu-instalar.ligado { background: transparent; color: var(--lp-suave); font-weight: 500; }
 .lp-menu-instalar.ligado::before { content: ''; display: inline-block; width: 8px; height: 8px; margin: 0 0.5rem 1px 0; border-radius: 50%; background: var(--lp-vermelho); vertical-align: middle; }
-.lp-menu-avisos-nota { margin-top: 0.6rem !important; }
+.lp-menu-avisos-nota { margin-top: 0 !important; font-size: 0.84rem !important; }
+.lp-menu-avisos-nota:not([hidden]) ~ *, [data-acao="avisos"]:not([hidden]) + .lp-menu-avisos-nota { margin-top: 0.6rem !important; }
 
 /* Janela do cartão (Checkout embutido da Stripe): fica por cima do menu, com rolagem própria */
 .lp-pagar {
@@ -2372,6 +2385,56 @@ button.lp-menu-valor { border: 0; cursor: pointer; }
   100% { translate: 244px 196px; opacity: 0; scale: 1; }
 }
 
+/* 5b · qualquer frase: segura e arrasta sobre as palavras, aparece "Compartilhar frase", o card sai em Trecho */
+.t-fra .t-janela { animation: t-fra-janela var(--t) linear infinite; }
+@keyframes t-fra-janela { 0%, 43% { opacity: 0; } 47%, 74% { opacity: 1; } 80%, 100% { opacity: 0; } }
+.t-fra-p { border-radius: 1px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.t-fra-p0 { animation: t-fra-p0 var(--t) linear infinite; }
+.t-fra-p1 { animation: t-fra-p1 var(--t) linear infinite; }
+.t-fra-p2 { animation: t-fra-p2 var(--t) linear infinite; }
+.t-fra-p3 { animation: t-fra-p3 var(--t) linear infinite; }
+.t-fra-p4 { animation: t-fra-p4 var(--t) linear infinite; }
+@keyframes t-fra-p0 { 0%, 13.9% { background: transparent; } 14%, 80% { background: rgba(203, 46, 46, 0.22); } 84%, 100% { background: transparent; } }
+@keyframes t-fra-p1 { 0%, 17.9% { background: transparent; } 18%, 80% { background: rgba(203, 46, 46, 0.22); } 84%, 100% { background: transparent; } }
+@keyframes t-fra-p2 { 0%, 20.9% { background: transparent; } 21%, 80% { background: rgba(203, 46, 46, 0.22); } 84%, 100% { background: transparent; } }
+@keyframes t-fra-p3 { 0%, 24.4% { background: transparent; } 24.5%, 80% { background: rgba(203, 46, 46, 0.22); } 84%, 100% { background: transparent; } }
+@keyframes t-fra-p4 { 0%, 27.9% { background: transparent; } 28%, 80% { background: rgba(203, 46, 46, 0.22); } 84%, 100% { background: transparent; } }
+.t-fra-pilula {
+  position: absolute; left: var(--px, 40px); top: var(--py, 70px); z-index: 3; display: flex; align-items: center; gap: 4px;
+  padding: 5px 9px 5px 7px; border-radius: 999px; background: #2a1a16; color: #f6efe2; font: 600 8px/1 var(--font-sans); white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(42, 26, 22, 0.28); opacity: 0; animation: t-fra-pilula var(--t) linear infinite;
+}
+.t-fra-pilula svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes t-fra-pilula {
+  0%, 31% { opacity: 0; translate: 0 3px; scale: 1; background: #2a1a16; } 34% { opacity: 1; translate: 0 0; }
+  41% { scale: 1; background: #2a1a16; } 41.5% { scale: 0.92; background: var(--lp-vermelho); } 44% { opacity: 1; scale: 1; background: var(--lp-vermelho); }
+  47%, 100% { opacity: 0; translate: 0 0; scale: 1; background: #2a1a16; }
+}
+.t-modos-fixo .t-modos-luz { animation: none; translate: 122px 0; width: 36px; }
+.t-modos-fixo span:nth-of-type(1) { animation: none; color: rgba(242, 234, 216, 0.62); }
+.t-modos-fixo span:nth-of-type(3) { animation: none; color: #1c1812; }
+.t-fra .t-card-trecho { top: 0; width: 61px; height: 76px; margin-left: -30.5px; animation: t-fra-card var(--t) var(--ease) infinite; }
+@keyframes t-fra-card { 0%, 44% { scale: 0.94; } 52%, 100% { scale: 1; } }
+.t-fra { --zap: 0s; --px: 50px; --py: 76px; --d0x: 38px; --d0y: 110px; --d1x: 182px; --d1y: 110px; --dpx: 104px; --dpy: 86px; }
+.t-fra .t-acao-zap i { animation: t-zap-toque var(--t) linear infinite; }
+.t-fra-dedo { animation: t-fra-dedo var(--t) var(--ease) infinite; }
+@keyframes t-fra-dedo {
+  0% { translate: var(--d0x) 196px; opacity: 0; scale: 1; }
+  8% { translate: var(--d0x) var(--d0y); opacity: 1; scale: 1; }
+  10% { scale: 0.8; }
+  14% { translate: var(--d0x) var(--d0y); scale: 0.8; animation-timing-function: linear; }
+  28% { translate: var(--d1x) var(--d1y); scale: 0.8; }
+  31% { translate: var(--d1x) var(--d1y); scale: 1; }
+  37% { translate: var(--dpx) var(--dpy); scale: 1; }
+  40% { scale: 1; } 41.5% { scale: 0.8; } 44% { scale: 1; }
+  48% { translate: var(--dpx) var(--dpy); }
+  57% { translate: 90px 145px; }
+  60% { scale: 1; } 61.5% { scale: 0.8; } 65% { scale: 1; }
+  67% { translate: 90px 145px; opacity: 1; }
+  74% { translate: 106px 190px; opacity: 0; }
+  100% { translate: var(--d0x) 196px; opacity: 0; scale: 1; }
+}
+
 /* 6 · os Padres e o Catecismo: o dedo rola a página até o bloco embaixo do Evangelho */
 .t-pad-folha { padding: 14px 18px; animation: t-pad-rola var(--t) linear infinite; }
 .t-pad-folha .t-texto { margin-top: 0; }
@@ -2516,6 +2579,10 @@ button.lp-menu-valor { border: 0; cursor: pointer; }
 .t-menu-valores { display: flex; justify-content: space-between; margin: 4px 0 10px; font: 600 7px/1 var(--font-sans); color: var(--lp-suave); font-variant-numeric: tabular-nums; }
 .t-menu-doar, .t-menu-instalar { display: flex; align-items: center; justify-content: center; height: 30px; border-radius: 999px; font: 600 9px/1 var(--font-sans); letter-spacing: 0.02em; }
 .t-menu-doar { background: var(--lp-vermelho); color: #fff; box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.35), 0 5px 12px -6px rgba(203, 46, 46, 0.6); }
+.t-menu-apoio { height: 108px; }
+.t-menu-chips { display: flex; gap: 5px; margin-top: 10px; }
+.t-menu-chips span { flex: 1; display: grid; place-items: center; height: 30px; border-radius: 10px; background: rgba(40, 30, 15, 0.055); font: 13px/1 var(--font-titulo); color: var(--lp-tinta); }
+.t-menu-chips span:last-child { font: 600 8px/1 var(--font-sans); color: var(--lp-suave); }
 .t-menu-instalar { border: 1px solid var(--lp-linha); background: rgba(255, 255, 255, 0.55); }
 .t-menu-dias { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .t-menu-seta { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(40, 30, 15, 0.055); }
@@ -2704,3 +2771,29 @@ button.lp-menu-valor { border: 0; cursor: pointer; }
 .lp-selecao-compartilhar.longo { background: #6b5a52; cursor: default; }
 @keyframes lp-selecao-entra { from { opacity: 0; transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) { .lp-selecao-compartilhar { animation: none; } }
+
+/* ── Convite para apoiar (convite-apoio.mjs): cartão no pé da tela, só para quem volta ── */
+.lp-convite {
+  position: fixed; z-index: 55; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); width: min(380px, calc(100vw - 24px));
+  translate: -50% 0; padding: 1.15rem 1.2rem 1.1rem; border-radius: 22px; background: var(--lp-fundo); color: var(--lp-tinta);
+  box-shadow: 0 0 0 1px rgba(40, 30, 15, 0.08), 0 18px 48px -14px rgba(40, 30, 15, 0.45);
+  animation: lp-convite-entra 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (max-width: 760px) { .lp-convite { bottom: calc(clamp(52px, 15vw, 72px) + 30px + env(safe-area-inset-bottom)); } }
+.lp-convite.saindo { animation: lp-convite-sai 0.26s ease-in both; }
+@keyframes lp-convite-entra { from { opacity: 0; translate: -50% 24px; } }
+@keyframes lp-convite-sai { to { opacity: 0; translate: -50% 16px; } }
+.lp-convite-x {
+  position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 50%;
+  background: rgba(40, 30, 15, 0.055); color: var(--lp-suave); cursor: pointer;
+}
+.lp-convite-x svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.lp-convite-sobre { margin: 0 2.2rem 0.35rem 0; font: 600 0.68rem/1.3 var(--font-sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--lp-vermelho); }
+.lp-convite h2 { margin: 0 2rem 0.45rem 0; font: italic 400 1.4rem/1.15 var(--font-titulo); letter-spacing: -0.02em; color: var(--lp-tinta); }
+.lp-convite-txt { margin: 0 0 1rem; font: 0.92rem/1.5 var(--font-leitura); color: var(--lp-texto); }
+.lp-convite-acoes { display: flex; gap: 0.5rem; }
+.lp-convite-acoes button { flex: 1; padding: 0.8rem 0.9rem; border: 0; border-radius: 999px; cursor: pointer; font: 600 0.88rem/1 var(--font-sans); }
+.lp-convite-sim { background: var(--lp-vermelho); color: #fff; box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.35), 0 6px 16px -6px rgba(203, 46, 46, 0.6); }
+.lp-convite-nao { background: rgba(40, 30, 15, 0.06); color: var(--lp-tinta); }
+.lp-convite-acoes button:active { transform: scale(0.97); }
+@media (prefers-reduced-motion: reduce) { .lp-convite, .lp-convite.saindo { animation: none; } }

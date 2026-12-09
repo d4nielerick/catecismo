@@ -1300,6 +1300,11 @@ async function init() {
   abrirCabecalho();
   aplicarDia(dt, dia, resumo, trechos, { primeira: true });
   // boas-vindas na 1ª visita, depois que a entrada assentou
-  import('/liturgiadiaria/tour.mjs').then(t => { if (t.deveMostrar()) setTimeout(t.abrirTour, 1400); }).catch(() => {});
+  // 1ª visita: o tour; nas outras, o convite para apoiar (só a partir do 5º dia de uso, ver convite-apoio.mjs)
+  import('/liturgiadiaria/tour.mjs').then(async t => {
+    if (t.deveMostrar()) { setTimeout(t.abrirTour, 1400); return; }
+    const [{ iniciarConvite }, { abrirApoio }] = await Promise.all([import('/liturgiadiaria/convite-apoio.mjs'), import('/liturgiadiaria/menu.mjs')]);
+    iniciarConvite(abrirApoio);
+  }).catch(() => {});
 }
 init();

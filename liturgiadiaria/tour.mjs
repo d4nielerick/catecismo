@@ -130,20 +130,21 @@ const PASSOS = [
     </div>`,
   },
   {
-    titulo: 'Compartilhe as leituras',
-    texto: 'O segundo ícone compartilha: esta leitura inteira, todas as leituras do dia ou só um trecho com uma pintura, e você escolhe os versículos. Sai direto para o WhatsApp ou o Instagram.',
-    cena: `<div class="t-com" style="--quadro:3s">
-      <div class="t-pagina">${SALMO_PAGINA}</div>
+    titulo: 'Compartilhe qualquer frase',
+    texto: 'Selecione uma frase da leitura e toque em "Compartilhar frase": ela vira um card com uma pintura, pronto para o WhatsApp ou o Instagram. O ícone ao lado do título compartilha a leitura inteira.',
+    cena: `<div class="t-fra" style="--quadro:2.2s">
+      <div class="t-pagina">${CABECA('Salmo')}<small class="t-ref">Sl 79(80),9.12.13-14.15-16.19-20</small>
+        <p class="t-texto"><span class="t-r">R.</span> A vinha do Senhor é a casa de Israel.</p>
+        <p class="t-texto"><sup>9</sup><span class="t-fra-p t-fra-p0">Arrancastes </span><span class="t-fra-p t-fra-p1">do </span><span class="t-fra-p t-fra-p2">Egito </span><span class="t-fra-p t-fra-p3">esta </span><span class="t-fra-p t-fra-p4">videira,</span> e expulsastes as nações para plantá-la; <sup>12</sup>até o mar se estenderam seus sarmentos.</p>
+      </div>
+      <span class="t-fra-pilula">${COMPARTILHAR}Compartilhar frase</span>
       <div class="t-janela">
         <div class="t-janela-topo"><span class="t-janela-rot">Compartilhar</span><i class="t-janela-x">${FECHAR}</i></div>
-        <div class="t-modos"><i class="t-modos-luz"></i><span>Esta leitura</span><span>Todas as leituras</span><span>Trecho</span></div>
-        <div class="t-com-cards">
-          <div class="t-card-leitura"><i class="t-card-faixa"></i><div><em>Liturgia Diária</em><b>4/out</b><small>Salmo responsorial</small><p class="t-card-r">R. A vinha do Senhor é a casa de Israel.</p><p>Arrancastes do Egito esta videira, e expulsastes as nações para plantá-la; até o mar se estenderam seus sarmentos, até o rio os seus rebentos se espalharam.</p></div></div>
-          <div class="t-card-trecho"><img src="/assets/img/cards/mini/videira.webp" alt=""><div><small>Salmo · Sl 79(80)</small><p>A vinha do Senhor é a casa de Israel.</p><footer><em>4/out</em><span>liturgia.santadoutrina.com</span></footer></div></div>
-        </div>
+        <div class="t-modos t-modos-fixo"><i class="t-modos-luz"></i><span>Esta leitura</span><span>Todas as leituras</span><span>Trecho</span></div>
+        <div class="t-com-cards"><div class="t-card-trecho"><img src="/assets/img/cards/mini/videira.webp" alt=""><div><small>Salmo · Sl 79(80),9</small><p>Arrancastes do Egito esta videira.</p><footer><em>4/out</em><span>liturgia.santadoutrina.com</span></footer></div></div></div>
         <div class="t-janela-acoes"><span class="t-acao-zap"><i>${ZAP}</i>WhatsApp</span><span><i>${INSTA}</i>Instagram</span><span><i>${SALVAR}</i>Salvar</span></div>
       </div>
-      ${dedo('t-com-dedo', [0.84, 2.28, 3.6])}
+      ${dedo('t-fra-dedo', [0.6, 2.49, 3.69])}
     </div>`,
   },
   {
@@ -167,7 +168,7 @@ const PASSOS = [
   },
   {
     titulo: 'O santo do dia',
-    texto: 'Quando o dia lembra um santo, o nome dele aparece embaixo da data, com um botão para compartilhar uma frase dele com a sua pintura. Se há dois santos no mesmo dia, os nomes se alternam na mesma linha; toque no nome para trocar.',
+    texto: 'Quando o dia lembra um santo, o nome dele aparece embaixo da data, com um botão para compartilhar uma frase dele com a sua pintura. Em dia de dois santos, toque no nome para trocar.',
     cena: `<div class="t-san" style="--quadro:3s">
       <div class="t-san-cabeca">
         <em class="t-san-marca">Liturgia Diária</em>
@@ -197,12 +198,10 @@ const PASSOS = [
       <div class="t-menu-folha">
         <div class="t-menu-grab"><i></i></div>
         <div class="t-menu-corpo">
-          <section class="t-menu-sec">
+          <section class="t-menu-sec t-menu-apoio">
             <h3>Ajude a manter o site</h3>
-            <p>Para manter o site no ar temos algumas despesas. Contribua.</p>
-            <span class="t-menu-meta"><i></i></span>
-            <span class="t-menu-valores"><span>R$ 68</span><span>R$ 150</span></span>
-            <span class="t-menu-doar">Apoiar o site</span>
+            <p>A Liturgia Diária é gratuita e sem anúncios. Com a sua doação, o site, o áudio e os avisos continuam no ar.</p>
+            <span class="t-menu-chips"><span>R$ 10</span><span>R$ 20</span><span>R$ 50</span><span>Outro</span></span>
           </section>
           <section class="t-menu-sec t-menu-dias">
             <i class="t-menu-seta">${SETA_ANT}</i><span><b>4 de outubro</b><small>Domingo</small></span><i class="t-menu-seta">${SETA_PROX}</i>
