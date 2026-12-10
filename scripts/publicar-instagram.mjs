@@ -13,14 +13,14 @@
  * O card e a legenda vêm de liturgiadiaria/instagram/<dia>.jpg|.json (build-instagram-liturgia.py);
  * a API busca a imagem pelo endereço público do site. Token: IG_LITURGIA_TOKEN (nunca impresso).
  *
- * Reel extra do dia (ex.: o Evangelho ilustrado de domingo): reels/<dia>-2.mp4 com a legenda e a hora em
+ * Reels extras do dia (ex.: o Evangelho ilustrado de domingo): reels/<dia>-2.mp4 com a legenda e a hora em
  * reels/<dia>-2.json ({ legenda, hora }) e a capa em reels/capas/<dia>-2.jpg; sai a partir da `hora`
- * de Brasília (padrão 12), uma vez (estado `reel2`).
+ * de Brasília (padrão 12), uma vez (estado `reel2`). Um segundo extra no mesmo dia: <dia>-3.* (estado `reel3`).
  *
  * Colab: reels/colaboradores.json (só na VPS, como os Reels) diz quem convidar em cada post, por dia ou sempre:
  *   { "sempre": { "card": [], "reel": [], "reel2": [] }, "2026-11-29": { "reel2": ["postscatolicos"] } }
  * Até 3 contas públicas por post, sem @; a conta convidada aceita o convite no app dela. O Reel extra também
- * aceita "colaboradores" no próprio reels/<dia>-2.json.
+ * aceita "colaboradores" no próprio reels/<dia>-2.json (ou -3.json).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -42,19 +42,26 @@ const arqLegenda = path.join(RAIZ, 'liturgiadiaria', 'instagram', `${dia}.json`)
 const arqReel = path.join(RAIZ, 'liturgiadiaria', 'instagram', 'reels', `${dia}.mp4`);
 const fazCard = fs.existsSync(arqLegenda) && (agora || estado.ultimo !== dia);
 const fazReel = fs.existsSync(arqReel) && fs.existsSync(arqLegenda) && (agora || estado.reel !== dia);
-const arqExtra = path.join(RAIZ, 'liturgiadiaria', 'instagram', 'reels', `${dia}-2.json`);
-const extra = fs.existsSync(arqExtra) && fs.existsSync(arqExtra.replace(/\.json$/, '.mp4')) ? JSON.parse(fs.readFileSync(arqExtra, 'utf8')) : null;
+const PASTA_REELS = path.join(RAIZ, 'liturgiadiaria', 'instagram', 'reels');
+// extras do dia: <dia>-2 e <dia>-3, cada um com estado próprio (reel2, reel3) e a sua hora
+const extras = [2, 3].map(n => {
+  const arq = path.join(PASTA_REELS, `${dia}-${n}.json`);
+  if (!fs.existsSync(arq) || !fs.existsSync(arq.replace(/\.json$/, '.mp4'))) return null;
+  const j = JSON.parse(fs.readFileSync(arq, 'utf8'));
+  const capa = fs.existsSync(path.join(PASTA_REELS, 'capas', `${dia}-${n}.jpg`)) ? `${SITE}/reels/capas/${dia}-${n}.jpg` : null;
+  return { ...j, chave: `reel${n}`, video: `${SITE}/reels/${dia}-${n}.mp4`, capa };
+}).filter(Boolean);
 const arqColab = path.join(RAIZ, 'liturgiadiaria', 'instagram', 'reels', 'colaboradores.json');
 const tabColab = fs.existsSync(arqColab) ? JSON.parse(fs.readFileSync(arqColab, 'utf8')) : {};
 const colab = tipo => {
   const lista = [...(tabColab.sempre?.[tipo] || []), ...(tabColab[dia]?.[tipo] || []),
-                 ...(tipo === 'reel2' && extra?.colaboradores || [])].map(u => u.replace(/^@/, ''));
+                 ...(extras.find(e => e.chave === tipo)?.colaboradores || [])].map(u => u.replace(/^@/, ''));
   return [...new Set(lista)].slice(0, 3);
 };
 const comColab = (params, tipo) => (colab(tipo).length ? { ...params, collaborators: JSON.stringify(colab(tipo)) } : params);
-const fazExtra = !!extra && (agora || (estado.reel2 !== dia && +brasilia.hour >= (extra.hora ?? 12)));
+const fazExtras = extras.filter(e => agora || (estado[e.chave] !== dia && +brasilia.hour >= (e.hora ?? 12)));
 if (!agora && +brasilia.hour < HORA) process.exit(0);
-if (!fazCard && !fazReel && !fazExtra) {
+if (!fazCard && !fazReel && !fazExtras.length) {
   if (!fs.existsSync(arqLegenda)) console.log(`${dia}: sem card gerado (rode build-instagram-liturgia.py e faça o deploy)`);
   process.exit(0);
 }
@@ -63,11 +70,10 @@ const imagem = `${SITE}/${dia}.jpg`;
 const video = `${SITE}/reels/${dia}.mp4`;
 const arqCapa = path.join(RAIZ, 'liturgiadiaria', 'instagram', 'reels', 'capas', `${dia}.jpg`);
 const capa = fs.existsSync(arqCapa) ? `${SITE}/reels/capas/${dia}.jpg` : null;   // scripts/reels/capa-reel.py
-const capaExtra = fs.existsSync(path.join(RAIZ, 'liturgiadiaria', 'instagram', 'reels', 'capas', `${dia}-2.jpg`)) ? `${SITE}/reels/capas/${dia}-2.jpg` : null;
 if (ensaio) {
   console.log(fazCard ? imagem : '(card já saiu)', fazReel ? video : '(sem reel)', fazReel ? capa || '(sem capa)' : '', '\n', legenda);
-  for (const t of ['card', 'reel', 'reel2']) if (colab(t).length) console.log(`colab ${t}:`, colab(t).join(', '));
-  if (extra) console.log(`\nreel extra (${extra.hora ?? 12}h, ${fazExtra ? 'sai agora' : 'ainda não'}):`, `${SITE}/reels/${dia}-2.mp4`, capaExtra || '(sem capa)', '\n', extra.legenda);
+  for (const t of ['card', 'reel', ...extras.map(e => e.chave)]) if (colab(t).length) console.log(`colab ${t}:`, colab(t).join(', '));
+  for (const e of extras) console.log(`\n${e.chave} (${e.hora ?? 12}h, ${fazExtras.includes(e) ? 'sai agora' : 'ainda não'}):`, e.video, e.capa || '(sem capa)', '\n', e.legenda);
   process.exit(0);
 }
 
@@ -124,5 +130,5 @@ async function publicarReel(chave, url, texto, capaUrl, rotulo) {
   }
 }
 if (fazReel) await publicarReel('reel', video, legenda, capa, 'reel');
-if (fazExtra) await publicarReel('reel2', `${SITE}/reels/${dia}-2.mp4`, extra.legenda, capaExtra, 'reel extra');
+for (const e of fazExtras) await publicarReel(e.chave, e.video, e.legenda, e.capa, `reel extra ${e.chave.slice(4)}`);
 if (falhou) process.exit(1);
