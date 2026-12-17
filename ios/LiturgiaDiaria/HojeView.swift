@@ -1,11 +1,21 @@
 import SwiftUI
+import TipKit
 
 /// A tela do dia, no desenho do site no celular: papel claro, moldura floral vermelha nas
 /// laterais, fita marcadora, data grande em Times itálico, calendário e as leituras.
 struct HojeView: View {
     /// Depuração: `-dia AAAA-MM-DD` abre num dia; `-irPara salmo` rola até essa aba depois de carregar
     /// (primeira, salmo, segunda, evangelho ou o número da aba).
-    @State private var data = UserDefaults.standard.string(forKey: "dia").flatMap(Datas.data) ?? Date()
+    @State private var data = UserDefaults.standard.string(forKey: "dia").flatMap(Datas.data)
+        ?? Posicao.deHoje().flatMap { Datas.data($0.dia) } ?? Date()
+    /// Onde a pessoa parou hoje (só na primeira carga) e a rolagem da página.
+    @State private var retomar = UserDefaults.standard.string(forKey: "dia") == nil ? Posicao.deHoje() : nil
+    @State private var pagina = Rolagem()
+    /// O dia do calendário em que o app esteve na tela pela última vez.
+    @State private var hojeVisto = Datas.chave(Date())
+    /// As dicas não entram quando a pessoa volta ao meio do texto (empurrariam a leitura).
+    @State private var comDicas = (Posicao.deHoje()?.y ?? 0) < 200
+    @Environment(\.scenePhase) private var fase
     @State private var dia: Dia?
     @State private var erro = false
     @State private var audios: Set<String> = []
@@ -46,12 +56,16 @@ struct HojeView: View {
                             Calendario(selecionado: $data, destaques: destaques)
                                 .padding(.top, 28)
                             conteudo
+                            if dia != nil, comDicas {
+                                TipView(DicaAvisos()) { _ in menuAberto = true }.dicaNoPapel()
+                            }
                             outrosDias(rolagem)
                         }
                         .padding(.horizontal, Estilo.lado)
                         .padding(.top, 18)
                         // o fim do texto não fica sob a barra de vidro
                         .padding(.bottom, Barra.altura(lado) + 44)
+                        .background(AchaRolagem(rolagem: pagina))
                         .overlay(alignment: .topTrailing) { Fita(cor: dia?.cor ?? "branco").padding(.trailing, Estilo.lado) }
                     }
                     .scrollIndicators(.hidden)
@@ -77,6 +91,10 @@ struct HojeView: View {
                 }
                 .task(id: chave) {
                     await carregar()
+                    if let p = retomar {
+                        retomar = nil
+                        if p.dia == chave, dia != nil { await pagina.voltar(a: p) }
+                    }
                     if let alvo = UserDefaults.standard.string(forKey: "irPara"), ["resumo", "comentario", "alternativa"].contains(alvo) {
                         try? await Task.sleep(for: .milliseconds(500))
                         rolagem.scrollTo(alvo, anchor: UnitPoint(x: 0.5, y: 0.08))
@@ -88,6 +106,16 @@ struct HojeView: View {
             }
         }
         .environmentObject(player)
+        .onChange(of: fase) { _, f in
+            if f == .active { virouODia() }
+            else if dia != nil {
+                Posicao(hoje: hojeVisto, dia: chave, y: pagina.y, altura: pagina.altura).guardar()
+            }
+        }
+        .onChange(of: avisos) { _, ligado in
+            DicaAvisos.desligados = !ligado
+            if ligado { DicaAvisos().invalidate(reason: .actionPerformed) }
+        }
         .fullScreenCover(isPresented: Binding(get: { player.aberto }, set: { if !$0 { player.parar() } })) {
             LeitorAudioView().environmentObject(player)
         }
@@ -105,6 +133,17 @@ struct HojeView: View {
                 if let a = i.inicio, let b = i.fim { limites = (a, b) }
             }
         }
+    }
+
+    /// O app ficou guardado de um dia para o outro: volta mostrando hoje, e não ontem.
+    private func virouODia() {
+        let hoje = Datas.chave(Date())
+        guard hoje != hojeVisto else { return }
+        hojeVisto = hoje
+        Dicas.contarDia()
+        comDicas = true
+        if !player.aberto, chave != hoje { data = Date() }
+        Task { await Avisos.reagendar() }
     }
 
     // MARK: Barra de leituras
@@ -209,6 +248,7 @@ struct HojeView: View {
                                     compartilhar: podeCompartilhar(b.leitura) ? { compartilhar(b.leitura, dia) } : nil,
                                     ouvir: b.leitura.nomeAudio(entre: dia.leituras).map { nome in { ouvir(nome, dia) } },
                                     compartilharFrase: podeCompartilhar(b.leitura) ? { compartilhar(b.leitura, dia, frase: $0) } : nil)
+                        if i == 0, comDicas { TipView(DicaFrase()).dicaNoPapel() }
                         ForEach(b.alternativas) { l in
                             if l.id == bs.flatMap(\.alternativas).first?.id { Color.clear.frame(height: 0).id("alternativa") }
                             Alternativa(leitura: l, dia: dia)
@@ -265,7 +305,10 @@ struct HojeView: View {
         let fotos = extras.catalogo?.escolher(tempo: dia.tempo, cor: dia.cor, dt: dia.data,
                                               preferida: extras.trechos?.imagens?[l.referencia]) ?? []
         var ref = l.referencia.replacingOccurrences(of: #"\s*\(R\..*\)$"#, with: "", options: .regularExpression)
-        if let frase { ref = frase.referencia(ref) }
+        if let frase {
+            ref = frase.referencia(ref)
+            DicaFrase().invalidate(reason: .actionPerformed)   // já sabe usar
+        }
         pedidoCard = PedidoCard(
             conteudo: ConteudoCard(dt: dia.data, trecho: trecho, referencia: ref, rotulo: l.rotulo,
                                    dataCurta: Cabecalho.dataCurta(data), cor: dia.cor),

@@ -2,6 +2,7 @@ import SwiftUI
 
 @main
 struct LiturgiaApp: App {
+    init() { Dicas.preparar() }
     var body: some Scene {
         WindowGroup { HojeView().modifier(MovimentoReduzido()) }
     }
