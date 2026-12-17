@@ -1,0 +1,18 @@
+{
+  "celebracao": "2º Domingo da Páscoa (da Divina Misericórdia)",
+  "artigos": [
+    {
+      "titulo": "Festa da Misericórdia",
+      "url": "https://pt.wikipedia.org/wiki/Festa_da_Miseric%C3%B3rdia",
+      "resumo": [
+        "O Domingo da Divina Misericórdia é o segundo domingo da Páscoa, o primeiro depois do domingo da Ressurreição. Foi São João Paulo II quem deu esse nome ao dia para toda a Igreja, no ano 2000, quando canonizou Santa Faustina Kowalska.",
+        "A festa tem origem nas visões dessa religiosa polonesa. Segundo o seu Diário, Jesus pediu que esse domingo fosse dedicado à sua Misericórdia, como refúgio para todos, especialmente para os pecadores. Da mesma mensagem vêm a imagem de Jesus Misericordioso e o Terço da Misericórdia."
+      ],
+      "imagem": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Kazimirowski_Eugeniusz%2C_Divine_Mercy%2C_1934.jpg/500px-Kazimirowski_Eugeniusz%2C_Divine_Mercy%2C_1934.jpg",
+        "largura": 500,
+        "altura": 1067
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "celebracao": "São Joaquim e Sant’Ana",
+  "artigos": [
+    {
+      "titulo": "Joaquim (pai de Maria)",
+      "url": "https://pt.wikipedia.org/wiki/Joaquim_(pai_de_Maria)",
+      "resumo": [
+        "São Joaquim foi, segundo a tradição cristã, o esposo de Santa Ana, o pai de Maria e o avô de Jesus. A Bíblia não fala dele: seu nome aparece pela primeira vez no Protoevangelho de Tiago, um texto apócrifo do século II.",
+        "Conta-se ali que Joaquim e Ana não conseguiam ter filhos. Ele se retirou para o deserto e rezou e jejuou por quarenta dias, até que um anjo anunciou aos dois que seriam pais."
+      ],
+      "imagem": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/7/7e/San_Joaqu%C3%ADn%2C_de_Juan_Sim%C3%B3n_Guti%C3%A9rrez_%28Museo_de_Bellas_Artes_de_Sevilla%29.jpg",
+        "largura": 454,
+        "altura": 618
+      }
+    },
+    {
+      "titulo": "Ana, mãe de Maria",
+      "url": "https://pt.wikipedia.org/wiki/Ana,_m%C3%A3e_de_Maria",
+      "resumo": [
+        "Sant'Ana foi, segundo a tradição cristã, a esposa de São Joaquim, a mãe de Maria e a avó de Jesus. Como o marido, ela não é citada na Bíblia, e o seu nome vem do Protoevangelho de Tiago.",
+        "A arte costuma mostrá-la ensinando Maria a ler. Desde a reforma litúrgica que se seguiu ao Concílio Vaticano II, São Joaquim e Sant'Ana são celebrados juntos, em 26 de julho."
+      ],
+      "imagem": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Chanter_Angelos_Akotandos_-_St_Anne_with_the_Virgin_-_Google_Art_Project.jpg/500px-Chanter_Angelos_Akotandos_-_St_Anne_with_the_Virgin_-_Google_Art_Project.jpg",
+        "largura": 480,
+        "altura": 627
+      }
+    }
+  ]
+}

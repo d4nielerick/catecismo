@@ -1,0 +1,19 @@
+{
+  "celebracao": "São Jorge",
+  "artigos": [
+    {
+      "titulo": "São Jorge",
+      "url": "https://pt.wikipedia.org/wiki/S%C3%A3o_Jorge",
+      "resumo": [
+        "São Jorge foi, segundo a tradição, um soldado romano nascido na Capadócia, no exército do imperador Diocleciano. É venerado como mártir: teria sido morto por volta do ano 303, depois de professar a fé em Cristo diante do imperador. Foi sepultado em Lida, na Terra Santa, onde se ergueu uma igreja em sua honra.",
+        "A história em que ele mata o dragão e salva a filha do rei é uma lenda da época das Cruzadas. Tornou-se símbolo da fé que triunfa sobre o mal, e é assim que o santo costuma ser representado.",
+        "É um dos santos mais venerados do mundo, no Ocidente e no Oriente, e padroeiro de lugares como a Inglaterra, a Geórgia e a Catalunha. Sua memória é celebrada em 23 de abril."
+      ],
+      "imagem": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Stgeorge-dragon.jpg/500px-Stgeorge-dragon.jpg",
+        "largura": 480,
+        "altura": 710
+      }
+    }
+  ]
+}

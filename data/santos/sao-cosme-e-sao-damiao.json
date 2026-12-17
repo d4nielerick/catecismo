@@ -1,0 +1,19 @@
+{
+  "celebracao": "São Cosme e São Damião",
+  "artigos": [
+    {
+      "titulo": "Cosme e Damião",
+      "url": "https://pt.wikipedia.org/wiki/Cosme_e_Dami%C3%A3o",
+      "resumo": [
+        "São Cosme e São Damião foram irmãos gêmeos e médicos, mortos por causa da fé por volta do ano 300, na perseguição do imperador Diocleciano. Segundo a tradição, nasceram na Arábia e estudaram medicina na Síria.",
+        "Cuidavam dos doentes sem cobrar nada e por isso ficaram conhecidos como \"anárgiros\", palavra grega que quer dizer \"sem prata\". Com o exemplo e a palavra, levaram muitos pagãos à fé.",
+        "São padroeiros dos médicos, dos cirurgiões e dos farmacêuticos. A Igreja Católica os celebra em 26 de setembro. No calendário antigo, a festa era no dia 27."
+      ],
+      "imagem": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Cosmas_and_Damian.jpg/500px-Cosmas_and_Damian.jpg",
+        "largura": 480,
+        "altura": 660
+      }
+    }
+  ]
+}

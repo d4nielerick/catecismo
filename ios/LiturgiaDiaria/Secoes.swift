@@ -12,33 +12,41 @@ struct NomeDoDia: View {
     /// Santo de devoção lembrado na data, sem frase nem card.
     var lembrado: String? = nil
     let saibaMais: Bool
+    var saibaMaisLembrado = false
     var abrirSobre: () -> Void
+    var abrirLembrado: () -> Void = {}
     var compartilharSanto: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             if !nome.isEmpty {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    (Text(nome).font(Estilo.leituraItalicoD(16)).foregroundColor(Estilo.tinta)
-                     + (saibaMais ? Text("  SAIBA MAIS").font(Estilo.sans(9, .semibold)).foregroundColor(Estilo.vermelho).kerning(0.72)
-                        .baselineOffset(1.5) : Text("")))
-                        .lineSpacing(5)
-                        .onTapGesture { if saibaMais { abrirSobre() } }
-                        .accessibilityAddTraits(saibaMais ? .isButton : [])
-                        .accessibilityHint(saibaMais ? "Abre o resumo da Wikipédia sobre a celebração" : "")
+                    titulo(nome, 16, Estilo.tinta, saibaMais, abrirSobre)
                     if santo != nil && (santo?.nome ?? nome) == nome { botao }
                 }
             }
             if let s = santo, let n = s.nome, n != nome {
                 // santo lembrado na data, em dia comum ou domingo (porData)
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text(n).font(Estilo.leituraItalicoD(nome.isEmpty ? 16 : 14)).foregroundStyle(nome.isEmpty ? Estilo.tinta : Estilo.suave)
+                    titulo(n, nome.isEmpty ? 16 : 14, nome.isEmpty ? Estilo.tinta : Estilo.suave, saibaMaisLembrado, abrirLembrado)
                     botao
                 }
             } else if let lembrado {
-                Text(lembrado).font(Estilo.leituraItalicoD(nome.isEmpty ? 16 : 14)).foregroundStyle(nome.isEmpty ? Estilo.tinta : Estilo.suave)
+                titulo(lembrado, nome.isEmpty ? 16 : 14, nome.isEmpty ? Estilo.tinta : Estilo.suave, saibaMaisLembrado, abrirLembrado)
             }
         }
+    }
+
+    /// O nome e, quando há texto, "SAIBA MAIS" na mesma linha; tocar em qualquer um dos dois abre.
+    private func titulo(_ n: String, _ tamanho: CGFloat, _ cor: Color, _ mais: Bool, _ abrir: @escaping () -> Void) -> some View {
+        (Text(n).font(Estilo.leituraItalicoD(tamanho)).foregroundColor(cor)
+         + (mais ? Text("  SAIBA MAIS").font(Estilo.sans(9, .semibold)).foregroundColor(Estilo.vermelho).kerning(0.72)
+            .baselineOffset(1.5) : Text("")))
+            .lineSpacing(5)
+            .contentShape(Rectangle())
+            .onTapGesture { if mais { abrir() } }
+            .accessibilityAddTraits(mais ? .isButton : [])
+            .accessibilityHint(mais ? "Abre o resumo da Wikipédia" : "")
     }
 
     private var botao: some View {

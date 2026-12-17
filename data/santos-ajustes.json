@@ -87,12 +87,6 @@
     "fonte": "https://revistas.usal.es/uno/index.php/Studia_Historica/article/download/shhmo20163812338/14884/50584"
   },
   {
-    "artigo": "Bonifácio de Mogúncia",
-    "de": "e cognominado Apóstolo",
-    "para": "é cognominado Apóstolo",
-    "motivo": "frase sem verbo"
-  },
-  {
     "artigo": "Papa Cornélio",
     "de": "Oapa",
     "para": "Papa",
@@ -163,13 +157,6 @@
     "de": " Entretanto, há uma controvérsia sobre a verdadeira autoria das cartas 2 e 3 e do livro de Apocalipse[carece de fontes]?. Embora a tradição representada por São Justino, e amplamente difundida no século II por Ireneu de Lyon, Clemente de Alexandria, Tertuliano e o Cânone Muratori, identificar João como autor do livro de Apocalipse, essa visão não é universalmente aceita. Até o século V, igrejas na Síria, Capadócia e Palestina não incluíam o Apocalipse no cânone das Escrituras, sugerindo que não o consideravam uma obra apostólica[carece de fontes]?. Embora o livro apresente semelhanças com os escritos joaninos, também se distingue claramente deles em linguagem, estilo e teologia, especialmente no que diz respeito à Parúsia de Cristo.",
     "para": "",
     "motivo": "discussão com afirmações sem fonte no próprio artigo"
-  },
-  {
-    "artigo": "Anjo da guarda",
-    "de": "são os anjos quem deve proteger cada um dos fiéis em algumas religiões abraâmicas.",
-    "para": "são os anjos que protegem cada um dos fiéis. A memória dos Santos Anjos da Guarda é celebrada no dia 2 de outubro.",
-    "motivo": "erro de escrita e falta do assunto do dia",
-    "fonte": "https://www.vaticannews.va/pt/santo-do-dia/10/02.html"
   },
   {
     "artigo": "Massacre dos Inocentes",
@@ -255,5 +242,251 @@
     "de": "e ambos são chamados ἀπόστολοι, translit. apostoloi, apóstolos \".",
     "para": "e ambos são chamados apóstolos.",
     "motivo": "transliteração solta e aspas sem par"
+  },
+  {
+    "artigo": "Sebastião de Narbona",
+    "texto": [
+      "São Sebastião foi um soldado e mártir cristão, morto em Roma durante a perseguição do imperador Diocleciano, no fim do século III. As fontes antigas o ligam a Milão; uma tradição diz que ele nasceu em Narbona, na Gália.",
+      "Conta-se que se alistou no exército para dar coragem aos cristãos presos e torturados. Estimado pelos imperadores, que não sabiam da sua fé, tornou-se capitão da guarda pretoriana. Quando foi descoberto, Diocleciano mandou matá-lo a flechadas.",
+      "Dado como morto, foi socorrido por Santa Irene. Recuperado, apresentou-se de novo ao imperador, que mandou açoitá-lo até a morte. As flechas ficaram como o seu símbolo na arte. Sua memória é celebrada em 20 de janeiro."
+    ],
+    "motivo": "introdução curta e com erros",
+    "fonte": "https://www.vaticannews.va/pt/santo-do-dia/01/20.html"
+  },
+  {
+    "artigo": "Brás de Sebaste",
+    "texto": [
+      "São Brás foi bispo de Sebaste, na Armênia, e morreu mártir por volta do ano 316, decapitado por não renunciar à fé em Cristo. Sabe-se pouco de certo sobre a sua vida: os relatos que a contam são bem posteriores.",
+      "Segundo a tradição, a caminho do martírio ele curou um menino que sufocava com uma espinha presa na garganta. Por isso é invocado contra as doenças da garganta e, no dia 3 de fevereiro, o sacerdote abençoa a garganta dos fiéis com duas velas cruzadas.",
+      "Seu culto se espalhou pelo Oriente e pelo Ocidente a partir do século VIII. É também padroeiro dos trabalhadores da lã. As Igrejas orientais o celebram em 11 de fevereiro."
+    ],
+    "motivo": "introdução com referência bibliográfica no meio do texto",
+    "fonte": "https://www.vaticannews.va/pt/santo-do-dia/02/03/s--bras--bispo-de-sebaste-e-martir.html"
+  },
+  {
+    "artigo": "Josefina Bakhita",
+    "texto": [
+      "Santa Josefina Bakhita nasceu por volta de 1869 em Darfur, no Sudão. Ainda criança, foi sequestrada por traficantes de escravos, que lhe deram o nome de \"Bakhita\", \"afortunada\". O trauma a fez esquecer o próprio nome. Vendida e revendida várias vezes, teve o corpo marcado com 114 cortes de faca.",
+      "Comprada em Cartum por um cônsul italiano, que a tratou com bondade, chegou à Itália em 1884. Foi confiada às Irmãs Canossianas, em Veneza, e ali conheceu a Deus. Recebeu o Batismo, a Confirmação e a Primeira Comunhão em 9 de janeiro de 1890.",
+      "Livre, escolheu ser religiosa canossiana. Viveu décadas no convento de Schio, como cozinheira, sacristã e porteira, amada por todos. Morreu em 8 de fevereiro de 1947 e foi canonizada por São João Paulo II em 2000."
+    ],
+    "motivo": "introdução de duas frases",
+    "fonte": "https://www.vaticannews.va/pt/santo-do-dia/02/08/s--josefina-bakhita--virgem.html"
+  },
+  {
+    "artigo": "Nossa Senhora de Lourdes",
+    "texto": [
+      "Nossa Senhora de Lourdes é o título dado à Virgem Maria pelas aparições de 1858 na gruta de Massabielle, em Lourdes, no sul da França. Quem a viu foi Santa Bernadette Soubirous, uma pastora de 14 anos. A primeira das 18 aparições foi em 11 de fevereiro, dia em que se celebra a sua memória.",
+      "Em 25 de fevereiro, Bernadette cavou o chão da gruta, como a Senhora lhe pediu, e ali brotou a fonte em que os doentes ainda hoje se banham. Em 25 de março, a Senhora disse quem era: \"Eu sou a Imaculada Conceição\".",
+      "As aparições foram reconhecidas pela Igreja, e o santuário de Lourdes se tornou um dos maiores centros de peregrinação do mundo, ligado sobretudo à oração pelos enfermos."
+    ],
+    "motivo": "introdução sem o relato das aparições",
+    "fonte": "https://www.vaticannews.va/pt/santo-do-dia/02/11/nossa-senhora-de-lourdes.html"
+  },
+  {
+    "artigo": "São Jorge",
+    "texto": [
+      "São Jorge foi, segundo a tradição, um soldado romano nascido na Capadócia, no exército do imperador Diocleciano. É venerado como mártir: teria sido morto por volta do ano 303, depois de professar a fé em Cristo diante do imperador. Foi sepultado em Lida, na Terra Santa, onde se ergueu uma igreja em sua honra.",
+      "A história em que ele mata o dragão e salva a filha do rei é uma lenda da época das Cruzadas. Tornou-se símbolo da fé que triunfa sobre o mal, e é assim que o santo costuma ser representado.",
+      "É um dos santos mais venerados do mundo, no Ocidente e no Oriente, e padroeiro de lugares como a Inglaterra, a Geórgia e a Catalunha. Sua memória é celebrada em 23 de abril."
+    ],
+    "motivo": "introdução com datas e listas em excesso",
+    "fonte": "https://www.vaticannews.va/pt/santo-do-dia/04/23/s--jorge-martir.html"
+  },
+  {
+    "artigo": "Nossa Senhora de Fátima",
+    "texto": [
+      "Nossa Senhora de Fátima, ou Nossa Senhora do Rosário de Fátima, é o título dado à Virgem Maria pelas aparições de 1917 na Cova da Iria, em Fátima, Portugal. Quem a viu foram três pastorinhos: Lúcia dos Santos e seus primos, São Francisco e Santa Jacinta Marto.",
+      "A primeira aparição foi em 13 de maio. As outras se repetiram a cada mês, sempre no dia 13, com exceção de agosto, até 13 de outubro, quando ela disse ser \"a Senhora do Rosário\".",
+      "A mensagem de Fátima é um apelo à conversão, à penitência e à oração, sobretudo a do Rosário. O Santuário de Fátima, erguido no lugar das aparições, recebe peregrinos do mundo inteiro."
+    ],
+    "motivo": "grafia portuguesa e redação",
+    "fonte": "https://www.vaticannews.va/pt/santo-do-dia/05/13/nossa-senhora-de-fatima.html"
+  },
+  {
+    "artigo": "Rita de Cássia",
+    "texto": [
+      "Santa Rita de Cássia nasceu com o nome de Margarida Lotti em Roccaporena, na Úmbria, Itália, no fim do século XIV. Casou-se e teve dois filhos. Seu marido foi assassinado numa briga entre famílias, e ela perdoou os assassinos e rezou para que os filhos não o vingassem. Os dois morreram pouco depois, de doença.",
+      "Viúva, entrou para o mosteiro das agostinianas de Cássia, depois de ser recusada e de ajudar a reconciliar as famílias. Pediu a Cristo para participar da sua Paixão e recebeu na testa uma ferida, como de um espinho da coroa, que levou até a morte. É assim que costuma ser representada.",
+      "Morreu em 22 de maio, em meados do século XV, e foi canonizada pelo papa Leão XIII em 24 de maio de 1900. É invocada como a santa das causas impossíveis, e seu corpo repousa na basílica de Cássia."
+    ],
+    "motivo": "datas divergentes e redação",
+    "fonte": "https://www.vaticannews.va/pt/santo-do-dia/05/22/s--rita-de-cassia--religiosa-agostiniana.html"
+  },
+  {
+    "artigo": "Nossa Senhora do Carmo",
+    "texto": [
+      "Nossa Senhora do Carmo, ou do Monte Carmelo, é o título de Maria como padroeira da Ordem dos Carmelitas. Vem do monte Carmelo, na Terra Santa, onde o profeta Elias defendeu a fé no Deus de Israel. Ali viveram os primeiros carmelitas, eremitas que construíram, entre as suas celas, uma capela dedicada à Virgem.",
+      "A devoção está ligada ao escapulário, feito de dois pedaços de tecido unidos por fitas e levado sobre os ombros. Segundo a tradição, Nossa Senhora o entregou ao carmelita São Simão Stock em 16 de julho de 1251.",
+      "O escapulário é um sacramental: lembra a proteção de Maria e o compromisso de quem o usa de viver como ela, seguindo a Cristo. A memória de Nossa Senhora do Carmo é celebrada em 16 de julho."
+    ],
+    "motivo": "introdução longa e confusa",
+    "fonte": "https://www.vaticannews.va/pt/feriados-liturgicos/nossa-senhora-do-carmo.html"
+  },
+  {
+    "artigo": "Joaquim (pai de Maria)",
+    "texto": [
+      "São Joaquim foi, segundo a tradição cristã, o esposo de Santa Ana, o pai de Maria e o avô de Jesus. A Bíblia não fala dele: seu nome aparece pela primeira vez no Protoevangelho de Tiago, um texto apócrifo do século II.",
+      "Conta-se ali que Joaquim e Ana não conseguiam ter filhos. Ele se retirou para o deserto e rezou e jejuou por quarenta dias, até que um anjo anunciou aos dois que seriam pais."
+    ],
+    "motivo": "datas de nascimento e morte sem fonte",
+    "fonte": "https://www.vaticannews.va/pt/santo-do-dia/07/26/ss--joaquim-e-ana--pais-da-imaculada-virgem-mae-de-deus.html"
+  },
+  {
+    "artigo": "Ana, mãe de Maria",
+    "texto": [
+      "Sant'Ana foi, segundo a tradição cristã, a esposa de São Joaquim, a mãe de Maria e a avó de Jesus. Como o marido, ela não é citada na Bíblia, e o seu nome vem do Protoevangelho de Tiago.",
+      "A arte costuma mostrá-la ensinando Maria a ler. Desde a reforma litúrgica que se seguiu ao Concílio Vaticano II, São Joaquim e Sant'Ana são celebrados juntos, em 26 de julho."
+    ],
+    "motivo": "menções ao Alcorão e redação",
+    "fonte": "https://www.vaticannews.va/pt/santo-do-dia/07/26/ss--joaquim-e-ana--pais-da-imaculada-virgem-mae-de-deus.html"
+  },
+  {
+    "artigo": "Madre Teresa de Calcutá",
+    "texto": [
+      "Santa Teresa de Calcutá nasceu em 26 de agosto de 1910 em Skopje, numa família albanesa, com o nome de Agnes Gonxha Bojaxhiu. Aos 18 anos entrou para a vida religiosa e, no ano seguinte, foi para a Índia, onde foi professora por quase vinte anos.",
+      "Em 1946 sentiu o que definia como \"a chamada na chamada\": deixar o convento para servir os mais pobres. Vestiu o sári branco de bordas azuis e fundou em Calcutá as Missionárias da Caridade, que cuidam de doentes, moribundos e abandonados no mundo inteiro.",
+      "Recebeu o Prêmio Nobel da Paz em 1979. Morreu em Calcutá em 5 de setembro de 1997, foi beatificada por São João Paulo II em 2003 e canonizada pelo papa Francisco em 2016."
+    ],
+    "motivo": "redação",
+    "fonte": "https://www.vaticannews.va/pt/santo-do-dia/09/05/santa-madre-teresa-de-calcuta-.html"
+  },
+  {
+    "artigo": "Cosme e Damião",
+    "texto": [
+      "São Cosme e São Damião foram irmãos gêmeos e médicos, mortos por causa da fé por volta do ano 300, na perseguição do imperador Diocleciano. Segundo a tradição, nasceram na Arábia e estudaram medicina na Síria.",
+      "Cuidavam dos doentes sem cobrar nada e por isso ficaram conhecidos como \"anárgiros\", palavra grega que quer dizer \"sem prata\". Com o exemplo e a palavra, levaram muitos pagãos à fé.",
+      "São padroeiros dos médicos, dos cirurgiões e dos farmacêuticos. A Igreja Católica os celebra em 26 de setembro. No calendário antigo, a festa era no dia 27."
+    ],
+    "motivo": "introdução curta",
+    "fonte": "https://www.vaticannews.va/pt/santo-do-dia/09/26/ss--cosme-e-damiao--martires.html"
+  },
+  {
+    "artigo": "Faustina Kowalska",
+    "texto": [
+      "Santa Faustina Kowalska nasceu em 25 de agosto de 1905 em Głogowiec, na Polônia, numa família de camponeses pobres. Em 1925 entrou para a Congregação das Irmãs de Nossa Senhora da Misericórdia, onde trabalhou na cozinha, no jardim e na portaria.",
+      "A pedido dos confessores, anotou num Diário as suas visões e conversas com Jesus, que lhe confiou a mensagem da Divina Misericórdia. Vêm dali a imagem com a inscrição \"Jesus, eu confio em Vós\", o Terço da Misericórdia e a festa do primeiro domingo depois da Páscoa.",
+      "Morreu de tuberculose em Cracóvia, em 5 de outubro de 1938, aos 33 anos. Foi canonizada por São João Paulo II em 30 de abril de 2000."
+    ],
+    "motivo": "números do Diário soltos no texto",
+    "fonte": "https://www.vaticannews.va/pt/santo-do-dia/10/05/santa-faustina-kowalska.html"
+  },
+  {
+    "artigo": "Edviges da Silésia",
+    "texto": [
+      "Santa Edwiges nasceu por volta de 1174 em Andechs, na Baviera, numa família nobre. Aos 12 anos casou-se com Henrique I, duque da Silésia, com quem teve seis filhos. Como duquesa, vestia-se com simplicidade e usava os seus bens para construir hospitais, igrejas e abrigos para os pobres.",
+      "Ajudava também os presos que não tinham como pagar o que deviam. Por isso é conhecida no Brasil como a protetora dos pobres e dos endividados.",
+      "Depois da morte do marido, foi viver no mosteiro de Trzebnica, na Polônia, que ela mesma tinha fundado. Morreu em 15 de outubro de 1243 e foi canonizada em 1267. Sua memória é celebrada em 16 de outubro."
+    ],
+    "motivo": "redação",
+    "fonte": "https://www.vaticannews.va/pt/santo-do-dia/10/16/s--edviges--duquesa-da-silesia--religiosa.html"
+  },
+  {
+    "artigo": "Papa João Paulo II",
+    "texto": [
+      "São João Paulo II nasceu em 18 de maio de 1920 em Wadowice, na Polônia, com o nome de Karol Józef Wojtyła. Durante a ocupação nazista trabalhou numa pedreira e numa fábrica e estudou num seminário clandestino. Foi ordenado padre em 1946 e chegou a arcebispo de Cracóvia e cardeal.",
+      "Eleito papa em 16 de outubro de 1978, foi o primeiro não italiano em 455 anos e o primeiro polonês. Seu pontificado, de quase 27 anos, foi um dos mais longos da história. Fez 104 viagens pelo mundo, criou as Jornadas Mundiais da Juventude e promulgou o Catecismo da Igreja Católica.",
+      "Morreu em 2 de abril de 2005, na véspera do Domingo da Divina Misericórdia, festa que ele mesmo instituiu. Foi canonizado pelo papa Francisco em 27 de abril de 2014. Sua memória é celebrada em 22 de outubro, dia do início do seu pontificado."
+    ],
+    "motivo": "título \"Magno\", que não é oficial, e redação",
+    "fonte": "https://www.vaticannews.va/pt/santo-do-dia/10/22/s--joao-paulo-ii--papa.html"
+  },
+  {
+    "artigo": "Nicolau de Mira",
+    "texto": [
+      "São Nicolau nasceu em Patara, na atual Turquia, no século III, numa família rica e cristã. Órfão ainda jovem, usou a herança para ajudar pobres e doentes. Foi bispo de Mira, esteve preso na perseguição de Diocleciano e morreu por volta do ano 343.",
+      "Conta-se que um vizinho não tinha dinheiro para o dote das três filhas. De noite, sem ser visto, Nicolau jogou pela janela da casa o dinheiro de que elas precisavam para se casar. Da sua fama de generoso nasceu, séculos depois, a figura do Papai Noel.",
+      "Suas relíquias estão em Bari, na Itália, e por isso ele é chamado também de São Nicolau de Bari. É padroeiro das crianças, dos estudantes e dos marinheiros. Sua memória é celebrada em 6 de dezembro."
+    ],
+    "motivo": "introdução sem a vida do santo",
+    "fonte": "https://www.vaticannews.va/pt/santo-do-dia/12/06/s--nicolau-de-bari--bispo-de-mira.html"
+  },
+  {
+    "artigo": "Festa de Cristo Sacerdote",
+    "texto": [
+      "A festa de Jesus Cristo, Sumo e Eterno Sacerdote, é celebrada na quinta-feira depois de Pentecostes. Não faz parte do calendário geral da Igreja, mas do de vários países. Começou na Espanha, com a aprovação da Santa Sé, em 1973.",
+      "Ela contempla Jesus como o sumo sacerdote misericordioso e fiel de que fala a Carta aos Hebreus, sempre vivo para interceder por nós junto do Pai. É também um dia de oração pelos padres, para que sejam cada vez mais parecidos com Cristo."
+    ],
+    "motivo": "data da aprovação errada (1987) e lista de países",
+    "fonte": "https://www.aciprensa.com/noticias/55690/fiesta-de-jesucristo-sumo-y-eterno-sacerdote"
+  },
+  {
+    "artigo": "Festa da Misericórdia",
+    "texto": [
+      "O Domingo da Divina Misericórdia é o segundo domingo da Páscoa, o primeiro depois do domingo da Ressurreição. Foi São João Paulo II quem deu esse nome ao dia para toda a Igreja, no ano 2000, quando canonizou Santa Faustina Kowalska.",
+      "A festa tem origem nas visões dessa religiosa polonesa. Segundo o seu Diário, Jesus pediu que esse domingo fosse dedicado à sua Misericórdia, como refúgio para todos, especialmente para os pecadores. Da mesma mensagem vêm a imagem de Jesus Misericordioso e o Terço da Misericórdia."
+    ],
+    "motivo": "introdução cortada antes da citação do Diário",
+    "fonte": "https://www.vaticannews.va/pt/santo-do-dia/10/05/santa-faustina-kowalska.html"
+  },
+  {
+    "artigo": "Anjo da guarda",
+    "texto": [
+      "Os anjos da guarda são os anjos que protegem cada um dos fiéis. A Igreja ensina que eles acompanham cada pessoa no caminho do bem e apresentam a Deus as suas orações.",
+      "A Bíblia fala dessa proteção em vários lugares. No Êxodo, Deus promete enviar um anjo para guardar o seu povo no caminho (Ex 23,20). O Salmo 91 (90) diz que Deus dá ordem aos seus anjos para guardarem quem nele confia. E Jesus, no Evangelho de Mateus, fala dos anjos dos pequeninos, que veem sempre a face do Pai (Mt 18,10).",
+      "A memória dos Santos Anjos da Guarda é celebrada em 2 de outubro desde 1670, por decisão do papa Clemente X."
+    ],
+    "motivo": "introdução de uma frase",
+    "fonte": "https://www.vaticannews.va/pt/santo-do-dia/10/02/ss--anjos-da-guarda.html"
+  },
+  {
+    "artigo": "Matias (apóstolo)",
+    "texto": [
+      "São Matias foi o discípulo escolhido para ocupar, entre os Doze, o lugar deixado por Judas Iscariotes. Sua festa é celebrada em 14 de maio.",
+      "A escolha é contada no começo dos Atos dos Apóstolos. Depois da Ascensão de Jesus, Pedro propôs aos irmãos reunidos, cerca de cento e vinte, que se escolhesse alguém que tivesse acompanhado o Senhor desde o batismo de João. Apresentaram dois nomes, José, chamado Barsabás, e Matias. Rezaram, tiraram a sorte, e ela caiu em Matias (At 1,15-26).",
+      "A Bíblia não volta a falar dele. As tradições sobre a sua pregação e o seu martírio são posteriores e não concordam entre si."
+    ],
+    "motivo": "introdução de duas frases",
+    "fonte": "https://www.vaticannews.va/pt/santo-do-dia/05/14.html"
+  },
+  {
+    "artigo": "Mônica de Hipona",
+    "texto": [
+      "Santa Mônica nasceu em 331 em Tagaste, no norte da África, numa família cristã. É a mãe de Santo Agostinho. Casou-se com Patrício, um pagão de temperamento difícil, e com paciência e oração o levou à fé.",
+      "O filho Agostinho se afastou da Igreja na juventude. Mônica rezou e chorou por ele durante anos e o seguiu até a Itália, onde o viu ser batizado por Santo Ambrósio, em Milão.",
+      "Morreu pouco depois, em 387, aos 56 anos, em Óstia, perto de Roma, quando os dois esperavam o navio para voltar à África. Agostinho conta a história dela nas Confissões. Sua memória é celebrada em 27 de agosto, um dia antes da do filho."
+    ],
+    "motivo": "introdução de duas frases",
+    "fonte": "https://www.vaticannews.va/pt/santo-do-dia/08/27/s--monica--mae-de-s--agostinho--bispo.html"
+  },
+  {
+    "artigo": "Luís de Gonzaga",
+    "texto": [
+      "São Luís Gonzaga nasceu em 9 de março de 1568 em Castiglione delle Stiviere, no norte da Itália. Filho mais velho de um marquês, foi criado para a carreira militar, mas desde menino se inclinava à oração. Recebeu a Primeira Comunhão das mãos de São Carlos Borromeu.",
+      "Contra a vontade do pai, renunciou ao título e à herança em favor do irmão e entrou para a Companhia de Jesus, em Roma, aos 17 anos.",
+      "Durante uma epidemia, cuidou dos doentes até contrair a peste. Morreu em 21 de junho de 1591, aos 23 anos. Canonizado em 1726, é padroeiro dos estudantes e da juventude católica."
+    ],
+    "motivo": "introdução de duas frases",
+    "fonte": "https://www.vaticannews.va/pt/santo-do-dia/06/21/s--luis-gonzaga--jesuita--padroeiro-da-juventude-catolica.html"
+  },
+  {
+    "artigo": "Domingos de Gusmão",
+    "texto": [
+      "São Domingos de Gusmão nasceu em Caleruega, na Espanha, por volta de 1170. Estudou em Palência e foi cônego da catedral de Osma. Numa viagem com o seu bispo, percebeu quantos povos da Europa ainda não conheciam a fé.",
+      "No sul da França, dedicou-se a pregar aos cátaros, que seguiam uma doutrina contrária à da Igreja. Em vez de chegar com pompa, escolheu a pobreza, o diálogo e o exemplo.",
+      "Dos companheiros que se juntaram a ele em Toulouse nasceu a Ordem dos Pregadores, os dominicanos, dedicada ao estudo e à pregação. Morreu em Bolonha em 6 de agosto de 1221. Sua memória é celebrada em 8 de agosto."
+    ],
+    "motivo": "introdução de uma frase",
+    "fonte": "https://www.vatican.va/content/benedict-xvi/pt/audiences/2010/documents/hf_ben-xvi_aud_20100203.html"
+  },
+  {
+    "artigo": "Inês de Roma",
+    "texto": [
+      "Santa Inês é uma das mártires mais veneradas da Igreja. Morreu em Roma ainda menina, com cerca de 13 anos, provavelmente na perseguição de Diocleciano, por volta do ano 304.",
+      "Segundo a tradição, ela havia consagrado a vida a Cristo e recusou o filho do prefeito de Roma. Denunciada, não aceitou prestar culto aos deuses e suportou humilhações e torturas antes de ser morta à espada.",
+      "É representada com um cordeiro. Em 21 de janeiro, dia da sua memória, são abençoados dois cordeirinhos, cuja lã serve para tecer os pálios que o papa entrega aos novos arcebispos. Está sepultada na basílica que leva o seu nome, na Via Nomentana, em Roma."
+    ],
+    "motivo": "introdução de uma frase",
+    "fonte": "https://www.vaticannews.va/pt/santo-do-dia/01/21/s--ines--virgem-e-martir.html"
+  },
+  {
+    "artigo": "Bonifácio de Mogúncia",
+    "texto": [
+      "São Bonifácio nasceu por volta de 675 em Wessex, na Inglaterra, e foi batizado com o nome de Winfrido. Entrou jovem num mosteiro, foi professor e tornou-se sacerdote. Depois escolheu ser missionário entre os povos germânicos.",
+      "O papa Gregório II lhe deu o nome de Bonifácio e o enviou à Germânia. Ali foi bispo, organizou a Igreja e fundou mosteiros, entre eles o de Fulda. É chamado de Apóstolo dos Germanos.",
+      "Já idoso, voltou a evangelizar a Frísia, na atual Holanda. Foi morto em Dokkum, em 5 de junho de 754, quando ia começar a missa. Está sepultado em Fulda."
+    ],
+    "motivo": "introdução de uma frase",
+    "fonte": "https://www.vatican.va/content/benedict-xvi/pt/audiences/2009/documents/hf_ben-xvi_aud_20090311.html"
   }
 ]

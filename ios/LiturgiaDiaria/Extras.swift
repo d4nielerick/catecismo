@@ -168,6 +168,8 @@ struct ExtrasDoDia {
     /// O santo é a própria celebração do dia (e não um lembrado na data, em dia comum).
     var santoDoDia = false
     var sobre: (slug: String, celebracao: String)?
+    /// Celebração ou santo → arquivo em data/santos/, para o "Saiba mais" do santo lembrado na data.
+    var slugs: [String: String] = [:]
     var comentario: ComentarioPronto?
 }
 
@@ -205,7 +207,8 @@ extension Servidor {
         if let f = await frases {
             if let s = f.frases?[dia.celebracao] { e.santo = s; e.santoDoDia = true } else { e.santo = f.porData?[String(dt.suffix(5))] }
         }
-        if let slug = await indiceSantos?[dia.celebracao] { e.sobre = (slug, dia.celebracao) }
+        e.slugs = await indiceSantos ?? [:]
+        if let slug = e.slugs[dia.celebracao] { e.sobre = (slug, dia.celebracao) }
         e.comentario = await comentario
         return e
     }

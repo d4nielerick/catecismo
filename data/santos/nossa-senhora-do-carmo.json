@@ -1,0 +1,19 @@
+{
+  "celebracao": "Nossa Senhora do Carmo",
+  "artigos": [
+    {
+      "titulo": "Nossa Senhora do Carmo",
+      "url": "https://pt.wikipedia.org/wiki/Nossa_Senhora_do_Carmo",
+      "resumo": [
+        "Nossa Senhora do Carmo, ou do Monte Carmelo, é o título de Maria como padroeira da Ordem dos Carmelitas. Vem do monte Carmelo, na Terra Santa, onde o profeta Elias defendeu a fé no Deus de Israel. Ali viveram os primeiros carmelitas, eremitas que construíram, entre as suas celas, uma capela dedicada à Virgem.",
+        "A devoção está ligada ao escapulário, feito de dois pedaços de tecido unidos por fitas e levado sobre os ombros. Segundo a tradição, Nossa Senhora o entregou ao carmelita São Simão Stock em 16 de julho de 1251.",
+        "O escapulário é um sacramental: lembra a proteção de Maria e o compromisso de quem o usa de viver como ela, seguindo a Cristo. A memória de Nossa Senhora do Carmo é celebrada em 16 de julho."
+      ],
+      "imagem": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Pietro_Novelli_Our_Lady_of_Carmel_and_Saints.JPG/500px-Pietro_Novelli_Our_Lady_of_Carmel_and_Saints.JPG",
+        "largura": 480,
+        "altura": 729
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "celebracao": "São João Paulo II",
+  "artigos": [
+    {
+      "titulo": "Papa João Paulo II",
+      "url": "https://pt.wikipedia.org/wiki/Papa_Jo%C3%A3o_Paulo_II",
+      "resumo": [
+        "São João Paulo II nasceu em 18 de maio de 1920 em Wadowice, na Polônia, com o nome de Karol Józef Wojtyła. Durante a ocupação nazista trabalhou numa pedreira e numa fábrica e estudou num seminário clandestino. Foi ordenado padre em 1946 e chegou a arcebispo de Cracóvia e cardeal.",
+        "Eleito papa em 16 de outubro de 1978, foi o primeiro não italiano em 455 anos e o primeiro polonês. Seu pontificado, de quase 27 anos, foi um dos mais longos da história. Fez 104 viagens pelo mundo, criou as Jornadas Mundiais da Juventude e promulgou o Catecismo da Igreja Católica.",
+        "Morreu em 2 de abril de 2005, na véspera do Domingo da Divina Misericórdia, festa que ele mesmo instituiu. Foi canonizado pelo papa Francisco em 27 de abril de 2014. Sua memória é celebrada em 22 de outubro, dia do início do seu pontificado."
+      ],
+      "imagem": {
+        "src": "https://santadoutrina.com/assets/img/cards/sao-joao-paulo-ii.webp",
+        "largura": 1280,
+        "altura": 960
+      }
+    }
+  ]
+}

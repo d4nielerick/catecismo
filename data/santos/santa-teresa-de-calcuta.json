@@ -1,0 +1,19 @@
+{
+  "celebracao": "Santa Teresa de Calcutá",
+  "artigos": [
+    {
+      "titulo": "Madre Teresa de Calcutá",
+      "url": "https://pt.wikipedia.org/wiki/Madre_Teresa_de_Calcut%C3%A1",
+      "resumo": [
+        "Santa Teresa de Calcutá nasceu em 26 de agosto de 1910 em Skopje, numa família albanesa, com o nome de Agnes Gonxha Bojaxhiu. Aos 18 anos entrou para a vida religiosa e, no ano seguinte, foi para a Índia, onde foi professora por quase vinte anos.",
+        "Em 1946 sentiu o que definia como \"a chamada na chamada\": deixar o convento para servir os mais pobres. Vestiu o sári branco de bordas azuis e fundou em Calcutá as Missionárias da Caridade, que cuidam de doentes, moribundos e abandonados no mundo inteiro.",
+        "Recebeu o Prêmio Nobel da Paz em 1979. Morreu em Calcutá em 5 de setembro de 1997, foi beatificada por São João Paulo II em 2003 e canonizada pelo papa Francisco em 2016."
+      ],
+      "imagem": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Mother_Teresa_1.jpg/500px-Mother_Teresa_1.jpg",
+        "largura": 480,
+        "altura": 661
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "celebracao": "São Sebastião",
+  "artigos": [
+    {
+      "titulo": "Sebastião de Narbona",
+      "url": "https://pt.wikipedia.org/wiki/Sebasti%C3%A3o_de_Narbona",
+      "resumo": [
+        "São Sebastião foi um soldado e mártir cristão, morto em Roma durante a perseguição do imperador Diocleciano, no fim do século III. As fontes antigas o ligam a Milão; uma tradição diz que ele nasceu em Narbona, na Gália.",
+        "Conta-se que se alistou no exército para dar coragem aos cristãos presos e torturados. Estimado pelos imperadores, que não sabiam da sua fé, tornou-se capitão da guarda pretoriana. Quando foi descoberto, Diocleciano mandou matá-lo a flechadas.",
+        "Dado como morto, foi socorrido por Santa Irene. Recuperado, apresentou-se de novo ao imperador, que mandou açoitá-lo até a morte. As flechas ficaram como o seu símbolo na arte. Sua memória é celebrada em 20 de janeiro."
+      ],
+      "imagem": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Marco_Palmezzano_-_Saint_Sebastian.jpg/500px-Marco_Palmezzano_-_Saint_Sebastian.jpg",
+        "largura": 480,
+        "altura": 628
+      }
+    }
+  ]
+}

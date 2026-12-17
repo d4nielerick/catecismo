@@ -1,0 +1,19 @@
+{
+  "celebracao": "São Brás",
+  "artigos": [
+    {
+      "titulo": "Brás de Sebaste",
+      "url": "https://pt.wikipedia.org/wiki/Br%C3%A1s_de_Sebaste",
+      "resumo": [
+        "São Brás foi bispo de Sebaste, na Armênia, e morreu mártir por volta do ano 316, decapitado por não renunciar à fé em Cristo. Sabe-se pouco de certo sobre a sua vida: os relatos que a contam são bem posteriores.",
+        "Segundo a tradição, a caminho do martírio ele curou um menino que sufocava com uma espinha presa na garganta. Por isso é invocado contra as doenças da garganta e, no dia 3 de fevereiro, o sacerdote abençoa a garganta dos fiéis com duas velas cruzadas.",
+        "Seu culto se espalhou pelo Oriente e pelo Ocidente a partir do século VIII. É também padroeiro dos trabalhadores da lã. As Igrejas orientais o celebram em 11 de fevereiro."
+      ],
+      "imagem": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Bicci_di_Lorenzo_-_St._Blaise_-_24.10_-_Indianapolis_Museum_of_Art.jpg/500px-Bicci_di_Lorenzo_-_St._Blaise_-_24.10_-_Indianapolis_Museum_of_Art.jpg",
+        "largura": 500,
+        "altura": 989
+      }
+    }
+  ]
+}

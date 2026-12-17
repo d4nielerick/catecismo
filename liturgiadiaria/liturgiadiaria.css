@@ -884,6 +884,7 @@ html.lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lp-sobre-credito a { color: inherit; }
 
 /* Celular: "Saiba mais" miúdo ao lado do nome, abre o modal */
+.nome-dia-mais-sempre.nome-dia-mais { display: inline; }
 .nome-dia-mais {
   display: none;
   font-family: var(--font-sans);

@@ -40,6 +40,8 @@ extension Servidor {
         for c in ["data/cards-imagens.json", "data/santos-frases.json", "data/santos/indice.json",
                   "data/catena-publicados.json", "data/catena-autores.json"] { await pegar(c) }
         let santos = doDisco([String: String].self, "data/santos/indice.json") ?? [:]
+        let marcados = Dictionary((await indice()?.destaques ?? []).map { ($0.data, $0.nome) }, uniquingKeysWith: { a, _ in a })
+        let porData = doDisco(SantosFrases.self, "data/santos-frases.json")?.porData ?? [:]
         let inicio = Calendar.current.startOfDay(for: Date())
         for i in 0..<n {
             guard !Task.isCancelled, let data = Calendar.current.date(byAdding: .day, value: i, to: inicio) else { return false }
@@ -49,7 +51,8 @@ extension Servidor {
             if let r = doDisco(Comentario.self, "data/liturgia-comentario/\(k).json")?.catena?.first {
                 await pegar("data/catena/\(r.ev)/\(String(format: "%02d", r.cap)).json")
             }
-            if let d = guardado(k), let slug = santos[d.celebracao] { await pegar("data/santos/\(slug).json") }
+            let nomes = [guardado(k)?.celebracao, porData[String(k.suffix(5))]?.nome, marcados[k]]
+            for slug in Set(nomes.compactMap { $0.flatMap { santos[$0] } }) { await pegar("data/santos/\(slug).json") }
         }
         return completo
     }

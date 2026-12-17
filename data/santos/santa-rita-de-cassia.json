@@ -1,0 +1,19 @@
+{
+  "celebracao": "Santa Rita de Cássia",
+  "artigos": [
+    {
+      "titulo": "Rita de Cássia",
+      "url": "https://pt.wikipedia.org/wiki/Rita_de_C%C3%A1ssia",
+      "resumo": [
+        "Santa Rita de Cássia nasceu com o nome de Margarida Lotti em Roccaporena, na Úmbria, Itália, no fim do século XIV. Casou-se e teve dois filhos. Seu marido foi assassinado numa briga entre famílias, e ela perdoou os assassinos e rezou para que os filhos não o vingassem. Os dois morreram pouco depois, de doença.",
+        "Viúva, entrou para o mosteiro das agostinianas de Cássia, depois de ser recusada e de ajudar a reconciliar as famílias. Pediu a Cristo para participar da sua Paixão e recebeu na testa uma ferida, como de um espinho da coroa, que levou até a morte. É assim que costuma ser representada.",
+        "Morreu em 22 de maio, em meados do século XV, e foi canonizada pelo papa Leão XIII em 24 de maio de 1900. É invocada como a santa das causas impossíveis, e seu corpo repousa na basílica de Cássia."
+      ],
+      "imagem": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/S.Rita_da_Cascia.jpg/500px-S.Rita_da_Cascia.jpg",
+        "largura": 480,
+        "altura": 696
+      }
+    }
+  ]
+}

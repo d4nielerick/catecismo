@@ -28,7 +28,10 @@ struct HojeView: View {
     /// Resumo, trechos, santo e comentário do dia (cada um pode faltar).
     @State private var extras = ExtrasDoDia()
     @State private var pedidoCard: PedidoCard?
-    @State private var sobreAberto = false
+    /// A folha "Saiba mais": da celebração do dia ou do santo lembrado na data. Vai inteira para a folha
+    /// (`sheet(item:)`); com um Bool, o iOS montava o conteúdo com o estado antigo e ela abria em branco.
+    @State private var sobreAberto: FolhaSobre?
+    private struct FolhaSobre: Identifiable { let slug, celebracao: String; let santo: SantosFrases.Frase?; var id: String { slug } }
     @State private var fraseDepois = false
     @State private var comentarioAberto = false
     @Namespace private var vidro
@@ -125,13 +128,11 @@ struct HojeView: View {
                 .presentationBackground(.clear)   // o gesto de voltar descobre a página de baixo
         }
         .fullScreenCover(item: $pedidoCard) { CompartilharView(pedido: $0).presentationBackground(.clear) }
-        .sheet(isPresented: $sobreAberto, onDismiss: {
+        .sheet(item: $sobreAberto, onDismiss: {
             if fraseDepois { fraseDepois = false; compartilharSanto() }   // só abre o card com a folha já fechada
-        }) {
-            if let s = extras.sobre {
-                SobreView(slug: s.slug, celebracao: s.celebracao, data: data, santo: extras.santoDoDia ? extras.santo : nil,
-                          compartilhar: { fraseDepois = true; sobreAberto = false })
-            }
+        }) { s in
+            SobreView(slug: s.slug, celebracao: s.celebracao, data: data, santo: s.santo,
+                      compartilhar: { fraseDepois = true; sobreAberto = nil })
         }
         .sheet(isPresented: $comentarioAberto) {
             if let c = extras.comentario { ComentarioInteiroView(comentario: c) }
@@ -189,7 +190,8 @@ struct HojeView: View {
         let q = UserDefaults.standard.string(forKey: "abrirCompartilhar") ?? ""
         switch q {
         case "santo": compartilharSanto()
-        case "sobre": sobreAberto = extras.sobre != nil
+        case "sobre": abrirSobre()
+        case "lembrado": abrirLembrado()
         case "comentario": comentarioAberto = extras.comentario != nil
         default:
             if let l = d.leituras.first(where: { $0.tipo == (q == "trecho" || q.isEmpty ? "evangelho" : q) && !$0.alternativa }) {
@@ -216,6 +218,22 @@ struct HojeView: View {
         return n
     }
 
+    /// O "Saiba mais" do santo lembrado: o que tem frase em porData ou o da bolinha.
+    private var sobreLembrado: (slug: String, celebracao: String)? {
+        guard !extras.santoDoDia, let n = extras.santo?.nome ?? lembrado, n != dia?.celebracao, let s = extras.slugs[n] else { return nil }
+        return (s, n)
+    }
+
+    private func abrirSobre() {
+        guard let s = extras.sobre else { return }
+        sobreAberto = FolhaSobre(slug: s.slug, celebracao: s.celebracao, santo: extras.santoDoDia ? extras.santo : nil)
+    }
+
+    private func abrirLembrado() {
+        guard let s = sobreLembrado else { return }
+        sobreAberto = FolhaSobre(slug: s.slug, celebracao: s.celebracao, santo: extras.santo)
+    }
+
     // MARK: Cabeçalho (.lp-cabeca)
 
     private var cabecalho: some View {
@@ -227,10 +245,21 @@ struct HojeView: View {
             Text(Cabecalho.dataCurta(data)).font(Estilo.titulo(68)).tracking(-1.56)
                 .foregroundStyle(Estilo.tinta).padding(.top, 2)
                 .accessibilityLabel(Datas.longa(data))
-            Text(linha).font(Estilo.leitura(12.2)).foregroundStyle(Estilo.suave).padding(.top, 6)
+            // domingo com texto próprio (Divina Misericórdia): o nome já está nesta linha, e o "Saiba mais" vem com ele
+            let maisNaLinha = nome.isEmpty && extras.sobre != nil
+            (Text(linha).font(Estilo.leitura(12.2)).foregroundColor(Estilo.suave)
+             + (maisNaLinha ? Text("  SAIBA MAIS").font(Estilo.sans(9, .semibold)).foregroundColor(Estilo.vermelho).kerning(0.72) : Text("")))
+                .lineSpacing(4)
+                .contentShape(Rectangle())
+                .onTapGesture { if maisNaLinha { abrirSobre() } }
+                .accessibilityAddTraits(maisNaLinha ? .isButton : [])
+                .accessibilityHint(maisNaLinha ? "Abre o resumo da Wikipédia" : "")
+                .padding(.top, 6)
             if !nome.isEmpty || extras.santo != nil || lembrado != nil {
                 NomeDoDia(nome: nome, santo: extras.santo, lembrado: lembrado, saibaMais: extras.sobre != nil && !nome.isEmpty,
-                          abrirSobre: { sobreAberto = true },
+                          saibaMaisLembrado: sobreLembrado != nil,
+                          abrirSobre: abrirSobre,
+                          abrirLembrado: abrirLembrado,
                           compartilharSanto: compartilharSanto)
                     .padding(.top, 12)
             }
