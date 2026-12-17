@@ -20,6 +20,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { esc } from '../liturgiadiaria/render.mjs';
+import { lugarDe, tituloDe } from './lib-titulos.mjs';
 
 const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://santadoutrina.com';
@@ -43,24 +44,6 @@ const semNotas = t => t.replace(/\s*\(\d+\)/g, '').replace(/\s+([,.;:!?»])/g, '
 const primeiraFrase = t => semNotas(t).split(/(?<=[.!?»])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ«])/)[0];
 export const slugDe = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-
-// Os títulos da estrutura vêm em caixa alta na fonte ("A PROFISSÃO DA FÉ"); aqui ficam em caixa de
-// frase, com os nomes próprios mais comuns do Catecismo de volta à maiúscula.
-const PROPRIOS = new Set(['deus', 'jesus', 'cristo', 'espírito', 'santo', 'igreja', 'maria', 'pai', 'filho', 'senhor', 'israel',
-  'escritura', 'sagrada', 'tradição', 'eucaristia', 'pedro', 'paulo', 'trindade', 'adão', 'eva', 'abraão', 'moisés', 'evangelho',
-  'novo', 'antigo', 'testamento', 'católica', 'apostólica', 'salvador', 'virgem', 'criador', 'verbo', 'reino', 'cristã', 'mandamento',
-  'penitência', 'reconciliação', 'batismo', 'confirmação', 'ordem', 'matrimônio', 'unção', 'enfermos', 'pontífice', 'romano', 'redentor']);
-export function nomeDe(s) {
-  if (!s) return '';
-  const base = s.trim().toLowerCase();
-  let primeira = true;
-  return base.replace(/[a-záéíóúâêôãõçü]+/g, (p, i) => {
-    const antes = base.slice(0, i).trimEnd();
-    const abre = primeira || /[«(–—:.]$/.test(antes) || antes.endsWith('« ');
-    primeira = false;
-    return (abre || PROPRIOS.has(p)) ? p.charAt(0).toUpperCase() + p.slice(1) : p;
-  });
-}
 
 // ── Leitura dos dados ─────────────────────────────────────────────────────────
 
@@ -200,7 +183,7 @@ const formatar = dt => new Date(`${dt}T12:00:00Z`).toLocaleDateString('pt-BR', {
 
 export function paginaDoParagrafo(p, d, { anterior = null, seguinte = null } = {}) {
   const url = `${SITE}${urlDoParagrafo(p.numero)}`;
-  const lugar = [p.parte, p.secao, p.capitulo, p.artigo].filter(Boolean).map(nomeDe);
+  const lugar = lugarDe(p);
   const contexto = lugar.at(-1) || 'Catecismo da Igreja Católica';
   const titulo = cortar(`§ ${p.numero} do Catecismo da Igreja Católica — ${contexto}`, 90);
   const descricao = cortar(semNotas(p.texto), DESCRICAO_MAX);
@@ -338,7 +321,7 @@ export function paginaIndice(partes, temas) {
   const descricao = `As quatro partes do Catecismo da Igreja Católica (a profissão da fé, os sacramentos, a vida em Cristo e a oração), seção por seção, com os 2865 parágrafos e ${temas.length} temas para ler on-line.`;
   const faixa = x => (x.de === x.ate ? `§ ${x.de}` : `§§ ${x.de}–${x.ate}`);
   const item = (x, nivel) => {
-    const nome = nomeDe(x.nome);
+    const nome = tituloDe(x.nome);
     const filhos = x.filhos.filter(f => f.nome);
     return `
       <li class="cic-n${nivel}" id="${slugDe(nome)}"><a href="${urlDoParagrafo(x.de)}">${esc(nome)}</a> <span class="cic-suave">${faixa(x)}</span>${filhos.length ? `<ul>${filhos.map(f => item(f, nivel + 1)).join('')}</ul>` : ''}</li>`;
