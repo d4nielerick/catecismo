@@ -21,6 +21,7 @@
 		A864720EFD9A1057539CD84F /* Cards.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8917A2989A1D56764D329D43 /* Cards.swift */; };
 		AF7C5A0BBEEC81C9C90F6D48 /* Extras.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19D41804088A504BF266BBE7 /* Extras.swift */; };
 		B95359598521F344E17B46C0 /* Secoes.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1BB0337F133B79EB9E5C984 /* Secoes.swift */; };
+		B998489518EF80A81FE6A256 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 751D8D29E3E1A822C5905B4D /* PrivacyInfo.xcprivacy */; };
 		BD45A48A984CAA39399CF41A /* Versos.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC62C1BF5475659B23FA2865 /* Versos.swift */; };
 		BEDF4AA8AF18149809F4F3CC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 495E03E070606537C9FEE694 /* Assets.xcassets */; };
 		C0093A511D224389D153EA94 /* inria-serif-400-italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = EF90680B53D386F79B33C82E /* inria-serif-400-italic.ttf */; };
@@ -44,6 +45,7 @@
 		6506CBB3B6D667FBC8071217 /* BarraLeituras.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarraLeituras.swift; sourceTree = "<group>"; };
 		72CC7E54A2A118A2D53E53C7 /* Calendario.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Calendario.swift; sourceTree = "<group>"; };
 		746B5751B43279AFA8CA4B43 /* Servidor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Servidor.swift; sourceTree = "<group>"; };
+		751D8D29E3E1A822C5905B4D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		865CC68321DA2103DA7C55AD /* LiturgiaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiturgiaApp.swift; sourceTree = "<group>"; };
 		8917A2989A1D56764D329D43 /* Cards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cards.swift; sourceTree = "<group>"; };
 		919A68FB000B2BB46AC6739C /* inria-serif-700.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "inria-serif-700.ttf"; sourceTree = "<group>"; };
@@ -80,6 +82,7 @@
 				03532BD461DBB3CEF65BD973 /* MenuVidro.swift */,
 				97F26EF38D94915AB3F4293B /* Models.swift */,
 				BC3C42A78CF1FBD70C54CB58 /* Player.swift */,
+				751D8D29E3E1A822C5905B4D /* PrivacyInfo.xcprivacy */,
 				E2C50D4EE877352043AC4DFD /* ProsaCapitular.swift */,
 				F1BB0337F133B79EB9E5C984 /* Secoes.swift */,
 				746B5751B43279AFA8CA4B43 /* Servidor.swift */,
@@ -177,6 +180,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				BEDF4AA8AF18149809F4F3CC /* Assets.xcassets in Resources */,
+				B998489518EF80A81FE6A256 /* PrivacyInfo.xcprivacy in Resources */,
 				C0093A511D224389D153EA94 /* inria-serif-400-italic.ttf in Resources */,
 				9B00DEFD68CB578CBEAA5BF1 /* inria-serif-400.ttf in Resources */,
 				5149541A598577298D919564 /* inria-serif-700.ttf in Resources */,
