@@ -23,6 +23,7 @@
 		9B00DEFD68CB578CBEAA5BF1 /* inria-serif-400.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A46843BAB3C751CBAE84A7F7 /* inria-serif-400.ttf */; };
 		A864720EFD9A1057539CD84F /* Cards.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8917A2989A1D56764D329D43 /* Cards.swift */; };
 		AF7C5A0BBEEC81C9C90F6D48 /* Extras.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19D41804088A504BF266BBE7 /* Extras.swift */; };
+		B2959721656914E4D4CCD095 /* BarraNativa.swift in Sources */ = {isa = PBXBuildFile; fileRef = 288CE026BBBD75FE2D534FBD /* BarraNativa.swift */; };
 		B95359598521F344E17B46C0 /* Secoes.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1BB0337F133B79EB9E5C984 /* Secoes.swift */; };
 		B998489518EF80A81FE6A256 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 751D8D29E3E1A822C5905B4D /* PrivacyInfo.xcprivacy */; };
 		BD3556EB3A6E0F9EDB59EC31 /* Guardados.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74C005B32F54A537AC5DEA37 /* Guardados.swift */; };
@@ -35,6 +36,7 @@
 		CAF64107A3FFB9843DFB2CBB /* Avisos.swift in Sources */ = {isa = PBXBuildFile; fileRef = F43333D1D74E69775F6224CB /* Avisos.swift */; };
 		CDFAD8D82B590723B3B26818 /* Cores.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C9B9D897E66735B1CD70094 /* Cores.swift */; };
 		CFF208B95D35FF5E678479F0 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97F26EF38D94915AB3F4293B /* Models.swift */; };
+		F09D5980B94D6C7108899154 /* IconesLeitura.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EF785995AD318646A9C3DFB /* IconesLeitura.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -43,7 +45,9 @@
 		0AB9FDDFE812EEF7BBF0B894 /* HojeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HojeView.swift; sourceTree = "<group>"; };
 		10C9593793970079EFBDB90A /* Dicas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dicas.swift; sourceTree = "<group>"; };
 		19D41804088A504BF266BBE7 /* Extras.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extras.swift; sourceTree = "<group>"; };
+		1EF785995AD318646A9C3DFB /* IconesLeitura.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconesLeitura.swift; sourceTree = "<group>"; };
 		21311F4404B9E85FC4AED3B3 /* SelecaoFrase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelecaoFrase.swift; sourceTree = "<group>"; };
+		288CE026BBBD75FE2D534FBD /* BarraNativa.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarraNativa.swift; sourceTree = "<group>"; };
 		37772B084221AD76B995EA73 /* Retomada.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Retomada.swift; sourceTree = "<group>"; };
 		3ED4D239CE4EE2CC97116C48 /* Texto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Texto.swift; sourceTree = "<group>"; };
 		495E03E070606537C9FEE694 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -77,6 +81,7 @@
 				495E03E070606537C9FEE694 /* Assets.xcassets */,
 				F43333D1D74E69775F6224CB /* Avisos.swift */,
 				6506CBB3B6D667FBC8071217 /* BarraLeituras.swift */,
+				288CE026BBBD75FE2D534FBD /* BarraNativa.swift */,
 				72CC7E54A2A118A2D53E53C7 /* Calendario.swift */,
 				8917A2989A1D56764D329D43 /* Cards.swift */,
 				5DD9E0042A1ACB748993CBC8 /* Compartilhar.swift */,
@@ -85,6 +90,7 @@
 				19D41804088A504BF266BBE7 /* Extras.swift */,
 				74C005B32F54A537AC5DEA37 /* Guardados.swift */,
 				0AB9FDDFE812EEF7BBF0B894 /* HojeView.swift */,
+				1EF785995AD318646A9C3DFB /* IconesLeitura.swift */,
 				E18C6238766A5A55604FC059 /* Info.plist */,
 				08379E826A02BD9CD9C6727B /* LeitorAudio.swift */,
 				D2E6634A405F99640B5E8C03 /* LeituraView.swift */,
@@ -208,6 +214,7 @@
 			files = (
 				CAF64107A3FFB9843DFB2CBB /* Avisos.swift in Sources */,
 				C3FD139F1A70AB5E16E9A625 /* BarraLeituras.swift in Sources */,
+				B2959721656914E4D4CCD095 /* BarraNativa.swift in Sources */,
 				289200FA7BAEBE6B42198B7D /* Calendario.swift in Sources */,
 				A864720EFD9A1057539CD84F /* Cards.swift in Sources */,
 				24E319DCF7F1E5860E9308FC /* Compartilhar.swift in Sources */,
@@ -216,6 +223,7 @@
 				AF7C5A0BBEEC81C9C90F6D48 /* Extras.swift in Sources */,
 				BD3556EB3A6E0F9EDB59EC31 /* Guardados.swift in Sources */,
 				476011C0D03AF5B91F759487 /* HojeView.swift in Sources */,
+				F09D5980B94D6C7108899154 /* IconesLeitura.swift in Sources */,
 				9A26B18377FB3759FB68B845 /* LeitorAudio.swift in Sources */,
 				5D333B0B507E4DCF06C8B7EE /* LeituraView.swift in Sources */,
 				82777FA3B20D31AFBEC616AE /* LiturgiaApp.swift in Sources */,

@@ -77,7 +77,7 @@ struct MenuVidro<Pecas: View>: View {
                 .contentShape(Circle())
         }
         .buttonStyle(Afunda())
-        .modifier(Vidro(forma: Circle(), ns: ns, painel: false))
+        .modifier(Vidro(forma: Circle(), ns: ns, painel: false, puro: true))
         .accessibilityLabel("Abrir o menu")
         .accessibilityAddTraits(.isButton)
     }
@@ -347,14 +347,16 @@ struct Vidro<S: Shape>: ViewModifier {
     let painel: Bool
     /// "menu": o botão e o painel (o mesmo id faz o morph); as outras peças da barra têm o seu.
     var id = "menu"
+    /// O vidro da Apple sem véu de papel: o botão do menu combina com a barra de abas do sistema.
+    var puro = false
 
     func body(content: Content) -> some View {
         if #available(iOS 26, *) {
             content
                 // as peças da barra passam sobre o texto: um véu de papel deixa o ícone legível (.lp-tabs: 0.74)
-                .background(forma.fill(Estilo.papelVidro(painel ? 0 : 0.5)))
+                .background(forma.fill(Estilo.papelVidro(painel || puro ? 0 : 0.5)))
                 .glassEffect(painel ? .regular.tint(Estilo.papelVidro(0.55))
-                                    : .regular.tint(Estilo.papelVidro(0.72)).interactive(),
+                                    : puro ? .regular.interactive() : .regular.tint(Estilo.papelVidro(0.72)).interactive(),
                              in: forma)
                 .glassEffectID(id, in: ns)
         } else {
