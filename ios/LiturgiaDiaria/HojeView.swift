@@ -226,13 +226,13 @@ struct HojeView: View {
         } else if erro {
             VStack(alignment: .leading, spacing: 12) {
                 Text("Sem conexão").font(Estilo.titulo(32)).foregroundStyle(Estilo.tinta)
-                Text("Não foi possível carregar as leituras deste dia.").font(Estilo.leitura(16)).foregroundStyle(Estilo.texto)
+                Text("Não foi possível carregar as leituras deste dia.").font(Estilo.leituraD(16)).foregroundStyle(Estilo.texto)
                 Button("TENTAR DE NOVO") { Task { await carregar() } }
                     .font(Estilo.sans(11, .semibold)).kerning(0.9).foregroundStyle(Estilo.vermelho)
             }
             .padding(.top, 56)
         } else {
-            Text("Buscando leituras do dia…").font(Estilo.leituraItalico(16)).foregroundStyle(Estilo.suave)
+            Text("Buscando leituras do dia…").font(Estilo.leituraItalicoD(16)).foregroundStyle(Estilo.suave)
                 .frame(maxWidth: .infinity).padding(.top, 80)
         }
     }

@@ -17,7 +17,7 @@ struct NomeDoDia: View {
         VStack(alignment: .leading, spacing: 8) {
             if !nome.isEmpty {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    (Text(nome).font(Estilo.leituraItalico(16)).foregroundColor(Estilo.tinta)
+                    (Text(nome).font(Estilo.leituraItalicoD(16)).foregroundColor(Estilo.tinta)
                      + (saibaMais ? Text("  SAIBA MAIS").font(Estilo.sans(9, .semibold)).foregroundColor(Estilo.vermelho).kerning(0.72)
                         .baselineOffset(1.5) : Text("")))
                         .lineSpacing(5)
@@ -30,7 +30,7 @@ struct NomeDoDia: View {
             if let s = santo, let n = s.nome, n != nome {
                 // santo lembrado na data, em dia comum ou domingo (porData)
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text(n).font(Estilo.leituraItalico(nome.isEmpty ? 16 : 14)).foregroundStyle(nome.isEmpty ? Estilo.tinta : Estilo.suave)
+                    Text(n).font(Estilo.leituraItalicoD(nome.isEmpty ? 16 : 14)).foregroundStyle(nome.isEmpty ? Estilo.tinta : Estilo.suave)
                     botao
                 }
             }
@@ -70,7 +70,7 @@ struct ResumoView: View {
             .frame(minHeight: 22)
             if aberto {
                 Text("\(hoje ? "Hoje" : "Neste dia"), \(texto)")
-                    .font(Estilo.leitura(15)).foregroundStyle(Estilo.texto).lineSpacing(15 * 0.6)
+                    .font(Estilo.leituraD(15)).foregroundStyle(Estilo.texto).lineSpacing(15 * 0.6)
                     .fixedSize(horizontal: false, vertical: true)
                     .textSelection(.enabled)
                     .padding(.top, 8)
@@ -104,9 +104,9 @@ struct Alternativa: View {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Image(systemName: "chevron.right").font(.system(size: 10, weight: .semibold))
                         .rotationEffect(.degrees(aberta ? 90 : 0)).foregroundStyle(Estilo.suave)
-                    (Text("ou ").font(Estilo.leituraItalico(15)).foregroundColor(Estilo.vermelho)
+                    (Text("ou ").font(Estilo.leituraItalicoD(15)).foregroundColor(Estilo.vermelho)
                      + Text(leitura.rotulo + (leitura.referencia.isEmpty ? "" : " · \(leitura.referencia)"))
-                        .font(Estilo.leitura(14.5)).foregroundColor(Estilo.suave))
+                        .font(Estilo.leituraD(14.5)).foregroundColor(Estilo.suave))
                         .multilineTextAlignment(.leading)
                     Spacer(minLength: 0)
                 }
@@ -138,11 +138,11 @@ enum Glosa {
         var resto = Substring(s)
         while let a = resto.firstIndex(of: "\""), let b = resto[resto.index(after: a)...].firstIndex(of: "\""),
               resto.distance(from: a, to: b) > 3 {
-            saida = saida + Text(String(resto[..<a])).font(Estilo.leitura(t))
-                + Text(String(resto[resto.index(after: a)..<b])).font(Estilo.leituraItalico(t))
+            saida = saida + Text(String(resto[..<a])).font(Estilo.leituraD(t))
+                + Text(String(resto[resto.index(after: a)..<b])).font(Estilo.leituraItalicoD(t))
             resto = resto[resto.index(after: b)...]
         }
-        return saida + Text(String(resto)).font(Estilo.leitura(t))
+        return saida + Text(String(resto)).font(Estilo.leituraD(t))
     }
 
     /// Nome do Padre em versalete (a 1ª letra de cada palavra grande, o resto em maiúsculas menores).
@@ -173,8 +173,8 @@ struct ComentarioView: View {
             ornamento.padding(.bottom, 36)
             if !comentario.destaques.isEmpty {
                 rotulo("Os Padres sobre o Evangelho")
-                (Text("Da ") + Text("Catena Aurea").font(Estilo.leituraItalico(14.7)) + Text(" de São Tomás de Aquino sobre \(comentario.evangelho)"))
-                    .font(Estilo.leitura(14.7)).italic().foregroundStyle(Estilo.suave)
+                (Text("Da ") + Text("Catena Aurea").font(Estilo.leituraItalicoD(14.7)) + Text(" de São Tomás de Aquino sobre \(comentario.evangelho)"))
+                    .font(Estilo.leituraD(14.7)).italic().foregroundStyle(Estilo.suave)
                     .padding(.bottom, 4)
                 if let tema = comentario.tema {
                     Text(tema).font(Estilo.titulo(21.6)).foregroundStyle(Estilo.tinta).tracking(-0.2)
@@ -182,7 +182,7 @@ struct ComentarioView: View {
                 }
                 VStack(alignment: .leading, spacing: 12) {
                     ForEach(comentario.destaques) { f in
-                        (Glosa.versalete(f.autor, 14.5) + Text(". ").font(Estilo.leitura(14.5)) + Glosa.texto(f.texto, tamanho: 14.5))
+                        (Glosa.versalete(f.autor, 14.5) + Text(". ").font(Estilo.leituraD(14.5)) + Glosa.texto(f.texto, tamanho: 14.5))
                             .foregroundStyle(Estilo.texto).lineSpacing(14.5 * 0.5)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -229,7 +229,7 @@ struct ComentarioView: View {
             } label: {
                 (Text([p.ref, "§ \(p.numero)"].compactMap { $0 }.joined(separator: " · ") + "  ")
                     .font(Estilo.sans(12.5, .semibold)).foregroundColor(Estilo.vermelho)
-                 + Text(Self.curta(p.frase)).font(Estilo.leitura(14.5)).foregroundColor(Estilo.texto))
+                 + Text(Self.curta(p.frase)).font(Estilo.leituraD(14.5)).foregroundColor(Estilo.texto))
                     .lineSpacing(14.5 * 0.5).multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -240,10 +240,10 @@ struct ComentarioView: View {
             if aberto, let texto = p.texto {
                 VStack(alignment: .leading, spacing: 8) {
                     if let local = p.local, !local.isEmpty {
-                        Text(local).font(Estilo.leituraItalico(13)).foregroundStyle(Estilo.suave)
+                        Text(local).font(Estilo.leituraItalicoD(13)).foregroundStyle(Estilo.suave)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    Text(texto).font(Estilo.leitura(14.5)).foregroundStyle(Estilo.texto)
+                    Text(texto).font(Estilo.leituraD(14.5)).foregroundStyle(Estilo.texto)
                         .lineSpacing(14.5 * 0.5).fixedSize(horizontal: false, vertical: true)
                     Button { abrir(pagina) } label: {
                         Text("Abrir o § \(p.numero) no Catecismo →")
@@ -300,9 +300,9 @@ struct ComentarioInteiroView: View {
             ForEach(comentario.inteiro) { f in
                 VStack(alignment: .leading, spacing: 4) {
                     (Text(f.autor.uppercased()).font(Estilo.sans(11.8, .semibold)).kerning(0.7)
-                     + Text(f.obra.map { ", \($0)" } ?? "").font(Estilo.leituraItalico(13)))
+                     + Text(f.obra.map { ", \($0)" } ?? "").font(Estilo.leituraItalicoD(13)))
                         .foregroundStyle(Estilo.vermelho)
-                    Text(f.texto).font(Estilo.leitura(15)).foregroundStyle(Estilo.texto).lineSpacing(15 * 0.6)
+                    Text(f.texto).font(Estilo.leituraD(15)).foregroundStyle(Estilo.texto).lineSpacing(15 * 0.6)
                         .fixedSize(horizontal: false, vertical: true)
                     if let la = f.latim, !la.isEmpty { Latim(texto: la) }
                 }
@@ -328,7 +328,7 @@ struct Latim: View {
             }
             .buttonStyle(.plain)
             if aberto {
-                Text(texto).font(Estilo.leituraItalico(13.5)).foregroundStyle(Estilo.suave)
+                Text(texto).font(Estilo.leituraItalicoD(13.5)).foregroundStyle(Estilo.suave)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -366,11 +366,11 @@ struct SobreView: View {
                             Text(a.titulo).font(.custom("InriaSerif-Bold", fixedSize: 17)).foregroundStyle(Estilo.tinta)
                         }
                         ForEach(a.resumo, id: \.self) { p in
-                            Text(p).font(Estilo.leitura(15.5)).foregroundStyle(Estilo.texto).lineSpacing(15.5 * 0.6)
+                            Text(p).font(Estilo.leituraD(15.5)).foregroundStyle(Estilo.texto).lineSpacing(15.5 * 0.6)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                         Button { if let u = URL(string: a.url) { abrir(u) } } label: {
-                            Text("Ler o artigo completo na Wikipédia ↗").font(Estilo.leitura(14)).foregroundStyle(Estilo.vermelho)
+                            Text("Ler o artigo completo na Wikipédia ↗").font(Estilo.leituraD(14)).foregroundStyle(Estilo.vermelho)
                         }
                         .buttonStyle(.plain)
                     }
@@ -382,9 +382,9 @@ struct SobreView: View {
                 Text(credito).font(Estilo.sans(12)).foregroundStyle(Estilo.suave).tint(Estilo.suave)
                     .padding(.top, 4)
             } else if falhou {
-                Text("Não foi possível carregar agora.").font(Estilo.leituraItalico(15)).foregroundStyle(Estilo.suave)
+                Text("Não foi possível carregar agora.").font(Estilo.leituraItalicoD(15)).foregroundStyle(Estilo.suave)
             } else {
-                Text("Carregando…").font(Estilo.leituraItalico(15)).foregroundStyle(Estilo.suave)
+                Text("Carregando…").font(Estilo.leituraItalicoD(15)).foregroundStyle(Estilo.suave)
             }
         }
         .task {

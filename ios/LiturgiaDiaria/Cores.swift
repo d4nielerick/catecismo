@@ -25,7 +25,40 @@ enum Estilo {
     static func titulo(_ t: CGFloat) -> Font { .custom("TimesNewRomanPS-ItalicMT", fixedSize: t) }
     static func leitura(_ t: CGFloat) -> Font { .custom("InriaSerif-Regular", fixedSize: t) }
     static func leituraItalico(_ t: CGFloat) -> Font { .custom("InriaSerif-Italic", fixedSize: t) }
-    static func sans(_ t: CGFloat, _ peso: Font.Weight = .regular) -> Font { .system(size: t, weight: peso) }
+    /// Rótulos em versalete: nunca abaixo de 11 pt, o mínimo de leitura da Apple.
+    static func sans(_ t: CGFloat, _ peso: Font.Weight = .regular) -> Font { .system(size: max(t, Estilo.minimo), weight: peso) }
+
+    // Texto corrido das seções: acompanha o tamanho de letra escolhido no iPhone (Dynamic Type).
+    static func leituraD(_ t: CGFloat) -> Font { .custom("InriaSerif-Regular", size: t, relativeTo: .body) }
+    static func leituraItalicoD(_ t: CGFloat) -> Font { .custom("InriaSerif-Italic", size: t, relativeTo: .body) }
+
+    /// Menor letra que a Apple considera legível no iPhone.
+    static let minimo: CGFloat = 11
+    /// Corpo das leituras no tamanho padrão do iPhone (o "body" da Apple tem 17 pt).
+    static let corpo: CGFloat = 17
+
+    /// Quanto o tamanho de letra do iPhone aumenta (ou diminui) o corpo de texto: 1 no padrão, ~3,1 no maior
+    /// tamanho de acessibilidade. Mesma curva que a Apple aplica ao estilo "body".
+    static func fator(_ d: DynamicTypeSize) -> CGFloat {
+        let c: UIContentSizeCategory
+        switch d {
+        case .xSmall: c = .extraSmall
+        case .small: c = .small
+        case .medium: c = .medium
+        case .large: c = .large
+        case .xLarge: c = .extraLarge
+        case .xxLarge: c = .extraExtraLarge
+        case .xxxLarge: c = .extraExtraExtraLarge
+        case .accessibility1: c = .accessibilityMedium
+        case .accessibility2: c = .accessibilityLarge
+        case .accessibility3: c = .accessibilityExtraLarge
+        case .accessibility4: c = .accessibilityExtraExtraLarge
+        case .accessibility5: c = .accessibilityExtraExtraExtraLarge
+        @unknown default: c = .large
+        }
+        let t = UITraitCollection(preferredContentSizeCategory: c)
+        return UIFontMetrics(forTextStyle: .body).scaledValue(for: corpo, compatibleWith: t) / corpo
+    }
 
     static func uiLeitura(_ t: CGFloat) -> UIFont { UIFont(name: "InriaSerif-Regular", size: t) ?? .systemFont(ofSize: t) }
     static func uiCapitular(_ t: CGFloat) -> UIFont { UIFont(name: "TimesNewRomanPSMT", size: t) ?? .systemFont(ofSize: t) }

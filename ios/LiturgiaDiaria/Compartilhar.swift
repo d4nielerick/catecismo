@@ -88,6 +88,7 @@ struct CompartilharView: View {
             .padding(.bottom, 8)
         }
         .preferredColorScheme(.dark)
+        .modifier(MovimentoReduzido())
         .task { await preparar() }
         .onChange(of: modo) { _, m in pagina = 0; Task { await prepararPaginas(m) } }
         // painel próprio em vez de .sheet: dentro do fullScreenCover a folha não abria no aparelho
@@ -539,7 +540,7 @@ struct EscolherVersos: View {
         Button { withAnimation(.snappy(duration: 0.28)) { acao() } } label: {
             Image(systemName: icone).font(.system(size: 17, weight: .semibold))
                 .foregroundStyle(ativo ? Estilo.vermelho : Color.secondary.opacity(0.35))
-                .frame(width: 56, height: 40).contentShape(Rectangle())
+                .frame(width: 56, height: 44).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .disabled(!ativo)

@@ -12,9 +12,14 @@ struct ProsaCapitular: UIViewRepresentable {
     func makeUIView(context: Context) -> CaixaCapitular { CaixaCapitular() }
 
     func updateUIView(_ v: CaixaCapitular, context: Context) {
-        let (letra, corpo) = Self.montar(texto, tamanho)
+        // Em letra muito grande (tamanhos de acessibilidade) a capitular de 4 linhas espremia o texto numa
+        // coluna estreita: ali o parágrafo começa normal, como a Apple recomenda (layout simples em letra grande).
+        let (letra, corpo) = Self.montar(texto, tamanho, capitular: tamanho <= 26)
         v.configurar(letra: letra, corpo: corpo, entrelinha: tamanho * 1.6, tamanho: tamanho)
         v.aoCompartilhar = aoCompartilhar
+        // Leitor de tela: a capitular não é lida à parte ("L", "ivro…"); o texto é lido inteiro, com a letra no lugar.
+        v.textoFalado = texto.split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }
+            .filter { !$0.isEmpty }.joined(separator: " ")
     }
 
     func sizeThatFits(_ proposal: ProposedViewSize, uiView: CaixaCapitular, context: Context) -> CGSize? {
@@ -23,7 +28,7 @@ struct ProsaCapitular: UIViewRepresentable {
     }
 
     /// Separa a primeira letra (com a pontuação de abertura) e monta o resto com os versículos.
-    static func montar(_ texto: String, _ t: CGFloat) -> (String, NSAttributedString) {
+    static func montar(_ texto: String, _ t: CGFloat, capitular: Bool = true) -> (String, NSAttributedString) {
         let estilo = NSMutableParagraphStyle()
         estilo.minimumLineHeight = t * 1.6
         estilo.maximumLineHeight = t * 1.6
@@ -32,7 +37,7 @@ struct ProsaCapitular: UIViewRepresentable {
             .baselineOffset: t * 0.18,
         ]
         var sup = base
-        sup[.font] = Estilo.uiLeitura(t * 0.66)
+        sup[.font] = Estilo.uiLeitura(max(t * 0.66, Estilo.minimo))
         sup[.foregroundColor] = Estilo.uiVermelho
         sup[.baselineOffset] = t * 0.18 + t * 0.36
 
@@ -48,7 +53,7 @@ struct ProsaCapitular: UIViewRepresentable {
                 continue
             }
             var corpo = l
-            if letra.isEmpty, let i = corpo.firstIndex(where: { $0.isLetter }) {
+            if capitular, letra.isEmpty, let i = corpo.firstIndex(where: { $0.isLetter }) {
                 letra = String(corpo[corpo.startIndex...i]).trimmingCharacters(in: .whitespaces).uppercased()
                 corpo = String(corpo[corpo.index(after: i)...])
             }
@@ -60,6 +65,7 @@ struct ProsaCapitular: UIViewRepresentable {
 
 final class CaixaCapitular: UIView, UITextViewDelegate {
     var aoCompartilhar: ((SelecaoFrase) -> Void)?
+    var textoFalado = "" { didSet { texto.accessibilityValue = textoFalado } }
     private let texto = UITextView()
     private let capitular = UILabel()
     private var entrelinha: CGFloat = 25.6
@@ -77,6 +83,7 @@ final class CaixaCapitular: UIView, UITextViewDelegate {
         texto.delegate = self
         addSubview(texto)
         capitular.textColor = Estilo.uiVermelho
+        capitular.isAccessibilityElement = false
         addSubview(capitular)
         backgroundColor = .clear
     }

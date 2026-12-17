@@ -16,7 +16,11 @@ struct LeituraView: View {
     var compartilharFrase: ((SelecaoFrase) -> Void)? = nil
     @AppStorage(TamanhoTexto.chave) private var escala = TamanhoTexto.padrao
     /// Corpo da leitura: 16pt (como no site) vezes o "Tamanho do texto" do menu.
-    private var corpoT: CGFloat { 16 * TamanhoTexto.escala(escala) }
+    @Environment(\.dynamicTypeSize) private var tipo
+    /// O corpo segue o tamanho de letra do iPhone e, por cima, o ajuste "Aa" do menu.
+    private var corpoT: CGFloat { min(Estilo.corpo * Estilo.fator(tipo) * TamanhoTexto.escala(escala), 60) }
+    /// Número do versículo: 2/3 do corpo, mas nunca abaixo do mínimo legível.
+    private var versoT: CGFloat { max(corpoT * 0.66, Estilo.minimo) }
     private var menor: Bool { leitura.tipo == "aclamacao" || leitura.tipo == "sequencia" }
 
     var body: some View {
@@ -32,7 +36,7 @@ struct LeituraView: View {
     }
 
     @ViewBuilder private var cabeca: some View {
-            HStack(alignment: .center, spacing: 4) {
+            HStack(alignment: .center, spacing: 0) {
                 rotulo
                 Spacer(minLength: 8)
                 if audio != nil, let ouvir {
@@ -40,7 +44,7 @@ struct LeituraView: View {
                         Image(systemName: "headphones")
                             .font(.system(size: 21, weight: .regular))
                             .foregroundStyle(Color(hex: 0x8c867e))
-                            .frame(width: 36, height: 36)
+                            .frame(width: 44, height: 44)
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(Afunda())
@@ -52,7 +56,7 @@ struct LeituraView: View {
                             .stroke(style: StrokeStyle(lineWidth: 1.8, lineCap: .round, lineJoin: .round))
                             .foregroundStyle(Color(hex: 0x8c867e))
                             .frame(width: 22, height: 22)
-                            .frame(width: 40, height: 40)
+                            .frame(width: 44, height: 44)
                             .contentShape(Rectangle())
                     }
                     .buttonStyle(Afunda())
@@ -67,7 +71,8 @@ struct LeituraView: View {
 
     /// "1ª Leitura": o "ª" fica elevado como no site.
     private var rotulo: some View {
-        let t: CGFloat = menor ? 30 : 41.25
+        // o título cresce com a letra do iPhone (até 1,6×), para não ficar menor que a referência
+        let t: CGFloat = (menor ? 30 : 41.25) * min(Estilo.fator(tipo), 1.6)
         var a = AttributedString(leitura.rotulo)
         a.font = Estilo.titulo(t)
         if let r = a.range(of: "ª") ?? a.range(of: "º") {
@@ -94,7 +99,7 @@ struct LeituraView: View {
     }
 
     private func versiculo(_ v: String) -> Text {
-        Text(v + "\u{2009}").font(Estilo.leitura(corpoT * 0.66)).foregroundColor(Estilo.vermelho).baselineOffset(corpoT * 0.36)
+        Text(v + "\u{2009}").font(Estilo.leitura(versoT)).foregroundColor(Estilo.vermelho).baselineOffset(corpoT * 0.36)
     }
 
     private func rotuloR(_ r: String) -> Text { Text(r + " ").foregroundColor(Estilo.tinta) }
@@ -125,7 +130,7 @@ struct LeituraView: View {
             .baselineOffset: t * 0.18,
         ]
         var sup = base
-        sup[.font] = Estilo.uiLeitura(t * 0.66)
+        sup[.font] = Estilo.uiLeitura(versoT)
         sup[.foregroundColor] = Estilo.uiVermelho
         sup[.baselineOffset] = t * 0.18 + t * 0.36
 
@@ -177,6 +182,8 @@ struct LeituraView: View {
         return VStack(alignment: .leading, spacing: 24) {
             ForEach(Array(blocos.enumerated()), id: \.offset) { _, b in
                 estiloParagrafo((b.0.map { rotuloR($0) } ?? Text("")) + Text(b.1.joined(separator: "\n")))
+                    // o leitor de tela juntava as linhas sem espaço ("Aleluia,aleluia")
+                    .accessibilityLabel(((b.0.map { [$0] } ?? []) + b.1).joined(separator: " "))
             }
         }
     }
@@ -188,6 +195,7 @@ struct Divisor: View {
         VStack(spacing: 0) {
             Rectangle().fill(Estilo.linha).frame(height: 1)
             Text("✠").font(.system(size: 30, weight: .bold)).foregroundStyle(Estilo.vermelho).padding(.vertical, 22)
+                .accessibilityHidden(true)
             Rectangle().fill(Estilo.linha).frame(height: 1)
         }
         .padding(.vertical, 40)
