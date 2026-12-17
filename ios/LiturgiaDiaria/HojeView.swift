@@ -207,7 +207,8 @@ struct HojeView: View {
                         LeituraView(leitura: b.leitura, dia: dia,
                                     audio: b.leitura.nomeAudio(entre: dia.leituras).flatMap { audios.contains($0) ? $0 : nil },
                                     compartilhar: podeCompartilhar(b.leitura) ? { compartilhar(b.leitura, dia) } : nil,
-                                    ouvir: b.leitura.nomeAudio(entre: dia.leituras).map { nome in { ouvir(nome, dia) } })
+                                    ouvir: b.leitura.nomeAudio(entre: dia.leituras).map { nome in { ouvir(nome, dia) } },
+                                    compartilharFrase: podeCompartilhar(b.leitura) ? { compartilhar(b.leitura, dia, frase: $0) } : nil)
                         ForEach(b.alternativas) { l in
                             if l.id == bs.flatMap(\.alternativas).first?.id { Color.clear.frame(height: 0).id("alternativa") }
                             Alternativa(leitura: l, dia: dia)
@@ -258,15 +259,17 @@ struct HojeView: View {
         !l.alternativa && ["leitura", "salmo", "evangelho"].contains(l.tipo)
     }
 
-    private func compartilhar(_ l: Leitura, _ dia: Dia) {
-        let trecho = extras.trechos?.trechos?[l.referencia] ?? ""
+    /// `frase`: o pedaço que a pessoa selecionou no texto; o card abre já em "Trecho" com ele.
+    private func compartilhar(_ l: Leitura, _ dia: Dia, frase: SelecaoFrase? = nil) {
+        let trecho = frase?.texto ?? extras.trechos?.trechos?[l.referencia] ?? ""
         let fotos = extras.catalogo?.escolher(tempo: dia.tempo, cor: dia.cor, dt: dia.data,
                                               preferida: extras.trechos?.imagens?[l.referencia]) ?? []
-        let ref = l.referencia.replacingOccurrences(of: #"\s*\(R\..*\)$"#, with: "", options: .regularExpression)
+        var ref = l.referencia.replacingOccurrences(of: #"\s*\(R\..*\)$"#, with: "", options: .regularExpression)
+        if let frase { ref = frase.referencia(ref) }
         pedidoCard = PedidoCard(
             conteudo: ConteudoCard(dt: dia.data, trecho: trecho, referencia: ref, rotulo: l.rotulo,
                                    dataCurta: Cabecalho.dataCurta(data), cor: dia.cor),
-            dia: dia, leitura: l, fotos: fotos, selo: nil)
+            dia: dia, leitura: l, fotos: fotos, selo: nil, noTrecho: frase != nil)
     }
 
     private func compartilharSanto() {

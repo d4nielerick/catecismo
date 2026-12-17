@@ -12,6 +12,8 @@ struct PedidoCard: Identifiable {
     var fotos: [CatalogoCards.Pintura]
     /// "Santo do dia" no alto, quando o card é de uma frase do santo.
     var selo: String?
+    /// Abre já em "Trecho" (a frase que a pessoa selecionou no texto).
+    var noTrecho = false
 }
 
 /// A janela escura de compartilhar (compartilhar.mjs): três modos (Esta leitura · Todas as leituras ·
@@ -46,7 +48,7 @@ struct CompartilharView: View {
         var c = pedido.conteudo
         c.trecho = c.trecho.capitalizedFirst
         _conteudo = State(initialValue: c)
-        _modo = State(initialValue: pedido.dia != nil && pedido.leitura != nil ? .leitura : .trecho)
+        _modo = State(initialValue: pedido.dia != nil && pedido.leitura != nil && !pedido.noTrecho ? .leitura : .trecho)
         // depuração: -modoCard trecho|todas e -layoutCard 0…2
         switch UserDefaults.standard.string(forKey: "modoCard") {
         case "trecho": _modo = State(initialValue: .trecho)

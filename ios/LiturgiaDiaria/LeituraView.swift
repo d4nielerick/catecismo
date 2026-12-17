@@ -12,6 +12,8 @@ struct LeituraView: View {
     var soCorpo = false
     /// Abre a tela de ouvir nesta leitura (só quando há voz).
     var ouvir: (() -> Void)? = nil
+    /// Selecionar um pedaço do texto oferece "Compartilhar frase" (leituras, salmo e evangelho).
+    var compartilharFrase: ((SelecaoFrase) -> Void)? = nil
     @AppStorage(TamanhoTexto.chave) private var escala = TamanhoTexto.padrao
     /// Corpo da leitura: 16pt (como no site) vezes o "Tamanho do texto" do menu.
     private var corpoT: CGFloat { 16 * TamanhoTexto.escala(escala) }
@@ -82,7 +84,7 @@ struct LeituraView: View {
         case "aclamacao": aclamacao
         case "sequencia":
             Text(leitura.texto).font(Estilo.leitura(corpoT)).foregroundStyle(Estilo.texto).lineSpacing(corpoT * 0.45)
-        default: ProsaCapitular(texto: leitura.texto, tamanho: corpoT)
+        default: ProsaCapitular(texto: leitura.texto, tamanho: corpoT, aoCompartilhar: compartilharFrase)
         }
     }
 
@@ -97,7 +99,8 @@ struct LeituraView: View {
 
     private func rotuloR(_ r: String) -> Text { Text(r + " ").foregroundColor(Estilo.tinta) }
 
-    /// renderSalmo: refrão ("R." preto + texto corrido) e as estrofes em parágrafos corridos.
+    /// renderSalmo: refrão ("R." preto + texto corrido) e as estrofes em parágrafos corridos, em texto
+    /// selecionável (a frase escolhida vai para o card, como na prosa).
     private var salmo: some View {
         let linhas = leitura.texto.split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
         var i = 0
@@ -113,21 +116,48 @@ struct LeituraView: View {
                 i += 1
             }
         }
-        var estrofes: [Text] = []
-        var atual: Text? = nil
+        let t = corpoT
+        let estilo = NSMutableParagraphStyle()
+        estilo.minimumLineHeight = t * 1.6
+        estilo.maximumLineHeight = t * 1.6
+        let base: [NSAttributedString.Key: Any] = [
+            .font: Estilo.uiLeitura(t), .foregroundColor: UIColor.black.withAlphaComponent(0.67), .paragraphStyle: estilo,
+            .baselineOffset: t * 0.18,
+        ]
+        var sup = base
+        sup[.font] = Estilo.uiLeitura(t * 0.66)
+        sup[.foregroundColor] = Estilo.uiVermelho
+        sup[.baselineOffset] = t * 0.18 + t * 0.36
+
+        var estrofes: [NSMutableAttributedString] = []
+        var atual: NSMutableAttributedString? = nil
         let fechar = { if let a = atual { estrofes.append(a) }; atual = nil }
         while i < linhas.count {
             let l = linhas[i].replacingOccurrences(of: "*", with: "").replacingOccurrences(of: "†", with: "").trimmingCharacters(in: .whitespaces)
             i += 1
             if l.isEmpty { continue }
             if l == "R." || l == "R" || l.hasPrefix("R. ") { fechar(); continue }
-            let pedaco = Texto.ehVerso(l) ? versiculo(l) : Text(l + " ")
-            atual = atual.map { $0 + pedaco } ?? pedaco
+            var at = base
+            if Texto.ehVerso(l) { at = sup; at[.versiculo] = l }
+            let pedaco = NSAttributedString(string: l + (Texto.ehVerso(l) ? "\u{2009}" : " "), attributes: at)
+            if atual == nil { atual = NSMutableAttributedString() }
+            atual!.append(pedaco)
         }
         fechar()
+        var r: NSMutableAttributedString? = nil
+        if !refrao.isEmpty {
+            var rotulo = base
+            rotulo[.foregroundColor] = UIColor.black
+            rotulo[.rotuloR] = true
+            let m = NSMutableAttributedString(string: "R. ", attributes: rotulo)
+            m.append(NSAttributedString(string: refrao.joined(separator: " "), attributes: base))
+            r = m
+        }
         return VStack(alignment: .leading, spacing: 24) {
-            if !refrao.isEmpty { estiloParagrafo(rotuloR("R.") + Text(refrao.joined(separator: " "))) }
-            ForEach(Array(estrofes.enumerated()), id: \.offset) { _, t in estiloParagrafo(t) }
+            if let r { TextoSelecionavel(texto: r, aoCompartilhar: compartilharFrase) }
+            ForEach(Array(estrofes.enumerated()), id: \.offset) { _, e in
+                TextoSelecionavel(texto: e, aoCompartilhar: compartilharFrase)
+            }
         }
     }
 

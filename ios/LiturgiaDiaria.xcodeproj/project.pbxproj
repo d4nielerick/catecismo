@@ -14,6 +14,7 @@
 		504E7F087B29F85FA3D31F46 /* Texto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ED4D239CE4EE2CC97116C48 /* Texto.swift */; };
 		5149541A598577298D919564 /* inria-serif-700.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 919A68FB000B2BB46AC6739C /* inria-serif-700.ttf */; };
 		5D333B0B507E4DCF06C8B7EE /* LeituraView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2E6634A405F99640B5E8C03 /* LeituraView.swift */; };
+		6A949C3762FBC60D92A95669 /* SelecaoFrase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21311F4404B9E85FC4AED3B3 /* SelecaoFrase.swift */; };
 		7675515C58BE94D1FAE2DBF9 /* MenuVidro.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03532BD461DBB3CEF65BD973 /* MenuVidro.swift */; };
 		82777FA3B20D31AFBEC616AE /* LiturgiaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 865CC68321DA2103DA7C55AD /* LiturgiaApp.swift */; };
 		9A26B18377FB3759FB68B845 /* LeitorAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08379E826A02BD9CD9C6727B /* LeitorAudio.swift */; };
@@ -38,6 +39,7 @@
 		08379E826A02BD9CD9C6727B /* LeitorAudio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeitorAudio.swift; sourceTree = "<group>"; };
 		0AB9FDDFE812EEF7BBF0B894 /* HojeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HojeView.swift; sourceTree = "<group>"; };
 		19D41804088A504BF266BBE7 /* Extras.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Extras.swift; sourceTree = "<group>"; };
+		21311F4404B9E85FC4AED3B3 /* SelecaoFrase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelecaoFrase.swift; sourceTree = "<group>"; };
 		3ED4D239CE4EE2CC97116C48 /* Texto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Texto.swift; sourceTree = "<group>"; };
 		495E03E070606537C9FEE694 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		4C9B9D897E66735B1CD70094 /* Cores.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cores.swift; sourceTree = "<group>"; };
@@ -85,6 +87,7 @@
 				751D8D29E3E1A822C5905B4D /* PrivacyInfo.xcprivacy */,
 				E2C50D4EE877352043AC4DFD /* ProsaCapitular.swift */,
 				F1BB0337F133B79EB9E5C984 /* Secoes.swift */,
+				21311F4404B9E85FC4AED3B3 /* SelecaoFrase.swift */,
 				746B5751B43279AFA8CA4B43 /* Servidor.swift */,
 				3ED4D239CE4EE2CC97116C48 /* Texto.swift */,
 				DC62C1BF5475659B23FA2865 /* Versos.swift */,
@@ -210,6 +213,7 @@
 				CA693A5E61CA853DDB91DBC1 /* Player.swift in Sources */,
 				C56D26D2F150F6014A3E9380 /* ProsaCapitular.swift in Sources */,
 				B95359598521F344E17B46C0 /* Secoes.swift in Sources */,
+				6A949C3762FBC60D92A95669 /* SelecaoFrase.swift in Sources */,
 				4734208D7CC2A2C339510982 /* Servidor.swift in Sources */,
 				504E7F087B29F85FA3D31F46 /* Texto.swift in Sources */,
 				BD45A48A984CAA39399CF41A /* Versos.swift in Sources */,

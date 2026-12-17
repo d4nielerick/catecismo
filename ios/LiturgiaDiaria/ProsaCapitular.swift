@@ -6,12 +6,15 @@ import UIKit
 struct ProsaCapitular: UIViewRepresentable {
     let texto: String
     var tamanho: CGFloat = 16
+    /// Selecionar um pedaço do texto oferece "Compartilhar frase" no menu (como no site).
+    var aoCompartilhar: ((SelecaoFrase) -> Void)? = nil
 
     func makeUIView(context: Context) -> CaixaCapitular { CaixaCapitular() }
 
     func updateUIView(_ v: CaixaCapitular, context: Context) {
         let (letra, corpo) = Self.montar(texto, tamanho)
         v.configurar(letra: letra, corpo: corpo, entrelinha: tamanho * 1.6, tamanho: tamanho)
+        v.aoCompartilhar = aoCompartilhar
     }
 
     func sizeThatFits(_ proposal: ProposedViewSize, uiView: CaixaCapitular, context: Context) -> CGSize? {
@@ -38,7 +41,12 @@ struct ProsaCapitular: UIViewRepresentable {
         for bruta in texto.split(separator: "\n", omittingEmptySubsequences: true) {
             let l = bruta.trimmingCharacters(in: .whitespaces)
             if l.isEmpty { continue }
-            if Texto.ehVerso(l) { saida.append(NSAttributedString(string: l + "\u{2009}", attributes: sup)); continue }
+            if Texto.ehVerso(l) {
+                var marca = sup
+                marca[.versiculo] = l
+                saida.append(NSAttributedString(string: l + "\u{2009}", attributes: marca))
+                continue
+            }
             var corpo = l
             if letra.isEmpty, let i = corpo.firstIndex(where: { $0.isLetter }) {
                 letra = String(corpo[corpo.startIndex...i]).trimmingCharacters(in: .whitespaces).uppercased()
@@ -50,7 +58,8 @@ struct ProsaCapitular: UIViewRepresentable {
     }
 }
 
-final class CaixaCapitular: UIView {
+final class CaixaCapitular: UIView, UITextViewDelegate {
+    var aoCompartilhar: ((SelecaoFrase) -> Void)?
     private let texto = UITextView()
     private let capitular = UILabel()
     private var entrelinha: CGFloat = 25.6
@@ -65,12 +74,17 @@ final class CaixaCapitular: UIView {
         texto.backgroundColor = .clear
         texto.textContainerInset = .zero
         texto.textContainer.lineFragmentPadding = 0
+        texto.delegate = self
         addSubview(texto)
         capitular.textColor = Estilo.uiVermelho
         addSubview(capitular)
         backgroundColor = .clear
     }
     required init?(coder: NSCoder) { fatalError() }
+
+    func textView(_ v: UITextView, editMenuForTextIn faixa: NSRange, suggestedActions: [UIMenuElement]) -> UIMenu? {
+        LerSelecao.menu(v, faixa, sugeridas: suggestedActions, aoCompartilhar: aoCompartilhar)
+    }
 
     func configurar(letra: String, corpo: NSAttributedString, entrelinha: CGFloat, tamanho: CGFloat) {
         self.entrelinha = entrelinha
@@ -84,7 +98,7 @@ final class CaixaCapitular: UIView {
         }
         capitular.attributedText = cap
         capitular.isHidden = letra.isEmpty
-        texto.attributedText = corpo
+        if texto.attributedText != corpo { texto.attributedText = corpo }   // sem apagar a seleção a cada redesenho
         setNeedsLayout()
     }
 
