@@ -29,6 +29,7 @@ struct HojeView: View {
     @State private var extras = ExtrasDoDia()
     @State private var pedidoCard: PedidoCard?
     @State private var sobreAberto = false
+    @State private var fraseDepois = false
     @State private var comentarioAberto = false
     @Namespace private var vidro
 
@@ -119,10 +120,18 @@ struct HojeView: View {
         }
         .fullScreenCover(isPresented: Binding(get: { player.aberto }, set: { if !$0 { player.parar() } })) {
             LeitorAudioView().environmentObject(player)
+                .voltarPelaBorda { player.parar() }
+                .preferredColorScheme(.dark)
+                .presentationBackground(.clear)   // o gesto de voltar descobre a página de baixo
         }
-        .fullScreenCover(item: $pedidoCard) { CompartilharView(pedido: $0) }
-        .sheet(isPresented: $sobreAberto) {
-            if let s = extras.sobre { SobreView(slug: s.slug, celebracao: s.celebracao) }
+        .fullScreenCover(item: $pedidoCard) { CompartilharView(pedido: $0).presentationBackground(.clear) }
+        .sheet(isPresented: $sobreAberto, onDismiss: {
+            if fraseDepois { fraseDepois = false; compartilharSanto() }   // só abre o card com a folha já fechada
+        }) {
+            if let s = extras.sobre {
+                SobreView(slug: s.slug, celebracao: s.celebracao, data: data, santo: extras.santoDoDia ? extras.santo : nil,
+                          compartilhar: { fraseDepois = true; sobreAberto = false })
+            }
         }
         .sheet(isPresented: $comentarioAberto) {
             if let c = extras.comentario { ComentarioInteiroView(comentario: c) }
@@ -200,6 +209,13 @@ struct HojeView: View {
         }
     }
 
+    /// O santo da bolinha do calendário quando ele não é a celebração do dia (São Sebastião, Santa Rita…):
+    /// sem isto, a data ficava marcada e a página não dizia por quê.
+    private var lembrado: String? {
+        guard let dia, dia.data == chave, let n = destaques[chave]?.nome, n != dia.celebracao, extras.santo == nil else { return nil }
+        return n
+    }
+
     // MARK: Cabeçalho (.lp-cabeca)
 
     private var cabecalho: some View {
@@ -212,8 +228,8 @@ struct HojeView: View {
                 .foregroundStyle(Estilo.tinta).padding(.top, 2)
                 .accessibilityLabel(Datas.longa(data))
             Text(linha).font(Estilo.leitura(12.2)).foregroundStyle(Estilo.suave).padding(.top, 6)
-            if !nome.isEmpty || extras.santo != nil {
-                NomeDoDia(nome: nome, santo: extras.santo, saibaMais: extras.sobre != nil && !nome.isEmpty,
+            if !nome.isEmpty || extras.santo != nil || lembrado != nil {
+                NomeDoDia(nome: nome, santo: extras.santo, lembrado: lembrado, saibaMais: extras.sobre != nil && !nome.isEmpty,
                           abrirSobre: { sobreAberto = true },
                           compartilharSanto: compartilharSanto)
                     .padding(.top, 12)

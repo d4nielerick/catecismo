@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		24E319DCF7F1E5860E9308FC /* Compartilhar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DD9E0042A1ACB748993CBC8 /* Compartilhar.swift */; };
 		289200FA7BAEBE6B42198B7D /* Calendario.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72CC7E54A2A118A2D53E53C7 /* Calendario.swift */; };
+		417E38CDF24B05A52FEFB47F /* GestoVoltar.swift in Sources */ = {isa = PBXBuildFile; fileRef = E350353D9501C6A02A72FBB1 /* GestoVoltar.swift */; };
 		4734208D7CC2A2C339510982 /* Servidor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 746B5751B43279AFA8CA4B43 /* Servidor.swift */; };
 		476011C0D03AF5B91F759487 /* HojeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AB9FDDFE812EEF7BBF0B894 /* HojeView.swift */; };
 		492F3A99DEFC9014B4A786BC /* Dicas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10C9593793970079EFBDB90A /* Dicas.swift */; };
@@ -69,6 +70,7 @@
 		DC62C1BF5475659B23FA2865 /* Versos.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Versos.swift; sourceTree = "<group>"; };
 		E18C6238766A5A55604FC059 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		E2C50D4EE877352043AC4DFD /* ProsaCapitular.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProsaCapitular.swift; sourceTree = "<group>"; };
+		E350353D9501C6A02A72FBB1 /* GestoVoltar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GestoVoltar.swift; sourceTree = "<group>"; };
 		EF90680B53D386F79B33C82E /* inria-serif-400-italic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "inria-serif-400-italic.ttf"; sourceTree = "<group>"; };
 		F1BB0337F133B79EB9E5C984 /* Secoes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Secoes.swift; sourceTree = "<group>"; };
 		F43333D1D74E69775F6224CB /* Avisos.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Avisos.swift; sourceTree = "<group>"; };
@@ -88,6 +90,7 @@
 				4C9B9D897E66735B1CD70094 /* Cores.swift */,
 				10C9593793970079EFBDB90A /* Dicas.swift */,
 				19D41804088A504BF266BBE7 /* Extras.swift */,
+				E350353D9501C6A02A72FBB1 /* GestoVoltar.swift */,
 				74C005B32F54A537AC5DEA37 /* Guardados.swift */,
 				0AB9FDDFE812EEF7BBF0B894 /* HojeView.swift */,
 				1EF785995AD318646A9C3DFB /* IconesLeitura.swift */,
@@ -221,6 +224,7 @@
 				CDFAD8D82B590723B3B26818 /* Cores.swift in Sources */,
 				492F3A99DEFC9014B4A786BC /* Dicas.swift in Sources */,
 				AF7C5A0BBEEC81C9C90F6D48 /* Extras.swift in Sources */,
+				417E38CDF24B05A52FEFB47F /* GestoVoltar.swift in Sources */,
 				BD3556EB3A6E0F9EDB59EC31 /* Guardados.swift in Sources */,
 				476011C0D03AF5B91F759487 /* HojeView.swift in Sources */,
 				F09D5980B94D6C7108899154 /* IconesLeitura.swift in Sources */,

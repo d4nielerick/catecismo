@@ -56,6 +56,7 @@ struct MenuVidro<Pecas: View>: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+        .overlay { if aberto { Color.clear.allowsHitTesting(false).voltarPelaBorda(acompanha: false) { alternar() } } }
     }
 
     @ViewBuilder private func container<C: View>(@ViewBuilder _ c: () -> C) -> some View {

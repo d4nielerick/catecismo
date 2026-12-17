@@ -66,6 +66,7 @@ struct SantosFrases: Decodable {
     struct Frase: Decodable {
         let nome: String?
         let frase: String
+        var fonte: String? = nil
         let imagem: String?
     }
     let frases: [String: Frase]?
@@ -75,7 +76,11 @@ struct SantosFrases: Decodable {
 /// data/santos/<slug>.json: o resumo da Wikipédia sobre a celebração.
 struct Sobre: Decodable {
     struct Artigo: Decodable, Identifiable {
-        struct Imagem: Decodable { let src: String; let largura: Double?; let altura: Double? }
+        struct Imagem: Decodable {
+            let src: String; let largura: Double?; let altura: Double?
+            /// A mesma pintura com 960 px de largura (a do JSON tem 500), para abrir a folha de ponta a ponta.
+            var grande: String { src.replacingOccurrences(of: #"/\d+px-"#, with: "/960px-", options: .regularExpression) }
+        }
         let titulo: String
         let url: String
         let resumo: [String]
@@ -84,6 +89,22 @@ struct Sobre: Decodable {
     }
     let celebracao: String?
     let artigos: [Artigo]
+
+    /// Tira dos parênteses os nomes em grego, hebraico, aramaico… ("(em grego: Στέφανος, romaniz.: Stéphanos)"),
+    /// que travam a leitura; datas e o resto do parêntese ficam.
+    static func semNomesEstrangeiros(_ t: String) -> String {
+        guard let rx = try? NSRegularExpression(pattern: #"\s?\(((?:[^()]|\([^()]*\))*)\)"#) else { return t }
+        func tem(_ p: String, _ s: String) -> Bool { s.range(of: p, options: .regularExpression) != nil }
+        let estranho = #"[\u0370-\u03ff\u1f00-\u1fff\u0400-\u04ff\u0590-\u06ff\u0700-\u074f]"#
+        var saida = t
+        for m in rx.matches(in: t, range: NSRange(t.startIndex..., in: t)).reversed() {
+            guard let tudo = Range(m.range, in: t), let dentro = Range(m.range(at: 1), in: t), tem(estranho, String(t[dentro])) else { continue }
+            let fica = t[dentro].split(separator: ";").map { $0.trimmingCharacters(in: .whitespaces) }
+                .filter { !tem(estranho, $0) && !tem(#"^(?i)(em [a-zç]+|romaniz|translit)[^:]*:"#, $0) }
+            saida.replaceSubrange(tudo, with: fica.isEmpty ? "" : (t[tudo].hasPrefix("(") ? "" : " ") + "(" + fica.joined(separator: "; ") + ")")
+        }
+        return saida
+    }
 }
 
 /// data/liturgia-comentario/AAAA-MM-DD.json
