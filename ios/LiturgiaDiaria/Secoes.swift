@@ -202,38 +202,66 @@ struct ComentarioView: View {
                 }
                 .padding(.top, 6)
             }
-            if !comentario.catecismo.isEmpty {
+            if !comentario.catecismo.isEmpty || !comentario.padres.isEmpty {
                 rotulo("No Catecismo").padding(.top, comentario.destaques.isEmpty ? 0 : 32)
-                VStack(alignment: .leading, spacing: 10) {
-                    ForEach(comentario.catecismo, id: \.numero) { p in itemCatecismo(p) }
+                VStack(alignment: .leading, spacing: 18) {
+                    ForEach(comentario.catecismo) { g in
+                        VStack(alignment: .leading, spacing: 10) {
+                            if !g.rotulo.isEmpty { subtitulo(g.rotulo) }
+                            ForEach(g.itens, id: \.numero) { p in itemCatecismo(p, chave: "\(g.id)-\(p.numero)") }
+                        }
+                    }
+                    if !comentario.padres.isEmpty {
+                        VStack(alignment: .leading, spacing: 10) {
+                            subtitulo("Os Padres de hoje no Catecismo")
+                            ForEach(comentario.padres) { p in
+                                Button { abrir(Self.pagina(p.numero)) } label: { linhaCatecismo(p.nome, p.numero, p.frase) }
+                                    .buttonStyle(.plain)
+                                    .accessibilityHint("Abre o parágrafo no Catecismo")
+                            }
+                        }
+                    }
                 }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    @State private var abertos: Set<Int> = []
+    /// Os §§ abertos (grupo + número: o mesmo § pode servir a duas leituras).
+    @State private var abertos: Set<String> = []
+
+    private static func pagina(_ n: Int) -> URL { URL(string: "https://santadoutrina.com/cic/\(n)/")! }
+
+    /// .lp-cic-grupo: "1ª Leitura", "Salmo", "Os Padres de hoje no Catecismo".
+    private func subtitulo(_ t: String) -> some View {
+        Text(t).font(Estilo.titulo(17)).foregroundStyle(Estilo.suave).accessibilityAddTraits(.isHeader)
+    }
+
+    /// "Is 61,1 · § 436  frase": o que cada § mostra fechado.
+    private func linhaCatecismo(_ ref: String?, _ numero: Int, _ frase: String) -> some View {
+        (Text([ref, "§ \(numero)"].compactMap { $0 }.joined(separator: " · ") + "  ")
+            .font(Estilo.sans(12.5, .semibold)).foregroundColor(Estilo.vermelho)
+         + Text(Self.curta(frase)).font(Estilo.leituraD(14.5)).foregroundColor(Estilo.texto))
+            .lineSpacing(14.5 * 0.5).multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+    }
 
     /// Um § do Catecismo (render.mjs → cicItem): com o texto inteiro no arquivo, o toque abre o parágrafo
     /// ali mesmo; sem ele (arquivos antigos), o toque leva à página do § em /cic/.
     @ViewBuilder
-    private func itemCatecismo(_ p: Comentario.Paragrafo) -> some View {
-        let pagina = URL(string: "https://santadoutrina.com/cic/\(p.numero)/")!
-        let aberto = abertos.contains(p.numero)
+    private func itemCatecismo(_ p: Comentario.Paragrafo, chave: String) -> some View {
+        let pagina = Self.pagina(p.numero)
+        let aberto = abertos.contains(chave)
         VStack(alignment: .leading, spacing: 10) {
             Button {
                 guard p.texto != nil else { abrir(pagina); return }
                 withAnimation(.easeOut(duration: 0.2)) {
-                    if aberto { abertos.remove(p.numero) } else { abertos.insert(p.numero) }
+                    if aberto { abertos.remove(chave) } else { abertos.insert(chave) }
                 }
             } label: {
-                (Text([p.ref, "§ \(p.numero)"].compactMap { $0 }.joined(separator: " · ") + "  ")
-                    .font(Estilo.sans(12.5, .semibold)).foregroundColor(Estilo.vermelho)
-                 + Text(Self.curta(p.frase)).font(Estilo.leituraD(14.5)).foregroundColor(Estilo.texto))
-                    .lineSpacing(14.5 * 0.5).multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .contentShape(Rectangle())
+                linhaCatecismo(p.ref, p.numero, p.frase)
             }
             .buttonStyle(.plain)
             .accessibilityHint(p.texto == nil ? "Abre o parágrafo no Catecismo" : (aberto ? "Fecha o parágrafo" : "Mostra o parágrafo inteiro"))

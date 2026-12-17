@@ -92,8 +92,14 @@ struct Comentario: Decodable {
     /// `ref`, `texto` e `local` só existem nos arquivos novos: o § abre inteiro ali mesmo, como no site.
     struct Paragrafo: Decodable { let numero: Int; let frase: String; let ref: String?; let texto: String?; let local: String? }
     struct Destaque: Decodable { let lectio: Int; let i: Int }
+    /// Os §§ ligados à 1ª leitura, ao salmo ou à 2ª leitura.
+    struct Grupo: Decodable { let rotulo: String; let catecismo: [Paragrafo]? }
+    /// Um § em que o Catecismo cita um dos Padres do dia.
+    struct PadreCitado: Decodable { let autor: String; let numero: Int; let frase: String? }
     let evangelho: String
     let leituras: String
+    let outrasLeituras: [Grupo]?
+    let padres: [PadreCitado]?
     let catena: [Ref]?
     let catecismo: [Paragrafo]?
     let tema: String?
@@ -151,7 +157,12 @@ struct ComentarioPronto {
     let tema: String?
     let destaques: [Fala]
     let inteiro: [Fala]
-    let catecismo: [Comentario.Paragrafo]
+    /// "No Catecismo", por leitura: o Evangelho primeiro (sem rótulo quando é o único), como no site.
+    struct Grupo: Identifiable { let id: Int; let rotulo: String; let itens: [Comentario.Paragrafo] }
+    let catecismo: [Grupo]
+    /// "Os Padres de hoje no Catecismo": nome do Padre, § e a frase.
+    struct Citado: Identifiable { let id: Int; let nome: String; let numero: Int; let frase: String }
+    let padres: [Citado]
     /// "Lucas 15" e o endereço do capítulo em /catena/, se a página existe.
     let capitulo: (nome: String, url: URL)?
 }
@@ -207,9 +218,17 @@ extension Servidor {
             return fala(l.itens[d.i])
         }
         let inteiro = (c.catena ?? []).compactMap { porLectio[$0.lectio] }.flatMap { $0.itens.compactMap(fala) }
-        let cic = Array((c.catecismo ?? []).prefix(6))
-        if destaques.isEmpty && cic.isEmpty { return nil }
+        let outras = c.outrasLeituras ?? []
+        let grupos = [(outras.isEmpty ? "" : "Evangelho", Array((c.catecismo ?? []).prefix(4)))]
+            + outras.map { ($0.rotulo, Array(($0.catecismo ?? []).prefix(2))) }
+        let cic = grupos.enumerated().filter { !$0.element.1.isEmpty }
+            .map { ComentarioPronto.Grupo(id: $0.offset, rotulo: $0.element.0, itens: $0.element.1) }
+        let padres = (c.padres ?? []).enumerated().compactMap { i, p -> ComentarioPronto.Citado? in
+            guard let f = p.frase, !f.isEmpty else { return nil }
+            return .init(id: i, nome: autores[p.autor]?.nome ?? p.autor, numero: p.numero, frase: f)
+        }
+        if destaques.isEmpty && cic.isEmpty && padres.isEmpty { return nil }
         return ComentarioPronto(evangelho: c.evangelho, tema: c.tema, destaques: destaques, inteiro: inteiro,
-                                catecismo: cic, capitulo: linkCap)
+                                catecismo: cic, padres: padres, capitulo: linkCap)
     }
 }
