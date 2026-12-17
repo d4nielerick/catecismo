@@ -23,6 +23,19 @@ struct Versos {
 
     private static func casa(_ p: String, _ s: String) -> Bool { s.range(of: p, options: .regularExpression) != nil }
 
+    /// "(R. 3cd)" → "Sl 97(98),3cd"; "(R. cf. 2a)" → "cf. Sl 97(98),2a"; "(R. Lc 1,49)" já diz o livro.
+    /// Com alternativas ("5a ou 7b"), vale a primeira. Sem número ("Aleluia"), não há referência própria.
+    static func referenciaDoRefrao(_ completa: String, livro: String, cap: String) -> String? {
+        guard !livro.contains(";"), let rr = completa.range(of: #"\(R\s*[.:]?\s*(?:[^()]|\([^)]*\))*\)"#, options: .regularExpression) else { return nil }
+        let dentro = completa[rr].dropFirst().dropLast().replacingOccurrences(of: #"^R\s*[.:]?\s*"#, with: "", options: .regularExpression)
+        let opcoes = dentro.replacingOccurrences(of: #"[\s,]*\bou\b:?\s*"#, with: "|", options: .regularExpression).split(separator: "|")
+        guard var r = opcoes.map({ $0.trimmingCharacters(in: .whitespaces) }).first(where: { casa(#"\d"#, $0) }) else { return nil }
+        var cf = ""
+        if let c = r.range(of: #"^[Cc]f\.?\s*"#, options: .regularExpression) { cf = "cf. "; r.removeSubrange(c) }
+        if casa(#"^\d?\s?[A-Z]"#, r) { return cf + r }
+        return cf + (r.contains(",") || cap.isEmpty ? "\(livro)\(r)" : "\(livro)\(cap),\(r)")
+    }
+
     /// `referencia`: sem o "(R. …)"; `completa`: a do JSON.
     init(leitura: Leitura, referencia ref: String, completa: String) {
         guard let rx = try? NSRegularExpression(pattern: #"^(.*?)(\d+(?:\(\d+\))?),"#),
@@ -60,11 +73,7 @@ struct Versos {
         var us = brutas.filter { !$0.linhas.isEmpty }.map { (n: $0.n, cap: $0.cap, texto: Self.limpar($0.linhas.joined(separator: " "))) }
         var refU: (String, String, String, String?)? = nil
         if !refrao.isEmpty && leitura.tipo == "salmo" {
-            var r = ""
-            if let rr = completa.range(of: #"\(R\.\s*([^)]*)\)"#, options: .regularExpression) {
-                r = String(completa[rr]).replacingOccurrences(of: #"^\(R\.\s*|\)$"#, with: "", options: .regularExpression).trimmingCharacters(in: .whitespaces)
-            }
-            let refR = Self.casa("[A-Za-z]", r) ? r : !r.isEmpty ? "\(livro)\(caps.first ?? ""),\(r)" : ref
+            let refR = Self.referenciaDoRefrao(completa, livro: livro, cap: caps.first ?? "") ?? ref
             refU = ("R.", "", Self.limpar(refrao.joined(separator: " ")), refR)
         }
         var lista: [Unidade] = []
