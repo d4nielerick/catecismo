@@ -113,7 +113,7 @@ export function porData({ santos, semPagina, lembrados, porCelebracao }) {
 }
 
 // ── Pedaços de HTML ──────────────────────────────────────────────────────────
-const CREDITO_WIKIPEDIA = 'Texto da <a href="https://pt.wikipedia.org/" target="_blank" rel="noopener">Wikipédia</a>, a enciclopédia livre, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR" target="_blank" rel="noopener">CC BY-SA 4.0</a>.';
+const CREDITO_WIKIPEDIA = 'Texto adaptado da <a href="https://pt.wikipedia.org/" target="_blank" rel="noopener">Wikipédia</a>, a enciclopédia livre, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR" target="_blank" rel="noopener">CC BY-SA 4.0</a>.';
 
 const fitaHtml = cor => NOME_COR[cor] ? `
   <span class="sd-fita" data-cor="${cor}" role="img" aria-label="Cor litúrgica: ${NOME_COR[cor]}" title="Cor litúrgica: ${NOME_COR[cor]}">

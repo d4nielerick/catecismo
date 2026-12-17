@@ -9,6 +9,7 @@
  * 4. Calendário × leituras: o nome calculado por lib-calendario-liturgico.mjs bate com as
  *    leituras que a fonte traz (ex.: "Ascensão do Senhor" ⇒ At 1,1-11; domingo comum ⇒ verde).
  */
+import { defeitos } from './build-santos.mjs';
 import fs from 'node:fs';
 import { PADRE_NA_NOTA } from './lib-cic.mjs';
 import path from 'node:path';
@@ -99,6 +100,7 @@ for (const [nome, porAno] of [['1º Domingo do Advento', 1], ['Natal do Senhor',
 const SANTOS = path.join(SAIDA, '..', 'santos');
 const celebracoes = new Set(saidas.map(f => JSON.parse(fs.readFileSync(path.join(SAIDA, f), 'utf8')).celebracao));
 const santos = JSON.parse(fs.readFileSync(path.join(SANTOS, 'indice.json'), 'utf8'));
+const ajustesSantos = JSON.parse(fs.readFileSync(path.join(SAIDA, '..', 'santos-ajustes.json'), 'utf8'));
 const fonteSantos = JSON.parse(fs.readFileSync(path.join(SAIDA, '..', 'santos-fonte.json'), 'utf8'));
 if (JSON.stringify(Object.keys(santos)) !== JSON.stringify(Object.keys(fonteSantos))) {
   erros.push('data/santos/indice.json desatualizado (rode node scripts/build-santos.mjs)');
@@ -109,6 +111,9 @@ for (const [celebracao, s] of Object.entries(santos)) {
   const ok = fs.existsSync(arq) && JSON.parse(fs.readFileSync(arq, 'utf8')).artigos
     .every(a => a.resumo.length && /^https:\/\/pt\.wikipedia\.org\//.test(a.url));
   if (!ok) erros.push(`santos: ${s}.json ausente ou sem resumo/link`);
+  else for (const art of JSON.parse(fs.readFileSync(arq, 'utf8')).artigos) {
+    for (const d of defeitos(art.titulo, art.resumo, ajustesSantos)) erros.push(`santos: ${s}.json, "${art.titulo}": ${d} (data/santos-ajustes.json e node scripts/build-santos.mjs --ajustes)`);
+  }
 }
 
 // Páginas de cada dia (scripts/build-paginas-liturgia.mjs): o modelo continua encaixando em todos os

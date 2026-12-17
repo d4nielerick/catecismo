@@ -582,7 +582,7 @@ async function desenharSobre() {
       <p class="lp-sobre-rotulo">Sobre a celebração</p>
       <h2 class="lp-sobre-titulo">${esc(celebracao)}</h2>
       ${htmlDosArtigos(dados, 'lp-sobre')}
-      <p class="lp-sobre-credito">Texto da <a href="https://pt.wikipedia.org/" target="_blank" rel="noopener">Wikipédia</a>, licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>`;
+      <p class="lp-sobre-credito">Texto adaptado da <a href="https://pt.wikipedia.org/" target="_blank" rel="noopener">Wikipédia</a>, licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>`;
   box.hidden = false;
 }
 SOBRE_AO_LADO.addEventListener('change', desenharSobre);
@@ -826,7 +826,7 @@ async function comentarioDoEvangelho(dt, dia) {
     dlg.addEventListener('close', () => {
       dlg.classList.remove('lp-modal-catena');
       dlg.querySelector('.lp-modal-sobre').textContent = 'Sobre a celebração';
-      dlg.querySelector('.lp-modal-credito').innerHTML = 'Texto da <a href="https://pt.wikipedia.org/" target="_blank" rel="noopener">Wikipédia</a>, a enciclopédia livre, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR" target="_blank" rel="noopener">CC BY-SA 4.0</a>.';
+      dlg.querySelector('.lp-modal-credito').innerHTML = 'Texto adaptado da <a href="https://pt.wikipedia.org/" target="_blank" rel="noopener">Wikipédia</a>, a enciclopédia livre, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR" target="_blank" rel="noopener">CC BY-SA 4.0</a>.';
     }, { once: true });
   });
 }
