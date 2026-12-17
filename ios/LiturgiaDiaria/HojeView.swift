@@ -107,6 +107,7 @@ struct HojeView: View {
         }
         .environmentObject(player)
         .onChange(of: fase) { _, f in
+            if f == .background { Guardados.pedirProxima() }
             if f == .active { virouODia() }
             else if dia != nil {
                 Posicao(hoje: hojeVisto, dia: chave, y: pagina.y, altura: pagina.altura).guardar()
@@ -127,11 +128,11 @@ struct HojeView: View {
             if let c = extras.comentario { ComentarioInteiroView(comentario: c) }
         }
         .task {
-            await Avisos.reagendar()
             if let i = await Servidor.compartilhado.indice() {
                 destaques = Dictionary(i.destaques.map { ($0.data, $0) }, uniquingKeysWith: { a, _ in a })
                 if let a = i.inicio, let b = i.fim { limites = (a, b) }
             }
+            await Guardados.renovar()
         }
     }
 
@@ -143,7 +144,7 @@ struct HojeView: View {
         Dicas.contarDia()
         comDicas = true
         if !player.aberto, chave != hoje { data = Date() }
-        Task { await Avisos.reagendar() }
+        Task { await Guardados.renovar() }
     }
 
     // MARK: Barra de leituras

@@ -20,7 +20,8 @@ targets:
       properties:
         CFBundleDisplayName: Liturgia Diária
         UILaunchScreen: {}
-        UIBackgroundModes: [audio]
+        UIBackgroundModes: [audio, fetch]
+        BGTaskSchedulerPermittedIdentifiers: [com.danielerick.liturgia.renovar]
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         ITSAppUsesNonExemptEncryption: false
         CFBundleLocalizations: [pt-BR]

@@ -5,6 +5,10 @@ struct LiturgiaApp: App {
     init() { Dicas.preparar() }
     var body: some Scene {
         WindowGroup { HojeView().modifier(MovimentoReduzido()) }
+            .backgroundTask(.appRefresh(Guardados.tarefa)) {
+                Guardados.pedirProxima()
+                await Guardados.renovar()
+            }
     }
 }
 

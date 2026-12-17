@@ -25,6 +25,7 @@
 		AF7C5A0BBEEC81C9C90F6D48 /* Extras.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19D41804088A504BF266BBE7 /* Extras.swift */; };
 		B95359598521F344E17B46C0 /* Secoes.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1BB0337F133B79EB9E5C984 /* Secoes.swift */; };
 		B998489518EF80A81FE6A256 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 751D8D29E3E1A822C5905B4D /* PrivacyInfo.xcprivacy */; };
+		BD3556EB3A6E0F9EDB59EC31 /* Guardados.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74C005B32F54A537AC5DEA37 /* Guardados.swift */; };
 		BD45A48A984CAA39399CF41A /* Versos.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC62C1BF5475659B23FA2865 /* Versos.swift */; };
 		BEDF4AA8AF18149809F4F3CC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 495E03E070606537C9FEE694 /* Assets.xcassets */; };
 		C0093A511D224389D153EA94 /* inria-serif-400-italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = EF90680B53D386F79B33C82E /* inria-serif-400-italic.ttf */; };
@@ -51,6 +52,7 @@
 		6506CBB3B6D667FBC8071217 /* BarraLeituras.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarraLeituras.swift; sourceTree = "<group>"; };
 		72CC7E54A2A118A2D53E53C7 /* Calendario.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Calendario.swift; sourceTree = "<group>"; };
 		746B5751B43279AFA8CA4B43 /* Servidor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Servidor.swift; sourceTree = "<group>"; };
+		74C005B32F54A537AC5DEA37 /* Guardados.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Guardados.swift; sourceTree = "<group>"; };
 		751D8D29E3E1A822C5905B4D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		865CC68321DA2103DA7C55AD /* LiturgiaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiturgiaApp.swift; sourceTree = "<group>"; };
 		8917A2989A1D56764D329D43 /* Cards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cards.swift; sourceTree = "<group>"; };
@@ -81,6 +83,7 @@
 				4C9B9D897E66735B1CD70094 /* Cores.swift */,
 				10C9593793970079EFBDB90A /* Dicas.swift */,
 				19D41804088A504BF266BBE7 /* Extras.swift */,
+				74C005B32F54A537AC5DEA37 /* Guardados.swift */,
 				0AB9FDDFE812EEF7BBF0B894 /* HojeView.swift */,
 				E18C6238766A5A55604FC059 /* Info.plist */,
 				08379E826A02BD9CD9C6727B /* LeitorAudio.swift */,
@@ -211,6 +214,7 @@
 				CDFAD8D82B590723B3B26818 /* Cores.swift in Sources */,
 				492F3A99DEFC9014B4A786BC /* Dicas.swift in Sources */,
 				AF7C5A0BBEEC81C9C90F6D48 /* Extras.swift in Sources */,
+				BD3556EB3A6E0F9EDB59EC31 /* Guardados.swift in Sources */,
 				476011C0D03AF5B91F759487 /* HojeView.swift in Sources */,
 				9A26B18377FB3759FB68B845 /* LeitorAudio.swift in Sources */,
 				5D333B0B507E4DCF06C8B7EE /* LeituraView.swift in Sources */,
