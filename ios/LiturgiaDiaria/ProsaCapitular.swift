@@ -33,7 +33,7 @@ struct ProsaCapitular: UIViewRepresentable {
         estilo.minimumLineHeight = t * 1.6
         estilo.maximumLineHeight = t * 1.6
         let base: [NSAttributedString.Key: Any] = [
-            .font: Estilo.uiLeitura(t), .foregroundColor: UIColor.black.withAlphaComponent(0.67), .paragraphStyle: estilo,
+            .font: Estilo.uiLeitura(t), .foregroundColor: Estilo.uiTexto, .paragraphStyle: estilo,
             .baselineOffset: t * 0.18,
         ]
         var sup = base

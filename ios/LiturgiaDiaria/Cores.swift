@@ -6,17 +6,46 @@ extension Color {
         self.init(red: Double((hex >> 16) & 0xFF) / 255, green: Double((hex >> 8) & 0xFF) / 255,
                   blue: Double(hex & 0xFF) / 255, opacity: alpha)
     }
+    /// Uma cor no papel claro e outra no papel noturno (modo escuro do iPhone), trocadas sozinhas.
+    static func dupla(_ claro: UInt32, _ escuro: UInt32, alpha: Double = 1, alphaEscuro: Double? = nil) -> Color {
+        Color(uiColor: .dupla(claro, escuro, alpha: alpha, alphaEscuro: alphaEscuro))
+    }
+}
+
+extension UIColor {
+    convenience init(hex: UInt32, alpha: CGFloat = 1) {
+        self.init(red: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255,
+                  blue: CGFloat(hex & 0xFF) / 255, alpha: alpha)
+    }
+    static func dupla(_ claro: UInt32, _ escuro: UInt32, alpha: Double = 1, alphaEscuro: Double? = nil) -> UIColor {
+        UIColor { t in
+            t.userInterfaceStyle == .dark ? UIColor(hex: escuro, alpha: alphaEscuro ?? alpha) : UIColor(hex: claro, alpha: alpha)
+        }
+    }
 }
 
 /// Os tokens de liturgiadiaria.css (:root), para o app ter a cara do site.
 enum Estilo {
-    static let fundo = Color(hex: 0xfcfaf7)
-    static let tinta = Color.black
-    static let texto = Color.black.opacity(0.67)
-    static let suave = Color.black.opacity(0.6)
-    static let linha = Color.black.opacity(0.08)
-    static let vermelho = Color(hex: 0xcb2e2e)
-    static let uiVermelho = UIColor(red: 203 / 255, green: 46 / 255, blue: 46 / 255, alpha: 1)
+    // Papel claro (o do site) e papel noturno: fundo quase preto e quente, tinta creme, vermelho mais claro
+    // para ter contraste no escuro. A troca segue o modo escuro do iPhone.
+    static let fundo = Color.dupla(0xfcfaf7, 0x17140f)
+    static let tinta = Color.dupla(0x000000, 0xf2ebdf)
+    static let texto = Color.dupla(0x000000, 0xf2ebdf, alpha: 0.67, alphaEscuro: 0.8)
+    static let suave = Color.dupla(0x000000, 0xf2ebdf, alpha: 0.6, alphaEscuro: 0.6)
+    static let linha = Color.dupla(0x000000, 0xf2ebdf, alpha: 0.08, alphaEscuro: 0.12)
+    static let vermelho = Color(uiColor: uiVermelho)
+    static let uiVermelho = UIColor.dupla(0xcb2e2e, 0xe8665c)
+    static let uiTinta = UIColor.dupla(0x000000, 0xf2ebdf)
+    static let uiTexto = UIColor.dupla(0x000000, 0xf2ebdf, alpha: 0.67, alphaEscuro: 0.8)
+    /// O marrom-tinta das películas do site (rgba(40,30,15,α)); no escuro, creme na mesma transparência.
+    static func pelicula(_ a: Double) -> Color { .dupla(0x281e0f, 0xf2ebdf, alpha: a) }
+    /// Ícones cinza (fone, compartilhar, abas inativas).
+    static let icone = Color.dupla(0x8c867e, 0xa29a8f)
+    static let iconeBarra = Color.dupla(0x7d776f, 0xa29a8f)
+    /// Pontos e setas desligados.
+    static let apagado = Color.dupla(0xd3cdc3, 0x4d463e)
+    /// O papel dos vidros (menu, barra): claro no dia, marrom-escuro à noite.
+    static func papelVidro(_ a: Double) -> Color { .dupla(0xfdfcfa, 0x231e18, alpha: a) }
 
     /// Margens do celular: a moldura ocupa 26pt de cada lado, o texto começa a 50pt.
     static let lado: CGFloat = 50

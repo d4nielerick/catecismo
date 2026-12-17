@@ -98,7 +98,7 @@ struct Alternativa: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Line().stroke(style: StrokeStyle(lineWidth: 1, dash: [1, 3])).foregroundStyle(Color.black.opacity(0.28))
+            Line().stroke(style: StrokeStyle(lineWidth: 1, dash: [1, 3])).foregroundStyle(Estilo.tinta.opacity(0.28))
                 .frame(height: 1)
             Button { withAnimation(.easeInOut(duration: 0.3)) { aberta.toggle() } } label: {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
@@ -352,7 +352,7 @@ struct SobreView: View {
                 ForEach(Array(dados.artigos.enumerated()), id: \.element.id) { k, a in
                     VStack(alignment: .leading, spacing: 12) {
                         if k > 0 {
-                            Line().stroke(style: StrokeStyle(lineWidth: 1, dash: [1, 3])).foregroundStyle(Color.black.opacity(0.28))
+                            Line().stroke(style: StrokeStyle(lineWidth: 1, dash: [1, 3])).foregroundStyle(Estilo.tinta.opacity(0.28))
                                 .frame(height: 1).padding(.bottom, 8)
                         }
                         if let src = a.imagem?.src, let img = imagens[src] {
@@ -422,7 +422,7 @@ struct Folhinha<Corpo: View>: View {
                     Spacer(minLength: 12)
                     Button(action: fechar) {
                         Image(systemName: "xmark").font(.system(size: 14, weight: .semibold)).foregroundStyle(Estilo.tinta)
-                            .frame(width: 36, height: 36).background(Circle().fill(Color(hex: 0x281e0f, alpha: 0.07)))
+                            .frame(width: 36, height: 36).background(Circle().fill(Estilo.pelicula(0.07)))
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Fechar")
@@ -434,6 +434,5 @@ struct Folhinha<Corpo: View>: View {
         }
         .background(Estilo.fundo.ignoresSafeArea())
         .presentationDragIndicator(.visible)
-        .preferredColorScheme(.light)
     }
 }

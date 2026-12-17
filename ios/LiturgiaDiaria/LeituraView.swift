@@ -43,7 +43,7 @@ struct LeituraView: View {
                     Button(action: ouvir) {
                         Image(systemName: "headphones")
                             .font(.system(size: 21, weight: .regular))
-                            .foregroundStyle(Color(hex: 0x8c867e))
+                            .foregroundStyle(Estilo.icone)
                             .frame(width: 44, height: 44)
                             .contentShape(Rectangle())
                     }
@@ -54,7 +54,7 @@ struct LeituraView: View {
                     Button(action: compartilhar) {
                         IconeCompartilhar()
                             .stroke(style: StrokeStyle(lineWidth: 1.8, lineCap: .round, lineJoin: .round))
-                            .foregroundStyle(Color(hex: 0x8c867e))
+                            .foregroundStyle(Estilo.icone)
                             .frame(width: 22, height: 22)
                             .frame(width: 44, height: 44)
                             .contentShape(Rectangle())
@@ -126,7 +126,7 @@ struct LeituraView: View {
         estilo.minimumLineHeight = t * 1.6
         estilo.maximumLineHeight = t * 1.6
         let base: [NSAttributedString.Key: Any] = [
-            .font: Estilo.uiLeitura(t), .foregroundColor: UIColor.black.withAlphaComponent(0.67), .paragraphStyle: estilo,
+            .font: Estilo.uiLeitura(t), .foregroundColor: Estilo.uiTexto, .paragraphStyle: estilo,
             .baselineOffset: t * 0.18,
         ]
         var sup = base
@@ -152,7 +152,7 @@ struct LeituraView: View {
         var r: NSMutableAttributedString? = nil
         if !refrao.isEmpty {
             var rotulo = base
-            rotulo[.foregroundColor] = UIColor.black
+            rotulo[.foregroundColor] = Estilo.uiTinta
             rotulo[.rotuloR] = true
             let m = NSMutableAttributedString(string: "R. ", attributes: rotulo)
             m.append(NSAttributedString(string: refrao.joined(separator: " "), attributes: base))

@@ -91,6 +91,7 @@ actor Servidor {
     func dados(_ caminho: String, fixo: Bool = false) async -> Data? {
         if let d = json[caminho] { return d }
         let arquivo = arquivoCache(caminho)
+        if Self.soDisco { return try? Data(contentsOf: arquivo) }
         if fixo, let d = try? Data(contentsOf: arquivo) { json[caminho] = d; return d }
         var req = URLRequest(url: Self.base.appendingPathComponent(caminho))
         req.timeoutInterval = 12
@@ -135,6 +136,18 @@ actor Servidor {
     }
 
     /// O áudio só existe para os dias em que a voz já foi gerada.
+    /// Ligado (com `$soDisco.withValue(true)`), as leituras de JSON não vão à rede: só memória e disco.
+    /// É o que deixa a página abrir na hora com o que o aparelho já tem.
+    @TaskLocal static var soDisco = false
+
+    /// Quais leituras do dia têm voz, da última vez que o site foi consultado (abre na hora, sem rede).
+    nonisolated static func audiosGuardados(_ dia: String) -> Set<String> {
+        Set(UserDefaults.standard.stringArray(forKey: "audios-\(dia)") ?? [])
+    }
+    nonisolated static func guardarAudios(_ a: Set<String>, _ dia: String) {
+        UserDefaults.standard.set(a.sorted(), forKey: "audios-\(dia)")
+    }
+
     func temAudio(dia: String, nome: String) async -> Bool {
         var req = URLRequest(url: Self.base.appendingPathComponent("data/liturgia-audio/\(dia)/\(nome).json"))
         req.httpMethod = "HEAD"

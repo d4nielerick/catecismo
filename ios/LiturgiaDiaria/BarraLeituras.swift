@@ -2,7 +2,7 @@ import SwiftUI
 
 /// A barra de baixo do site no celular (.lp-tabs, liturgiadiaria.js → construirNav): três peças de
 /// vidro — ( ‹ )  ( leituras do dia )  ( › ) — e, à direita, o botão do menu (MenuVidro). As abas
-/// são só ícones; a "luz" (.lp-tabs-luz) desliza com mola até a aba ativa.
+/// levam ícone e nome curto (só ícone quando há abas demais); a "luz" (.lp-tabs-luz) desliza com mola até a aba ativa.
 enum Barra {
     static let margem: CGFloat = 30     // dentro das faixas floridas
     static let vao: CGFloat = 10        // entre a cápsula das leituras e o botão do menu
@@ -16,7 +16,8 @@ enum Barra {
     static func larguraAba(largura: CGFloat, abas n: Int, lado: CGFloat) -> CGFloat {
         guard n > 0 else { return 0 }
         let livre = largura - 2 * margem - vao - lado - 2 * folga(lado)
-        return min((lado * 0.8).rounded(), (livre / CGFloat(n)).rounded(.down))
+        // larga o bastante para o nome embaixo do ícone (cartilha da Apple: abas com nome curto)
+        return min((lado * 1.12).rounded(), (livre / CGFloat(n)).rounded(.down))
     }
 
     /// --lp-barra: a altura das peças (e o diâmetro do botão do menu). 64pt; só encolhe quando
@@ -29,6 +30,9 @@ enum Barra {
 
     /// Altura total ocupada acima da safe area (para o respiro no fim do texto).
     static func altura(_ lado: CGFloat) -> CGFloat { lado + abaivo }
+
+    /// Com abas estreitas demais (Vigília Pascal, nove leituras) fica só o ícone.
+    static func cabeNome(_ larguraAba: CGFloat) -> Bool { larguraAba >= 58 }
 }
 
 /// As peças da barra que ficam à esquerda do botão do menu.
@@ -52,19 +56,27 @@ struct BarraLeituras: View {
     }
 
     private var abas: some View {
-        let icone = min(28, (lado * 0.43).rounded(), larguraAba * 0.62)
+        let comNome = Barra.cabeNome(larguraAba)
+        let icone = comNome ? min(24, (lado * 0.37).rounded()) : min(28, (lado * 0.43).rounded(), larguraAba * 0.62)
         let f = Barra.folga(lado)
         return HStack(spacing: 0) {
             ForEach(Array(blocos.enumerated()), id: \.element.id) { i, b in
                 Button { tocarAba(i) } label: {
-                    IconeLeitura(leitura: b.leitura)
-                        .frame(width: icone, height: icone)
-                        .foregroundStyle(i == ativa ? Estilo.vermelho : Color(hex: 0x7d776f))
+                    VStack(spacing: 3) {
+                        IconeLeitura(leitura: b.leitura)
+                            .frame(width: icone, height: icone)
+                        if comNome {
+                            Text(Self.nomeCurto(b.leitura.rotulo))
+                                .font(.system(size: 10, weight: i == ativa ? .semibold : .medium))
+                                .lineLimit(1).minimumScaleFactor(0.8)
+                        }
+                    }
+                        .foregroundStyle(i == ativa ? Estilo.vermelho : Estilo.iconeBarra)
                         .frame(width: larguraAba, height: lado - 2 * f)
                         .background {
                             if i == ativa {   // .lp-tabs-luz
-                                Capsule().fill(Color(hex: 0x281e0f, alpha: 0.07))
-                                    .overlay(Capsule().stroke(Color(hex: 0x281e0f, alpha: 0.04), lineWidth: 0.5))
+                                Capsule().fill(Estilo.pelicula(0.07))
+                                    .overlay(Capsule().stroke(Estilo.pelicula(0.04), lineWidth: 0.5))
                                     .matchedGeometryEffect(id: "luz", in: luzNS)
                             }
                         }
@@ -81,6 +93,11 @@ struct BarraLeituras: View {
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Leituras do dia")
     }
+}
+
+extension BarraLeituras {
+    /// O nome que cabe embaixo do ícone ("Aclamação ao Evangelho" → "Aclamação").
+    static func nomeCurto(_ r: String) -> String { r.hasPrefix("Aclamação") ? "Aclamação" : r }
 }
 
 /// .lp-tabs-dia: bolinha de vidro com a seta; afunda com mola e a seta dá um passo ao toque.
@@ -102,7 +119,7 @@ struct BotaoDia: View {
         } label: {
             IconeSeta(sentido: sentido)
                 .stroke(style: StrokeStyle(lineWidth: 2.4 * lado * 0.41 / 24, lineCap: .round, lineJoin: .round))
-                .foregroundStyle(!ativo ? Color(hex: 0xcfc9c0) : passo ? Estilo.vermelho : Estilo.tinta)
+                .foregroundStyle(!ativo ? Estilo.apagado : passo ? Estilo.vermelho : Estilo.tinta)
                 .frame(width: lado * 0.41, height: lado * 0.41)
                 .offset(x: passo ? CGFloat(sentido) * 4 : 0)
                 .frame(width: lado, height: lado)

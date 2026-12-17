@@ -300,23 +300,21 @@ struct HojeView: View {
         player.parar()
         let alvo = chave
         do {
-            // A cópia do aparelho abre na hora; o site é consultado depois e, se mudou, a página troca.
-            let copia = await Servidor.compartilhado.guardado(alvo)
-            let d: Dia
-            if let copia { d = copia } else { d = try await Servidor.compartilhado.dia(alvo) }
-            guard alvo == chave else { return }
-            defer {
-                if copia != nil {
-                    Task {
-                        guard let novo = await Servidor.compartilhado.renovar(alvo), alvo == chave else { return }
-                        let e = await Servidor.compartilhado.extras(novo)
-                        guard alvo == chave else { return }
-                        dia = novo; extras = e
-                    }
-                }
+            // A cópia do aparelho abre na hora, com o resumo, os Padres e o fone que já estão guardados;
+            // o site é consultado depois e, se algo mudou, a página troca sem esperar ninguém.
+            if let copia = await Servidor.compartilhado.guardado(alvo) {
+                let e = await Servidor.$soDisco.withValue(true) { await Servidor.compartilhado.extras(copia) }
+                guard alvo == chave else { return }
+                dia = copia; extras = e; audios = Servidor.audiosGuardados(alvo)
+                Task { await atualizarPelaRede(alvo) }
+                if UserDefaults.standard.string(forKey: "abrirCompartilhar") != nil { abrirDepuracao(copia) }
+                if let q = UserDefaults.standard.string(forKey: "ouvir"), audios.contains(q) { ouvir(q, copia) }
+                return
             }
-            // O resumo e o fone de ouvir entram junto com as leituras (antes chegavam ~1 s depois e
-            // empurravam o texto). Se a rede demorar, as leituras não esperam mais que 1,5 s.
+            let d = try await Servidor.compartilhado.dia(alvo)
+            guard alvo == chave else { return }
+            // Primeira vez neste dia: o resumo e o fone entram junto com as leituras (senão chegam
+            // depois e empurram o texto). Se a rede demorar, as leituras não esperam mais que 1,5 s.
             let tExtras = Task { await Servidor.compartilhado.extras(d) }
             let tAudios = Task { await Self.audiosDisponiveis(alvo) }
             let juntos = await Self.chegaEm(1.5) { _ = await tExtras.value; _ = await tAudios.value }
@@ -338,6 +336,20 @@ struct HojeView: View {
         } catch { if alvo == chave { erro = true } }
     }
 
+    /// Depois de abrir pela cópia: pergunta ao site pelo dia, pelos extras e pelas vozes, e troca só o que mudou.
+    private func atualizarPelaRede(_ alvo: String) async {
+        let novo = await Servidor.compartilhado.renovar(alvo)
+        guard let base = novo ?? dia, alvo == chave else { return }
+        async let e = Servidor.compartilhado.extras(base)
+        async let a = Self.audiosDisponiveis(alvo)
+        let (ne, na) = await (e, a)
+        guard alvo == chave else { return }
+        if let novo { dia = novo }
+        extras = ne
+        // sem rede as consultas falham e voltam vazias: aí o fone guardado fica
+        if !na.isEmpty, na != audios { audios = na }
+    }
+
     /// Quais leituras do dia já têm voz (as consultas vão juntas, não uma depois da outra).
     private static func audiosDisponiveis(_ dia: String) async -> Set<String> {
         await withTaskGroup(of: String?.self) { grupo in
@@ -346,6 +358,7 @@ struct HojeView: View {
             }
             var s = Set<String>()
             for await n in grupo { if let n { s.insert(n) } }
+            if !s.isEmpty { Servidor.guardarAudios(s, dia) }
             return s
         }
     }
@@ -381,6 +394,7 @@ struct PosicoesAbas: PreferenceKey {
 /// .lp-faixa: a faixa floral (assets/img/liturgia-faixa.webp) pintada de vermelho, fixa nas
 /// duas laterais. No celular cada faixa tem 56pt, 30pt fora da tela (só 26pt aparecem).
 struct Moldura: View {
+    @Environment(\.colorScheme) private var esquema
     var body: some View {
         GeometryReader { g in
             let largura: CGFloat = 56
@@ -395,6 +409,8 @@ struct Moldura: View {
             faixa.position(x: -30 + largura / 2, y: g.size.height / 2)
             faixa.position(x: g.size.width - 26 + largura / 2, y: g.size.height / 2)
         }
+        // no papel noturno a faixa vermelha inteira ofuscava o texto: fica mais baixa
+        .opacity(esquema == .dark ? 0.62 : 1)
         .allowsHitTesting(false)
         .accessibilityHidden(true)
     }

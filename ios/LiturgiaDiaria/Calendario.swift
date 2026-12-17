@@ -48,16 +48,16 @@ struct Calendario: View {
         let hoje = cal.isDateInToday(d)
         let sel = cal.isDate(d, inSameDayAs: selecionado)
         let destaque = destaques[Datas.chave(d)]
-        let ponto: Color? = destaque.map { hoje ? .white.opacity(0.85) : ($0.tipo == "santo" ? Color(hex: 0xc9ab6b) : Color(hex: 0x8fa6c4)) }
+        let ponto: Color? = destaque.map { hoje ? Estilo.fundo.opacity(0.85) : ($0.tipo == "santo" ? Color(hex: 0xc9ab6b) : Color(hex: 0x8fa6c4)) }
         return Button { selecionado = d } label: {
             Text("\(cal.component(.day, from: d))")
                 .font(Estilo.sans(15.5, hoje || sel ? .semibold : .regular))
-                .foregroundStyle(hoje ? Color.white : (sel ? Estilo.tinta : Color(hex: 0x3a3632)))
+                .foregroundStyle(hoje ? Estilo.fundo : (sel ? Estilo.tinta : Color.dupla(0x3a3632, 0xd9d1c4)))
                 .frame(maxWidth: .infinity)
                 .padding(.top, 6).padding(.bottom, 12)
                 .background(
                     RoundedRectangle(cornerRadius: 6)
-                        .fill(hoje ? Color(hex: 0x26211b) : (sel ? Color.black.opacity(0.08) : .clear))
+                        .fill(hoje ? Color.dupla(0x26211b, 0xf2ebdf) : (sel ? Estilo.linha : .clear))
                         .padding(.horizontal, 4)
                 )
                 .overlay(alignment: .bottom) {
