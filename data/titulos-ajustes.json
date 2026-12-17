@@ -1,0 +1,40 @@
+[
+ {
+  "campo": "artigo",
+  "de": "«CREIO EM DEUS PAI TODO-PODEROSOCRIADOR DO CÉU E DA TERRA»",
+  "para": "«CREIO EM DEUS PAI TODO-PODEROSO, CRIADOR DO CÉU E DA TERRA»",
+  "motivo": "palavras coladas: o título do vatican.va quebra a linha depois de TODO-PODEROSO; vírgula como no Credo da mesma fonte"
+ },
+ {
+  "campo": "artigo",
+  "de": "«JESUS CRISTO PADECEU SOB PÔNCIO PILATOS FOI CRUCIFICADO, MORTO E SEPULTADO»",
+  "para": "«JESUS CRISTO PADECEU SOB PÔNCIO PILATOS, FOI CRUCIFICADO, MORTO E SEPULTADO»",
+  "motivo": "o título do vatican.va quebra a linha depois de PILATOS; vírgula como no Credo da mesma fonte"
+ },
+ {
+  "campo": "artigo",
+  "de": "«DE ONDE HÁ-DE VIR A JULGAR OS VIVOS E OS MORTOS»",
+  "para": "«DE ONDE HÁ DE VIR A JULGAR OS VIVOS E OS MORTOS»",
+  "motivo": "grafia pt-BR"
+ },
+ {
+  "campo": "artigo",
+  "de": "ARTIGO 1: O SACRAMENTO DO BAPTISMO",
+  "para": "ARTIGO 1: O SACRAMENTO DO BATISMO",
+  "motivo": "grafia pt-BR (como no texto dos §§)"
+ },
+ {
+  "campo": "artigo",
+  "paragrafos": [1439, 1439],
+  "de": "ARTIGO 7: O SÉTIMO MANDAMENTO",
+  "para": "ARTIGO 4: O SACRAMENTO DA PENITÊNCIA E DA RECONCILIAÇÃO",
+  "motivo": "§ no artigo errado: no vatican.va o § 1439 está no Artigo 4 (§§ 1422-1498)"
+ },
+ {
+  "campo": "artigo",
+  "paragrafos": [1749, 1761],
+  "de": "ARTIGO 3: A LIBERDADE DO HOMEM",
+  "para": "ARTIGO 4: A MORALIDADE DOS ATOS HUMANOS",
+  "motivo": "faltava o Artigo 4, que no vatican.va começa no § 1749 (ACTOS → ATOS, grafia pt-BR)"
+ }
+]

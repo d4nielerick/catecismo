@@ -2,7 +2,8 @@
  * scripts/aplica-grafia.mjs — RECONSTRÓI data/catecismo.json a partir da fonte
  * oficial + a adaptação/correção ortográfica, de forma idêntica ao verificador:
  *   data/catecismo.json.texto[N] = ajustes( pares( fonte-vaticano.texto[N] ) )
- * mantendo os metadados (parte/secao/capitulo/artigo) do catecismo.json.
+ * mantendo os metadados (parte/secao/capitulo/artigo) do catecismo.json, com as
+ * correções de título de data/titulos-ajustes.json.
  *
  * Fontes:
  *   data/grafia-ptbr-pares.json — pares palavra-inteira, caixa preservada
@@ -15,10 +16,12 @@
  */
 import fs from 'node:fs';
 import { aplicaPares, aplicaAjustes, vocabulario } from './lib-grafia.mjs';
+import { aplicaAjustesTitulos } from './lib-titulos.mjs';
 
 const fonte   = JSON.parse(fs.readFileSync('data/fonte-vaticano.json', 'utf8'));
 const pares   = JSON.parse(fs.readFileSync('data/grafia-ptbr-pares.json', 'utf8'));
 const ajustes = JSON.parse(fs.readFileSync('data/grafia-ajustes.json', 'utf8'));
+const titulos = JSON.parse(fs.readFileSync('data/titulos-ajustes.json', 'utf8'));
 const cat     = JSON.parse(fs.readFileSync('data/catecismo.json', 'utf8'));
 
 // base = cópia dos textos da fonte
@@ -49,9 +52,10 @@ for (const p of cat.paragrafos) {
   if (t === undefined) { console.error(`§${p.numero} sem correspondente na fonte`); process.exit(1); }
   p.texto = t;
 }
+const nTitulos = aplicaAjustesTitulos(cat.paragrafos, titulos);
 fs.writeFileSync('data/catecismo.json', JSON.stringify(cat));
 
 const total = [...contagem.values()].reduce((a, b) => a + b, 0);
-console.log(`reconstruído da fonte: ${total} substituições por pares (${contagem.size} ativos) + ${ajustes.length} ajustes.`);
+console.log(`reconstruído da fonte: ${total} substituições por pares (${contagem.size} ativos) + ${ajustes.length} ajustes; ${nTitulos} títulos corrigidos.`);
 for (const [de, n] of [...contagem].sort((a, b) => b[1] - a[1]).slice(0, 10))
   console.log(`  ${de} → ${pares.find(p => p.de === de).para}: ${n}×`);

@@ -25,6 +25,7 @@ import { fileURLToPath } from 'node:url';
 import { extrairReferencias } from '../assets/js/biblia-refs.js';
 import { refDe, lectionesDoDia, arquivoDaCatena, diasDesde } from './lib-catena.mjs';
 import { fraseDaNota } from './lib-cic.mjs';
+import { lugarDe } from './lib-titulos.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DADOS = path.join(RAIZ, 'data');
@@ -53,8 +54,7 @@ const referenciasDoDia = dia => dia.missas[0].leituras
 
 
 const semNotas = t => t.replace(/\s*\(\d+\)/g, '').replace(/\s+([,.;:!?])/g, '$1').replace(/\s+/g, ' ').trim();
-const localDe = p => [p.parte, p.secao, p.capitulo, p.artigo].filter(Boolean)
-  .map(x => x.charAt(0) + x.slice(1).toLowerCase()).slice(-2).join(' › ');
+const localDe = p => lugarDe(p).slice(-2).join(' › ');
 const infoParagrafo = new Map(ler(path.join(DADOS, 'catecismo.json')).paragrafos.map(p => [p.numero, p]));
 
 /** "Lc 12,35-38" com os versículos em comum (faixas contínuas juntas). */
