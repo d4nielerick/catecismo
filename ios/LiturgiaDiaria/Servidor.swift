@@ -17,21 +17,51 @@ actor Servidor {
         try? FileManager.default.createDirectory(at: pasta, withIntermediateDirectories: true)
     }
 
-    /// Leituras de um dia ("AAAA-MM-DD"). Usa o cache do aparelho se a rede falhar (as leituras de um dia não mudam).
+    /// Leituras de um dia ("AAAA-MM-DD"). A rede vem primeiro (uma correção feita no site chega a quem
+    /// já tinha o dia guardado, como no site desde 13/10); a cópia do aparelho cobre a falta de conexão.
+    /// Na mesma sessão do app, o dia já lido fica na memória.
     func dia(_ chave: String) async throws -> Dia {
         if let d = memoria[chave] { return d }
-        let arquivo = pasta.appendingPathComponent("\(chave).json")
-        if let dados = try? Data(contentsOf: arquivo), let d = try? JSONDecoder().decode(Dia.self, from: dados) {
-            memoria[chave] = d
-            return d
+        do {
+            if let d = try await baixar(chave) { return d }
+        } catch {
+            if let d = guardado(chave) { return d }
+            throw error
         }
-        let url = Self.base.appendingPathComponent("data/liturgia/\(chave).json")
-        let (dados, resp) = try await sessao.data(from: url)
-        guard (resp as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
-        let d = try JSONDecoder().decode(Dia.self, from: dados)
-        try? dados.write(to: arquivo, options: .atomic)
+        if let d = guardado(chave) { return d }
+        throw URLError(.badServerResponse)
+    }
+
+    /// O dia que o aparelho já tem (memória ou disco), sem rede: a página abre na hora com ele.
+    func guardado(_ chave: String) -> Dia? {
+        if let d = memoria[chave] { return d }
+        let arquivo = pasta.appendingPathComponent("\(chave).json")
+        guard let dados = try? Data(contentsOf: arquivo), let d = try? JSONDecoder().decode(Dia.self, from: dados) else { return nil }
         memoria[chave] = d
         return d
+    }
+
+    /// Pergunta ao site pelo dia já mostrado a partir da cópia: devolve o dia novo só se o arquivo
+    /// mudou (correção no site); nil se é igual ou se não há rede.
+    func renovar(_ chave: String) async -> Dia? {
+        let antes = try? Data(contentsOf: pasta.appendingPathComponent("\(chave).json"))
+        guard let (d, dados) = try? await baixarComDados(chave), dados != antes else { return nil }
+        return d
+    }
+
+    private func baixar(_ chave: String) async throws -> Dia? { try await baixarComDados(chave)?.0 }
+
+    /// Baixa o dia do site e guarda no disco e na memória. nil se o site não respondeu 200.
+    private func baixarComDados(_ chave: String) async throws -> (Dia, Data)? {
+        var req = URLRequest(url: Self.base.appendingPathComponent("data/liturgia/\(chave).json"))
+        req.cachePolicy = .reloadRevalidatingCacheData
+        req.timeoutInterval = 8
+        let (dados, resp) = try await sessao.data(for: req)
+        guard (resp as? HTTPURLResponse)?.statusCode == 200 else { return nil }
+        let d = try JSONDecoder().decode(Dia.self, from: dados)
+        try? dados.write(to: pasta.appendingPathComponent("\(chave).json"), options: .atomic)
+        memoria[chave] = d
+        return (d, dados)
     }
 
     /// Pontinhos do calendário (santos e Nossa Senhora). Cache em disco: muda pouco.

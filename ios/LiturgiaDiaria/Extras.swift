@@ -89,7 +89,8 @@ struct Sobre: Decodable {
 /// data/liturgia-comentario/AAAA-MM-DD.json
 struct Comentario: Decodable {
     struct Ref: Decodable { let ev: String; let cap: Int; let lectio: Int; let versos: [Int]? }
-    struct Paragrafo: Decodable { let numero: Int; let frase: String }
+    /// `ref`, `texto` e `local` só existem nos arquivos novos: o § abre inteiro ali mesmo, como no site.
+    struct Paragrafo: Decodable { let numero: Int; let frase: String; let ref: String?; let texto: String?; let local: String? }
     struct Destaque: Decodable { let lectio: Int; let i: Int }
     let evangelho: String
     let leituras: String

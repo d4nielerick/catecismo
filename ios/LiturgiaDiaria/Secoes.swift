@@ -205,22 +205,66 @@ struct ComentarioView: View {
             if !comentario.catecismo.isEmpty {
                 rotulo("No Catecismo").padding(.top, comentario.destaques.isEmpty ? 0 : 32)
                 VStack(alignment: .leading, spacing: 10) {
-                    ForEach(comentario.catecismo, id: \.numero) { p in
-                        Button {
-                            if let u = URL(string: "https://santadoutrina.com/#paragrafo-\(p.numero)") { abrir(u) }
-                        } label: {
-                            (Text("§ \(p.numero)  ").font(Estilo.sans(12.5, .semibold)).foregroundColor(Estilo.vermelho)
-                             + Text(p.frase).font(Estilo.leitura(14.5)).foregroundColor(Estilo.texto))
-                                .lineSpacing(14.5 * 0.5).multilineTextAlignment(.leading)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityHint("Abre o parágrafo no Catecismo")
-                    }
+                    ForEach(comentario.catecismo, id: \.numero) { p in itemCatecismo(p) }
                 }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @State private var abertos: Set<Int> = []
+
+    /// Um § do Catecismo (render.mjs → cicItem): com o texto inteiro no arquivo, o toque abre o parágrafo
+    /// ali mesmo; sem ele (arquivos antigos), o toque leva à página do § em /cic/.
+    @ViewBuilder
+    private func itemCatecismo(_ p: Comentario.Paragrafo) -> some View {
+        let pagina = URL(string: "https://santadoutrina.com/cic/\(p.numero)/")!
+        let aberto = abertos.contains(p.numero)
+        VStack(alignment: .leading, spacing: 10) {
+            Button {
+                guard p.texto != nil else { abrir(pagina); return }
+                withAnimation(.easeOut(duration: 0.2)) {
+                    if aberto { abertos.remove(p.numero) } else { abertos.insert(p.numero) }
+                }
+            } label: {
+                (Text([p.ref, "§ \(p.numero)"].compactMap { $0 }.joined(separator: " · ") + "  ")
+                    .font(Estilo.sans(12.5, .semibold)).foregroundColor(Estilo.vermelho)
+                 + Text(Self.curta(p.frase)).font(Estilo.leitura(14.5)).foregroundColor(Estilo.texto))
+                    .lineSpacing(14.5 * 0.5).multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint(p.texto == nil ? "Abre o parágrafo no Catecismo" : (aberto ? "Fecha o parágrafo" : "Mostra o parágrafo inteiro"))
+            if aberto, let texto = p.texto {
+                VStack(alignment: .leading, spacing: 8) {
+                    if let local = p.local, !local.isEmpty {
+                        Text(local).font(Estilo.leituraItalico(13)).foregroundStyle(Estilo.suave)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    Text(texto).font(Estilo.leitura(14.5)).foregroundStyle(Estilo.texto)
+                        .lineSpacing(14.5 * 0.5).fixedSize(horizontal: false, vertical: true)
+                    Button { abrir(pagina) } label: {
+                        Text("Abrir o § \(p.numero) no Catecismo →")
+                            .font(Estilo.sans(11.2, .semibold)).kerning(1.1).foregroundStyle(Estilo.vermelho)
+                            .textCase(.uppercase)
+                    }
+                    .buttonStyle(.plain)
+                }
+                .padding(.leading, 14)
+                .overlay(alignment: .leading) { Rectangle().fill(Estilo.vermelho.opacity(0.35)).frame(width: 1.5) }
+                .transition(.opacity)
+            }
+        }
+    }
+
+    /// A frase do § cortada como no site (curta, 220 letras, termina em "[…]").
+    static func curta(_ t: String, max: Int = 220) -> String {
+        guard t.count > max else { return t }
+        let corte = t.prefix(max)
+        let ate = corte.lastIndex(of: " ").map { String(corte[..<$0]) } ?? String(corte)
+        return ate.trimmingCharacters(in: CharacterSet(charactersIn: ",;:")) + " […]"
     }
 
     private func rotulo(_ t: String) -> some View {

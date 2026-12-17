@@ -297,20 +297,74 @@ struct HojeView: View {
         player.parar()
         let alvo = chave
         do {
-            let d = try await Servidor.compartilhado.dia(alvo)
+            // A cópia do aparelho abre na hora; o site é consultado depois e, se mudou, a página troca.
+            let copia = await Servidor.compartilhado.guardado(alvo)
+            let d: Dia
+            if let copia { d = copia } else { d = try await Servidor.compartilhado.dia(alvo) }
             guard alvo == chave else { return }
-            dia = d
-            let e = await Servidor.compartilhado.extras(d)
-            guard alvo == chave else { return }
-            withAnimation(.easeOut(duration: 0.35)) { extras = e }
-            if UserDefaults.standard.string(forKey: "abrirCompartilhar") != nil { abrirDepuracao(d) }
-            for nome in ["primeira-leitura", "salmo", "segunda-leitura", "evangelho"] {
-                if await Servidor.compartilhado.temAudio(dia: alvo, nome: nome), alvo == chave { audios.insert(nome) }
+            defer {
+                if copia != nil {
+                    Task {
+                        guard let novo = await Servidor.compartilhado.renovar(alvo), alvo == chave else { return }
+                        let e = await Servidor.compartilhado.extras(novo)
+                        guard alvo == chave else { return }
+                        dia = novo; extras = e
+                    }
+                }
             }
+            // O resumo e o fone de ouvir entram junto com as leituras (antes chegavam ~1 s depois e
+            // empurravam o texto). Se a rede demorar, as leituras não esperam mais que 1,5 s.
+            let tExtras = Task { await Servidor.compartilhado.extras(d) }
+            let tAudios = Task { await Self.audiosDisponiveis(alvo) }
+            let juntos = await Self.chegaEm(1.5) { _ = await tExtras.value; _ = await tAudios.value }
+            guard alvo == chave else { return }
+            if juntos {
+                dia = d; extras = await tExtras.value; audios = await tAudios.value
+            } else {
+                dia = d
+                let e = await tExtras.value
+                guard alvo == chave else { return }
+                withAnimation(.easeOut(duration: 0.35)) { extras = e }
+                let a = await tAudios.value
+                guard alvo == chave else { return }
+                audios = a
+            }
+            if UserDefaults.standard.string(forKey: "abrirCompartilhar") != nil { abrirDepuracao(d) }
             // Depuração: `-ouvir evangelho` (ou salmo, primeira-leitura…) abre a tela de ouvir ao carregar
             if let q = UserDefaults.standard.string(forKey: "ouvir"), audios.contains(q), alvo == chave { ouvir(q, d) }
         } catch { if alvo == chave { erro = true } }
     }
+
+    /// Quais leituras do dia já têm voz (as consultas vão juntas, não uma depois da outra).
+    private static func audiosDisponiveis(_ dia: String) async -> Set<String> {
+        await withTaskGroup(of: String?.self) { grupo in
+            for nome in ["primeira-leitura", "salmo", "segunda-leitura", "evangelho"] {
+                grupo.addTask { await Servidor.compartilhado.temAudio(dia: dia, nome: nome) ? nome : nil }
+            }
+            var s = Set<String>()
+            for await n in grupo { if let n { s.insert(n) } }
+            return s
+        }
+    }
+
+    /// true se `trabalho` termina antes de `segundos`; senão desiste de esperar (o trabalho segue).
+    private static func chegaEm(_ segundos: Double, _ trabalho: @escaping @Sendable () async -> Void) async -> Bool {
+        // Não dá para usar um TaskGroup: ele espera todos os filhos, e o trabalho não para no meio.
+        let corrida = Corrida()
+        return await withCheckedContinuation { c in
+            Task { await trabalho(); if await corrida.primeiro() { c.resume(returning: true) } }
+            Task {
+                try? await Task.sleep(nanoseconds: UInt64(segundos * 1_000_000_000))
+                if await corrida.primeiro() { c.resume(returning: false) }
+            }
+        }
+    }
+}
+
+/// Quem chega primeiro numa corrida (só o primeiro recebe true).
+private actor Corrida {
+    private var terminou = false
+    func primeiro() -> Bool { if terminou { return false }; terminou = true; return true }
 }
 
 /// Topo de cada leitura com aba, no espaço da rolagem.
