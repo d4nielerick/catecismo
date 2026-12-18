@@ -108,8 +108,18 @@ const fonteSantos = JSON.parse(fs.readFileSync(path.join(SAIDA, '..', 'santos-fo
 if (JSON.stringify(Object.keys(santos)) !== JSON.stringify(Object.keys(fonteSantos))) {
   erros.push('data/santos/indice.json desatualizado (rode node scripts/build-santos.mjs)');
 }
+// Memórias facultativas e santos de calendário próprio (data/santos-memorias.json) não são o nome de um dia
+// da fonte: têm data fixa MM-DD conferida numa fonte.
+const memorias = JSON.parse(fs.readFileSync(path.join(SAIDA, '..', 'santos-memorias.json'), 'utf8'));
+for (const [celebracao, m] of Object.entries(memorias)) {
+  if (celebracao.startsWith('_')) continue;
+  if (!santos[celebracao]) erros.push(`santos-memorias: "${celebracao}" não está em santos-fonte.json`);
+  if (celebracoes.has(celebracao)) erros.push(`santos-memorias: "${celebracao}" já é nome de um dia da liturgia (tire do arquivo)`);
+  if (!/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(m.data ?? '')) erros.push(`santos-memorias "${celebracao}": data não é MM-DD`);
+  if (!/^https:\/\//.test(m.fonte ?? '')) erros.push(`santos-memorias "${celebracao}": sem fonte da data`);
+}
 for (const [celebracao, s] of Object.entries(santos)) {
-  if (!celebracoes.has(celebracao) && !lembrados.has(celebracao)) erros.push(`santos: "${celebracao}" não é o nome de nenhum dia da liturgia`);
+  if (!celebracoes.has(celebracao) && !lembrados.has(celebracao) && !memorias[celebracao]) erros.push(`santos: "${celebracao}" não é o nome de nenhum dia da liturgia`);
   const arq = path.join(SANTOS, `${s}.json`);
   const ok = fs.existsSync(arq) && JSON.parse(fs.readFileSync(arq, 'utf8')).artigos
     .every(a => a.resumo.length && /^https:\/\/pt\.wikipedia\.org\//.test(a.url));

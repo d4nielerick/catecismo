@@ -21,6 +21,9 @@ def opcao(nome, padrao):
     return padrao
 TRILHA = opcao('--trilha', str(AQUI / 'trilha-violino.mp3'))
 VOL = float(opcao('--vol', '0.07'))          # 0,07: o dono achou alto acima disso
+TOPO = int(opcao('--topo', '230'))  # a pintura começa abaixo do notch e da barra do Instagram (margem segura ~250)
+# por cena (ex.: --topos 0,230,120,0): só desce a pintura cuja cabeça encosta no alto; as outras ficam no lugar
+TOPOS = [int(v) for v in opcao('--topos', '').split(',') if v.strip()]
 DIA, SAIDA, cenas_arg = args[0], args[1], args[2:]
 if len(cenas_arg) < 2: sys.exit('passe pelo menos 2 cenas')
 
@@ -132,15 +135,40 @@ for k in range(1, N):
     cortes.append(min((t for t in ini if t > cortes[-1] + 2), key=lambda t: abs(t - alvo), default=alvo))
 cortes.append(total)
 
+def topo_de(k): return TOPOS[k] if k < len(TOPOS) else TOPO
+
+CENTRO = 640   # meio da faixa limpa da pintura: abaixo da marca (~350) e acima do degradê do título (~920)
+
+def desce(arq, k, fy=None):
+    """Pintura encostada em TOPO (sem cortar o alto); acima dela, a própria pintura ampliada, desfocada e escura.
+    Sem isso a cabeça das figuras caía atrás do notch do iPhone (09/12/2026)."""
+    from PIL import ImageFilter
+    import numpy as np
+    E = 2; w, h = W * E, ALT * E; topo = topo_de(k) * E
+    im = Image.open(arq).convert('RGB')
+    p = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+    fundo = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+    fundo = fundo.crop((0, 0, w, min(fundo.height, h))).resize((w, h)).filter(ImageFilter.GaussianBlur(60))
+    fundo = Image.fromarray((np.asarray(fundo, np.float32) * 0.45).astype(np.uint8))
+    if fy is not None:   # `@fx,fy`: o ponto de interesse (fy da pintura) cai em CENTRO, nunca abaixo do título (16/12/2026)
+        topo = round(min(topo, max(h - p.height, CENTRO * E - fy * p.height)))
+    corpo = p.crop((0, max(0, -topo), w, min(p.height, h - topo)))
+    m = np.ones((corpo.height, w), np.float32); f = 140 * E
+    if topo > 0: m[:f] = np.linspace(0, 1, f)[:, None]
+    fundo.paste(corpo, (0, max(0, topo)), Image.fromarray((m * 255).astype(np.uint8)))
+    out = tmp / f'cena-{k}.jpg'; fundo.save(out, quality=95); return str(out)
+
 cmd = ['ffmpeg', '-y', '-loglevel', 'error']
 fc = []
 for k, c in enumerate(cenas_arg):
     arq, _, foco = c.partition('@')
     fx, fy = (float(v) for v in foco.split(',')) if foco else (0.5, 0.4)
+    fy_pint = fy if foco else None
+    if foco: fy = CENTRO / ALT   # o zoom aproxima do ponto de interesse, que agora está em CENTRO
     ini_k = 0 if k == 0 else cortes[k] - TRANS / 2
     fim_k = total if k == N - 1 else cortes[k + 1] + TRANS / 2
     dk = fim_k - ini_k; frames = int(round(dk * 30))
-    cmd += ['-i', arq]
+    cmd += ['-i', desce(arq, k, fy_pint) if (topo_de(k) or fy_pint is not None) else arq]
     # amplia 4× antes do zoompan: sem isso o zoom lento "treme" de pixel em pixel
     fc.append(f"[{k}:v]scale={W*4}:{ALT*4}:force_original_aspect_ratio=increase,crop={W*4}:{ALT*4},setsar=1,"
               f"zoompan=z='1+{ZOOM}*on/{frames}':x='(iw-iw/zoom)*{fx}':y='(ih-ih/zoom)*{fy}':d={frames}:s={W}x{ALT}:fps=30,"

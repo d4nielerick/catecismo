@@ -23,7 +23,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
       </a>
       <button type="button" class="mm-icone mm-mic" id="mm-mic" aria-pressed="false" aria-label="Acompanhar pelo áudio">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></svg><span id="mm-mic-rotulo">Ouvir</span>
       </button>
       <button type="button" class="mm-onde" id="mm-onde" aria-haspopup="dialog" aria-controls="mm-indice">
         <span id="mm-secao">Modo Missa</span>
@@ -31,12 +31,13 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9.5 12 15l5.5-5.5"/></svg>
       </button>
     </div>
-    <h1 class="mm-passo" id="mm-passo">Carregando…</h1>
+    <h1 class="mm-passo" id="mm-passo" aria-live="polite" aria-atomic="true">Carregando…</h1>
     <div class="mm-barra" id="mm-barra" role="progressbar" aria-label="Andamento da missa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
   </header>
 
-  <main class="mm-palco" id="mm-palco" aria-live="polite"></main>
+  <main class="mm-palco" id="mm-palco"></main>
 
+  <span class="mm-sr" id="mm-erro-voz" role="status"></span>
   <p class="mm-escuta" id="mm-escuta" hidden><span class="mm-escuta-ponto" aria-hidden="true"></span><span id="mm-ouvido" aria-live="off"></span>
     <button type="button" class="mm-retomar" id="mm-retomar" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.5v13M6.5 13l5.5 5.5 5.5-5.5"/></svg>
@@ -47,10 +48,11 @@
     <button type="button" class="mm-ant" id="mm-ant" aria-label="Parte anterior">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
     </button>
-    <button type="button" class="mm-prox" id="mm-prox">
+    <button type="button" class="mm-prox" id="mm-prox" disabled>
       <span class="mm-prox-texto"><small>A seguir</small><span id="mm-prox-nome">…</span></span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
     </button>
+    <a class="mm-prox mm-sair" id="mm-sair" href="/liturgiadiaria/" hidden>Voltar à Liturgia Diária</a>
   </nav>
 
   <dialog class="mm-indice" id="mm-indice" aria-labelledby="mm-indice-titulo">
@@ -60,13 +62,15 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
       </button>
     </div>
-    <ol id="mm-lista"></ol>
     <div class="mm-ajustes">
       <h3 id="mm-h-letra">Tamanho do texto</h3>
       <div class="mm-letras" role="radiogroup" aria-labelledby="mm-h-letra" id="mm-letras"></div>
     </div>
-    <p class="mm-nota">O microfone, no alto, faz o app acompanhar a missa pelo áudio: avança sozinho de parte em parte e destaca a frase que está sendo dita (experimental). O reconhecimento é o do navegador: no Chrome o áudio vai para o Google; nada é gravado aqui.</p>
-    <p class="mm-nota">Protótipo. Orações próprias do dia: Missal Romano, tradução oficial da CNBB, © Edições CNBB. Leituras: Lecionário da CNBB. As respostas e orações do povo estão como se rezam no Brasil; as Orações Eucarísticas, em tradução de trabalho feita do latim.</p>
+    <div class="mm-indice-corpo">
+      <ol id="mm-lista"></ol>
+      <p class="mm-nota">O microfone, no alto, faz o app acompanhar a missa pelo áudio: avança sozinho de parte em parte e destaca a frase que está sendo dita (experimental). O reconhecimento é o do navegador: no Chrome o áudio vai para o Google; nada é gravado aqui.</p>
+      <p class="mm-nota">Protótipo. Orações próprias do dia: Missal Romano, tradução oficial da CNBB, © Edições CNBB. Leituras: Lecionário da CNBB. As respostas e orações do povo estão como se rezam no Brasil; os prefácios e as Orações Eucarísticas, em tradução de trabalho feita do latim.</p>
+    </div>
   </dialog>
 </body>
 </html>

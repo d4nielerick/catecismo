@@ -124,8 +124,15 @@ node test-search.mjs
 **A produção é a VPS Contabo, NÃO a Vercel.** O domínio `santadoutrina.com` é servido
 por **Caddy** a partir de `/opt/mediaserver/catecismo`, que é uma cópia rsync — não um
 `git clone` no servidor. A Vercel recebe os mesmos pushes e funciona como espelho/preview,
-mas não é o que o público acessa. O DNS é gerenciado na Hostinger (que também é a
-registrar); a outra VPS, a KVM 2 da Hostinger, **não** hospeda este projeto.
+mas não é o que o público acessa. O domínio continua registrado na Hostinger, mas desde
+25/11/2026 o **DNS é gerenciado no Cloudflare** (plano grátis;
+nameservers `dane`/`phoenix.ns.cloudflare.com`). Todos os registros ficam em **"Somente DNS"
+(nuvem cinza)**: o Caddy emite os próprios certificados (Let's Encrypt, desafio HTTP), e ligar o
+proxy laranja sem ajustar SSL/TLS pode quebrar o HTTPS. Zona: A `@` → 13.140.147.16, CNAME `www`
+e `liturgia` → `santadoutrina.com`, TXT do Google Search Console. E-mails do projeto
+(`liturgia@santadoutrina.com` e outros) saem pelo **Cloudflare Email Routing**, que repassa para o
+Gmail do Daniel. Só recebe, não envia, e os registros MX/SPF/DKIM são criados pelo próprio
+Email Routing. A outra VPS, a KVM 2 da Hostinger, **não** hospeda este projeto.
 
 Deploy a partir de um clone local com a `main` atualizada:
 
@@ -400,3 +407,19 @@ crédito "© Edições CNBB" na tela), gerado por `node scripts/baixa-oracoes-mi
 seguem o dia (domingo fora do Advento/Quaresma, solenidade, festa). Consagração e Comunhão escurecem a tela e soltam o
 wake lock. Por enquanto só local: fora do deploy (exclusão no rsync) e da Vercel (.vercelignore); `data/liturgia-oracoes/` fora do git. Pedido de autorização à CNBB:
 `docs/email-cnbb-modo-missa.md`.
+
+### Santo intercessor 2027 (`/intercessor/`, gerar antes do deploy)
+
+Página do Reel "tire um print" do @liturgia_hoje: os 24 selos (grade + modal no computador; busca com lista no
+celular; `/intercessor/#<id>` abre um santo). Cada santo traz um resumo curto da Wikipédia (CC BY-SA, com crédito),
+a oração de `data/intercessor-oracoes.json` (texto do site + `texto_original` + fonte; aprovadas pelo Daniel em
+14/12/2026).
+
+```
+python3 scripts/build-selos-intercessor.py   # só quando um selo muda: assets/img/intercessor/NN.webp, mini/ e og.jpg
+node scripts/build-pagina-intercessor.mjs    # intercessor/index.html (fora do git), depois de build-paginas-santos
+```
+
+Santos que não são celebração do dia em `data/liturgia/` (memórias facultativas que a fonte não traz, como Santa
+Rita, e calendários próprios, como São Josemaria) têm a data fixa em `data/santos-memorias.json`, com fonte;
+`verifica-liturgia.mjs` aceita esses nomes no índice dos santos.

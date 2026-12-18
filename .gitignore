@@ -44,3 +44,6 @@ catecismo/
 
 # Modo Missa: por enquanto só local (orações do Missal da CNBB fora do repositório público)
 data/liturgia-oracoes/
+
+# Santo intercessor: página gerada antes do deploy (scripts/build-pagina-intercessor.mjs); css, js e selos são versionados
+/intercessor/index.html

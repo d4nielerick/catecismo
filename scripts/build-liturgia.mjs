@@ -52,7 +52,12 @@ const ehRefDeSalmo = l => /^S[lI]\s*\(?\d/.test(l) && RE.ref.test(l);
 export function linhasDe(texto) {
   return (texto || '').normalize('NFC').split('\n')
     .map(l => l.replace(/ /g, ' ').replace(/Âª/g, 'ª').replace(/\s+/g, ' ').trim())
-    .filter(Boolean);
+    .filter(Boolean)
+    // capitular solta: a fonte às vezes parte a 1ª letra da palavra numa linha ("V" + "osso amor…", 26/12/2026); "Ó" é a interjeição, fica
+    .reduce((acc, l) => {
+      if (/^\p{Lu}$/u.test(acc.at(-1) ?? '') && acc.at(-1) !== 'Ó' && /^\p{Ll}/u.test(l)) acc[acc.length - 1] += l; else acc.push(l);
+      return acc;
+    }, []);
 }
 
 export function cabecalho(l) {
@@ -86,6 +91,31 @@ const temLivro = r => PREFIXO_LIVRO.test(r);
 const soNumeros = r => (r || '').replace(PREFIXO_LIVRO, '').replace(/[^\p{L}\d]/gu, '').toLowerCase();
 const livroDe = r => r?.match(/^(?:cf\.?\s*)?((?:[1-3]\s?)?[A-Za-zÀ-ú]{1,6})\.?\s*[\d(]/i)?.[1];
 const capitulo = r => (r || '').replace(PREFIXO_LIVRO, '').match(/\d+/)?.[0];
+
+// Referências que a fonte traz sem o livro (conferidas pelo texto de cada leitura, 16/12/2026). Sem o livro, a
+// página mostra só "3,3-7…" e a narração abre com "1ª Leitura." em vez de "Leitura do Livro do Eclesiástico.".
+const LIVRO_DA_REF = {
+  '21,1-11': 'Mt',                        // Ramos, ano A: Jesus entra em Jerusalém (Betfagé)
+  '11,1-10': 'Mc',                        // Ramos, ano B
+  '61,1-3a.6a.8b-9': 'Is',                // Missa do Crisma
+  '11,1-9': 'Gn',                         // vigília de Pentecostes: a torre de Babel
+  '7,37-39': 'Jo',                        // vigília de Pentecostes: "se alguém tem sede"
+  '3,1-10': 'At',                         // vigília de S. Pedro e S. Paulo: Pedro e João no Templo
+  '62,11-12': 'Is',                       // Natal, missa da aurora
+  '3,3-7.14-17a (gr. 2-6.12-14)': 'Eclo', // Sagrada Família
+  '3,3-7.14-17a (gr.2-6.12-14)': 'Eclo',
+  '19,28-40': 'Lc',                       // Ramos, ano C
+  '9,13-18 (gr.13-18b)': 'Sb',            // 23º domingo comum, ano C: "quem pode conhecer os desígnios de Deus"
+};
+const REF_ERRADA = { '1,1-61': 'Hb 1,1-6' };   // 11/01/2027: o texto vai do v. 1 ao 6
+function completarRef(s) {
+  let ref = s.referencia, titulo = s.titulo;
+  // aclamação em que a fonte pôs o livro no título ("Jo" + "11,25a.26")
+  if (ref && /^\d/.test(ref) && titulo && /^[1-3]?[A-Z][a-z]{0,3}$/.test(titulo)) { ref = `${titulo} ${ref}`; titulo = undefined; }
+  else if (ref && REF_ERRADA[ref]) ref = REF_ERRADA[ref];
+  else if (ref && LIVRO_DA_REF[ref]) ref = `${LIVRO_DA_REF[ref]} ${ref}`;
+  return { ...(ref && { referencia: ref }), ...(titulo && { titulo }) };
+}
 
 function limparRef(r) {
   if (!r) return null;
@@ -243,6 +273,11 @@ function segmentar(raw) {
 
       if (RE.fim.test(l)) { anexarSolto(); fechar(); implicito = null; consumidas.push(l); continue; }
       if (RE.rubrica.test(l)) { consumidas.push(l); continue; }
+      // cabeçalho "São Marcos" + "6,34-44" colado no começo do texto (05/01/2027, 06/01/2026, 07/01/2025):
+      // a narração lia "São Marcos, 6,34-44" depois do anúncio
+      if (/^São (Mateus|Marcos|Lucas|João)$/.test(l) && ls[i + 1] && ls[i + 1] === implicito?.refCampo) {
+        consumidas.push(l, ls[++i]); continue;
+      }
 
       if (RE.missa.test(l)) {
         anexarSolto(); fechar(); implicito = null; dica = null; consumidas.push(l);
@@ -447,8 +482,7 @@ export function buildDia(raw) {
         rotulo: rotulo(s),
         ...(s.variante && { variante: s.variante }),
         ...(s.alternativa && { alternativa: true }),
-        ...(s.referencia && { referencia: s.referencia }),
-        ...(s.titulo && { titulo: s.titulo }),
+        ...completarRef(s),
         texto: s.texto,
       })),
     })),

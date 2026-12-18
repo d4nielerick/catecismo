@@ -146,9 +146,16 @@ function abrir(origem) {
   // no desktop a folha abre colada ao botão; no celular, embaixo, em largura total
   if (matchMedia('(min-width: 761px)').matches && origem) {
     const r = origem.getBoundingClientRect();
-    dialogo.style.left = `${Math.max(12, r.right - dialogo.offsetWidth)}px`;
-    dialogo.style.top = 'auto';
-    dialogo.style.bottom = `${innerHeight - r.top + 12}px`;
+    if (origem.closest('.lp-lateral')) {   // botão da coluna da esquerda: a folha abre logo abaixo dele (ou acima, se não couber)
+      dialogo.style.left = `${Math.max(12, r.left)}px`;
+      const embaixo = r.top > innerHeight / 2;   // botão na metade de baixo: a folha cresce para cima
+      dialogo.style.top = embaixo ? 'auto' : `${r.bottom + 10}px`;
+      dialogo.style.bottom = embaixo ? `${innerHeight - r.top + 10}px` : 'auto';
+    } else {
+      dialogo.style.left = `${Math.max(12, r.right - dialogo.offsetWidth)}px`;
+      dialogo.style.top = 'auto';
+      dialogo.style.bottom = `${innerHeight - r.top + 12}px`;
+    }
   } else {
     dialogo.style.left = dialogo.style.top = dialogo.style.bottom = '';
   }
@@ -410,10 +417,14 @@ async function carregarApoio() {
   } catch { /* offline ou API fora do ar: fica só a meta */ }
 }
 
+let usandoTeclado = false;
+addEventListener('keydown', e => { if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ') usandoTeclado = true; }, true);
+addEventListener('pointerdown', () => { usandoTeclado = false; }, true);
+
 /** Abre o menu já na parte do apoio (o convite de convite-apoio.mjs leva para cá). */
 export function abrirApoio() {
   if (!dialogo || dialogo.querySelector('.lp-menu-sec-apoio').hidden) return;
-  abrir(document.querySelector('.lp-menu-fab'));
+  abrir(document.querySelector('.lp-menu-lateral'));
   evento('apoio-abrir', { via: 'convite' });
 }
 
@@ -485,13 +496,16 @@ export function iniciarMenu() {
   document.body.append(dialogo);
   diasEl = dialogo.querySelector('#lp-menu-dias');
 
-  // botão flutuante do desktop: uma âncora sem altura, presa à base da janela, dentro da coluna
-  const main = document.querySelector('.lp-main');
-  if (main) {
-    const ancora = document.createElement('div');
-    ancora.className = 'lp-menu-ancora';
-    ancora.innerHTML = `<button class="lp-menu-fab" type="button" data-lp-menu aria-haspopup="dialog" aria-label="Abrir o menu">${ICONE_MENU}</button>`;
-    main.prepend(ancora);
+  // no computador o menu mora na coluna da esquerda, embaixo da data (no celular, na barra de baixo)
+  const lateral = document.querySelector('.lp-lateral');
+  if (lateral) {
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.className = 'lp-menu-lateral';
+    botao.dataset.lpMenu = '';
+    botao.setAttribute('aria-haspopup', 'dialog');
+    botao.innerHTML = `${ICONE_MENU}<span>Menu</span>`;
+    lateral.insertBefore(botao, lateral.querySelector(':scope > .lp-direita'));
   }
 
   document.addEventListener('click', e => {
@@ -527,6 +541,9 @@ export function iniciarMenu() {
     document.documentElement.classList.remove('lp-menu-aberto');
     pararPix();
     if (pix) { pix = null; mostrarEtapa('botao'); }   // fechou no meio de um Pix: volta ao início
+    // o foco volta ao botão que abriu a folha; o Safari desenha o anel de foco nele mesmo depois de um
+    // clique. Só quem navega pelo teclado precisa dele: para os outros, tira o foco.
+    if (!usandoTeclado) requestAnimationFrame(() => { if (document.activeElement?.matches('[data-lp-menu], .lp-tabs-menu')) document.activeElement.blur(); });
   });
   dialogo.addEventListener('cancel', e => { e.preventDefault(); fechar(); });
   // a trilha do tamanho: tocar num ponto ou arrastar a bolinha escolhe o nível mais próximo
@@ -569,6 +586,6 @@ export function iniciarMenu() {
   if (new URLSearchParams(location.search).get('apoio') === 'obrigado') {
     mostrarEtapa('obrigado');
     history.replaceState(null, '', location.pathname);
-    setTimeout(() => abrir(document.querySelector('.lp-menu-fab')), 800);
+    setTimeout(() => abrir(document.querySelector('.lp-menu-lateral')), 800);
   }
 }

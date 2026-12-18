@@ -19,6 +19,7 @@ bloco some quando começa o seguinte. A cena sem texto (o anúncio do Evangelho)
 O véu sob o texto é escuro ou claro conforme o brilho da pintura. Só numpy e Pillow; quadros direto
 para o ffmpeg. Áudio: a voz do dia com a trilha de violino por baixo, como nos Reels diários.
 """
+import os
 import json, os, subprocess, sys
 from pathlib import Path
 import numpy as np
@@ -259,6 +260,17 @@ def facil(x): x = min(1.0, max(0.0, x)); return 1 - (1 - x) ** 3
 # ---------- montagem ----------
 imgs = [carregar(c) for c in cenas]
 PIL_DE = {id(a): Image.fromarray(a.astype(np.uint8)) for a in imgs}   # a conversão é cara: uma vez só
+# `fundo`: um vídeo pronto (1080×1920, 30 fps) no lugar das cenas, como o zoom out da Imaculada (imaculada-oracao/zoom.py).
+# As cenas continuam valendo para o tema e a força do véu do texto; o movimento vem todo do vídeo.
+FUNDO = (Path(sys.argv[1]).parent / roteiro['fundo']) if roteiro.get('fundo') else None
+if FUNDO:
+    _fundo = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-i', str(FUNDO), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-'], stdout=subprocess.PIPE)
+    _ultimo = None
+    def quadro_fundo(q):
+        global _ultimo
+        b = _fundo.stdout.read(W * H * 3)
+        if len(b) == W * H * 3: _ultimo = np.frombuffer(b, np.uint8).reshape(H, W, 3).astype(np.float32)
+        return _ultimo.copy()
 temas = [tema_da(enquadrar(a, 1.0)) for a in imgs]
 ANGULOS = [-14, 196, 8, 168, -24, 188]
 TRANSICAO = roteiro.get('transicao', 'pincel')   # 'pincel' (padrão), 'faixas' (tinta gerada no código) ou um vídeo de tinta em fundo verde
@@ -327,14 +339,28 @@ def tinta(it):
     if it['estilo'] == 'caixa': y0 = d0.textbbox((0, 0), 'H', font=f)[1]   # caixa alta: alinha pela altura das maiúsculas
     return y0, y1
 
+def linha_base(it):
+    """Onde fica a linha de base (fundo do 'H'): o respiro é medido dela, e as descendentes (p, g, ç, vírgula) avançam no vão."""
+    f = fonte(it['estilo'], it['tam']); d0 = ImageDraw.Draw(Image.new('L', (1, 1)))
+    return d0.textbbox((0, 0), 'H', font=f)[3]
+
 def empilhar(itens, centro):
     """Uma linha por item, na ordem do roteiro (itens com o mesmo y ficam na mesma linha não existem aqui):
     respiro igual entre a tinta de uma linha e a da seguinte, proporcional ao menor dos dois tamanhos, e o
     conjunto centrado em `centro`. Substitui o y escrito à mão."""
     def respiro(a, b):
         if 'caixa' in (a['estilo'], b['estilo']): return 30
-        return max(16, min(30, round(0.34 * min(a['tam'], b['tam']))))
-    caixas = [tinta(it) for it in itens]
+        base = max(16, min(30, round(0.34 * min(a['tam'], b['tam']))))
+        if max(a['tam'], b['tam']) / min(a['tam'], b['tam']) >= 1.6: return base + (14 if roteiro.get('respiro', 1) < 1 else 0) + a.get('mais', 0)   # linha pequena junto da palavra grande: o fator não aperta (Daniel, 07/12)
+        return round(base * roteiro.get('respiro', 1)) + a.get('mais', 0)   # `mais`: espaço extra depois desta linha   # `respiro`: fator da entrelinha (Imaculada: 0,45)
+    # caixa ótica: do topo da tinta até a linha de base; a descendente entra no vão, mas sem encostar na linha de baixo (Daniel, 07/12)
+    tintas = [tinta(it) for it in itens]
+    caixas = [(y0, min(y1, linha_base(it))) for it, (y0, y1) in zip(itens, tintas)]
+    _resp = respiro
+    def respiro(a, b):
+        k = next(i for i, x in enumerate(itens) if x is a); desce = tintas[k][1] - caixas[k][1]
+        if desce and a['tam'] > b['tam'] * 1.6: return max(round(_resp(a, b) * 0.7), round(desce * 0.8) + 8)   # palavra grande em cima: a perna dela pode descer no vão da linha pequena
+        return max(_resp(a, b), desce + 10)
     alt = sum(y1 - y0 for y0, y1 in caixas) + sum(respiro(a, b) for a, b in zip(itens, itens[1:]))
     y = centro - alt / 2
     for k, (it, (y0, y1)) in enumerate(zip(itens, caixas)):
@@ -347,11 +373,13 @@ for b in roteiro.get('textos', []):
     itens = []
     for it in b['itens']:
         t = it.get('t') or tempo_da_palavra(it.get('linha', b['linha']), it['txt'])
-        itens.append({**it, 't': t, 't_fixo': 't' in it})
-    blocos.append({'itens': itens, 'ini': min(i['t'] for i in itens), 'linha': b['linha'], 'veu': b.get('veu')})   # `veu` no bloco: força própria
+        itens.append({**it, 't': t, 't_fixo': 't' in it, 'tam': round(it['tam'] * b.get('escala', 1))})   # `escala`: texto maior/menor no bloco
+    blocos.append({'itens': itens, 'ini': min(i['t'] for i in itens), 'linha': b['linha'], 'veu': b.get('veu'),   # `veu` no bloco: força própria
+                   **{k: b[k] for k in ('centro', 'tema', 'y_fixo', 'cx', 'larg', 'esq') if k in b}})   # `cx`/`larg`: coluna própria do bloco   # `centro`: onde o bloco fica; `tema`: claro/escuro do trecho
 for j, b in enumerate(blocos):
     b['fim'] = blocos[j + 1]['ini'] - 0.1 if j + 1 < len(blocos) else total
-    tema = temas[cena_em(b['ini'])]
+    tema = b.get('tema') or temas[cena_em(b['ini'])]
+    CX, LMAX, ESQ = b.get('cx', W / 2), b.get('larg', LARG_MAX), b.get('esq')   # `esq`: texto alinhado à esquerda a partir desse x
     cursor = {}   # onde cada linha da voz já foi lida neste bloco: o item seguinte procura dali em diante
     for it in b['itens']:
         cor = CORES[tema][it.get('cor', 'BR' if it['estilo'] != 'caixa' else 'CREME')]
@@ -360,14 +388,14 @@ for j, b in enumerate(blocos):
         if it.get('chave'):
             while True:   # palavra-chave larga demais diminui até caber
                 spr = sprite(it['txt'], it['estilo'], it['tam'], cor, tema, track)[0]
-                if spr.width - 120 <= LARG_MAX * 0.92 or it['tam'] < 60: break
+                if spr.width - 120 <= LMAX * 0.92 or it['tam'] < 60: break
                 it['tam'] = int(it['tam'] * 0.94)
             if kl is not None:
                 p0 = achar(linhas[kl]['texto'], it['txt'].split()[0], cursor.get(kl, 0))
                 if p0 >= 0:
                     if not it.get('t_fixo'): it['t'] = tempo_da_palavra(kl, it['txt'].split()[0], cursor.get(kl, 0))
                     cursor[kl] = p0 + len(it['txt'])
-            it['pecas'] = [(spr, W / 2, it['t'])]
+            it['pecas'] = [(spr, ESQ + (spr.width - 120) / 2 if ESQ else CX, it['t'])]
             continue
         # palavra por palavra: cada uma entra quando a voz a diz, no lugar que ocupa na linha
         f = fonte(it['estilo'], it['tam']); d0 = ImageDraw.Draw(Image.new('L', (1, 1)))
@@ -375,9 +403,9 @@ for j, b in enumerate(blocos):
         palavras = it['txt'].split()
         while True:   # linha larga demais diminui até caber
             esp = larg(' '); total_l = sum(larg(w) for w in palavras) + esp * (len(palavras) - 1)
-            if total_l <= LARG_MAX or it['tam'] < 24: break
+            if total_l <= LMAX or it['tam'] < 24: break
             it['tam'] = int(it['tam'] * 0.95); f = fonte(it['estilo'], it['tam'])
-        x = W / 2 - total_l / 2; k = it.get('linha', b.get('linha')); pos = 0; it['pecas'] = []
+        x = ESQ if ESQ else CX - total_l / 2; k = it.get('linha', b.get('linha')); pos = 0; it['pecas'] = []
         texto_l = linhas[k]['texto'].lower() if k is not None else ''
         ini = achar(texto_l, palavras[0], cursor.get(k, 0)) if k is not None else -1
         for j, w in enumerate(palavras):
@@ -393,7 +421,12 @@ for j, b in enumerate(blocos):
         if k is not None and ini >= 0: cursor[k] = max(ini, 0) + pos
     b['tema'] = tema
     if roteiro.get('empilhar', True) and not b.get('y_fixo'): empilhar(b['itens'], b.get('centro', roteiro.get('centro', 1225)))
+    if roteiro.get('dentro_seguro'):   # sobe o bloco que passaria da borda de baixo da área segura (legenda e botões do Reels)
+        exc = max(it['y'] + it['tam'] * 0.55 for it in b['itens']) - SEG_Y1
+        if exc > 0:
+            for it in b['itens']: it['y'] = round(it['y'] - exc)
     b['topo'] = min(it['y'] for it in b['itens']) - 90
+    b['base'] = max(it['y'] + it['tam'] * 0.6 for it in b['itens'])
     for it in b['itens']:
         meia = it['tam'] * 0.55
         if it['y'] - meia < SEG_Y0 or it['y'] + meia > SEG_Y1:
@@ -410,6 +443,23 @@ for k, txt in dict.fromkeys(NAO_ACHADOS):
 if NAO_ACHADOS and not os.environ.get('ACEITAR'): sys.exit(1)
 if not any(l.get('palavras') for l in linhas):
     print('aviso: a narração não tem o tempo de cada palavra; os textos entram por estimativa. Rode scripts/reels/alinhar-palavras.py', file=sys.stderr)
+if os.environ.get('EXPORTA'):   # EXPORTA=arquivo.json: tempos e posições de cada palavra, para montar o mesmo edit no Remotion
+    exp_blocos = []
+    for b in blocos:
+        pecas = []
+        for it in b['itens']:
+            nomes = [it['txt']] if len(it['pecas']) == 1 else it['txt'].split()
+            cor = CORES[b['tema']][it.get('cor', 'BR' if it['estilo'] != 'caixa' else 'CREME')]
+            for (spr, x, tw), w in zip(it['pecas'], nomes):
+                pecas.append({'txt': w, 'x': round(x, 1), 'y': it['y'], 't': round(tw, 3), 'tam': it['tam'], 'estilo': it['estilo'],
+                              'cor': '#%02x%02x%02x' % tuple(cor), 'chave': bool(it.get('chave')), 'impacto': it.get('impacto')})
+        exp_blocos.append({'ini': round(b['ini'], 3), 'fim': round(b['fim'], 3), 'tema': b['tema'], 'topo': b['topo'], 'base': round(b['base']),
+                           'veu': b.get('veu'), 'pecas': pecas})
+    json.dump({'total': total, 'atraso': ATRASO, 'fps': FPS, 'temas': [roteiro.get('tema_rotulo', temas[0])] + temas[1:], 'rotulo': roteiro.get('rotulo'),
+               'cenas': [{'imagem': c['imagem'], 't0': c['t0'], 'alvo': c.get('alvo', [0.5, 0.5]), 'veu': c.get('veu', 0.55)} for c in cenas],
+               'blocos': exp_blocos, **({'veu_rampa': roteiro['veu_rampa'], 'veu_faixa': bool(roteiro.get('veu_faixa'))} if 'veu_rampa' in roteiro else {})},
+              open(os.environ['EXPORTA'], 'w'), ensure_ascii=False, indent=1)
+    print('exportado', os.environ['EXPORTA']); sys.exit(0)
 if os.environ.get('SO_CHECAR'): sys.exit(0)
 
 marca = None   # marca d'água: o L da Liturgia no canto de cima, à direita, dentro da área segura
@@ -419,8 +469,9 @@ if roteiro.get('marca'):
     marca = lg
 rotulo = None
 if roteiro.get('rotulo'):
-    r1, r2 = roteiro['rotulo']; tema0 = temas[0]
-    rotulo = (sprite(r1, 'caixa', 24, CORES[tema0]['BR'], tema0, 5), sprite(r2, 'inter', 26, CORES[tema0]['CREME'], tema0))
+    r1, r2 = roteiro['rotulo']; tema0 = roteiro.get('tema_rotulo', temas[0])   # `tema_rotulo`: força o título claro/escuro
+    # r1 com '\n' quebra o título em várias linhas (Guadalupe, 07/12: o título numa linha só cobria as pinturas)
+    rotulo = ([sprite(x, 'caixa', 22 if '\n' in r1 else 24, CORES[tema0]['BR'], tema0, 5) for x in r1.split('\n')], sprite(r2, 'inter', 26, CORES[tema0]['CREME'], tema0))
 
 def colar(fundo, spr, x, y, alfa):
     """Compõe um sprite RGBA (já transformado) no quadro float, com opacidade extra `alfa`."""
@@ -432,6 +483,8 @@ def colar(fundo, spr, x, y, alfa):
     s = a[y0 - y:y1 - y, x0 - x:x1 - x]; m = s[..., 3:4] / 255 * alfa
     fundo[y0:y1, x0:x1] = fundo[y0:y1, x0:x1] * (1 - m) + s[..., :3] * m
 
+Path(saida + '.blocos.json').write_text(json.dumps([{'ini': b['ini'], 'fim': b['fim'], 'cheio': max(p[2] for it in b['itens'] for p in it['pecas'])} for b in blocos]))   # para tirar stills
+
 def desenhar_texto(quadro, t):
     # véu: degradê de baixo para cima, opaco onde está o texto; entra com o 1º item e sai com o bloco
     veu, b_veu = 0.0, None
@@ -440,28 +493,36 @@ def desenhar_texto(quadro, t):
         if v > veu: veu, b_veu = v, b
     if veu > 0:   # cada bloco escurece só a partir de um pouco acima do seu texto; força por cena (`veu`)
         topo = b_veu['topo']; forca = b_veu['veu'] or cenas[cena_em(b_veu['ini'])].get('veu', 0.55)
-        m = np.clip((YY[:, :1] - (topo - 100)) / 220, 0, 1); m = m * m * (3 - 2 * m) * forca * veu
+        rampa = roteiro.get('veu_rampa', 220)   # `veu_rampa` maior: degradê longo, sem borda visível em pintura clara
+        m = np.clip((YY[:, :1] - (topo - 100 - (rampa - 220) * 0.6)) / rampa, 0, 1)
+        if roteiro.get('veu_faixa'):   # faixa só em volta do texto, em vez de escurecer até o pé do quadro
+            m = m * np.clip(((b_veu['base'] + 160) - YY[:, :1]) / 220, 0, 1)
+        m = m * m * (3 - 2 * m) * forca * veu
         quadro[:] = quadro * (1 - m[..., None]) + VEU[b_veu['tema']] * m[..., None]
     for b in blocos:
         sai = facil((t - b['fim']) / 0.4)
         if sai >= 1 or t < b['ini'] - 0.01: continue
         for it in b['itens']:
             for spr0, cx, tp in it['pecas']:
-                e = (t - tp) / (0.6 if it.get('chave') else 0.4)
+                e = (t - tp) / (0.22 if it.get('impacto') else 0.6 if it.get('chave') else 0.4)
                 if e <= 0: continue
                 e = facil(e); spr = spr0
-                if it.get('chave'):   # palavra-chave: entra maior e desfocada, assenta
+                if it.get('impacto'):   # `impacto` (leve/forte): bate seco, grande para o tamanho certo, sem desfoque, com o som
+                    esc = 1.3 - 0.3 * e; borr = 6 * sai
+                    spr = spr.resize((int(spr.width * esc), int(spr.height * esc)), Image.BICUBIC)
+                elif it.get('chave'):   # palavra-chave: entra maior e desfocada, assenta
                     esc = 1.12 - 0.12 * e; borr = 14 * (1 - e) + 6 * sai
                     spr = spr.resize((int(spr.width * esc), int(spr.height * esc)), Image.BICUBIC)
                 else:                 # as outras: sobem um pouco e saem do desfoque
                     borr = 7 * (1 - e) + 5 * sai
                 if borr > 0.4: spr = spr.filter(ImageFilter.GaussianBlur(borr))
-                sobe = (26 if it.get('chave') else 16) * (1 - e) - 10 * sai
+                sobe = (0 if it.get('impacto') else 26 if it.get('chave') else 16) * (1 - e) - 10 * sai
                 colar(quadro, spr, cx - spr.width / 2, it['y'] - spr.height / 2 + sobe, e * (1 - sai))
     if rotulo:
         a = facil((t - 0.6) / 0.8) * (1 - facil((t - (total - 0.6)) / 0.6))
-        (s1, _), (s2, _) = rotulo
-        colar(quadro, s1, 84 - 60, 250 - 60, a); colar(quadro, s2, 84 - 60, 286 - 60, a)
+        linhas_r, (s2, _) = rotulo
+        for j, (s1, _) in enumerate(linhas_r): colar(quadro, s1, 84 - 60, 250 + 30 * j - 60, a)
+        colar(quadro, s2, 84 - 60, 286 + 30 * (len(linhas_r) - 1) - 60, a)
     if marca:
         colar(quadro, marca, SEG_X1 - marca.width + 10, 238, 0.5 * facil((t - 0.6) / 0.8))
 
@@ -475,20 +536,50 @@ FOLGA = float(roteiro.get('folga_trilha', 15))
 vol_trilha = roteiro.get('vol_trilha') or round(10 ** ((lufs(mp3) - FOLGA - lufs(arq_trilha)) / 20), 4)
 print(f'trilha {arq_trilha.name}: volume {vol_trilha}', file=sys.stderr)
 audio = ['-i', str(mp3), '-stream_loop', '-1', '-i', str(arq_trilha)]   # `trilha`: outra música; `folga_trilha` ou `vol_trilha`: nível
-fc = (f'[2:a]atrim=0:{total},asetpts=PTS-STARTPTS,volume={vol_trilha},afade=t=in:st=0:d=3,afade=t=out:st={total - 3:.2f}:d=3[m];'
-      f'[1:a]adelay={int(ATRASO * 1000)}|{int(ATRASO * 1000)},apad[v0];[v0][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=11,alimiter=limit=0.95,atrim=0:{total}[a]')
-ff = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-']
+# `impacto` num item ("leve"/"forte"): toca <pasta do roteiro>/sfx/impacto-<tipo>.wav quando o item entra; `vol_impacto` no roteiro
+IMPACTOS = [(it['pecas'][0][2], it['impacto']) for b in blocos for it in b['itens'] if it.get('impacto') and it.get('pecas')]
+sfx = ''
+for k, (ti, tipo) in enumerate(IMPACTOS):
+    audio += ['-i', str(Path(sys.argv[1]).parent / 'sfx' / f'impacto-{tipo}.wav')]
+    sfx += f'[{3 + k}:a]aresample=48000,volume={roteiro.get("vol_impacto", 0.9)},adelay={int(ti * 1000)}|{int(ti * 1000)},apad[s{k}];'
+mix_s = ''.join(f'[s{k}]' for k in range(len(IMPACTOS)))
+# Voz limpa (padrão desde 30/11, chiado ouvido nos Magos): tira o chiado de fundo e os "s" ásperos da ElevenLabs, corta acima de 12 kHz,
+# comprime de leve e sobe com ganho fixo; o loudnorm dinâmico antigo achatava os picos de uma vez e a voz craquelava. `voz_limpa: false` volta ao antigo.
+if roteiro.get('voz_limpa', True):
+    ganho = round(-16 - lufs(mp3) + 2.2, 2)
+    voz = 'aresample=48000,afftdn=nr=12:nf=-50:tn=1,deesser=i=0.4:m=0.5:f=0.5,lowpass=f=12000,acompressor=threshold=0.1:ratio=3:attack=8:release=150:makeup=1,'
+    fim = f'volume={ganho}dB,alimiter=limit=0.89:attack=8:release=80:level=false'
+else:
+    voz, fim = '', 'loudnorm=I=-15:TP=-1.5:LRA=11,alimiter=limit=0.95'
+fc = (f'[2:a]aresample=48000,atrim=0:{total},asetpts=PTS-STARTPTS,volume={vol_trilha},afade=t=in:st=0:d=3,afade=t=out:st={total - 3:.2f}:d=3[m];' + sfx +
+      f'[1:a]{voz}adelay={int(ATRASO * 1000)}|{int(ATRASO * 1000)},apad[v0];[v0][m]{mix_s}amix=inputs={2 + len(IMPACTOS)}:duration=first:normalize=0,{fim},atrim=0:{total}[a]')
+STILLS = os.environ.get('STILLS')   # "t1,t2,...": só esses quadros, em <saida>-NN.jpg (para a mesa de aprovação)
+if STILLS:
+    ts = [float(x) for x in STILLS.split(',')]
+    class _Pipe:
+        def __init__(s): s.k = 0
+        def write(s, b):
+            Image.fromarray(np.frombuffer(b, np.uint8).reshape(H, W, 3)).save(f'{saida}-{s.k:02d}.jpg', quality=88); s.k += 1
+        def close(s): pass
+    class _FF:
+        stdin = _Pipe()
+        def wait(s): return 0
+    ff = _FF()
+else:
+  ff = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-']
                       + audio + ['-filter_complex', fc, '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
-                      '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-t', f'{total}', '-movflags', '+faststart', saida], stdin=subprocess.PIPE)
-for q in range(int(total * FPS)):
-    t = q / FPS
+                      '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-t', f'{total}', '-movflags', '+faststart', saida], stdin=subprocess.PIPE)
+for q in (range(len(ts)) if STILLS else range(int(total * FPS))):
+    t = ts[q] if STILLS else q / FPS
     T_ATUAL = t
     i = cena_em(t)
     def esc(k):
         e = min(1.0, max(0.0, (t - inicios[k]) / TRANS))
         return 1.0 + ZOOM_POR_S * (t - inicios[k]) + (EMPURRAO * (1 - (1 - e) ** 3) if k else 0)
     alvo = cenas[i].get('alvo', (0.5, 0.5))
-    if i > 0 and t - inicios[i] < TRANS and TRANSICAO == 'leak':
+    if FUNDO and not STILLS:
+        quadro = quadro_fundo(q)
+    elif i > 0 and t - inicios[i] < TRANS and TRANSICAO == 'leak':
         p = (t - inicios[i]) / TRANS
         e = np.sin(np.pi * p)
         antiga = enquadrar(imgs[i - 1], esc(i - 1) * (1 + 0.04 * p), cenas[i - 1].get('alvo', (0.5, 0.5)))
@@ -549,7 +640,7 @@ for q in range(int(total * FPS)):
         quadro = quadro * (1 - brilho) + np.array([244, 236, 222], np.float32) * brilho
     else:
         quadro = enquadrar(imgs[i], esc(i), alvo)
-        if i == 0 and t < 0.9: quadro *= t / 0.9   # abre do escuro
+        # sem fade do preto: o 1º quadro já é a pintura, para o vídeo não parecer vazio no feed (decisão do Daniel, 30/11)
     quadro = np.ascontiguousarray(quadro)
     gf = overlay(quadro, t, q)
     desenhar_texto(quadro, t)

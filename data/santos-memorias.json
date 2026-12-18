@@ -1,0 +1,43 @@
+{
+  "_sobre": "Santos e festas com página em /santos/ que não aparecem como celebração do dia em data/liturgia/ (memórias facultativas que a fonte não traz e santos de calendário próprio). data = MM-DD; nota diz que celebração é e em qual calendário; fonte = onde a data foi conferida.",
+  "Nossa Senhora de Lourdes": {
+    "data": "02-11",
+    "nota": "memória facultativa",
+    "fonte": "https://gcatholic.org/calendar/2027/General-A-pt"
+  },
+  "Nossa Senhora de Fátima": {
+    "data": "05-13",
+    "nota": "memória facultativa",
+    "fonte": "https://gcatholic.org/calendar/2027/General-A-pt"
+  },
+  "Santa Rita de Cássia": {
+    "data": "05-22",
+    "nota": "memória facultativa",
+    "fonte": "https://gcatholic.org/calendar/2027/General-A-pt"
+  },
+  "Santa Faustina Kowalska": {
+    "data": "10-05",
+    "nota": "memória facultativa no Calendário Romano Geral; no Brasil, o dia é de São Benedito",
+    "fonte": "https://gcatholic.org/calendar/2027/General-A-pt"
+  },
+  "São Luís Maria Grignion de Montfort": {
+    "data": "04-28",
+    "nota": "memória facultativa",
+    "fonte": "https://www.liturgyoffice.org.uk/Calendar/Info/UC-additions.shtml"
+  },
+  "São Josemaria Escrivá": {
+    "data": "06-26",
+    "nota": "calendário próprio do Opus Dei e de algumas dioceses",
+    "fonte": "https://opusdei.org/pt-br/article/textos-proprios-da-missa-de-sao-josemaria/"
+  },
+  "São João Paulo II": {
+    "data": "10-22",
+    "nota": "memória facultativa",
+    "fonte": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20140529_decreto-calendario-generale-gxxiii-gpii_en.html"
+  },
+  "Santa Gianna Beretta Molla": {
+    "data": "04-28",
+    "nota": "calendário próprio da Arquidiocese de Milão",
+    "fonte": "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_20040516_beretta-molla_po.html"
+  }
+}

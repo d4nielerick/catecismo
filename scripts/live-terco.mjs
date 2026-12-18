@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * scripts/live-terco.mjs — live diária do Terço da Misericórdia no YouTube (Liturgia Diária), às 15h e às 3h de Brasília.
+ * scripts/live-terco.mjs — lives diárias no YouTube (Liturgia Diária): Terço da Misericórdia às 15h e às 3h e Terço mariano (mistérios do dia) às 18h, de Brasília.
  * Roda no host da VPS pelo cron, aos 50 min de toda hora (o cron segue o fuso de Berlim; o script decide pela hora de Brasília):
  *
  *   50 * * * * cd /opt/mediaserver/catecismo && node scripts/live-terco.mjs >> /var/log/live-terco.log 2>&1
@@ -21,11 +21,8 @@ import fs from 'node:fs';
 import { spawn } from 'node:child_process';
 import { hojeBrasilia, avisar } from './lib-vigia.mjs';
 
-const HORAS = [15, 3];
+const HORAS = [15, 3, 18];   // 15h e 3h: Terço da Misericórdia; 18h: Terço mariano com os mistérios do dia
 const DIR = process.env.LIVE_DIR || '/opt/mediaserver/lives';
-const VIDEO = `${DIR}/terco-misericordia-live.mp4`;
-const CAPA = `${DIR}/capa-misericordia.jpg`;
-const DESCRICAO = `${DIR}/descricao-misericordia.txt`;
 const ESTADO = `${DIR}/estado.json`;
 const YT = process.env.YT_CREDENCIAIS || '/opt/mediaserver/apoio-dados/youtube.json';
 const agora = process.argv.includes('--agora'), ensaio = process.argv.includes('--ensaio');
@@ -34,12 +31,32 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
 
 // próxima hora cheia em Brasília
 const prox = new Date(Math.ceil(Date.now() / 3600e3) * 3600e3);
-const { hora } = hojeBrasilia(prox);
+const iHora = process.argv.indexOf('--hora');   // teste: --agora --hora 18
+const { dia, hora } = iHora > 0 ? { ...hojeBrasilia(prox), hora: +process.argv[iHora + 1] } : hojeBrasilia(prox);
 if (!agora && !HORAS.includes(hora)) process.exit(0);
 const inicio = agora ? new Date(Date.now() + 60e3) : prox;
-const titulo = hora === 3 ? 'Terço da Misericórdia · 3h da madrugada · Jesus, eu confio em vós'
+// Terço mariano: mistérios do dia da semana (gozosos seg/sáb, dolorosos ter/sex, gloriosos qua/dom, luminosos qui)
+const SEMANA = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+const MIST = ['gloriosos', 'gozosos', 'dolorosos', 'gloriosos', 'luminosos', 'dolorosos', 'gozosos'];
+const ds = new Date(`${dia}T12:00:00Z`).getUTCDay();
+const mariano = hora === 18, mist = MIST[ds];
+const NOME = mariano ? 'Terço mariano' : 'Terço da Misericórdia';
+const VIDEO = mariano ? `${DIR}/rosario-${mist}.mp4` : `${DIR}/terco-misericordia-live.mp4`;
+const CAPA = mariano ? `${DIR}/capa-${mist}${mist === 'luminosos' ? '' : '-azul'}.jpg` : `${DIR}/capa-misericordia.jpg`;
+const DESCRICAO = mariano ? `${DIR}/descricao-${mist}.txt` : `${DIR}/descricao-misericordia.txt`;
+const titulo = mariano ? `Terço de hoje · Mistérios ${mist[0].toUpperCase() + mist.slice(1)} · ${SEMANA[ds]}, 18h · Santo Rosário ao vivo`
+  : hora === 3 ? 'Terço da Misericórdia · 3h da madrugada · Jesus, eu confio em vós'
   : 'Terço da Misericórdia · 15h, a Hora da Misericórdia · Jesus, eu confio em vós';
 if (ensaio) { log('ensaio:', titulo, 'início', inicio.toISOString(), fs.existsSync(VIDEO) ? 'vídeo ok' : 'SEM VÍDEO'); process.exit(0); }
+
+const TAGS = ['terço da misericórdia', 'divina misericórdia', 'santa faustina', 'terço rezado', 'terço ao vivo',
+  'jesus eu confio em vós', 'oração', 'reza', 'liturgia diária'];
+const TAGS_MARIANO = ['terço', 'terço de hoje', 'santo terço', 'terço mariano', 'rosário', 'santo rosário', 'terço ao vivo',
+  'terço rezado', 'nossa senhora', 'oração', 'reza', 'oração da noite', 'terço das 18h', 'ave maria', 'liturgia diária'];
+const TAGS_HORA = { 15: ['hora da misericórdia', 'oração das 15h', 'terço das 15h'],
+  3: ['oração da madrugada', 'terço da madrugada', 'oração para ansiedade', 'ansiedade', 'solidão', 'oração para dormir', 'oração das 3h'] };
+const metadados = (title, description, h) => ({ title, description, categoryId: '29',
+  defaultLanguage: 'pt-BR', defaultAudioLanguage: 'pt-BR', tags: h === 18 ? [...TAGS_MARIANO, `mistérios ${mist}`] : [...TAGS, ...(TAGS_HORA[h] || [])] });
 
 async function token() {
   const c = JSON.parse(fs.readFileSync(YT, 'utf8'));
@@ -72,20 +89,26 @@ async function principal() {
     contentDetails: { enableAutoStart: true, enableAutoStop: false, enableDvr: true, recordFromStart: true, latencyPreference: 'normal' } });
   log('transmissão criada', `https://youtu.be/${b.id}`, titulo);
   await api('POST', 'youtube/v3/liveBroadcasts/bind', { part: 'id', id: b.id, streamId: stream.id });
-  try { await api('POST', 'upload/youtube/v3/thumbnails/set', { videoId: b.id }, fs.readFileSync(CAPA), 'image/jpeg'); }
-  catch (e) { log('capa não aplicada:', e.message); }
+  // a transmissão nasce sem tags, em pt-PT e em "Entretenimento": acerta pelo vídeo (videos.update)
+  // o YouTube às vezes recusa (Forbidden) logo depois de criar; o que falhar é tentado de novo no fim da live
+  const aplicaTags = async () => { try { await api('PUT', 'youtube/v3/videos', { part: 'snippet' }, { id: b.id, snippet: metadados(titulo, fs.readFileSync(DESCRICAO, 'utf8'), hora) }); return true; }
+    catch (e) { log('tags/idioma não aplicados:', e.message); return false; } };
+  const aplicaCapa = async () => { try { await api('POST', 'upload/youtube/v3/thumbnails/set', { videoId: b.id }, fs.readFileSync(CAPA), 'image/jpeg'); return true; }
+    catch (e) { log('capa não aplicada:', e.message); return false; } };
+  let tagsOk = await aplicaTags(), capaOk = await aplicaCapa();
   const ing = stream.cdn.ingestionInfo;
   await espera(Math.max(0, inicio - Date.now() - 15e3));
   // sem autoStop: uma queda curta do RTMP não encerra a live (26/11, 3h: o YouTube derrubou a conexão aos 8 min e a
-  // live acabou ali). Se o ffmpeg cair, volta a transmitir do ponto em que parou (5 s antes), até 6 vezes; no fim, o
+  // live acabou ali). Envio por RTMPS desde 13/12/2026 (pelo RTMP o YouTube derrubava 28 de 35 lives). Se o ffmpeg cair, volta a transmitir do ponto em que parou (5 s antes), até 6 vezes; no fim, o
   // script encerra a transmissão.
   let pos = 0, tentativas = 0, cod;
   while (true) {
     log(pos ? `retomando em ${pos.toFixed(0)} s (tentativa ${tentativas})` : 'transmitindo');
     const ini = Date.now();
     const ff = spawn('ffmpeg', ['-v', 'error', ...(pos ? ['-ss', pos.toFixed(1)] : []), '-re', '-i', VIDEO, '-c', 'copy', '-f', 'flv',
-      `${ing.ingestionAddress}/${ing.streamName}`], { stdio: ['ignore', 'inherit', 'inherit'] });
+      `${ing.rtmpsIngestionAddress || ing.ingestionAddress}/${ing.streamName}`], { stdio: ['ignore', 'inherit', 'inherit'] });
     cod = await new Promise(r => ff.on('close', r));
+    if (cod !== 0) log(`queda depois de ${((Date.now() - ini) / 1e3).toFixed(0)} s de envio (vídeo em ${(pos + (Date.now() - ini) / 1e3).toFixed(0)} s), saída ${cod}`);
     if (cod === 0 || ++tentativas > 6) break;
     pos = Math.max(0, pos + (Date.now() - ini) / 1e3 - 5);
     await espera(5e3);
@@ -93,6 +116,8 @@ async function principal() {
   await espera(20e3);   // deixa o YouTube receber o fim antes de encerrar
   try { await api('POST', 'youtube/v3/liveBroadcasts/transition', { broadcastStatus: 'complete', id: b.id, part: 'status' }); }
   catch (e) { log('não encerrou pela API:', e.message); }
+  if (!tagsOk && (tagsOk = await aplicaTags())) log('tags/idioma aplicados no fim');
+  if (!capaOk && (capaOk = await aplicaCapa())) log('capa aplicada no fim');
   if (cod !== 0) throw new Error(`ffmpeg saiu com ${cod} depois de ${tentativas - 1} retomadas`);
   log('fim da transmissão', `https://youtu.be/${b.id}`);
 }
@@ -100,6 +125,6 @@ async function principal() {
 try { await principal(); }
 catch (e) {
   log('FALHOU', e.message);
-  await avisar(`⚠️ Live do Terço da Misericórdia (${String(hora).padStart(2, '0')}h) falhou: ${e.message}`);
+  await avisar(`⚠️ Live do ${NOME} (${String(hora).padStart(2, '0')}h) falhou: ${e.message}`);
   process.exit(1);
 }
