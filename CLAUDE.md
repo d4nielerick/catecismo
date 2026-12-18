@@ -138,7 +138,7 @@ Deploy a partir de um clone local com a `main` atualizada:
 
 ```bash
 rsync -az --delete \
-  --exclude={.git,.gitignore,api-server.mjs,'api-server.mjs.bak*','.env*',/.claude/,/.vercel/,/catecismo/,/instagram-posts/,'*.bak','*.bak.*',.DS_Store,/liturgiadiaria/hoje.html,/liturgiadiaria/instagram/reels/,/ios/,/liturgiadiaria/missa/,/data/liturgia-oracoes/} \
+  --exclude={.git,.gitignore,api-server.mjs,'api-server.mjs.bak*','.env*',/.claude/,/.vercel/,/catecismo/,/instagram-posts/,'*.bak','*.bak.*',.DS_Store,/liturgiadiaria/hoje.html,/liturgiadiaria/instagram/reels/,/ios/,/liturgiadiaria/missa/,/data/liturgia-oracoes/,'*.bak-*',/liturgiadiaria/instagram/stories/,/video/,/scripts/reels/transicoes/,/_abertura-teste.html,/.vscode/,/.impeccable/,__pycache__,/.github/,/.vercelignore} \
   ./ vps:/opt/mediaserver/catecismo/
 ```
 
@@ -150,6 +150,15 @@ tiram o que é só local — `.env.local` (chaves), `instagram-posts/` (pastas d
 `catecismo/`, backups `.bak` — e sem elas esses arquivos vão para o ar. Rode antes um ensaio
 com `-n --itemize-changes` e confira o que ele apagaria (`*deleting`) e se sobe algo fora do
 git além de `liturgiadiaria/AAAA-MM-DD/`, `liturgiadiaria/og/` e `sitemap-liturgia.xml`.
+
+⚠️ Lições do deploy de 18/12/2026 (o ensaio pegou as três antes do envio):
+- `video/` (GB de trabalho, ignorada pelo git), `scripts/reels/transicoes/`, `.vscode/`, `.impeccable/` e `__pycache__` subiam sem as exclusões acima.
+- `liturgiadiaria/instagram/stories/` e os backups `*.bak-*` só existem na VPS: sem exclusão, o `--delete` os apaga.
+- `liturgiadiaria/instagram/AAAA-MM-DD.json` (legendas dos posts) pode estar **mais novo na VPS** do que no clone. Se o ensaio
+  listar esses arquivos como alterados, compare as datas antes; na dúvida, acrescente `--exclude=/liturgiadiaria/instagram/`.
+- Use `-c` no ensaio (compara conteúdo, não data): depois de um `git pull` ou `reset` todo arquivo fica com data nova.
+- A produção só sai de um clone **sem mudança local pendente**: em 18/12 havia 148 arquivos sem commit já publicados, e um
+  deploy da `main` limpa teria desfeito o que estava no ar. Trabalho publicado precisa de commit no mesmo dia.
 
 Os vídeos dos Reels (`liturgiadiaria/instagram/reels/`, inclusive os extras `<dia>-2.mp4`) só existem na VPS:
 por isso a exclusão no rsync. O publicador (`scripts/publicar-instagram.mjs`) solta o Reel do dia às 6h e,
