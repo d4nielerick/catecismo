@@ -2,7 +2,8 @@
  * scripts/build-paginas-santos.mjs — páginas estáticas de "santo do dia".
  *
  *   data/santos/<slug>.json (resumo da Wikipédia, CC BY-SA 4.0) + data/liturgia/*.json (em que datas
- *   cada celebração cai) + data/santos-frases.json (frase e pintura, quando há)
+ *   cada celebração cai) + data/santos-frases.json (frase e pintura, quando há) + data/santos-memorias.json
+ *   (data fixa dos santos que o calendário da fonte não traz: memórias facultativas e calendários próprios)
  *     --> santos/<slug>/index.html       uma página por celebração com resumo
  *     --> santos/dia/<MM-DD>/index.html  "Santo do dia 1 de outubro: …" (a busca que o Google recebe)
  *     --> santos/index.html              calendário mês a mês
@@ -54,6 +55,7 @@ export function carregar() {
     porCelebracao.get(dia.celebracao).push(dt);
   }
   const indiceSantos = lerJson(path.join(DADOS, 'santos', 'indice.json'));
+  const memorias = lerJson(path.join(DADOS, 'santos-memorias.json'));
   const frases = lerJson(path.join(DADOS, 'santos-frases.json'));
   const pinturas = new Map(lerJson(path.join(DADOS, 'cards-imagens.json')).imagens.map(i => [i.id, i]));
   const hoje = hojeLocal();
@@ -71,7 +73,11 @@ export function carregar() {
 
   const santos = [];
   for (const [celebracao, slug] of Object.entries(indiceSantos)) {
-    const ocorrencias = porCelebracao.get(celebracao) || diasLembrados.get(celebracao) || [];
+    // Memória facultativa ou de calendário próprio: a fonte não a traz como celebração do dia, então a
+    // página usa a data fixa (e a missa daquele dia, que é a que o calendário do Brasil celebra).
+    const memoria = celebracao in memorias ? memorias[celebracao] : null;
+    const ocorrencias = memoria ? datas.filter(d => d.slice(5) === memoria.data)
+      : porCelebracao.get(celebracao) || diasLembrados.get(celebracao) || [];
     if (!ocorrencias.length) continue; // o verificador da liturgia já acusa isso
     const fixa = new Set(ocorrencias.map(d => d.slice(5))).size === 1;
     // A missa que a página detalha: a próxima vez que a celebração cai; se já passou em todos os anos, a última.
@@ -80,7 +86,7 @@ export function carregar() {
     const frase = frases.frases[celebracao] || Object.values(frases.porData || {}).find(f => f.nome === celebracao) || null;
     const pintura = frase?.imagem ? pinturas.get(frase.imagem) || null : null;
     santos.push({
-      celebracao, slug, ocorrencias, fixa, lembrado: diasLembrados.has(celebracao), principal, md: principal.slice(5),
+      celebracao, slug, ocorrencias, fixa, lembrado: !memoria && diasLembrados.has(celebracao), principal, memoria, md: principal.slice(5),
       dia: dias.get(principal), frase, pintura, dados: lerJson(path.join(DADOS, 'santos', `${slug}.json`)),
     });
   }
@@ -247,6 +253,7 @@ const imagemDe = s => s.pintura
 
 /** "Celebrado em 1 de outubro" ou, nas festas móveis, "em 2026, 5 de abril; em 2027, 28 de março". */
 export function quandoHtml(s) {
+  if (s.memoria) return `Celebrado em ${diaMes(s.md)}${s.memoria.nota ? ` (${s.memoria.nota})` : ''}`;
   if (s.lembrado) return `Lembrado em ${diaMes(s.md)}`;
   if (s.fixa) return `Celebrado em ${diaMes(s.md)}`;
   return `Festa móvel: ${s.ocorrencias.map(d => `em ${ano(d)}, ${formatar(d, { day: 'numeric', month: 'long' })}`).join('; ')}`;

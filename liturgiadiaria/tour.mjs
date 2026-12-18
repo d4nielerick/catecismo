@@ -189,7 +189,7 @@ const PASSOS = [
   {
     id: 'menu',
     titulo: 'O menu',
-    texto: 'No ícone de menu (as três linhas) você aumenta o texto, instala a liturgia como app e ajuda a manter o site no ar, por Pix ou cartão. No celular ele fica na barra de baixo; no computador, no canto da tela.',
+    texto: 'No ícone de menu (as três linhas) você aumenta o texto, instala a liturgia como app e ajuda a manter o site no ar, por Pix ou cartão. No celular ele fica na barra de baixo; no computador, na coluna da esquerda, embaixo da data.',
     cena: `<div class="t-menu" style="--quadro:3.6s">
       <div class="t-menu-pagina"><p class="t-texto">${LEITURAS[3][2]} Certo proprietário plantou uma vinha, pôs uma cerca em volta, fez nela um lagar para esmagar as uvas e construiu uma torre de guarda.</p></div>
       <small class="t-compacto">Domingo, 4 de outubro de 2026</small>

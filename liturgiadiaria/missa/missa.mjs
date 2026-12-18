@@ -4,21 +4,48 @@
  * As leituras vêm de data/liturgia/AAAA-MM-DD.json (as mesmas da Liturgia Diária). O Ordinário da
  * Missa está aqui com as respostas do povo como se rezam no Brasil (e as Orações Eucarísticas em
  * tradução de trabalho feita do latim); quando a CNBB autorizar,
- * entra o texto oficial do Missal Romano. Orações próprias do dia (coleta, oferendas, depois da
- * comunhão) e as Orações Eucarísticas não estão nos dados: a tela só diz o que está acontecendo.
+ * entra o texto oficial do Missal Romano. As orações próprias do dia aparecem quando instaladas
+ * pelo gerador local; nos demais dias a tela orienta a acompanhar o sacerdote.
  *
  * Nas partes de recolhimento (Consagração e Comunhão) a tela escurece e solta o "manter a tela
  * acesa": o próprio app pede para guardar o celular.
  */
 import { hojeLocal, esc, corpoLeitura, COR_PONTO, NOME_COR } from '../render.mjs';
-import { suportado, ouvir, normalizar, comeco, ANCORAS, ANCORAS_OE } from './ouvir.mjs';
+import { suportado, ouvir, normalizar, comeco, ANCORAS, identificaOE } from './ouvir.mjs';
+import { oracoesEspeciais, nomesEspeciais } from './oracoes-especiais.mjs';
+import { prefacios, sugestaoPrefacio } from './prefacios.mjs';
 import { criarSeguidor } from './seguir.mjs';
+import { lerMissaSalva, prepararMissaOffline } from './offline.mjs';
 
 // ── Textos ──────────────────────────────────────────────────────────────────
 // s = sacerdote, p = povo (resposta), r = rubrica (o que acontece), t = texto livre
 const S = t => ({ s: t });
 const P = t => ({ p: t });
 const R = t => ({ r: t });
+
+const ICONES_RECOLHIMENTO = {
+  silencioso: `<path pathLength="1" d="M18 13V9a6 6 0 0 0-8.8-5.3M6.1 7.8A6 6 0 0 0 6 9v4l-2 4h12M10 21h4"/>
+    <path class="mm-icone-detalhe" pathLength="1" d="m3 3 18 18"/>`,
+  aviao: `<path pathLength="1" d="M12 2.5a1.6 1.6 0 0 1 1.6 1.6v5.4l7 4v2l-7-2v4.6l2.4 1.6v1.8l-4-1.3-4 1.3v-1.8l2.4-1.6v-4.6l-7 2v-2l7-4V4.1A1.6 1.6 0 0 1 12 2.5Z"/>`,
+  homilia: `<path pathLength="1" d="M12 6v15M12 6C9 3 5 3 2.5 4.5v14C6 17 9 18 12 21c3-3 6-4 9.5-2.5v-14C19 3 15 3 12 6Z"/>
+    <path class="mm-icone-detalhe" pathLength="1" d="M6 8c1 0 2 .4 3 1M6 12c1 0 2 .4 3 1M15 9c1-.6 2-1 3-1M15 13c1-.6 2-1 3-1"/>`,
+  consagracao: `<path pathLength="1" d="M5 11h14c0 4-3 6-7 6s-7-2-7-6ZM12 17v4m-4 0h8"/>
+    <circle class="mm-icone-detalhe" pathLength="1" cx="12" cy="5.5" r="3.5"/>`,
+  comunhao: `<path pathLength="1" d="M3 17h3l3 3h5.5c.8 0 1.5-.3 2.1-.8l4.4-4.7c-1-1-2.2-1-3.3 0l-2 1.5h-4.2m3.7 0a2 2 0 0 0-2-2H10l-1.6-.9a3 3 0 0 0-1.5-.4H3"/>
+    <circle class="mm-icone-detalhe" pathLength="1" cx="12" cy="6.5" r="4"/>
+    <path class="mm-icone-detalhe" pathLength="1" d="M12 4.7v3.6m-1.7-1.9h3.4"/>`,
+};
+
+function iconeRecolhimento(nome) {
+  return `<svg class="mm-recolhe-icone" viewBox="0 0 24 24" aria-hidden="true">${ICONES_RECOLHIMENTO[nome]}</svg>`;
+}
+
+function mensagemRecolhimento(icone, texto) {
+  return `<div class="mm-recolhe-abertura">
+    ${iconeRecolhimento(icone)}
+    <p class="mm-recolhe-texto">${texto}</p>
+  </div>`;
+}
 
 const GLORIA = 'Glória a Deus nas alturas, e paz na terra aos homens por ele amados. Senhor Deus, rei dos céus, Deus Pai todo-poderoso: nós vos louvamos, nós vos bendizemos, nós vos adoramos, nós vos glorificamos, nós vos damos graças por vossa imensa glória. Senhor Jesus Cristo, Filho Unigênito, Senhor Deus, Cordeiro de Deus, Filho de Deus Pai. Vós que tirais o pecado do mundo, tende piedade de nós. Vós que tirais o pecado do mundo, acolhei a nossa súplica. Vós que estais à direita do Pai, tende piedade de nós. Só vós sois o Santo, só vós, o Senhor, só vós, o Altíssimo, Jesus Cristo, com o Espírito Santo, na glória de Deus Pai. Amém.';
 
@@ -35,8 +62,12 @@ const ORACOES_EUCARISTICAS = [
   ['II', 'Oração Eucarística II', 'a mais breve, a de muitos dias de semana; tem um prefácio próprio.'],
   ['III', 'Oração Eucarística III', 'comum aos domingos; pede que nos tornemos uma oferenda perfeita.'],
   ['IV', 'Oração Eucarística IV', 'percorre a história da salvação, da criação até Cristo; prefácio próprio.'],
-  ['R', 'Da Reconciliação (I ou II)', 'usada em tempos penitenciais, como a Quaresma.'],
-  ['D', 'Para diversas circunstâncias', 'em missas por necessidades particulares.'],
+  ['R', nomesEspeciais.R, 'Para missas de reconciliação.'],
+  ['R2', nomesEspeciais.R2, 'Para missas de reconciliação.'],
+  ['D', nomesEspeciais.D, 'A Igreja a caminho da unidade.'],
+  ['D2', nomesEspeciais.D2, 'Deus conduz a sua Igreja.'],
+  ['D3', nomesEspeciais.D3, 'Jesus, caminho para o Pai.'],
+  ['D4', nomesEspeciais.D4, 'Jesus passa fazendo o bem.'],
 ];
 
 const EVANGELISTA = { Mt: 'Mateus', Mc: 'Marcos', Lc: 'Lucas', Jo: 'João' };
@@ -45,7 +76,71 @@ const EVANGELISTA = { Mt: 'Mateus', Mc: 'Marcos', Lc: 'Lucas', Jo: 'João' };
 // tertia). Cada uma em três partes: até a epiclese (tela "Oração Eucarística"), o relato da instituição
 // (tela escura da Consagração) e da anamnese até a doxologia (tela "Mistério da fé").
 // As palavras de Cristo vão entre « », para o CSS destacar.
+const PALAVRAS_PAO = '«Tomai, todos, e comei: isto é o meu Corpo, que será entregue por vós.»';
+const PALAVRAS_CALICE = '«Tomai, todos, e bebei dele: este é o cálice do meu Sangue, o Sangue da nova e eterna aliança, que será derramado por vós e por muitos para a remissão dos pecados. Fazei isto em memória de mim.»';
 const TEXTO_OE = {
+  ...oracoesEspeciais(PALAVRAS_PAO, PALAVRAS_CALICE),
+  I: {
+    antes: [
+      'Pai cheio de clemência, nós vos suplicamos por Jesus Cristo, vosso Filho e Senhor nosso. Acolhei e abençoai estes dons que vos trazemos, estas ofertas, estes sacrifícios santos e sem mancha.',
+      'Nós os oferecemos antes de tudo por vossa santa Igreja católica. Dai-lhe paz, guardai-a, reuni-a e conduzi-a pelo mundo inteiro, em união com o nosso Papa, com o nosso Bispo e com todos os que guardam e professam a fé católica recebida dos apóstolos.',
+      P('Abençoai nossa oferenda, ó Senhor!'),
+      'Lembrai-vos, Senhor, dos vossos servos e servas e de todos os que estão aqui reunidos. Conheceis a fé e a dedicação de cada um. Por eles vos oferecemos este sacrifício de louvor, ou eles mesmos o oferecem por si e pelos seus, pela redenção de suas almas, na esperança de salvação e saúde. A vós, Deus eterno, vivo e verdadeiro, cumprem suas promessas.',
+      P('Lembrai-vos, ó Pai, dos vossos filhos!'),
+      'Unidos na mesma comunhão, veneramos primeiro a memória da gloriosa e sempre Virgem Maria, Mãe de nosso Deus e Senhor Jesus Cristo, e a de São José, seu esposo. Veneramos também os vossos apóstolos e mártires Pedro e Paulo, André, Tiago e João, Tomé, Tiago, Filipe, Bartolomeu, Mateus, Simão e Tadeu, Lino, Cleto, Clemente, Sisto, Cornélio, Cipriano, Lourenço, Crisógono, João e Paulo, Cosme e Damião, e todos os vossos santos. Por seus méritos e suas preces, seja vossa proteção o nosso amparo em todas as coisas.',
+      P('Em comunhão com vossos Santos vos louvamos!'),
+      'Acolhei com bondade, Senhor, esta oferta do nosso serviço e de toda a vossa família. Disponde os nossos dias na vossa paz, livrai-nos da condenação eterna e contai-nos entre os vossos eleitos.',
+      'Pedimos, ó Deus, que esta oferta receba em tudo a vossa bênção e aprovação. Confirmai-a como sacrifício espiritual que vos agrada, para que se torne para nós o Corpo e o Sangue de vosso Filho muito amado, nosso Senhor Jesus Cristo.',
+      P('Enviai o vosso Espírito Santo!'),
+    ],
+    consagracao: [
+      'Na véspera de sua paixão, ele tomou o pão em suas mãos santas e veneráveis. Ergueu os olhos ao céu, para vós, seu Pai todo-poderoso, deu-vos graças, abençoou o pão, partiu-o e o deu aos discípulos, dizendo:',
+      PALAVRAS_PAO,
+      'Também depois da ceia, tomou em suas mãos santas e veneráveis este cálice precioso. Deu-vos graças novamente, abençoou-o e o entregou aos discípulos, dizendo:',
+      PALAVRAS_CALICE,
+    ],
+    depois: [
+      'Senhor, nós, vossos servos, e o vosso povo santo recordamos a bendita paixão de Cristo, vosso Filho e Senhor nosso, sua ressurreição dentre os mortos e sua gloriosa subida ao céu. Dos bens que nos destes oferecemos à vossa majestade a vítima pura, santa e sem mancha, o pão santo da vida eterna e o cálice da salvação que não tem fim.',
+      P('Aceitai, ó Senhor, a nossa oferta!'),
+      'Voltai para estes dons o vosso olhar sereno e favorável. Dignai-vos acolhê-los como acolhestes os presentes de Abel, vosso servo justo, o sacrifício de Abraão, nosso patriarca, e a oferta do sumo sacerdote Melquisedec, sacrifício santo e vítima sem mancha.',
+      'Deus todo-poderoso, humildemente vos pedimos que o vosso santo anjo leve esta oferta ao altar do céu, diante da vossa majestade. Que todos nós, ao recebermos deste altar o santíssimo Corpo e Sangue do vosso Filho, fiquemos repletos de toda graça e bênção do céu.',
+      P('O Espírito nos una num só corpo!'),
+      'Lembrai-vos ainda, Senhor, dos vossos servos e servas que nos precederam com o sinal da fé e agora dormem o sono da paz. A eles e a todos os que repousam em Cristo, concedei um lugar de alívio, de luz e de paz.',
+      P('Concedei-lhes, ó Senhor, a luz eterna!'),
+      'Também a nós, pecadores, vossos servos que esperamos na abundância da vossa misericórdia, dai alguma parte na companhia dos vossos santos apóstolos e mártires. Com João, Estêvão, Matias, Barnabé, Inácio, Alexandre, Marcelino, Pedro, Felicidade, Perpétua, Águeda, Luzia, Inês, Cecília, Anastácia e todos os santos, admiti-nos à sua comunhão. Nós vos pedimos que, sem pesar nossos méritos, nos concedais o perdão. Por Cristo, nosso Senhor.',
+      'Por ele, Senhor, criais sem cessar todos estes bens, os santificais, lhes dais vida, os abençoais e os concedeis a nós.',
+    ],
+  },
+  IV: {
+    antes: [
+      'Pai santo, proclamamos a vossa grandeza. Fizestes todas as vossas obras com sabedoria e amor. Criastes o ser humano à vossa imagem e lhe confiastes o cuidado do mundo inteiro, para que servisse só a vós, seu Criador, e governasse todas as criaturas.',
+      'Quando pela desobediência perdeu vossa amizade, não o abandonastes ao domínio da morte. Com misericórdia viestes em auxílio de todos, para que vos encontrasse quem vos procurasse. Muitas vezes oferecestes aos homens a vossa aliança e, pelos profetas, os ensinastes a esperar a salvação.',
+      P('A todos socorrestes com bondade!'),
+      'Tanto amastes o mundo, Pai santo, que, ao chegar a plenitude dos tempos, nos enviastes como Salvador o vosso Filho único. Encarnado pelo Espírito Santo e nascido da Virgem Maria, viveu a nossa condição em tudo, exceto no pecado. Anunciou aos pobres a salvação, aos cativos a liberdade e aos corações tristes a alegria.',
+      'Para cumprir o vosso desígnio, entregou-se à morte e, ressurgindo dentre os mortos, destruiu a morte e renovou a vida.',
+      P('Por amor nos enviastes vosso Filho!'),
+      'Para que vivêssemos daí em diante para ele, que morreu e ressuscitou por nós, enviou de junto de vós, ó Pai, o Espírito Santo como primeiro dom aos que creem. O Espírito leva a termo a obra de Cristo no mundo e realiza plenamente a santificação.',
+      'Nós vos pedimos, Senhor, que este mesmo Espírito Santo santifique estes dons. Que se tornem o Corpo e o Sangue de nosso Senhor Jesus Cristo, para celebrarmos o grande mistério que ele nos deixou como aliança eterna.',
+      P('Enviai o vosso Espírito Santo!'),
+    ],
+    consagracao: [
+      'Quando chegou a hora de ser glorificado por vós, Pai santo, ele, que amara os seus neste mundo, amou-os até o fim. Enquanto ceavam, tomou o pão, abençoou-o, partiu-o e o deu aos discípulos, dizendo:',
+      PALAVRAS_PAO,
+      'Do mesmo modo, tomou o cálice cheio do fruto da videira, deu graças e o entregou aos discípulos, dizendo:',
+      PALAVRAS_CALICE,
+    ],
+    depois: [
+      'Ao celebrarmos agora, Senhor, o memorial da nossa redenção, recordamos a morte de Cristo e sua descida à morada dos mortos. Professamos sua ressurreição e sua ascensão à vossa direita. Enquanto aguardamos sua vinda na glória, nós vos oferecemos seu Corpo e seu Sangue, sacrifício que vos agrada e traz salvação ao mundo inteiro.',
+      P('Aceitai, ó Senhor, a nossa oferta!'),
+      'Senhor, olhai para a vítima que preparastes para a vossa Igreja. Concedei a quantos partilharem deste único pão e deste cálice que o Espírito Santo os reúna num só corpo, para que se tornem, em Cristo, uma oferenda viva em louvor da vossa glória.',
+      P('O Espírito nos una num só corpo!'),
+      'Lembrai-vos agora, Senhor, de todos por quem vos apresentamos esta oferta. Em primeiro lugar, do nosso Papa, do nosso Bispo e de todos os bispos, do clero, dos que trazem os dons, dos que aqui estão, de todo o vosso povo e de todos os que vos procuram de coração sincero.',
+      P('Lembrai-vos, ó Pai, da vossa Igreja!'),
+      'Lembrai-vos também dos que morreram na paz de Cristo e de todos os falecidos, cuja fé só vós conhecestes.',
+      P('Concedei-lhes, ó Senhor, a luz eterna!'),
+      'Pai de clemência, dai a todos nós, vossos filhos, alcançar a herança celeste com a Virgem Maria, Mãe de Deus, com São José, seu esposo, com os apóstolos e os santos. No vosso reino, com toda a criação enfim livre da corrupção do pecado e da morte, havemos de vos glorificar por Cristo, nosso Senhor, por quem concedeis ao mundo todos os bens.',
+    ],
+  },
   II: {
     antes: [
       'Na verdade, ó Senhor, vós sois santo, fonte de toda a santidade.',
@@ -54,9 +149,9 @@ const TEXTO_OE = {
     ],
     consagracao: [
       'Ele, ao ser entregue à paixão que livremente abraçou, tomou o pão, deu graças, partiu-o e o deu a seus discípulos, dizendo:',
-      '«Tomai, todos, e comei: isto é o meu Corpo, que será entregue por vós.»',
+      PALAVRAS_PAO,
       'Do mesmo modo, depois da ceia, tomou também o cálice, de novo deu graças e o deu a seus discípulos, dizendo:',
-      '«Tomai, todos, e bebei dele: este é o cálice do meu Sangue, o Sangue da nova e eterna aliança, que será derramado por vós e por muitos para a remissão dos pecados. Fazei isto em memória de mim.»',
+      PALAVRAS_CALICE,
     ],
     depois: [
       'Celebrando, pois, a memória da sua morte e ressurreição, nós vos oferecemos, ó Senhor, o pão da vida e o cálice da salvação, e vos damos graças porque nos tornastes dignos de estar em vossa presença e de vos servir.',
@@ -78,9 +173,9 @@ const TEXTO_OE = {
     ],
     consagracao: [
       'Pois ele mesmo, na noite em que ia ser entregue, tomou o pão, deu-vos graças, abençoou-o, partiu-o e o deu a seus discípulos, dizendo:',
-      '«Tomai, todos, e comei: isto é o meu Corpo, que será entregue por vós.»',
+      PALAVRAS_PAO,
       'Do mesmo modo, depois da ceia, tomou o cálice, deu-vos graças, abençoou-o e o deu a seus discípulos, dizendo:',
-      '«Tomai, todos, e bebei dele: este é o cálice do meu Sangue, o Sangue da nova e eterna aliança, que será derramado por vós e por muitos para a remissão dos pecados. Fazei isto em memória de mim.»',
+      PALAVRAS_CALICE,
     ],
     depois: [
       'Celebrando agora, ó Senhor, a memória da paixão salvadora do vosso Filho, da sua admirável ressurreição e ascensão ao céu, e esperando a sua segunda vinda, nós vos oferecemos, em ação de graças, este sacrifício vivo e santo.',
@@ -169,7 +264,7 @@ function montarPassos(d, dia, missa, or = {}) {
         + corpoLeitura(s) + falas([S('Palavra da Salvação.'), P('Glória a vós, Senhor.')]), { leitura: true, evangelho: true, trechos: pedacos(s.texto) });
     }
   }
-  add(LP, 'Homilia', `<p class="mm-recolhe-texto">Ouça a homilia.</p>
+  add(LP, 'Homilia', `${mensagemRecolhimento('homilia', 'Ouça a homilia.')}
     <p class="mm-recolhe-dica">O sacerdote explica a Palavra que acabou de ser proclamada. Todos sentados.<br>Avance quando ele terminar.</p>`, { recolhimento: true });
   if (temCredo(d, dia)) add(LP, 'Profissão de fé', falas([R('Todos de pé.'), P(CREDO_NICENO)])
     + `<details class="mm-alt"><summary>Às vezes se reza o Símbolo dos Apóstolos</summary>${falas([P(CREDO_APOSTOLOS)])}</details>`);
@@ -179,14 +274,26 @@ function montarPassos(d, dia, missa, or = {}) {
   // Liturgia Eucarística
   const LE = 'Liturgia Eucarística';
   add(LE, 'Apresentação das oferendas', falas([R('Todos sentados. Canto e coleta. O sacerdote prepara o altar com o pão e o vinho.'),
-    R('Se as orações sobre o pão e o vinho forem ditas em voz alta, responde-se:'), P('Bendito seja Deus para sempre!'),
+    R('Se as orações sobre o pão e o vinho forem ditas em voz alta, responde-se:'), S('Bendito sejais, Senhor, Deus do universo. De vossa generosidade recebemos o pão que vos oferecemos, fruto da terra e do trabalho humano. Ele será para nós pão da vida.'), P('Bendito seja Deus para sempre!'),
+    S('Bendito sejais, Senhor, Deus do universo. De vossa generosidade recebemos o vinho que vos oferecemos, fruto da videira e do trabalho humano. Ele será para nós bebida espiritual.'), P('Bendito seja Deus para sempre!'),
     S('Orai, irmãos e irmãs, para que o meu e o vosso sacrifício seja aceito por Deus Pai todo-poderoso.'),
     P('Receba o Senhor por tuas mãos este sacrifício, para glória do seu nome, para nosso bem e de toda a santa Igreja.'),
     R('Todos de pé. O sacerdote reza a oração sobre as oferendas.')]) + propria('Sobre as oferendas', or.oferendas) + falas([P('Amém.')]));
-  add(LE, 'Prefácio e Santo', falas([S('O Senhor esteja convosco.'), P('Ele está no meio de nós.'), S('Corações ao alto.'), P('O nosso coração está em Deus.'),
-    S('Demos graças ao Senhor, nosso Deus.'), P('É nosso dever e nossa salvação.'), R('O sacerdote reza o prefácio, um louvor que muda conforme o tempo e a festa.'),
+  add(LE, 'Prefácio e Santo', oe => {
+    const salvo = ler(`mm-pref-${chaveMissa}`);
+    const fixo = oe === 'IV' || oe.startsWith('D');
+    const sugerido = sugestaoPrefacio(dia, oe, ehDomingo(d), missa);
+    const opcoes = fixo ? [sugerido] : Object.keys(prefacios).filter(n => !Object.values(nomesEspeciais).includes(n) || n === nomesEspeciais[oe]);
+    const nome = opcoes.includes(salvo) ? salvo : sugerido;
+    const escolha = `<label class="mm-pref">Prefácio${fixo ? ' próprio' : salvo === nome ? ' escolhido' : ' sugerido'}
+      <select id="mm-pref" ${fixo ? 'disabled' : ''}>${opcoes.map(n => `<option${n === nome ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
+    const trocarOE = `<details class="mm-alt"><summary>Escolher a Oração Eucarística</summary><label class="mm-pref">Oração Eucarística
+      <select id="mm-pref-oe">${ORACOES_EUCARISTICAS.map(([id, titulo]) => `<option value="${id}"${id === oe ? ' selected' : ''}>${esc(titulo)}</option>`).join('')}</select></label></details>`;
+    return escolha + trocarOE + falas([S('O Senhor esteja convosco.'), P('Ele está no meio de nós.'), S('Corações ao alto.'), P('O nosso coração está em Deus.'),
+    S('Demos graças ao Senhor, nosso Deus.'), P('É nosso dever e nossa salvação.')]) + oracaoDoSacerdote(prefacios[nome]) + falas([
     P('Santo, Santo, Santo, Senhor, Deus do universo! O céu e a terra proclamam a vossa glória. Hosana nas alturas! Bendito o que vem em nome do Senhor! Hosana nas alturas!'),
-    R('Todos se ajoelham (onde for o costume).')]));
+    R('Todos se ajoelham (onde for o costume).')]);
+  });
   add(LE, 'Oração Eucarística', oe => `${falas([R('O centro da missa. O sacerdote reza em nome de todos; o povo acompanha em silêncio.')])}
     <details class="mm-oe-escolha">
       <summary><span class="mm-oe-qual">${esc(ORACOES_EUCARISTICAS.find(o => o[0] === oe)?.[1] || '')}</span><span class="mm-oe-trocar">trocar</span></summary>
@@ -194,7 +301,7 @@ function montarPassos(d, dia, missa, or = {}) {
       <div class="mm-oe" role="radiogroup" aria-labelledby="mm-oe-pergunta">${ORACOES_EUCARISTICAS.map(([n, nome, desc]) => `<button type="button" role="radio" aria-checked="false" data-oe="${n}"><span class="mm-oe-marca" aria-hidden="true"></span><strong>${esc(nome)}</strong><span>${esc(desc)}</span></button>`).join('')}</div>
     </details>
     <div class="mm-oe-texto">${trechoOE(oe, 'antes')}</div>`, { oe: true });
-  add(LE, 'Consagração', oe => `<p class="mm-recolhe-texto">O pão e o vinho se tornam o Corpo e o Sangue de Cristo.<br>Olhe para o altar e adore.</p>
+  add(LE, 'Consagração', oe => `${mensagemRecolhimento('consagracao', 'O pão e o vinho se tornam o Corpo e o Sangue de Cristo.<br>Olhe para o altar e adore.')}
     <p class="mm-recolhe-dica">Guarde o celular. Avance quando o sacerdote disser “Eis o mistério da fé”.</p>
     ${TEXTO_OE[oe] ? `<details class="mm-alt mm-recolhe-alt"><summary>As palavras da consagração</summary>${trechoOE(oe, 'consagracao')}</details>` : ''}`, { recolhimento: true });
   add(LE, 'Mistério da fé', oe => falas([S('Eis o mistério da fé.'), P('Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!'),
@@ -204,13 +311,13 @@ function montarPassos(d, dia, missa, or = {}) {
 
   // Rito da Comunhão
   const RC = 'Rito da Comunhão';
-  add(RC, 'Pai-Nosso', falas([R('Todos de pé.'), P(PAI_NOSSO), R('O sacerdote continua sozinho e pede a paz.'),
+  add(RC, 'Pai-Nosso', falas([R('Todos de pé.'), S('Guiados pelo ensinamento do Salvador e formados pela sua instrução divina, ousamos dizer.'), P(PAI_NOSSO), S('Senhor, livrai-nos de todos os males. Concedei a paz aos nossos dias, para que, amparados pela vossa misericórdia, estejamos sempre livres do pecado e a salvo de toda perturbação, enquanto esperamos a esperança feliz e a vinda de nosso Salvador Jesus Cristo.'),
     P('Vosso é o reino, o poder e a glória para sempre!')]));
-  add(RC, 'Paz e Cordeiro de Deus', falas([S('A paz do Senhor esteja sempre convosco.'), P('O amor de Cristo nos uniu.'), R('Saudação da paz.'),
+  add(RC, 'Paz e Cordeiro de Deus', falas([S('Senhor Jesus Cristo, dissestes aos vossos apóstolos que lhes deixáveis a paz e lhes dáveis a vossa paz. Olhai para a fé da vossa Igreja, sem levar em conta os nossos pecados. Dai-lhe a paz e a unidade segundo a vossa vontade. Vós que viveis e reinais pelos séculos dos séculos.'), P('Amém.'), S('A paz do Senhor esteja sempre convosco.'), P('O amor de Cristo nos uniu.'), R('Saudação da paz.'),
     P('Cordeiro de Deus, que tirais o pecado do mundo, tende piedade de nós. Cordeiro de Deus, que tirais o pecado do mundo, tende piedade de nós. Cordeiro de Deus, que tirais o pecado do mundo, dai-nos a paz.')]));
   add(RC, 'Eis o Cordeiro de Deus', falas([S('Felizes os convidados para a ceia do Senhor. Eis o Cordeiro de Deus, que tira o pecado do mundo.'),
     P('Senhor, eu não sou digno(a) de que entreis em minha morada, mas dizei uma palavra e serei salvo(a).')]));
-  add(RC, 'Comunhão', `<p class="mm-recolhe-texto">Guarde o celular e vá em paz ao encontro do Senhor.</p>
+  add(RC, 'Comunhão', `${mensagemRecolhimento('comunhao', 'Guarde o celular e vá em paz ao encontro do Senhor.')}
     ${or.antifonas?.comunhao ? `<p class="mm-recolhe-dica">${esc(or.antifonas.comunhao)}</p>` : ''}
     <details class="mm-alt mm-recolhe-alt"><summary>Se não for comungar: comunhão espiritual</summary>${falas([P(COMUNHAO_ESPIRITUAL)])}</details>
     <p class="mm-recolhe-dica">Avance quando o sacerdote disser “Oremos”.</p>`, { recolhimento: true });
@@ -233,15 +340,40 @@ const ler = k => { try { return localStorage.getItem(k); } catch { return null; 
 let passos = [];
 let atual = 0;
 let chaveDia = '';
+let chaveMissa = '';
 let travaTela = null;
+let pedindoTrava = false;
+let querAcesa = false;
+
+function guardarPosicao(i) {
+  // A preparação tem posição própria: os números das partes da missa já salvos continuam válidos.
+  guardar(`mm-pos-${chaveMissa}`, i === 1 ? 'preparo' : String(Math.max(0, i - 1)));
+}
+
+function lerPosicao() {
+  const salvo = ler(`mm-pos-${chaveMissa}`);
+  if (salvo === 'preparo') return 1;
+  const numero = Number(salvo);
+  return Number.isInteger(numero) && numero > 0 ? numero + 1 : 0;
+}
 
 async function manterAcesa(sim) {
+  querAcesa = sim && document.visibilityState === 'visible';
+  if (!querAcesa) {
+    const trava = travaTela;
+    travaTela = null;
+    if (trava) await trava.release().catch(() => {});
+    return;
+  }
+  if (travaTela || pedindoTrava || !navigator.wakeLock) return;
+  pedindoTrava = true;
   try {
-    if (sim && !travaTela && 'wakeLock' in navigator && document.visibilityState === 'visible') {
-      travaTela = await navigator.wakeLock.request('screen');
-      travaTela.addEventListener('release', () => { travaTela = null; });
-    } else if (!sim && travaTela) { await travaTela.release(); travaTela = null; }
-  } catch { travaTela = null; }
+    const trava = await navigator.wakeLock.request('screen');
+    if (!querAcesa) { await trava.release(); return; }
+    travaTela = trava;
+    trava.addEventListener('release', () => { if (travaTela === trava) travaTela = null; });
+  } catch { /* O aparelho pode recusar a trava no modo de economia. */ }
+  finally { pedindoTrava = false; }
 }
 
 function mostrar(i, { rolar = true } = {}) {
@@ -250,11 +382,11 @@ function mostrar(i, { rolar = true } = {}) {
   const p = passos[atual];
   const daSecao = passos.filter(q => q.secao === p.secao);
   $('mm-secao').textContent = p.secao;
-  $('mm-onde-n').textContent = atual > 0 ? `${daSecao.indexOf(p) + 1} de ${daSecao.length}` : '';
-  $('mm-passo').textContent = p.titulo;
+  $('mm-onde-n').textContent = atual > 1 ? `${daSecao.indexOf(p) + 1} de ${daSecao.length}` : '';
+  if ($('mm-passo').textContent !== p.titulo) $('mm-passo').textContent = p.titulo;
   const palco = $('mm-palco');
   const sentido = atual > antes ? 'frente' : atual < antes ? 'tras' : '';
-  const oe = ler(`mm-oe-${chaveDia}`) || oePadrao(chaveDia);
+  const oe = ler(`mm-oe-${chaveMissa}`) || oePadrao(chaveDia);
   const html = typeof p.html === 'function' ? p.html(oe) : p.html;
   palco.innerHTML = `<section class="mm-tela${p.leitura ? ' mm-leitura' : ''}${sentido ? ` mm-vem-${sentido}` : ''}">${html}</section>`;
   if (rolar) { palco.scrollTop = 0; document.body.classList.remove('mm-rolou'); }
@@ -264,34 +396,60 @@ function mostrar(i, { rolar = true } = {}) {
   manterAcesa(!p.recolhimento);
   $('mm-ant').disabled = atual === 0;
   const prox = passos[atual + 1];
-  $('mm-prox').disabled = !prox;
-  $('mm-prox-nome').textContent = prox ? prox.titulo : 'Fim da missa';
-  $('mm-prox').setAttribute('aria-label', prox ? `A seguir: ${prox.titulo}` : 'Fim da missa');
+  const avancar = $('mm-prox');
+  const sair = $('mm-sair');
+  const foco = document.activeElement;
+  avancar.hidden = !prox;
+  avancar.disabled = !prox;
+  sair.hidden = !!prox;
+  if (prox) {
+    $('mm-prox-nome').textContent = prox.titulo;
+    avancar.setAttribute('aria-label', `A seguir: ${prox.titulo}`);
+    if (foco === sair) avancar.focus({ preventScroll: true });
+  } else if (foco === avancar) {
+    sair.focus({ preventScroll: true });
+  }
   for (const seg of $('mm-barra').children) {
     const ini = +seg.dataset.ini, fim = +seg.dataset.fim;
     seg.style.setProperty('--enche', atual >= fim ? 1 : atual < ini ? 0 : (atual - ini + 1) / (fim - ini + 1));
     seg.classList.toggle('agora', atual >= ini && atual <= fim);
   }
-  $('mm-barra').setAttribute('aria-valuenow', String(Math.round(atual / (passos.length - 1) * 100)));
+  $('mm-barra').setAttribute('aria-valuenow', String(Math.round(Math.max(0, atual - 1) / (passos.length - 2) * 100)));
   for (const li of $('mm-lista').children) {
     const eh = +li.dataset.i === atual;
     li.classList.toggle('atual', eh);
-    li.querySelector('button')?.toggleAttribute('aria-current', eh);
+    if (li.dataset.i) li.querySelector('button').setAttribute('aria-current', eh ? 'step' : 'false');
   }
+  $('mm-pref-oe')?.addEventListener('change', e => {
+    guardar(`mm-oe-${chaveMissa}`, e.target.value);
+    indexarTelas();
+    mostrar(atual);
+    palco.querySelector('summary').focus({ preventScroll: true });
+  });
+  const pref = $('mm-pref');
+  pref?.addEventListener('change', () => {
+    if (pref.value === 'Oração Eucarística IV') guardar(`mm-oe-${chaveMissa}`, 'IV');
+    else guardar(`mm-pref-${chaveMissa}`, pref.value);
+    indexarTelas();
+    mostrar(atual, { rolar: false });
+    $('mm-pref').focus({ preventScroll: true });
+  });
   if (p.oe) {
     palco.querySelectorAll('[data-oe]').forEach(b => {
       b.setAttribute('aria-checked', String(b.dataset.oe === oe));
       b.addEventListener('click', () => {
-        guardar(`mm-oe-${chaveDia}`, b.dataset.oe);
+        guardar(`mm-oe-${chaveMissa}`, b.dataset.oe);
         palco.querySelectorAll('[data-oe]').forEach(o => o.setAttribute('aria-checked', String(o === b)));
         palco.querySelector('.mm-oe-texto').innerHTML = trechoOE(b.dataset.oe, 'antes');
         palco.querySelector('.mm-oe-qual').textContent = ORACOES_EUCARISTICAS.find(o => o[0] === b.dataset.oe)?.[1] || '';
         palco.querySelector('.mm-oe-escolha').open = false;
+        indexarTelas();
+        palco.querySelector('summary').focus({ preventScroll: true });
         seguidor.novaTela(palco.firstElementChild);   // o texto da oração mudou
       });
     });
   }
-  guardar(`mm-pos-${chaveDia}`, String(atual));
+  guardarPosicao(atual);
 }
 
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
@@ -301,7 +459,10 @@ function dataPorExtenso(d) {
   return `${SEMANA[new Date(a, m - 1, dd).getDay()]}, ${dd} de ${MESES[m - 1]}`;
 }
 
-const ir = n => mostrar(atual + n);
+function ir(n) {
+  const destino = atual + n;
+  if (passos[destino]) mostrar(destino);
+}
 
 // Tamanho do texto: os mesmos quatro níveis e a mesma preferência da Liturgia (menu.mjs, 'lp-fonte')
 const ESCALAS = [1, 1.125, 1.25, 1.375];
@@ -314,56 +475,95 @@ function tamanho(nivel) {
 $('mm-letras').innerHTML = ESCALAS.map((e, k) => `<button type="button" role="radio" aria-checked="false" aria-label="Texto ${['normal', 'médio', 'grande', 'maior'][k]}" style="font-size:${15 * e}px">A</button>`).join('');
 $('mm-letras').querySelectorAll('button').forEach((b, k) => b.addEventListener('click', () => tamanho(k)));
 
+let avisoOffline = 'Para usar o modo avião, aguarde o texto ficar salvo neste aparelho.';
+
+function telaPrepararCelular() {
+  return `<div class="mm-preparo">
+    <div class="mm-preparo-opcoes">
+      <div class="mm-preparo-item">
+        <div class="mm-preparo-simbolo">${iconeRecolhimento('silencioso')}</div>
+        <h2>Ative o silencioso</h2>
+      </div>
+      <div class="mm-preparo-item">
+        <div class="mm-preparo-simbolo">${iconeRecolhimento('aviao')}</div>
+        <div>
+          <h2>Modo avião</h2>
+          <p id="mm-aviso-offline" role="status">${esc(avisoOffline)}</p>
+        </div>
+      </div>
+    </div>
+    <p class="mm-preparo-dica">Para usar <strong>Ouvir</strong>, mantenha a internet ligada.</p>
+  </div>`;
+}
+
+async function carregarMissa(d) {
+  const salva = await lerMissaSalva(d);
+  if (!navigator.onLine) return salva;
+  try {
+    const r = await fetch(`/data/liturgia/${d}.json`);
+    if (!r.ok) return salva;
+    const dia = await r.json();
+    let or = salva?.or || {};
+    // Orações próprias são opcionais. Sem o arquivo local, a missa ainda abre.
+    try {
+      const indice = await fetch('./dias-com-oracoes.json', { cache: 'no-cache' });
+      if (indice.ok && (await indice.json()).includes(d)) {
+        const propria = await fetch(`/data/liturgia-oracoes/${d}.json`);
+        if (propria.ok) or = await propria.json();
+      }
+    } catch {}
+    return { dia, or };
+  } catch { return salva; }
+}
+
 async function iniciar() {
   const q = new URLSearchParams(location.search).get('data');
   const d = /^\d{4}-\d{2}-\d{2}$/.test(q || '') ? q : hojeLocal();
   chaveDia = d;
+  $('mm-sair').href = `/liturgiadiaria/?data=${d}`;
   tamanho(Number(ler('lp-fonte')) || 0);
-  let dia;
-  try {
-    const r = await fetch(`/data/liturgia/${d}.json`);
-    if (!r.ok) throw new Error(r.status);
-    dia = await r.json();
-  } catch {
-    $('mm-palco').innerHTML = '<section class="mm-tela"><p class="mm-calmo">Não encontrei as leituras deste dia.</p></section>';
+  const dados = await carregarMissa(d);
+  if (!dados) {
+    $('mm-palco').innerHTML = `<section class="mm-tela"><p class="mm-calmo">${navigator.onLine
+      ? 'Não encontrei as leituras deste dia.'
+      : 'Abra esta data com internet para ler em modo avião.'}</p></section>`;
     $('mm-passo').textContent = d;
     return;
   }
+  const { dia, or } = dados;
   document.documentElement.style.setProperty('--mm-cor', COR_PONTO[dia.cor] || '#b8972e');
   const n = Math.max(0, Math.min(dia.missas.length - 1, parseInt(new URLSearchParams(location.search).get('missa') || '0', 10) || 0));
-  // Orações próprias do dia (scripts/baixa-oracoes-missa.mjs); sem o arquivo, só a rubrica
-  let or = {};
-  try { const r = await fetch(`/data/liturgia-oracoes/${d}.json`); if (r.ok) or = await r.json(); } catch {}
+  chaveMissa = n ? `${d}-${n}` : d;
   passos = montarPassos(d, dia, dia.missas[n], or);
   passos.unshift({ secao: 'Modo Missa', titulo: 'Antes da missa', html: `
     <p class="mm-abertura-data">${esc(dataPorExtenso(d))}</p>
     <p class="mm-abertura-cel">${esc(dia.celebracao)}</p>
     <p class="mm-abertura-tempo">${esc(dia.tempo || '')}${dia.cor ? ` · cor ${esc(NOME_COR[dia.cor] || dia.cor)}` : ''}</p>
     ${dia.missas.length > 1 ? `<p class="mm-r">Hoje há mais de uma missa: ${dia.missas.map((m, i) => `<a href="?data=${d}&missa=${i}"${i === n ? ' aria-current="true"' : ''}>${esc(m.nome || `missa ${i + 1}`)}</a>`).join(' · ')}</p>` : ''}
-    <span class="mm-divisor" aria-hidden="true"></span>
-    <dl class="mm-legenda">
-      <div><dt class="mm-sig">V.</dt><dd>o sacerdote</dd></div>
-      <div><dt class="mm-sig">R.</dt><dd>todos respondem</dd></div>
-      <div><dt class="mm-r">vermelho</dt><dd>o que acontece</dd></div>
-    </dl>
-    <p class="mm-abertura-dica">Uma parte da missa por tela: avance pelo botão de baixo ou deslizando para o lado. Na Consagração e na Comunhão a tela escurece e pode ser guardada.</p>
-    <p class="mm-abertura-dica">Ponha o celular no silencioso.</p>` });
+    <p class="mm-abertura-dica">Avance pelo botão de baixo para acompanhar no seu ritmo. Com internet, toque em <strong>Ouvir</strong> para destacar a frase que está sendo dita.</p>` },
+  { secao: 'Modo Missa', titulo: 'Prepare o celular', html: telaPrepararCelular, recolhimento: true });
 
   indexarTelas();
   // Linha de progresso: um trecho por seção, largura proporcional ao número de partes
   const secoes = [];
-  passos.forEach((p, i) => { if (i === 0) return; const s = secoes.at(-1); if (s?.nome === p.secao) s.fim = i; else secoes.push({ nome: p.secao, ini: i, fim: i }); });
+  passos.forEach((p, i) => { if (i < 2) return; const s = secoes.at(-1); if (s?.nome === p.secao) s.fim = i; else secoes.push({ nome: p.secao, ini: i, fim: i }); });
   $('mm-barra').innerHTML = secoes.map(s => `<span style="flex:${s.fim - s.ini + 1}" data-ini="${s.ini}" data-fim="${s.fim}"><i></i></span>`).join('');
   $('mm-lista').innerHTML = passos.map((p, i) => `${i > 0 && p.secao !== passos[i - 1].secao ? `<li class="mm-lista-secao" aria-hidden="true">${esc(p.secao)}</li>` : ''}<li data-i="${i}"><button type="button">${esc(p.titulo)}</button></li>`).join('');
   [...$('mm-lista').querySelectorAll('li[data-i]')].forEach(li => li.querySelector('button').addEventListener('click', () => { $('mm-indice').close(); mostrar(+li.dataset.i); }));
 
-  const salvo = parseInt(ler(`mm-pos-${d}`) || '0', 10);
-  mostrar(Number.isFinite(salvo) ? salvo : 0);
+  mostrar(lerPosicao());
+
+  avisoOffline = await prepararMissaOffline(d, dados)
+    ? 'Texto salvo. Você já pode ativar o modo avião.'
+    : 'Mantenha a página aberta se ativar o modo avião.';
+  const aviso = $('mm-aviso-offline');
+  if (aviso) aviso.textContent = avisoOffline;
 }
 
 
 // ── Acompanhar pelo áudio (ouvir.mjs) ───────────────────────────────────────
 let escuta = null;
+let monitorSom, ultimoSinal = 0, somNativo = false;
 let historico = '';       // o que foi ouvido desde o último reconhecimento (só na memória, só o fim)
 let sincronizado = false; // já achou uma vez onde a missa está?
 let avisoTimer = null;
@@ -404,8 +604,10 @@ function achar(texto) {
   // 1) as próximas partes, em ordem
   for (let k = atual + 1; k <= Math.min(passos.length - 1, atual + JANELA); k++) {
     for (const a of ancorasDe(passos[k])) {
-      if (!texto.includes(a)) continue;
+      if (!(` ${texto} `).includes(` ${a} `)) continue;
+      if (!forte(a) && (k > atual + 1 || !sincronizado)) continue;
       if (!daqui(a)) return { k };
+      if (!(passos[atual].evangelho && a === 'palavra da salvacao')) continue;
       if (forte(a)) return { k, adiar: true };
     }
   }
@@ -414,17 +616,20 @@ function achar(texto) {
   if (Date.now() - ultimoSalto < 4000) return null;
   // 2) em qualquer ponto (também para trás), só com frase longa e que seja de uma parte só
   //    ("O Senhor esteja convosco" se diz no Evangelho, no Prefácio e na Bênção: não serve para saltar)
+  const trechoDaAtual = temTrecho(passos[atual], texto);
   for (let k = 1; k < passos.length; k++) {
     if (k === atual) continue;
-    if (ancorasDe(passos[k]).some(a => forte(a) && (usoDaAncora.get(a) || 0) <= 1 && texto.includes(a) && !daqui(a)) || temTrecho(passos[k], texto)) return { k };
+    if (ancorasDe(passos[k]).some(a => forte(a) && (usoDaAncora.get(a) || 0) <= 1 && texto.includes(a) && !daqui(a)) || (!trechoDaAtual && temTrecho(passos[k], texto))) return { k };
   }
   // 3) pelo texto de cada tela: trios de palavras seguidas do que foi ouvido que aparecem no texto da
   //    tela (Pai-Nosso, Glória, Credo, as leituras…). Tolera uma palavra errada ("estás" por "estais"),
   //    porque basta acertar dois trios. Trios que aparecem em várias telas não contam.
   const w = texto.split(' ').filter(Boolean).slice(-14);
-  const contagem = new Map();
+  const contagem = new Map(), vistos = new Set();
   for (let i = 0; i + 3 <= w.length; i++) {
     const t = w.slice(i, i + 3).join(' ');
+    if (vistos.has(t) || !w.slice(i, i + 3).some(p => p.length >= 5)) continue;
+    vistos.add(t);
     const onde = indiceTrios.get(t);
     if (!onde || onde.size > 2) continue;
     for (const k of onde) contagem.set(k, (contagem.get(k) || 0) + 1);
@@ -444,11 +649,14 @@ function indexarTelas() {
   indiceTrios = new Map();
   usoDaAncora = new Map();
   passos.forEach(p => { for (const a of new Set(ancorasDe(p))) usoDaAncora.set(a, (usoDaAncora.get(a) || 0) + 1); });
-  const oe = ler(`mm-oe-${chaveDia}`) || oePadrao(chaveDia);
+  const oe = ler(`mm-oe-${chaveMissa}`) || oePadrao(chaveDia);
   passos.forEach((p, k) => {
-    if (k === 0) return;
+    if (k < 2) return;
     const html = typeof p.html === 'function' ? p.html(oe) : p.html;
-    const texto = normalizar(html.replace(/<sup[^>]*>.*?<\/sup>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' '));
+    const modelo = document.createElement('template');
+    modelo.innerHTML = html;
+    modelo.content.querySelectorAll('select, label.mm-pref, .mm-oe-escolha, .mm-r').forEach(el => el.remove());
+    const texto = normalizar(modelo.innerHTML.replace(/<sup[^>]*>.*?<\/sup>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' '));
     const w = texto.split(' ').filter(Boolean);
     for (let i = 0; i + 3 <= w.length; i++) {
       const t = w.slice(i, i + 3).join(' ');
@@ -459,6 +667,7 @@ function indexarTelas() {
 }
 
 function aoOuvir(texto, final) {
+  if (!passos.length) return;
   procurarParte(texto);
   // na parte em que a missa está (talvez recém-trocada), qual frase é a de agora
   if (seguidor.ouvido(ultimo) && !sincronizado) { sincronizado = true; aviso('Acompanhando a missa'); }
@@ -483,21 +692,21 @@ function procurarParte(texto) {
   ultimo = texto;
   ultimoTempo = Date.now();
   if (mostrarOuvido) aviso(`(${trechos}) ${texto.split(' ').slice(-12).join(' ')}`);
-  else if (!$('mm-escuta').classList.contains('achou')) aviso(`${sincronizado ? 'Acompanhando a missa' : 'Ouvindo… procurando em que parte a missa está'} · ${trechos}`);
+  else if (!$('mm-escuta').classList.contains('achou')) aviso(sincronizado ? 'Acompanhando a missa' : 'Fala reconhecida. Procurando a parte da missa…');
   // o texto já vem acumulado da sessão (ouvir.mjs); depois de um reconhecimento, só conta o que veio depois
   const agora = depoisDoReconhecido(texto);
   // Qual Oração Eucarística: entre o Prefácio e a Consagração
   const iPref = passos.findIndex(p => p.titulo === 'Prefácio e Santo');
   const iCons = passos.findIndex(p => p.titulo === 'Consagração');
-  if (atual >= iPref && atual < iCons) {
-    for (const [oe, frases] of Object.entries(ANCORAS_OE)) {
-      if (frases.some(f => agora.includes(f)) && ler(`mm-oe-${chaveDia}`) !== oe) {
-        guardar(`mm-oe-${chaveDia}`, oe);
-        const iOE = passos.findIndex(p => p.oe);
-        historico = ultimo;
-        reconhecido(atual < iOE ? iOE : atual, `Oração Eucarística ${oe}`);
-        return;
-      }
+  if (!sincronizado || (atual >= iPref && atual < iCons)) {
+    const oe = identificaOE(agora);
+    if (oe && (!sincronizado || atual === iPref || ler(`mm-oe-${chaveMissa}`) !== oe)) {
+      guardar(`mm-oe-${chaveMissa}`, oe);
+      indexarTelas();
+      const iOE = passos.findIndex(p => p.oe);
+      historico = ultimo;
+      reconhecido(iOE, nomesEspeciais[oe] || `Oração Eucarística ${oe}`);
+      return;
     }
   }
   const achado = achar(agora);
@@ -527,21 +736,37 @@ let teste = false;        // __mmOuvir (localhost): acompanha sem microfone
 
 function alternarEscuta() {
   if (escuta) { escuta.parar(); escuta = null; definirEscuta('parado'); return; }
+  if (!navigator.onLine) { definirEscuta('erro', 'Sem internet. Continue pelo botão de avançar.'); return; }
   if (!suportado()) { definirEscuta('erro', 'Este navegador não reconhece voz. Use o Chrome ou o Safari.'); return; }
   $('mm-escuta').hidden = false; aviso('Esperando o microfone…');
   $('mm-mic').setAttribute('aria-pressed', 'true');
+  $('mm-mic').setAttribute('aria-label', 'Cancelar a escuta');
+  $('mm-mic-rotulo').textContent = 'Parar';
   seguidor.ligar();
-  escuta = ouvir({ aoOuvir, aoMudar: definirEscuta, aoDiagnostico: d => { diag = d; if (mostrarOuvido) aviso(`(${trechos}) sessão ${d.sessoes} · ${d.evento}`); } });
+  historico = ultimo = '';
+  sincronizado = false;
+  ultimoSinal = 0;
+  somNativo = false;
+  ultimoTempo = Date.now();
+  monitorSom = setInterval(() => {
+    if (!document.body.classList.contains('mm-ouvindo') || Date.now() - ultimoTempo < 5000 || mostrarOuvido) return;
+    aviso(somNativo || Date.now() - ultimoSinal < 3000 ? 'Há som, mas ainda não identifiquei as palavras.' : 'Aguardando som. Deixe o microfone descoberto.');
+  }, 1500);
+  escuta = ouvir({ aoOuvir, aoSinal: (temSom, nativo) => { if (nativo) somNativo = temSom; if (temSom) ultimoSinal = Date.now(); }, aoMudar: definirEscuta, aoDiagnostico: d => { diag = d; if (mostrarOuvido) aviso(`(${trechos}) sessão ${d.sessoes} · ${d.evento}`); } });
 }
 
 function definirEscuta(estado, detalhe = '') {
-  if (estado === 'erro') { escuta?.parar(); escuta = null; }
-  if (estado !== 'ouvindo') { seguidor.desligar(); clearTimeout(saltoTimer); }
+  const escutaAtiva = estado === 'ouvindo' || estado === 'aguardando';
+  if (estado === 'erro') { escuta?.parar(); escuta = null; $('mm-erro-voz').textContent = detalhe; }
+  else $('mm-erro-voz').textContent = '';
+  if (estado !== 'ouvindo') clearTimeout(avisoTimer);
+  if (!escutaAtiva) { clearInterval(monitorSom); seguidor.desligar(); clearTimeout(saltoTimer); }
   else seguidor.ligar();
+  $('mm-mic-rotulo').textContent = escutaAtiva ? 'Parar' : 'Ouvir';
   document.body.classList.toggle('mm-ouvindo', estado === 'ouvindo');
-  $('mm-mic').setAttribute('aria-pressed', String(estado === 'ouvindo'));
-  $('mm-mic').setAttribute('aria-label', estado === 'ouvindo' ? 'Parar de acompanhar pelo áudio' : 'Acompanhar pelo áudio');
-  if (estado === 'erro') aviso(detalhe);
+  $('mm-mic').setAttribute('aria-pressed', String(escutaAtiva));
+  $('mm-mic').setAttribute('aria-label', escutaAtiva ? 'Parar de acompanhar pelo áudio' : 'Acompanhar pelo áudio');
+  if (detalhe) aviso(detalhe);
   else if (estado === 'ouvindo' && !$('mm-escuta').classList.contains('achou')) aviso(sincronizado ? 'Acompanhando a missa' : 'Ouvindo… procurando em que parte a missa está');
   $('mm-escuta').hidden = estado === 'parado';
   $('mm-escuta').classList.toggle('erro', estado === 'erro');
@@ -557,11 +782,15 @@ if (location.hostname === 'localhost') {
 }
 $('mm-ant').addEventListener('click', () => ir(-1));
 $('mm-prox').addEventListener('click', () => ir(1));
+$('mm-sair').addEventListener('click', e => {
+  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) guardarPosicao(0);
+});
 $('mm-onde').addEventListener('click', () => { $('mm-indice').showModal(); $('mm-lista').querySelector('.atual')?.scrollIntoView({ block: 'center' }); });
 $('mm-indice').addEventListener('click', e => { if (e.target === $('mm-indice')) $('mm-indice').close(); }); // toque fora fecha
 $('mm-indice-fechar').addEventListener('click', () => $('mm-indice').close());
 document.addEventListener('keydown', e => {
   if ($('mm-indice').open) return;
+  if (e.target.closest('select, input, [role=radiogroup]')) return;
   if (e.key === 'ArrowRight' || e.key === 'PageDown') ir(1);
   if (e.key === 'ArrowLeft' || e.key === 'PageUp') ir(-1);
 });
@@ -577,6 +806,10 @@ $('mm-palco').addEventListener('touchend', e => {
 }, { passive: true });
 // Texto longo: ao rolar, o título encolhe e devolve espaço à leitura
 $('mm-palco').addEventListener('scroll', () => document.body.classList.toggle('mm-rolou', $('mm-palco').scrollTop > 24), { passive: true });
+window.addEventListener('offline', () => {
+  if (escuta) definirEscuta('erro', 'Sem internet. Continue pelo botão de avançar.');
+});
+window.addEventListener('pagehide', () => { escuta?.parar(); escuta = null; definirEscuta('parado'); });
 document.addEventListener('visibilitychange', () => { if (passos.length && !passos[atual].recolhimento) manterAcesa(true); });
 
 iniciar();

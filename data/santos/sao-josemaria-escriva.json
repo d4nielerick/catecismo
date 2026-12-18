@@ -1,0 +1,17 @@
+{
+  "celebracao": "São Josemaria Escrivá",
+  "artigos": [
+    {
+      "titulo": "Josemaría Escrivá",
+      "url": "https://pt.wikipedia.org/wiki/Josemar%C3%ADa_Escriv%C3%A1",
+      "resumo": [
+        "São Josemaría Escrivá de Balaguer (Barbastro, Aragão, 9 de janeiro de 1902 – Roma, 26 de junho de 1975), foi um sacerdote católico espanhol e fundador do Opus Dei, uma Prelazia Pessoal da Igreja Católica. Foi canonizado em 2002 por São João Paulo II. Sua festa litúrgica é celebrada no dia 26 de junho."
+      ],
+      "imagem": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Josemaria_Escriva.jpg/500px-Josemaria_Escriva.jpg",
+        "largura": 480,
+        "altura": 602
+      }
+    }
+  ]
+}

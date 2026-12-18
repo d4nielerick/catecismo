@@ -1656,6 +1656,17 @@ details.lp-cic-item[open] summary::after { content: ' －'; }
 .lp-latim p { margin: 0.4rem 0 0; font-size: 13.5px; font-style: italic; color: var(--lp-suave); }
 
 /* ── Menu flutuante (menu.mjs) ───────────────────────────────────────────── */
+/* Computador: o botão do menu fica na coluna da esquerda, embaixo da data */
+.lp-menu-lateral {
+  display: inline-flex; align-items: center; gap: 0.5rem; margin: 1.5rem 0 0; padding: 0.55rem 1rem 0.55rem 0.8rem;
+  border: 1px solid var(--lp-linha); border-radius: 999px; background: transparent; cursor: pointer; color: var(--lp-tinta);
+  font: 600 0.72rem/1 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+.lp-menu-lateral svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.lp-menu-lateral:hover { background: rgba(255, 255, 255, 0.7); color: var(--lp-vermelho); }
+.lp-menu-lateral:active { transform: scale(0.97); }
+@media (max-width: 760px) { .lp-menu-lateral { display: none; } }
 /* Botão do desktop: uma âncora sem altura presa à base da janela, dentro da coluna de leitura */
 .lp-menu-ancora { position: sticky; top: calc(100vh - 4.75rem); top: calc(100dvh - 4.75rem); height: 0; z-index: 30; pointer-events: none; }
 .lp-menu-fab, .lp-tabs-menu {

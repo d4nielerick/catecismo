@@ -77,7 +77,7 @@ export function cortar(texto) {
 // ── Alinhamento ─────────────────────────────────────────────────────────────
 const VAZIAS = new Set(('a o e de do da dos das em no na nos nas um uma uns umas que se por para com ao aos as os lhe lhes me te ' +
   'vos ele ela eles elas eu tu nao mas ou como seu sua seus suas meu minha teu tua isto isso este esta esse essa foi era ser sao ha ja ' +
-  'so la pelo pela pelos pelas tambem entao quando').split(' '));
+  'so la pelo pela pelos pelas tambem entao quando senhor deus pai santo nossa nosso vossa vosso').split(' '));
 
 /** Duas palavras são "a mesma"? 1 = iguais; 0.6 = quase (plural, terminação do verbo, uma letra trocada); 0 = não. */
 export function semelhanca(a, b) {
@@ -170,10 +170,10 @@ export function rastreador(frases, { oculta = () => false } = {}) {
     for (let j = de; j < ate; j++) {
       const s = S[j - de + 1], c = C[j - de + 1], d = j - pos;
       if (s > maxLocal) maxLocal = s;
-      if (d === 0) continue;
+      if (d === 0 || !semelhanca(h.at(-1), palavras[j])) continue;
       let serve, bonus = 0;
       if (oculta(dono[j])) serve = s >= 5.5 && c >= 3 && s >= aqui + 2;
-      else if (d > 0 && d <= 8) { serve = s >= 1.8 && s >= aqui + 0.5; bonus = 0.8; }      // a continuação esperada
+      else if (d > 0 && d <= 8) { serve = c >= (pos < 0 ? 2 : 1) && s >= 1.8 && s >= aqui + 0.5; bonus = 0.8; }      // a continuação esperada
       else if (d > 8) { serve = s >= 3.2 && c >= 2 && s >= aqui + 1; bonus = d <= 25 ? 0.4 : 0; }   // pulou um trecho
       else serve = s >= 4.5 && c >= 3 && s >= aqui + 2.5;                                 // voltou (releu, recomeçou)
       if (serve && s + bonus > valor) { valor = s + bonus; melhor = j; }
@@ -186,7 +186,7 @@ export function rastreador(frases, { oculta = () => false } = {}) {
       for (let j = 0; j < N; j++) {
         if (j >= de && j < ate) continue;
         const s = g.S[j + 1];
-        if (s < 5.5 || g.C[j + 1] < 3 || s < maxLocal + 2) continue;
+        if (!semelhanca(h.at(-1), palavras[j]) || s < 5.5 || g.C[j + 1] < 3 || s < maxLocal + 2) continue;
         const d = j > pos ? j - pos : (pos - j) + N;        // empate: o mais próximo para a frente
         if (s > valor + 0.01 || (s > valor - 0.01 && d < dist)) { valor = s; melhor = j; dist = d; salto = true; }
       }
@@ -313,6 +313,7 @@ export function criarSeguidor({ palco, botao }) {
    *  instante em que o texto entra na página, para o leitor de tela não anunciar a tela duas vezes. */
   function novaTela(secao) {
     clearTimeout(quaseTimer);
+    apagar();
     raiz = secao;
     atual = -1;
     pausado = false;
