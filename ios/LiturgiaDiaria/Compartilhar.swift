@@ -437,13 +437,6 @@ struct CompartilharView: View {
     private func enviar(_ destino: Destino) {
         let texto = "“\(conteudo.trecho)” (\(conteudo.referencia))\n\(link.absoluteString)"
         switch destino {
-        case .whatsapp where modo == .trecho:
-            // como no site: o trecho e o link (a prévia do link mostra a imagem do dia)
-            let q = texto.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
-            let app = URL(string: "whatsapp://send?text=\(q)")!
-            UIApplication.shared.open(app) { ok in
-                if !ok, let web = URL(string: "https://wa.me/?text=\(q)") { UIApplication.shared.open(web) }
-            }
         case .whatsapp:
             avisar("Escolha o WhatsApp na lista.")
             Folha.apresentar(arquivos())
