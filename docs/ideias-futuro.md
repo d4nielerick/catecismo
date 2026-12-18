@@ -41,6 +41,30 @@ pinturas), nunca pelo texto da CNBB.
 | Afiliados | Livros e missais ligados ao dia | Comissão de 4–10% |
 | Paróquias | Versão com nome da paróquia, avisos, horários de missa | Maior receita, pede atendimento |
 
+## Modelo escolhido: sem pedir doação no app (18/12/2026)
+
+Decisão do Daniel em 18/12/2026: **o app não pede doação** (nem "Apoiar", nem gorjeta, nem link para
+PIX ou cartão). O "Apoiar" continua só no site. Isso troca o primeiro passo da ordem do estudo de
+12/10 ("Apoiador como doação sem trancar nada"): no app, o teste de disposição a pagar passa a ser a
+jornada avulsa. A liturgia do dia segue de graça para sempre (regra de ouro).
+
+Ordem das fontes de receita:
+
+1. **Jornadas avulsas** (compra única, cerca de R$ 19,90): 40 dias na Quaresma e outra no Advento, com
+   conteúdo nosso. É a primeira a lançar; a Quaresma de 2027 começa em 10/02.
+2. **Patrocínio discreto**: uma linha "oferecido por…" de editora, loja ou curso católico. Não depende
+   da Apple nem de o usuário pagar.
+3. **Versão para paróquias** (R$ 50–150/mês): o app com o nome da paróquia, avisos e horários de missa.
+   Quem paga é a paróquia, por fora do app.
+4. **Assinatura "Apoiador"** (R$ 9,90/mês ou R$ 79,90/ano): só mais tarde, quando houver público; hoje
+   ela não se paga.
+
+Cuidados:
+- Tudo o que for vendido **dentro** do app passa pela compra da Apple, que fica com uma parte.
+- Nada pago usa texto da CNBB sem licença.
+- A regra atual da Apple para doação e link de pagamento externo no Brasil **não foi conferida** em
+  18/12; conferir antes de mudar esta decisão (gorjeta ou link para o site).
+
 ## Recursos para o app
 
 **Oração**
