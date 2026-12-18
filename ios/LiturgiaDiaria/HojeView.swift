@@ -1,11 +1,21 @@
 import SwiftUI
+import TipKit
 
 /// A tela do dia, no desenho do site no celular: papel claro, moldura floral vermelha nas
 /// laterais, fita marcadora, data grande em Times itálico, calendário e as leituras.
 struct HojeView: View {
     /// Depuração: `-dia AAAA-MM-DD` abre num dia; `-irPara salmo` rola até essa aba depois de carregar
     /// (primeira, salmo, segunda, evangelho ou o número da aba).
-    @State private var data = UserDefaults.standard.string(forKey: "dia").flatMap(Datas.data) ?? Date()
+    @State private var data = UserDefaults.standard.string(forKey: "dia").flatMap(Datas.data)
+        ?? Posicao.deHoje().flatMap { Datas.data($0.dia) } ?? Date()
+    /// Onde a pessoa parou hoje (só na primeira carga) e a rolagem da página.
+    @State private var retomar = UserDefaults.standard.string(forKey: "dia") == nil ? Posicao.deHoje() : nil
+    @State private var pagina = Rolagem()
+    /// O dia do calendário em que o app esteve na tela pela última vez.
+    @State private var hojeVisto = Datas.chave(Date())
+    /// As dicas não entram quando a pessoa volta ao meio do texto (empurrariam a leitura).
+    @State private var comDicas = (Posicao.deHoje()?.y ?? 0) < 200
+    @Environment(\.scenePhase) private var fase
     @State private var dia: Dia?
     @State private var erro = false
     @State private var audios: Set<String> = []
@@ -18,7 +28,11 @@ struct HojeView: View {
     /// Resumo, trechos, santo e comentário do dia (cada um pode faltar).
     @State private var extras = ExtrasDoDia()
     @State private var pedidoCard: PedidoCard?
-    @State private var sobreAberto = false
+    /// A folha "Saiba mais": da celebração do dia ou do santo lembrado na data. Vai inteira para a folha
+    /// (`sheet(item:)`); com um Bool, o iOS montava o conteúdo com o estado antigo e ela abria em branco.
+    @State private var sobreAberto: FolhaSobre?
+    private struct FolhaSobre: Identifiable { let slug, celebracao: String; let santo: SantosFrases.Frase?; var id: String { slug } }
+    @State private var fraseDepois = false
     @State private var comentarioAberto = false
     @Namespace private var vidro
 
@@ -46,12 +60,16 @@ struct HojeView: View {
                             Calendario(selecionado: $data, destaques: destaques)
                                 .padding(.top, 28)
                             conteudo
+                            if dia != nil, comDicas {
+                                TipView(DicaAvisos()) { _ in menuAberto = true }.dicaNoPapel()
+                            }
                             outrosDias(rolagem)
                         }
                         .padding(.horizontal, Estilo.lado)
                         .padding(.top, 18)
                         // o fim do texto não fica sob a barra de vidro
                         .padding(.bottom, Barra.altura(lado) + 44)
+                        .background(AchaRolagem(rolagem: pagina))
                         .overlay(alignment: .topTrailing) { Fita(cor: dia?.cor ?? "branco").padding(.trailing, Estilo.lado) }
                     }
                     .scrollIndicators(.hidden)
@@ -77,6 +95,10 @@ struct HojeView: View {
                 }
                 .task(id: chave) {
                     await carregar()
+                    if let p = retomar {
+                        retomar = nil
+                        if p.dia == chave, dia != nil { await pagina.voltar(a: p) }
+                    }
                     if let alvo = UserDefaults.standard.string(forKey: "irPara"), ["resumo", "comentario", "alternativa"].contains(alvo) {
                         try? await Task.sleep(for: .milliseconds(500))
                         rolagem.scrollTo(alvo, anchor: UnitPoint(x: 0.5, y: 0.08))
@@ -88,23 +110,51 @@ struct HojeView: View {
             }
         }
         .environmentObject(player)
+        .onChange(of: fase) { _, f in
+            if f == .background { Guardados.pedirProxima() }
+            if f == .active { virouODia() }
+            else if dia != nil {
+                Posicao(hoje: hojeVisto, dia: chave, y: pagina.y, altura: pagina.altura).guardar()
+            }
+        }
+        .onChange(of: avisos) { _, ligado in
+            DicaAvisos.desligados = !ligado
+            if ligado { DicaAvisos().invalidate(reason: .actionPerformed) }
+        }
         .fullScreenCover(isPresented: Binding(get: { player.aberto }, set: { if !$0 { player.parar() } })) {
             LeitorAudioView().environmentObject(player)
+                .voltarPelaBorda { player.parar() }
+                .preferredColorScheme(.dark)
+                .presentationBackground(.clear)   // o gesto de voltar descobre a página de baixo
         }
-        .fullScreenCover(item: $pedidoCard) { CompartilharView(pedido: $0) }
-        .sheet(isPresented: $sobreAberto) {
-            if let s = extras.sobre { SobreView(slug: s.slug, celebracao: s.celebracao) }
+        .fullScreenCover(item: $pedidoCard) { CompartilharView(pedido: $0).presentationBackground(.clear) }
+        .sheet(item: $sobreAberto, onDismiss: {
+            if fraseDepois { fraseDepois = false; compartilharSanto() }   // só abre o card com a folha já fechada
+        }) { s in
+            SobreView(slug: s.slug, celebracao: s.celebracao, data: data, santo: s.santo,
+                      compartilhar: { fraseDepois = true; sobreAberto = nil })
         }
         .sheet(isPresented: $comentarioAberto) {
             if let c = extras.comentario { ComentarioInteiroView(comentario: c) }
         }
         .task {
-            await Avisos.reagendar()
             if let i = await Servidor.compartilhado.indice() {
                 destaques = Dictionary(i.destaques.map { ($0.data, $0) }, uniquingKeysWith: { a, _ in a })
                 if let a = i.inicio, let b = i.fim { limites = (a, b) }
             }
+            await Guardados.renovar()
         }
+    }
+
+    /// O app ficou guardado de um dia para o outro: volta mostrando hoje, e não ontem.
+    private func virouODia() {
+        let hoje = Datas.chave(Date())
+        guard hoje != hojeVisto else { return }
+        hojeVisto = hoje
+        Dicas.contarDia()
+        comDicas = true
+        if !player.aberto, chave != hoje { data = Date() }
+        Task { await Guardados.renovar() }
     }
 
     // MARK: Barra de leituras
@@ -140,7 +190,8 @@ struct HojeView: View {
         let q = UserDefaults.standard.string(forKey: "abrirCompartilhar") ?? ""
         switch q {
         case "santo": compartilharSanto()
-        case "sobre": sobreAberto = extras.sobre != nil
+        case "sobre": abrirSobre()
+        case "lembrado": abrirLembrado()
         case "comentario": comentarioAberto = extras.comentario != nil
         default:
             if let l = d.leituras.first(where: { $0.tipo == (q == "trecho" || q.isEmpty ? "evangelho" : q) && !$0.alternativa }) {
@@ -160,6 +211,29 @@ struct HojeView: View {
         }
     }
 
+    /// O santo da bolinha do calendário quando ele não é a celebração do dia (São Sebastião, Santa Rita…):
+    /// sem isto, a data ficava marcada e a página não dizia por quê.
+    private var lembrado: String? {
+        guard let dia, dia.data == chave, let n = destaques[chave]?.nome, n != dia.celebracao, extras.santo == nil else { return nil }
+        return n
+    }
+
+    /// O "Saiba mais" do santo lembrado: o que tem frase em porData ou o da bolinha.
+    private var sobreLembrado: (slug: String, celebracao: String)? {
+        guard !extras.santoDoDia, let n = extras.santo?.nome ?? lembrado, n != dia?.celebracao, let s = extras.slugs[n] else { return nil }
+        return (s, n)
+    }
+
+    private func abrirSobre() {
+        guard let s = extras.sobre else { return }
+        sobreAberto = FolhaSobre(slug: s.slug, celebracao: s.celebracao, santo: extras.santoDoDia ? extras.santo : nil)
+    }
+
+    private func abrirLembrado() {
+        guard let s = sobreLembrado else { return }
+        sobreAberto = FolhaSobre(slug: s.slug, celebracao: s.celebracao, santo: extras.santo)
+    }
+
     // MARK: Cabeçalho (.lp-cabeca)
 
     private var cabecalho: some View {
@@ -171,10 +245,21 @@ struct HojeView: View {
             Text(Cabecalho.dataCurta(data)).font(Estilo.titulo(68)).tracking(-1.56)
                 .foregroundStyle(Estilo.tinta).padding(.top, 2)
                 .accessibilityLabel(Datas.longa(data))
-            Text(linha).font(Estilo.leitura(12.2)).foregroundStyle(Estilo.suave).padding(.top, 6)
-            if !nome.isEmpty || extras.santo != nil {
-                NomeDoDia(nome: nome, santo: extras.santo, saibaMais: extras.sobre != nil && !nome.isEmpty,
-                          abrirSobre: { sobreAberto = true },
+            // domingo com texto próprio (Divina Misericórdia): o nome já está nesta linha, e o "Saiba mais" vem com ele
+            let maisNaLinha = nome.isEmpty && extras.sobre != nil
+            (Text(linha).font(Estilo.leitura(12.2)).foregroundColor(Estilo.suave)
+             + (maisNaLinha ? Text("  SAIBA MAIS").font(Estilo.sans(9, .semibold)).foregroundColor(Estilo.vermelho).kerning(0.72) : Text("")))
+                .lineSpacing(4)
+                .contentShape(Rectangle())
+                .onTapGesture { if maisNaLinha { abrirSobre() } }
+                .accessibilityAddTraits(maisNaLinha ? .isButton : [])
+                .accessibilityHint(maisNaLinha ? "Abre o resumo da Wikipédia" : "")
+                .padding(.top, 6)
+            if !nome.isEmpty || extras.santo != nil || lembrado != nil {
+                NomeDoDia(nome: nome, santo: extras.santo, lembrado: lembrado, saibaMais: extras.sobre != nil && !nome.isEmpty,
+                          saibaMaisLembrado: sobreLembrado != nil,
+                          abrirSobre: abrirSobre,
+                          abrirLembrado: abrirLembrado,
                           compartilharSanto: compartilharSanto)
                     .padding(.top, 12)
             }
@@ -207,7 +292,9 @@ struct HojeView: View {
                         LeituraView(leitura: b.leitura, dia: dia,
                                     audio: b.leitura.nomeAudio(entre: dia.leituras).flatMap { audios.contains($0) ? $0 : nil },
                                     compartilhar: podeCompartilhar(b.leitura) ? { compartilhar(b.leitura, dia) } : nil,
-                                    ouvir: b.leitura.nomeAudio(entre: dia.leituras).map { nome in { ouvir(nome, dia) } })
+                                    ouvir: b.leitura.nomeAudio(entre: dia.leituras).map { nome in { ouvir(nome, dia) } },
+                                    compartilharFrase: podeCompartilhar(b.leitura) ? { compartilhar(b.leitura, dia, frase: $0) } : nil)
+                        if i == 0, comDicas { TipView(DicaFrase()).dicaNoPapel() }
                         ForEach(b.alternativas) { l in
                             if l.id == bs.flatMap(\.alternativas).first?.id { Color.clear.frame(height: 0).id("alternativa") }
                             Alternativa(leitura: l, dia: dia)
@@ -225,13 +312,13 @@ struct HojeView: View {
         } else if erro {
             VStack(alignment: .leading, spacing: 12) {
                 Text("Sem conexão").font(Estilo.titulo(32)).foregroundStyle(Estilo.tinta)
-                Text("Não foi possível carregar as leituras deste dia.").font(Estilo.leitura(16)).foregroundStyle(Estilo.texto)
+                Text("Não foi possível carregar as leituras deste dia.").font(Estilo.leituraD(16)).foregroundStyle(Estilo.texto)
                 Button("TENTAR DE NOVO") { Task { await carregar() } }
                     .font(Estilo.sans(11, .semibold)).kerning(0.9).foregroundStyle(Estilo.vermelho)
             }
             .padding(.top, 56)
         } else {
-            Text("Buscando leituras do dia…").font(Estilo.leituraItalico(16)).foregroundStyle(Estilo.suave)
+            Text("Buscando leituras do dia…").font(Estilo.leituraItalicoD(16)).foregroundStyle(Estilo.suave)
                 .frame(maxWidth: .infinity).padding(.top, 80)
         }
     }
@@ -258,15 +345,20 @@ struct HojeView: View {
         !l.alternativa && ["leitura", "salmo", "evangelho"].contains(l.tipo)
     }
 
-    private func compartilhar(_ l: Leitura, _ dia: Dia) {
-        let trecho = extras.trechos?.trechos?[l.referencia] ?? ""
+    /// `frase`: o pedaço que a pessoa selecionou no texto; o card abre já em "Trecho" com ele.
+    private func compartilhar(_ l: Leitura, _ dia: Dia, frase: SelecaoFrase? = nil) {
+        let trecho = frase?.texto ?? extras.trechos?.trechos?[l.referencia] ?? ""
         let fotos = extras.catalogo?.escolher(tempo: dia.tempo, cor: dia.cor, dt: dia.data,
                                               preferida: extras.trechos?.imagens?[l.referencia]) ?? []
-        let ref = l.referencia.replacingOccurrences(of: #"\s*\(R\..*\)$"#, with: "", options: .regularExpression)
+        var ref = l.referencia.replacingOccurrences(of: #"\s*\(R\..*\)$"#, with: "", options: .regularExpression)
+        if let frase {
+            ref = frase.referencia(ref)
+            DicaFrase().invalidate(reason: .actionPerformed)   // já sabe usar
+        }
         pedidoCard = PedidoCard(
             conteudo: ConteudoCard(dt: dia.data, trecho: trecho, referencia: ref, rotulo: l.rotulo,
                                    dataCurta: Cabecalho.dataCurta(data), cor: dia.cor),
-            dia: dia, leitura: l, fotos: fotos, selo: nil)
+            dia: dia, leitura: l, fotos: fotos, selo: nil, noTrecho: frase != nil)
     }
 
     private func compartilharSanto() {
@@ -297,20 +389,87 @@ struct HojeView: View {
         player.parar()
         let alvo = chave
         do {
+            // A cópia do aparelho abre na hora, com o resumo, os Padres e o fone que já estão guardados;
+            // o site é consultado depois e, se algo mudou, a página troca sem esperar ninguém.
+            if let copia = await Servidor.compartilhado.guardado(alvo) {
+                let e = await Servidor.$soDisco.withValue(true) { await Servidor.compartilhado.extras(copia) }
+                guard alvo == chave else { return }
+                dia = copia; extras = e; audios = Servidor.audiosGuardados(alvo)
+                Task { await atualizarPelaRede(alvo) }
+                if UserDefaults.standard.string(forKey: "abrirCompartilhar") != nil { abrirDepuracao(copia) }
+                if let q = UserDefaults.standard.string(forKey: "ouvir"), audios.contains(q) { ouvir(q, copia) }
+                return
+            }
             let d = try await Servidor.compartilhado.dia(alvo)
             guard alvo == chave else { return }
-            dia = d
-            let e = await Servidor.compartilhado.extras(d)
+            // Primeira vez neste dia: o resumo e o fone entram junto com as leituras (senão chegam
+            // depois e empurram o texto). Se a rede demorar, as leituras não esperam mais que 1,5 s.
+            let tExtras = Task { await Servidor.compartilhado.extras(d) }
+            let tAudios = Task { await Self.audiosDisponiveis(alvo) }
+            let juntos = await Self.chegaEm(1.5) { _ = await tExtras.value; _ = await tAudios.value }
             guard alvo == chave else { return }
-            withAnimation(.easeOut(duration: 0.35)) { extras = e }
-            if UserDefaults.standard.string(forKey: "abrirCompartilhar") != nil { abrirDepuracao(d) }
-            for nome in ["primeira-leitura", "salmo", "segunda-leitura", "evangelho"] {
-                if await Servidor.compartilhado.temAudio(dia: alvo, nome: nome), alvo == chave { audios.insert(nome) }
+            if juntos {
+                dia = d; extras = await tExtras.value; audios = await tAudios.value
+            } else {
+                dia = d
+                let e = await tExtras.value
+                guard alvo == chave else { return }
+                withAnimation(.easeOut(duration: 0.35)) { extras = e }
+                let a = await tAudios.value
+                guard alvo == chave else { return }
+                audios = a
             }
+            if UserDefaults.standard.string(forKey: "abrirCompartilhar") != nil { abrirDepuracao(d) }
             // Depuração: `-ouvir evangelho` (ou salmo, primeira-leitura…) abre a tela de ouvir ao carregar
             if let q = UserDefaults.standard.string(forKey: "ouvir"), audios.contains(q), alvo == chave { ouvir(q, d) }
         } catch { if alvo == chave { erro = true } }
     }
+
+    /// Depois de abrir pela cópia: pergunta ao site pelo dia, pelos extras e pelas vozes, e troca só o que mudou.
+    private func atualizarPelaRede(_ alvo: String) async {
+        let novo = await Servidor.compartilhado.renovar(alvo)
+        guard let base = novo ?? dia, alvo == chave else { return }
+        async let e = Servidor.compartilhado.extras(base)
+        async let a = Self.audiosDisponiveis(alvo)
+        let (ne, na) = await (e, a)
+        guard alvo == chave else { return }
+        if let novo { dia = novo }
+        extras = ne
+        // sem rede as consultas falham e voltam vazias: aí o fone guardado fica
+        if !na.isEmpty, na != audios { audios = na }
+    }
+
+    /// Quais leituras do dia já têm voz (as consultas vão juntas, não uma depois da outra).
+    private static func audiosDisponiveis(_ dia: String) async -> Set<String> {
+        await withTaskGroup(of: String?.self) { grupo in
+            for nome in ["primeira-leitura", "salmo", "segunda-leitura", "evangelho"] {
+                grupo.addTask { await Servidor.compartilhado.temAudio(dia: dia, nome: nome) ? nome : nil }
+            }
+            var s = Set<String>()
+            for await n in grupo { if let n { s.insert(n) } }
+            if !s.isEmpty { Servidor.guardarAudios(s, dia) }
+            return s
+        }
+    }
+
+    /// true se `trabalho` termina antes de `segundos`; senão desiste de esperar (o trabalho segue).
+    private static func chegaEm(_ segundos: Double, _ trabalho: @escaping @Sendable () async -> Void) async -> Bool {
+        // Não dá para usar um TaskGroup: ele espera todos os filhos, e o trabalho não para no meio.
+        let corrida = Corrida()
+        return await withCheckedContinuation { c in
+            Task { await trabalho(); if await corrida.primeiro() { c.resume(returning: true) } }
+            Task {
+                try? await Task.sleep(nanoseconds: UInt64(segundos * 1_000_000_000))
+                if await corrida.primeiro() { c.resume(returning: false) }
+            }
+        }
+    }
+}
+
+/// Quem chega primeiro numa corrida (só o primeiro recebe true).
+private actor Corrida {
+    private var terminou = false
+    func primeiro() -> Bool { if terminou { return false }; terminou = true; return true }
 }
 
 /// Topo de cada leitura com aba, no espaço da rolagem.
@@ -324,6 +483,7 @@ struct PosicoesAbas: PreferenceKey {
 /// .lp-faixa: a faixa floral (assets/img/liturgia-faixa.webp) pintada de vermelho, fixa nas
 /// duas laterais. No celular cada faixa tem 56pt, 30pt fora da tela (só 26pt aparecem).
 struct Moldura: View {
+    @Environment(\.colorScheme) private var esquema
     var body: some View {
         GeometryReader { g in
             let largura: CGFloat = 56
@@ -338,6 +498,8 @@ struct Moldura: View {
             faixa.position(x: -30 + largura / 2, y: g.size.height / 2)
             faixa.position(x: g.size.width - 26 + largura / 2, y: g.size.height / 2)
         }
+        // no papel noturno a faixa vermelha inteira ofuscava o texto: fica mais baixa
+        .opacity(esquema == .dark ? 0.62 : 1)
         .allowsHitTesting(false)
         .accessibilityHidden(true)
     }

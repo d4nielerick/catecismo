@@ -19,16 +19,16 @@ struct Calendario: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 14) {
-                Button { trocarMes(-1) } label: { Text("‹").font(.system(size: 22)).frame(width: 30, height: 30) }
+            HStack(spacing: 0) {   // setas com 44 pt de toque (o mínimo da Apple), o mesmo desenho de antes
+                Button { trocarMes(-1) } label: { Text("‹").font(.system(size: 22)).frame(width: 44, height: 44).contentShape(Rectangle()) }
                     .accessibilityLabel("Mês anterior")
                 Text(Self.nomeMes.string(from: mes).capitalizedFirst)
-                    .font(Estilo.sans(15, .semibold)).foregroundStyle(Estilo.tinta).frame(minWidth: 120)
-                Button { trocarMes(1) } label: { Text("›").font(.system(size: 22)).frame(width: 30, height: 30) }
+                    .font(Estilo.sans(15, .semibold)).foregroundStyle(Estilo.tinta).frame(minWidth: 148)
+                Button { trocarMes(1) } label: { Text("›").font(.system(size: 22)).frame(width: 44, height: 44).contentShape(Rectangle()) }
                     .accessibilityLabel("Próximo mês")
             }
             .foregroundStyle(Estilo.suave)
-            .padding(.bottom, 10)
+            .padding(.bottom, 3)
 
             let colunas = Array(repeating: GridItem(.flexible(), spacing: 2), count: 7)
             LazyVGrid(columns: colunas, spacing: 2) {
@@ -48,16 +48,16 @@ struct Calendario: View {
         let hoje = cal.isDateInToday(d)
         let sel = cal.isDate(d, inSameDayAs: selecionado)
         let destaque = destaques[Datas.chave(d)]
-        let ponto: Color? = destaque.map { hoje ? .white.opacity(0.85) : ($0.tipo == "santo" ? Color(hex: 0xc9ab6b) : Color(hex: 0x8fa6c4)) }
+        let ponto: Color? = destaque.map { hoje ? Estilo.fundo.opacity(0.85) : ($0.tipo == "santo" ? Color(hex: 0xc9ab6b) : Color(hex: 0x8fa6c4)) }
         return Button { selecionado = d } label: {
             Text("\(cal.component(.day, from: d))")
                 .font(Estilo.sans(15.5, hoje || sel ? .semibold : .regular))
-                .foregroundStyle(hoje ? Color.white : (sel ? Estilo.tinta : Color(hex: 0x3a3632)))
+                .foregroundStyle(hoje ? Estilo.fundo : (sel ? Estilo.tinta : Color.dupla(0x3a3632, 0xd9d1c4)))
                 .frame(maxWidth: .infinity)
                 .padding(.top, 6).padding(.bottom, 12)
                 .background(
                     RoundedRectangle(cornerRadius: 6)
-                        .fill(hoje ? Color(hex: 0x26211b) : (sel ? Color.black.opacity(0.08) : .clear))
+                        .fill(hoje ? Color.dupla(0x26211b, 0xf2ebdf) : (sel ? Estilo.linha : .clear))
                         .padding(.horizontal, 4)
                 )
                 .overlay(alignment: .bottom) {

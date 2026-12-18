@@ -66,6 +66,7 @@ struct SantosFrases: Decodable {
     struct Frase: Decodable {
         let nome: String?
         let frase: String
+        var fonte: String? = nil
         let imagem: String?
     }
     let frases: [String: Frase]?
@@ -75,7 +76,11 @@ struct SantosFrases: Decodable {
 /// data/santos/<slug>.json: o resumo da Wikipédia sobre a celebração.
 struct Sobre: Decodable {
     struct Artigo: Decodable, Identifiable {
-        struct Imagem: Decodable { let src: String; let largura: Double?; let altura: Double? }
+        struct Imagem: Decodable {
+            let src: String; let largura: Double?; let altura: Double?
+            /// A mesma pintura com 960 px de largura (a do JSON tem 500), para abrir a folha de ponta a ponta.
+            var grande: String { src.replacingOccurrences(of: #"/\d+px-"#, with: "/960px-", options: .regularExpression) }
+        }
         let titulo: String
         let url: String
         let resumo: [String]
@@ -84,15 +89,38 @@ struct Sobre: Decodable {
     }
     let celebracao: String?
     let artigos: [Artigo]
+
+    /// Tira dos parênteses os nomes em grego, hebraico, aramaico… ("(em grego: Στέφανος, romaniz.: Stéphanos)"),
+    /// que travam a leitura; datas e o resto do parêntese ficam.
+    static func semNomesEstrangeiros(_ t: String) -> String {
+        guard let rx = try? NSRegularExpression(pattern: #"\s?\(((?:[^()]|\([^()]*\))*)\)"#) else { return t }
+        func tem(_ p: String, _ s: String) -> Bool { s.range(of: p, options: .regularExpression) != nil }
+        let estranho = #"[\u0370-\u03ff\u1f00-\u1fff\u0400-\u04ff\u0590-\u06ff\u0700-\u074f]"#
+        var saida = t
+        for m in rx.matches(in: t, range: NSRange(t.startIndex..., in: t)).reversed() {
+            guard let tudo = Range(m.range, in: t), let dentro = Range(m.range(at: 1), in: t), tem(estranho, String(t[dentro])) else { continue }
+            let fica = t[dentro].split(separator: ";").map { $0.trimmingCharacters(in: .whitespaces) }
+                .filter { !tem(estranho, $0) && !tem(#"^(?i)(em [a-zç]+|romaniz|translit)[^:]*:"#, $0) }
+            saida.replaceSubrange(tudo, with: fica.isEmpty ? "" : (t[tudo].hasPrefix("(") ? "" : " ") + "(" + fica.joined(separator: "; ") + ")")
+        }
+        return saida
+    }
 }
 
 /// data/liturgia-comentario/AAAA-MM-DD.json
 struct Comentario: Decodable {
     struct Ref: Decodable { let ev: String; let cap: Int; let lectio: Int; let versos: [Int]? }
-    struct Paragrafo: Decodable { let numero: Int; let frase: String }
+    /// `ref`, `texto` e `local` só existem nos arquivos novos: o § abre inteiro ali mesmo, como no site.
+    struct Paragrafo: Decodable { let numero: Int; let frase: String; let ref: String?; let texto: String?; let local: String? }
     struct Destaque: Decodable { let lectio: Int; let i: Int }
+    /// Os §§ ligados à 1ª leitura, ao salmo ou à 2ª leitura.
+    struct Grupo: Decodable { let rotulo: String; let catecismo: [Paragrafo]? }
+    /// Um § em que o Catecismo cita um dos Padres do dia.
+    struct PadreCitado: Decodable { let autor: String; let numero: Int; let frase: String? }
     let evangelho: String
     let leituras: String
+    let outrasLeituras: [Grupo]?
+    let padres: [PadreCitado]?
     let catena: [Ref]?
     let catecismo: [Paragrafo]?
     let tema: String?
@@ -140,6 +168,8 @@ struct ExtrasDoDia {
     /// O santo é a própria celebração do dia (e não um lembrado na data, em dia comum).
     var santoDoDia = false
     var sobre: (slug: String, celebracao: String)?
+    /// Celebração ou santo → arquivo em data/santos/, para o "Saiba mais" do santo lembrado na data.
+    var slugs: [String: String] = [:]
     var comentario: ComentarioPronto?
 }
 
@@ -150,7 +180,12 @@ struct ComentarioPronto {
     let tema: String?
     let destaques: [Fala]
     let inteiro: [Fala]
-    let catecismo: [Comentario.Paragrafo]
+    /// "No Catecismo", por leitura: o Evangelho primeiro (sem rótulo quando é o único), como no site.
+    struct Grupo: Identifiable { let id: Int; let rotulo: String; let itens: [Comentario.Paragrafo] }
+    let catecismo: [Grupo]
+    /// "Os Padres de hoje no Catecismo": nome do Padre, § e a frase.
+    struct Citado: Identifiable { let id: Int; let nome: String; let numero: Int; let frase: String }
+    let padres: [Citado]
     /// "Lucas 15" e o endereço do capítulo em /catena/, se a página existe.
     let capitulo: (nome: String, url: URL)?
 }
@@ -172,7 +207,8 @@ extension Servidor {
         if let f = await frases {
             if let s = f.frases?[dia.celebracao] { e.santo = s; e.santoDoDia = true } else { e.santo = f.porData?[String(dt.suffix(5))] }
         }
-        if let slug = await indiceSantos?[dia.celebracao] { e.sobre = (slug, dia.celebracao) }
+        e.slugs = await indiceSantos ?? [:]
+        if let slug = e.slugs[dia.celebracao] { e.sobre = (slug, dia.celebracao) }
         e.comentario = await comentario
         return e
     }
@@ -206,9 +242,17 @@ extension Servidor {
             return fala(l.itens[d.i])
         }
         let inteiro = (c.catena ?? []).compactMap { porLectio[$0.lectio] }.flatMap { $0.itens.compactMap(fala) }
-        let cic = Array((c.catecismo ?? []).prefix(6))
-        if destaques.isEmpty && cic.isEmpty { return nil }
+        let outras = c.outrasLeituras ?? []
+        let grupos = [(outras.isEmpty ? "" : "Evangelho", Array((c.catecismo ?? []).prefix(4)))]
+            + outras.map { ($0.rotulo, Array(($0.catecismo ?? []).prefix(2))) }
+        let cic = grupos.enumerated().filter { !$0.element.1.isEmpty }
+            .map { ComentarioPronto.Grupo(id: $0.offset, rotulo: $0.element.0, itens: $0.element.1) }
+        let padres = (c.padres ?? []).enumerated().compactMap { i, p -> ComentarioPronto.Citado? in
+            guard let f = p.frase, !f.isEmpty else { return nil }
+            return .init(id: i, nome: autores[p.autor]?.nome ?? p.autor, numero: p.numero, frase: f)
+        }
+        if destaques.isEmpty && cic.isEmpty && padres.isEmpty { return nil }
         return ComentarioPronto(evangelho: c.evangelho, tema: c.tema, destaques: destaques, inteiro: inteiro,
-                                catecismo: cic, capitulo: linkCap)
+                                catecismo: cic, padres: padres, capitulo: linkCap)
     }
 }

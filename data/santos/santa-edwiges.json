@@ -1,0 +1,19 @@
+{
+  "celebracao": "Santa Edwiges",
+  "artigos": [
+    {
+      "titulo": "Edviges da Silésia",
+      "url": "https://pt.wikipedia.org/wiki/Edviges_da_Sil%C3%A9sia",
+      "resumo": [
+        "Santa Edwiges nasceu por volta de 1174 em Andechs, na Baviera, numa família nobre. Aos 12 anos casou-se com Henrique I, duque da Silésia, com quem teve seis filhos. Como duquesa, vestia-se com simplicidade e usava os seus bens para construir hospitais, igrejas e abrigos para os pobres.",
+        "Ajudava também os presos que não tinham como pagar o que deviam. Por isso é conhecida no Brasil como a protetora dos pobres e dos endividados.",
+        "Depois da morte do marido, foi viver no mosteiro de Trzebnica, na Polônia, que ela mesma tinha fundado. Morreu em 15 de outubro de 1243 e foi canonizada em 1267. Sua memória é celebrada em 16 de outubro."
+      ],
+      "imagem": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Marcin_Por%C4%99bski_%28%3F%29_-_Obraz_%C5%9Bw._Jadwigi.jpg/500px-Marcin_Por%C4%99bski_%28%3F%29_-_Obraz_%C5%9Bw._Jadwigi.jpg",
+        "largura": 500,
+        "altura": 759
+      }
+    }
+  ]
+}

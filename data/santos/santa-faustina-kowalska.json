@@ -1,0 +1,19 @@
+{
+  "celebracao": "Santa Faustina Kowalska",
+  "artigos": [
+    {
+      "titulo": "Faustina Kowalska",
+      "url": "https://pt.wikipedia.org/wiki/Faustina_Kowalska",
+      "resumo": [
+        "Santa Faustina Kowalska nasceu em 25 de agosto de 1905 em Głogowiec, na Polônia, numa família de camponeses pobres. Em 1925 entrou para a Congregação das Irmãs de Nossa Senhora da Misericórdia, onde trabalhou na cozinha, no jardim e na portaria.",
+        "A pedido dos confessores, anotou num Diário as suas visões e conversas com Jesus, que lhe confiou a mensagem da Divina Misericórdia. Vêm dali a imagem com a inscrição \"Jesus, eu confio em Vós\", o Terço da Misericórdia e a festa do primeiro domingo depois da Páscoa.",
+        "Morreu de tuberculose em Cracóvia, em 5 de outubro de 1938, aos 33 anos. Foi canonizada por São João Paulo II em 30 de abril de 2000."
+      ],
+      "imagem": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Maria_Faustyna_Kowalska.jpg/500px-Maria_Faustyna_Kowalska.jpg",
+        "largura": 480,
+        "altura": 638
+      }
+    }
+  ]
+}

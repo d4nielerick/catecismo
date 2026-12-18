@@ -52,28 +52,35 @@ function preencherCabecalho(dt, dia, santos) {
   // (em dia comum ou domingo, o santo lembrado na data vem de "porData", com o nome dele ao lado)
   const doDia = estado.santosFrases?.frases?.[dia.celebracao];
   const santo = doDia || estado.santosFrases?.porData?.[dt.slice(5)];
+  // quem a data lembra sem ser a celebração do dia: o santo de "porData" ou o da bolinha do calendário
+  const marcado = estado.destaques.get(dt)?.nome;
+  const lembrado = doDia ? null : santo?.nome || (marcado !== dia.celebracao && marcado) || null;
+  const slugLembrado = lembrado && santos?.[lembrado];
   // dois santos na mesma data (ex.: São Benedito no Brasil e Santa Faustina no calendário universal):
   // uma linha só, que alterna entre os dois
-  const giro = Boolean(santo && !doDia);
+  const giro = Boolean(lembrado);
   el.classList.toggle('nome-dia-gira', giro);
   let item0 = el;
   if (giro) {
     el.textContent = '';
-    item0 = Object.assign(document.createElement('span'), { className: 'nome-dia-item', textContent: cab.nome });
+    item0 = Object.assign(document.createElement('span'), { className: 'nome-dia-item', textContent: cab.nome || (slug ? dia.celebracao : '') });
     el.append(item0);
   } else el.textContent = cab.nome;
-  if (slug) {
-    const mais = document.createElement('button'); // só aparece no celular
+  // no computador o texto já está ao lado da página: o botão só aparece no celular (ou quando o texto ao lado é o do outro santo)
+  const saibaMais = (onde, s, nome, sempre) => {
+    const mais = document.createElement('button');
     mais.type = 'button';
-    mais.className = 'nome-dia-mais';
+    mais.className = `nome-dia-mais${sempre ? ' nome-dia-mais-sempre' : ''}`;
     mais.textContent = 'Saiba mais';
-    mais.addEventListener('click', () => abrirSobre(slug, dia.celebracao));
-    item0.append(mais);
-  }
+    mais.addEventListener('click', () => abrirSobre(s, nome));
+    onde.append(mais);
+  };
+  if (slug) saibaMais(item0, slug, dia.celebracao, false);
   let item1 = el;
   if (giro) {
-    item1 = Object.assign(document.createElement('span'), { className: 'nome-dia-item', textContent: santo.nome, hidden: true });
+    item1 = Object.assign(document.createElement('span'), { className: 'nome-dia-item', textContent: lembrado, hidden: true });
     el.append(item1);
+    if (slugLembrado) saibaMais(item1, slugLembrado, lembrado, Boolean(slug));
   }
   if (santo) {
     const b = document.createElement('button');
@@ -85,7 +92,8 @@ function preencherCabecalho(dt, dia, santos) {
     b.addEventListener('click', () => compartilharSanto(dt, dia, santo, b));
     item1.append(b);
   }
-  if (giro) {
+  if (giro && !cab.nome && !slug) { item0.remove(); item1.hidden = false; }   // dia sem nome próprio: só o santo, sem alternar
+  else if (giro) {
     const pontos = Object.assign(document.createElement('span'), { className: 'nome-dia-pontos', innerHTML: '<i></i><i></i>' });
     pontos.setAttribute('aria-hidden', 'true');
     el.append(pontos);
@@ -107,7 +115,7 @@ function preencherCabecalho(dt, dia, santos) {
     mostrar(0);
     reiniciar();
   }
-  mostrarSobre(slug ? { slug, celebracao: dia.celebracao } : null);
+  mostrarSobre(slug ? { slug, celebracao: dia.celebracao } : slugLembrado ? { slug: slugLembrado, celebracao: lembrado } : null);
 }
 
 // ── Navegação ────────────────────────────────────────────────────────────────
@@ -582,7 +590,7 @@ async function desenharSobre() {
       <p class="lp-sobre-rotulo">Sobre a celebração</p>
       <h2 class="lp-sobre-titulo">${esc(celebracao)}</h2>
       ${htmlDosArtigos(dados, 'lp-sobre')}
-      <p class="lp-sobre-credito">Texto da <a href="https://pt.wikipedia.org/" target="_blank" rel="noopener">Wikipédia</a>, licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>`;
+      <p class="lp-sobre-credito">Texto adaptado da <a href="https://pt.wikipedia.org/" target="_blank" rel="noopener">Wikipédia</a>, licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>`;
   box.hidden = false;
 }
 SOBRE_AO_LADO.addEventListener('change', desenharSobre);
@@ -826,7 +834,7 @@ async function comentarioDoEvangelho(dt, dia) {
     dlg.addEventListener('close', () => {
       dlg.classList.remove('lp-modal-catena');
       dlg.querySelector('.lp-modal-sobre').textContent = 'Sobre a celebração';
-      dlg.querySelector('.lp-modal-credito').innerHTML = 'Texto da <a href="https://pt.wikipedia.org/" target="_blank" rel="noopener">Wikipédia</a>, a enciclopédia livre, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR" target="_blank" rel="noopener">CC BY-SA 4.0</a>.';
+      dlg.querySelector('.lp-modal-credito').innerHTML = 'Texto adaptado da <a href="https://pt.wikipedia.org/" target="_blank" rel="noopener">Wikipédia</a>, a enciclopédia livre, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR" target="_blank" rel="noopener">CC BY-SA 4.0</a>.';
     }, { once: true });
   });
 }

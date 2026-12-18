@@ -14,13 +14,20 @@ targets:
     type: application
     platform: iOS
     sources:
-      - LiturgiaDiaria
+      - path: LiturgiaDiaria
+        excludes: [AppIcon.icon]
+      # O ícone em camadas (Icon Composer): fundo no icon.json, o L em Assets/L.svg. O sistema tira dele as
+      # versões clara, escura, tingida e de vidro; o AppIcon de Assets.xcassets cobre o iOS 17 e o 18.
+      - path: LiturgiaDiaria/AppIcon.icon
+        type: file
+        buildPhase: resources
     info:
       path: LiturgiaDiaria/Info.plist
       properties:
         CFBundleDisplayName: Liturgia Diária
         UILaunchScreen: {}
-        UIBackgroundModes: [audio]
+        UIBackgroundModes: [audio, fetch]
+        BGTaskSchedulerPermittedIdentifiers: [com.danielerick.liturgia.renovar]
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         ITSAppUsesNonExemptEncryption: false
         CFBundleLocalizations: [pt-BR]

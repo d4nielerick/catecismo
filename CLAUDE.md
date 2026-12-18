@@ -193,7 +193,11 @@ O resumo da Wikipédia sobre o santo ou a festa do dia fica embaixo do calendár
 num modal aberto por "Saiba mais" (celular). `data/santos/` é gerado (com rede) por
 `node scripts/build-santos.mjs` a partir de `data/santos-fonte.json` (celebração → títulos de artigo
 da pt.wikipedia, curado à mão). Para trocar ou acrescentar um artigo, edite a fonte e rode o
-script; ele falha em título inexistente ou desambiguação. O CI confere que toda celebração do
+script; ele falha em título inexistente ou desambiguação. Com nomes de celebrações como argumento, baixa só essas. Erro no texto (escrita, trecho
+cortado, fato errado) se corrige em `data/santos-ajustes.json` (`artigo`, `de`, `para`, `motivo`, `fonte`) e
+`node scripts/build-santos.mjs --ajustes` (sem rede); o verificador falha se sobrar defeito. Com `texto` (parágrafos) no lugar de
+`de`/`para`, o ajuste troca o resumo inteiro. A pintura, quando a da Wikipédia falta ou não serve, vem de `data/santos-imagens.json`.
+Todo santo marcado no calendário (`DEVOCOES_FIXAS` no build da liturgia) precisa de texto: o verificador cobra. O CI confere que toda celebração do
 índice existe no calendário e tem resumo e link.
 
 ### Liturgia Diária: páginas por dia e SEO (gerar antes do deploy)

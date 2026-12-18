@@ -2,12 +2,17 @@
   "celebracao": "Epifania do Senhor",
   "artigos": [
     {
-      "titulo": "Epifania",
-      "url": "https://pt.wikipedia.org/wiki/Epifania",
+      "titulo": "Epifania do Senhor",
+      "url": "https://pt.wikipedia.org/wiki/Epifania_do_Senhor",
       "resumo": [
-        "Epifania (do termo do latim tardio epiphanīa, por sua vez do grego ἐπιϕάνεια, de ἐπιϕανής, \"visível\", derivado de ἐπιϕαίνομαι, \"aparecer\") é um sentimento que expressa uma súbita sensação de entendimento ou compreensão da essência de algo. Também pode ser um termo usado para a realização de um sonho com difícil realização. O termo é usado nos sentidos filosófico e literal para indicar que alguém \"encontrou finalmente a última peça do quebra-cabeças e agora consegue ver a imagem\". O termo é aplicado quando um pensamento inspirado e iluminante acontece, que parece ser divino em natureza (este é o uso em língua inglesa, principalmente, como na expressão \"I just had an epiphany\", o que indica que ocorreu um pensamento, naquele instante, que foi considerado único e inspirador, de uma natureza quase sobrenatural)."
+        "A Epifania do Senhor, ou Teofania, é uma festa religiosa cristã que comemora a manifestação de Jesus Cristo como Deus encarnado.",
+        "No cristianismo ocidental, esta festa lembra primariamente a visita dos Três Reis Magos, enquanto no Oriente lembra o batismo de Jesus. A data tradicional da Epifania é a de 6 de janeiro, mas, quanto à Igreja Latina, desde a reforma do Calendário Romano Geral em 1969 é possível que a festa seja transferida para um domingo; e, quanto à Igreja Ortodoxa e à Igreja Ortodoxa Oriental, o uso do calendário juliano antigo por algumas jurisdições faz com que a festa seja transferida para o dia 19 de janeiro."
       ],
-      "imagem": null
+      "imagem": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Bartolom%C3%A9_Esteban_Murillo_-_Adoration_of_the_Magi_-_Google_Art_Project.jpg/500px-Bartolom%C3%A9_Esteban_Murillo_-_Adoration_of_the_Magi_-_Google_Art_Project.jpg",
+        "largura": 480,
+        "altura": 613
+      }
     }
   ]
 }

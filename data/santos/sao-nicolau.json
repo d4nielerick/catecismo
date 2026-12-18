@@ -1,0 +1,19 @@
+{
+  "celebracao": "São Nicolau",
+  "artigos": [
+    {
+      "titulo": "Nicolau de Mira",
+      "url": "https://pt.wikipedia.org/wiki/Nicolau_de_Mira",
+      "resumo": [
+        "São Nicolau nasceu em Patara, na atual Turquia, no século III, numa família rica e cristã. Órfão ainda jovem, usou a herança para ajudar pobres e doentes. Foi bispo de Mira, esteve preso na perseguição de Diocleciano e morreu por volta do ano 343.",
+        "Conta-se que um vizinho não tinha dinheiro para o dote das três filhas. De noite, sem ser visto, Nicolau jogou pela janela da casa o dinheiro de que elas precisavam para se casar. Da sua fama de generoso nasceu, séculos depois, a figura do Papai Noel.",
+        "Suas relíquias estão em Bari, na Itália, e por isso ele é chamado também de São Nicolau de Bari. É padroeiro das crianças, dos estudantes e dos marinheiros. Sua memória é celebrada em 6 de dezembro."
+      ],
+      "imagem": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Jaroslav_%C4%8Cerm%C3%A1k_%281831_-_1878%29_-_Sv._Mikul%C3%A1%C5%A1.jpg/500px-Jaroslav_%C4%8Cerm%C3%A1k_%281831_-_1878%29_-_Sv._Mikul%C3%A1%C5%A1.jpg",
+        "largura": 480,
+        "altura": 1129
+      }
+    }
+  ]
+}

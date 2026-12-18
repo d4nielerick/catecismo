@@ -9,32 +9,44 @@ import SwiftUI
 struct NomeDoDia: View {
     let nome: String
     let santo: SantosFrases.Frase?
+    /// Santo de devoção lembrado na data, sem frase nem card.
+    var lembrado: String? = nil
     let saibaMais: Bool
+    var saibaMaisLembrado = false
     var abrirSobre: () -> Void
+    var abrirLembrado: () -> Void = {}
     var compartilharSanto: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             if !nome.isEmpty {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    (Text(nome).font(Estilo.leituraItalico(16)).foregroundColor(Estilo.tinta)
-                     + (saibaMais ? Text("  SAIBA MAIS").font(Estilo.sans(9, .semibold)).foregroundColor(Estilo.vermelho).kerning(0.72)
-                        .baselineOffset(1.5) : Text("")))
-                        .lineSpacing(5)
-                        .onTapGesture { if saibaMais { abrirSobre() } }
-                        .accessibilityAddTraits(saibaMais ? .isButton : [])
-                        .accessibilityHint(saibaMais ? "Abre o resumo da Wikipédia sobre a celebração" : "")
+                    titulo(nome, 16, Estilo.tinta, saibaMais, abrirSobre)
                     if santo != nil && (santo?.nome ?? nome) == nome { botao }
                 }
             }
             if let s = santo, let n = s.nome, n != nome {
                 // santo lembrado na data, em dia comum ou domingo (porData)
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text(n).font(Estilo.leituraItalico(nome.isEmpty ? 16 : 14)).foregroundStyle(nome.isEmpty ? Estilo.tinta : Estilo.suave)
+                    titulo(n, nome.isEmpty ? 16 : 14, nome.isEmpty ? Estilo.tinta : Estilo.suave, saibaMaisLembrado, abrirLembrado)
                     botao
                 }
+            } else if let lembrado {
+                titulo(lembrado, nome.isEmpty ? 16 : 14, nome.isEmpty ? Estilo.tinta : Estilo.suave, saibaMaisLembrado, abrirLembrado)
             }
         }
+    }
+
+    /// O nome e, quando há texto, "SAIBA MAIS" na mesma linha; tocar em qualquer um dos dois abre.
+    private func titulo(_ n: String, _ tamanho: CGFloat, _ cor: Color, _ mais: Bool, _ abrir: @escaping () -> Void) -> some View {
+        (Text(n).font(Estilo.leituraItalicoD(tamanho)).foregroundColor(cor)
+         + (mais ? Text("  SAIBA MAIS").font(Estilo.sans(9, .semibold)).foregroundColor(Estilo.vermelho).kerning(0.72)
+            .baselineOffset(1.5) : Text("")))
+            .lineSpacing(5)
+            .contentShape(Rectangle())
+            .onTapGesture { if mais { abrir() } }
+            .accessibilityAddTraits(mais ? .isButton : [])
+            .accessibilityHint(mais ? "Abre o resumo da Wikipédia" : "")
     }
 
     private var botao: some View {
@@ -70,7 +82,7 @@ struct ResumoView: View {
             .frame(minHeight: 22)
             if aberto {
                 Text("\(hoje ? "Hoje" : "Neste dia"), \(texto)")
-                    .font(Estilo.leitura(15)).foregroundStyle(Estilo.texto).lineSpacing(15 * 0.6)
+                    .font(Estilo.leituraD(15)).foregroundStyle(Estilo.texto).lineSpacing(15 * 0.6)
                     .fixedSize(horizontal: false, vertical: true)
                     .textSelection(.enabled)
                     .padding(.top, 8)
@@ -98,15 +110,15 @@ struct Alternativa: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Line().stroke(style: StrokeStyle(lineWidth: 1, dash: [1, 3])).foregroundStyle(Color.black.opacity(0.28))
+            Line().stroke(style: StrokeStyle(lineWidth: 1, dash: [1, 3])).foregroundStyle(Estilo.tinta.opacity(0.28))
                 .frame(height: 1)
             Button { withAnimation(.easeInOut(duration: 0.3)) { aberta.toggle() } } label: {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Image(systemName: "chevron.right").font(.system(size: 10, weight: .semibold))
                         .rotationEffect(.degrees(aberta ? 90 : 0)).foregroundStyle(Estilo.suave)
-                    (Text("ou ").font(Estilo.leituraItalico(15)).foregroundColor(Estilo.vermelho)
+                    (Text("ou ").font(Estilo.leituraItalicoD(15)).foregroundColor(Estilo.vermelho)
                      + Text(leitura.rotulo + (leitura.referencia.isEmpty ? "" : " · \(leitura.referencia)"))
-                        .font(Estilo.leitura(14.5)).foregroundColor(Estilo.suave))
+                        .font(Estilo.leituraD(14.5)).foregroundColor(Estilo.suave))
                         .multilineTextAlignment(.leading)
                     Spacer(minLength: 0)
                 }
@@ -138,11 +150,11 @@ enum Glosa {
         var resto = Substring(s)
         while let a = resto.firstIndex(of: "\""), let b = resto[resto.index(after: a)...].firstIndex(of: "\""),
               resto.distance(from: a, to: b) > 3 {
-            saida = saida + Text(String(resto[..<a])).font(Estilo.leitura(t))
-                + Text(String(resto[resto.index(after: a)..<b])).font(Estilo.leituraItalico(t))
+            saida = saida + Text(String(resto[..<a])).font(Estilo.leituraD(t))
+                + Text(String(resto[resto.index(after: a)..<b])).font(Estilo.leituraItalicoD(t))
             resto = resto[resto.index(after: b)...]
         }
-        return saida + Text(String(resto)).font(Estilo.leitura(t))
+        return saida + Text(String(resto)).font(Estilo.leituraD(t))
     }
 
     /// Nome do Padre em versalete (a 1ª letra de cada palavra grande, o resto em maiúsculas menores).
@@ -173,8 +185,8 @@ struct ComentarioView: View {
             ornamento.padding(.bottom, 36)
             if !comentario.destaques.isEmpty {
                 rotulo("Os Padres sobre o Evangelho")
-                (Text("Da ") + Text("Catena Aurea").font(Estilo.leituraItalico(14.7)) + Text(" de São Tomás de Aquino sobre \(comentario.evangelho)"))
-                    .font(Estilo.leitura(14.7)).italic().foregroundStyle(Estilo.suave)
+                (Text("Da ") + Text("Catena Aurea").font(Estilo.leituraItalicoD(14.7)) + Text(" de São Tomás de Aquino sobre \(comentario.evangelho)"))
+                    .font(Estilo.leituraD(14.7)).italic().foregroundStyle(Estilo.suave)
                     .padding(.bottom, 4)
                 if let tema = comentario.tema {
                     Text(tema).font(Estilo.titulo(21.6)).foregroundStyle(Estilo.tinta).tracking(-0.2)
@@ -182,7 +194,7 @@ struct ComentarioView: View {
                 }
                 VStack(alignment: .leading, spacing: 12) {
                     ForEach(comentario.destaques) { f in
-                        (Glosa.versalete(f.autor, 14.5) + Text(". ").font(Estilo.leitura(14.5)) + Glosa.texto(f.texto, tamanho: 14.5))
+                        (Glosa.versalete(f.autor, 14.5) + Text(". ").font(Estilo.leituraD(14.5)) + Glosa.texto(f.texto, tamanho: 14.5))
                             .foregroundStyle(Estilo.texto).lineSpacing(14.5 * 0.5)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -202,25 +214,97 @@ struct ComentarioView: View {
                 }
                 .padding(.top, 6)
             }
-            if !comentario.catecismo.isEmpty {
+            if !comentario.catecismo.isEmpty || !comentario.padres.isEmpty {
                 rotulo("No Catecismo").padding(.top, comentario.destaques.isEmpty ? 0 : 32)
-                VStack(alignment: .leading, spacing: 10) {
-                    ForEach(comentario.catecismo, id: \.numero) { p in
-                        Button {
-                            if let u = URL(string: "https://santadoutrina.com/#paragrafo-\(p.numero)") { abrir(u) }
-                        } label: {
-                            (Text("§ \(p.numero)  ").font(Estilo.sans(12.5, .semibold)).foregroundColor(Estilo.vermelho)
-                             + Text(p.frase).font(Estilo.leitura(14.5)).foregroundColor(Estilo.texto))
-                                .lineSpacing(14.5 * 0.5).multilineTextAlignment(.leading)
-                                .fixedSize(horizontal: false, vertical: true)
+                VStack(alignment: .leading, spacing: 18) {
+                    ForEach(comentario.catecismo) { g in
+                        VStack(alignment: .leading, spacing: 10) {
+                            if !g.rotulo.isEmpty { subtitulo(g.rotulo) }
+                            ForEach(g.itens, id: \.numero) { p in itemCatecismo(p, chave: "\(g.id)-\(p.numero)") }
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityHint("Abre o parágrafo no Catecismo")
+                    }
+                    if !comentario.padres.isEmpty {
+                        VStack(alignment: .leading, spacing: 10) {
+                            subtitulo("Os Padres de hoje no Catecismo")
+                            ForEach(comentario.padres) { p in
+                                Button { abrir(Self.pagina(p.numero)) } label: { linhaCatecismo(p.nome, p.numero, p.frase) }
+                                    .buttonStyle(.plain)
+                                    .accessibilityHint("Abre o parágrafo no Catecismo")
+                            }
+                        }
                     }
                 }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// Os §§ abertos (grupo + número: o mesmo § pode servir a duas leituras).
+    @State private var abertos: Set<String> = []
+
+    private static func pagina(_ n: Int) -> URL { URL(string: "https://santadoutrina.com/cic/\(n)/")! }
+
+    /// .lp-cic-grupo: "1ª Leitura", "Salmo", "Os Padres de hoje no Catecismo".
+    private func subtitulo(_ t: String) -> some View {
+        Text(t).font(Estilo.titulo(17)).foregroundStyle(Estilo.suave).accessibilityAddTraits(.isHeader)
+    }
+
+    /// "Is 61,1 · § 436  frase": o que cada § mostra fechado.
+    private func linhaCatecismo(_ ref: String?, _ numero: Int, _ frase: String) -> some View {
+        (Text([ref, "§ \(numero)"].compactMap { $0 }.joined(separator: " · ") + "  ")
+            .font(Estilo.sans(12.5, .semibold)).foregroundColor(Estilo.vermelho)
+         + Text(Self.curta(frase)).font(Estilo.leituraD(14.5)).foregroundColor(Estilo.texto))
+            .lineSpacing(14.5 * 0.5).multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+    }
+
+    /// Um § do Catecismo (render.mjs → cicItem): com o texto inteiro no arquivo, o toque abre o parágrafo
+    /// ali mesmo; sem ele (arquivos antigos), o toque leva à página do § em /cic/.
+    @ViewBuilder
+    private func itemCatecismo(_ p: Comentario.Paragrafo, chave: String) -> some View {
+        let pagina = Self.pagina(p.numero)
+        let aberto = abertos.contains(chave)
+        VStack(alignment: .leading, spacing: 10) {
+            Button {
+                guard p.texto != nil else { abrir(pagina); return }
+                withAnimation(.easeOut(duration: 0.2)) {
+                    if aberto { abertos.remove(chave) } else { abertos.insert(chave) }
+                }
+            } label: {
+                linhaCatecismo(p.ref, p.numero, p.frase)
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint(p.texto == nil ? "Abre o parágrafo no Catecismo" : (aberto ? "Fecha o parágrafo" : "Mostra o parágrafo inteiro"))
+            if aberto, let texto = p.texto {
+                VStack(alignment: .leading, spacing: 8) {
+                    if let local = p.local, !local.isEmpty {
+                        Text(local).font(Estilo.leituraItalicoD(13)).foregroundStyle(Estilo.suave)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    Text(texto).font(Estilo.leituraD(14.5)).foregroundStyle(Estilo.texto)
+                        .lineSpacing(14.5 * 0.5).fixedSize(horizontal: false, vertical: true)
+                    Button { abrir(pagina) } label: {
+                        Text("Abrir o § \(p.numero) no Catecismo →")
+                            .font(Estilo.sans(11.2, .semibold)).kerning(1.1).foregroundStyle(Estilo.vermelho)
+                            .textCase(.uppercase)
+                    }
+                    .buttonStyle(.plain)
+                }
+                .padding(.leading, 14)
+                .overlay(alignment: .leading) { Rectangle().fill(Estilo.vermelho.opacity(0.35)).frame(width: 1.5) }
+                .transition(.opacity)
+            }
+        }
+    }
+
+    /// A frase do § cortada como no site (curta, 220 letras, termina em "[…]").
+    static func curta(_ t: String, max: Int = 220) -> String {
+        guard t.count > max else { return t }
+        let corte = t.prefix(max)
+        let ate = corte.lastIndex(of: " ").map { String(corte[..<$0]) } ?? String(corte)
+        return ate.trimmingCharacters(in: CharacterSet(charactersIn: ",;:")) + " […]"
     }
 
     private func rotulo(_ t: String) -> some View {
@@ -256,9 +340,9 @@ struct ComentarioInteiroView: View {
             ForEach(comentario.inteiro) { f in
                 VStack(alignment: .leading, spacing: 4) {
                     (Text(f.autor.uppercased()).font(Estilo.sans(11.8, .semibold)).kerning(0.7)
-                     + Text(f.obra.map { ", \($0)" } ?? "").font(Estilo.leituraItalico(13)))
+                     + Text(f.obra.map { ", \($0)" } ?? "").font(Estilo.leituraItalicoD(13)))
                         .foregroundStyle(Estilo.vermelho)
-                    Text(f.texto).font(Estilo.leitura(15)).foregroundStyle(Estilo.texto).lineSpacing(15 * 0.6)
+                    Text(f.texto).font(Estilo.leituraD(15)).foregroundStyle(Estilo.texto).lineSpacing(15 * 0.6)
                         .fixedSize(horizontal: false, vertical: true)
                     if let la = f.latim, !la.isEmpty { Latim(texto: la) }
                 }
@@ -284,7 +368,7 @@ struct Latim: View {
             }
             .buttonStyle(.plain)
             if aberto {
-                Text(texto).font(Estilo.leituraItalico(13.5)).foregroundStyle(Estilo.suave)
+                Text(texto).font(Estilo.leituraItalicoD(13.5)).foregroundStyle(Estilo.suave)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -293,69 +377,174 @@ struct Latim: View {
 
 // MARK: Sobre a celebração (Wikipédia, CC BY-SA 4.0)
 
+/// A pintura abre a folha de ponta a ponta e some no papel; depois o nome, o texto com a capitular das
+/// leituras, a frase do santo (quando há, com compartilhar) e o crédito.
 struct SobreView: View {
     let slug: String
     let celebracao: String
+    let data: Date
+    var santo: SantosFrases.Frase? = nil
+    var compartilhar: (() -> Void)? = nil
     @State private var dados: Sobre?
     @State private var falhou = false
     @State private var imagens: [String: UIImage] = [:]
+    @State private var semImagem: Set<String> = []
     @Environment(\.dismiss) private var fechar
     @Environment(\.openURL) private var abrir
+    @Environment(\.dynamicTypeSize) private var letra
 
     var body: some View {
-        Folhinha(sobre: "Sobre a celebração", titulo: celebracao, fechar: { fechar() }) {
-            if let dados {
-                ForEach(Array(dados.artigos.enumerated()), id: \.element.id) { k, a in
-                    VStack(alignment: .leading, spacing: 12) {
-                        if k > 0 {
-                            Line().stroke(style: StrokeStyle(lineWidth: 1, dash: [1, 3])).foregroundStyle(Color.black.opacity(0.28))
-                                .frame(height: 1).padding(.bottom, 8)
-                        }
-                        if let src = a.imagem?.src, let img = imagens[src] {
-                            Image(uiImage: img).resizable().scaledToFit()
-                                .frame(maxWidth: 150, maxHeight: 210)
-                                .clipShape(RoundedRectangle(cornerRadius: 4))
-                                .frame(maxWidth: .infinity)
-                                .accessibilityLabel(a.titulo)
-                        }
-                        if dados.artigos.count > 1 {
-                            Text(a.titulo).font(.custom("InriaSerif-Bold", fixedSize: 17)).foregroundStyle(Estilo.tinta)
-                        }
-                        ForEach(a.resumo, id: \.self) { p in
-                            Text(p).font(Estilo.leitura(15.5)).foregroundStyle(Estilo.texto).lineSpacing(15.5 * 0.6)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                        Button { if let u = URL(string: a.url) { abrir(u) } } label: {
-                            Text("Ler o artigo completo na Wikipédia ↗").font(Estilo.leitura(14)).foregroundStyle(Estilo.vermelho)
-                        }
-                        .buttonStyle(.plain)
+        GeometryReader { g in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    let capa = dados?.artigos.first?.imagem.flatMap { semImagem.contains($0.src) ? nil : $0 }
+                    if let capa { pintura(capa, largura: g.size.width, capa: true) }
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(Datas.longa(data).uppercased()).font(Estilo.sans(11, .semibold)).kerning(1.2).foregroundStyle(Estilo.vermelho)
+                        Text(celebracao).font(Estilo.titulo(38)).tracking(-0.6).foregroundStyle(Estilo.tinta)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityAddTraits(.isHeader)
+                            .padding(.top, 6).padding(.bottom, 22)
+                        corpo(largura: g.size.width - 52)
                     }
-                    .padding(.bottom, 20)
-                    .task(id: a.imagem?.src) {
-                        if let src = a.imagem?.src, imagens[src] == nil, let i = await Servidor.compartilhado.imagem(src) { imagens[src] = i }
-                    }
+                    .padding(.horizontal, 26)
+                    .padding(.top, capa == nil ? 34 : 4)
+                    .padding(.trailing, capa == nil ? 30 : 0)
+                    .padding(.bottom, 40)
                 }
-                Text(credito).font(Estilo.sans(12)).foregroundStyle(Estilo.suave).tint(Estilo.suave)
-                    .padding(.top, 4)
-            } else if falhou {
-                Text("Não foi possível carregar agora.").font(Estilo.leituraItalico(15)).foregroundStyle(Estilo.suave)
-            } else {
-                Text("Carregando…").font(Estilo.leituraItalico(15)).foregroundStyle(Estilo.suave)
             }
+            .ignoresSafeArea(edges: .top)
         }
+        .background(Estilo.fundo.ignoresSafeArea())
+        .overlay(alignment: .topTrailing) { BotaoFechar { fechar() }.padding(.top, 16).padding(.trailing, 16) }
+        .voltarPelaBorda(acompanha: false) { fechar() }
+        .presentationDragIndicator(.visible)
         .task {
-            dados = await Servidor.compartilhado.objeto(Sobre.self, "data/santos/\(slug).json", fixo: true)
+            dados = await Servidor.compartilhado.objeto(Sobre.self, "data/santos/\(slug).json")
             falhou = dados == nil
         }
     }
 
-    /// "Texto da Wikipédia, a enciclopédia livre, sob a licença CC BY-SA 4.0." com os dois links.
+    @ViewBuilder private func corpo(largura: CGFloat) -> some View {
+        if let dados {
+            ForEach(Array(dados.artigos.enumerated()), id: \.element.id) { k, a in
+                VStack(alignment: .leading, spacing: 14) {
+                    if k > 0 {
+                        if let i = a.imagem, !semImagem.contains(i.src) { pintura(i, largura: largura, capa: false).padding(.top, 12) }
+                    }
+                    if dados.artigos.count > 1 {
+                        Text(a.titulo).font(Estilo.titulo(24)).foregroundStyle(Estilo.tinta).accessibilityAddTraits(.isHeader)
+                    }
+                    let ps = a.resumo.map(Sobre.semNomesEstrangeiros)
+                    ForEach(Array(ps.enumerated()), id: \.offset) { i, p in
+                        // a capitular ocupa 4 linhas: só em parágrafo que a contorne
+                        if i == 0, k == 0, p.count > 220 {
+                            ProsaCapitular(texto: p, tamanho: Estilo.corpo * Estilo.fator(letra))
+                        } else {
+                            Text(p).font(Estilo.leituraD(Estilo.corpo)).foregroundStyle(Estilo.texto).lineSpacing(Estilo.corpo * 0.42)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    Button { if let u = URL(string: a.url) { abrir(u) } } label: {
+                        HStack(spacing: 7) {
+                            Text("Ler na Wikipédia").font(Estilo.sans(15, .semibold))
+                            Image(systemName: "arrow.up.right").font(.system(size: 12, weight: .bold))
+                        }
+                        .foregroundStyle(Estilo.tinta)
+                    }
+                    .modifier(BotaoVidro())
+                    .accessibilityHint("Abre o artigo \(a.titulo) no navegador")
+                    .padding(.top, 6)
+                }
+                .padding(.bottom, 28)
+                if k == 0 { frase }
+            }
+            Text(credito).font(Estilo.sans(12)).foregroundStyle(Estilo.suave).tint(Estilo.suave)
+        } else if falhou {
+            Text("Não foi possível carregar agora.").font(Estilo.leituraItalicoD(17)).foregroundStyle(Estilo.suave)
+        } else {
+            Text("Carregando…").font(Estilo.leituraItalicoD(17)).foregroundStyle(Estilo.suave)
+        }
+    }
+
+    /// Uma frase do santo, com a fonte, e o atalho para o card dele.
+    @ViewBuilder private var frase: some View {
+        if let santo {
+            VStack(spacing: 12) {
+                Text("“\(santo.frase)”").font(Estilo.titulo(23)).foregroundStyle(Estilo.tinta).lineSpacing(4)
+                    .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                if let f = santo.fonte {
+                    Text(f.capitalizedFirst).font(Estilo.sans(12)).foregroundStyle(Estilo.suave).multilineTextAlignment(.center)
+                }
+                if let compartilhar {
+                    Button { compartilhar() } label: {
+                        Label("Compartilhar a frase", systemImage: "square.and.arrow.up").font(Estilo.sans(15, .semibold))
+                            .foregroundStyle(Estilo.vermelho)
+                    }
+                    .modifier(BotaoVidro())
+                    .padding(.top, 4)
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 20).padding(.vertical, 26)
+            .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Estilo.pelicula(0.05)))
+            .padding(.bottom, 28)
+        }
+    }
+
+    /// O lugar da pintura já nasce do tamanho certo, para o texto não pular quando ela chega.
+    private func pintura(_ i: Sobre.Artigo.Imagem, largura: CGFloat, capa: Bool) -> some View {
+        let razao = (i.altura ?? 1) / max(i.largura ?? 1, 1)
+        let altura = largura * min(max(razao, 0.7), capa ? 1.15 : 1.3)
+        return Color.clear.frame(width: largura, height: altura)
+            .background(Estilo.pelicula(0.07))
+            .overlay(alignment: .top) {
+                if let img = imagens[i.src] {
+                    // pintura em pé perde um pouco embaixo, nunca em cima, onde está o rosto
+                    Image(uiImage: img).resizable().scaledToFill().frame(width: largura, height: altura, alignment: .top)
+                        .transition(.opacity)
+                }
+            }
+            .clipped()
+            .overlay(alignment: .bottom) {
+                if capa {
+                    LinearGradient(colors: [Estilo.fundo.opacity(0), Estilo.fundo], startPoint: .top, endPoint: .bottom).frame(height: 110)
+                }
+            }
+            .clipShape(RoundedRectangle(cornerRadius: capa ? 0 : 14, style: .continuous))
+            .accessibilityHidden(true)
+            .task(id: i.src) {
+                guard imagens[i.src] == nil else { return }
+                var img = await Servidor.compartilhado.imagem(i.grande)
+                if img == nil { img = await Servidor.compartilhado.imagem(i.src) }
+                withAnimation(.easeOut(duration: 0.25)) {
+                    if let img { imagens[i.src] = img } else { semImagem.insert(i.src) }
+                }
+            }
+    }
+
+    /// O crédito que a licença pede, com os dois links. "Adaptado" porque o texto vem resumido e corrigido.
     private var credito: AttributedString {
-        var a = AttributedString("Texto da ")
+        var a = AttributedString("Texto adaptado da ")
         var w = AttributedString("Wikipédia"); w.link = URL(string: "https://pt.wikipedia.org/"); w.underlineStyle = .single
         var c = AttributedString("CC BY-SA 4.0"); c.link = URL(string: "https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR"); c.underlineStyle = .single
         a += w; a += AttributedString(", a enciclopédia livre, sob a licença "); a += c; a += AttributedString(".")
         return a
+    }
+}
+
+/// O X das folhas: 44 pt, de vidro, parado no canto enquanto o texto rola.
+struct BotaoFechar: View {
+    var acao: () -> Void
+    var body: some View {
+        Button(action: acao) {
+            let x = Image(systemName: "xmark").font(.system(size: 16, weight: .semibold)).foregroundStyle(Estilo.tinta)
+                .frame(width: 44, height: 44).contentShape(Circle())
+            if #available(iOS 26, *) { x.glassEffect(.regular.interactive(), in: Circle()) }
+            else { x.background(Circle().fill(.regularMaterial)) }
+        }
+        .buttonStyle(Afunda())
+        .accessibilityLabel("Fechar")
     }
 }
 
@@ -375,13 +564,7 @@ struct Folhinha<Corpo: View>: View {
                         Text(titulo).font(Estilo.titulo(30)).foregroundStyle(Estilo.tinta).tracking(-0.4)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    Spacer(minLength: 12)
-                    Button(action: fechar) {
-                        Image(systemName: "xmark").font(.system(size: 14, weight: .semibold)).foregroundStyle(Estilo.tinta)
-                            .frame(width: 36, height: 36).background(Circle().fill(Color(hex: 0x281e0f, alpha: 0.07)))
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Fechar")
+                    Spacer(minLength: 56)   // o lugar do X
                 }
                 .padding(.bottom, 20)
                 corpo()
@@ -389,7 +572,8 @@ struct Folhinha<Corpo: View>: View {
             .padding(.horizontal, 26).padding(.top, 28).padding(.bottom, 40)
         }
         .background(Estilo.fundo.ignoresSafeArea())
+        .overlay(alignment: .topTrailing) { BotaoFechar(acao: fechar).padding(.top, 16).padding(.trailing, 16) }
+        .voltarPelaBorda(acompanha: false, fechar)
         .presentationDragIndicator(.visible)
-        .preferredColorScheme(.light)
     }
 }

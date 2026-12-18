@@ -56,6 +56,7 @@ struct MenuVidro<Pecas: View>: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+        .overlay { if aberto { Color.clear.allowsHitTesting(false).voltarPelaBorda(acompanha: false) { alternar() } } }
     }
 
     @ViewBuilder private func container<C: View>(@ViewBuilder _ c: () -> C) -> some View {
@@ -77,7 +78,7 @@ struct MenuVidro<Pecas: View>: View {
                 .contentShape(Circle())
         }
         .buttonStyle(Afunda())
-        .modifier(Vidro(forma: Circle(), ns: ns, painel: false))
+        .modifier(Vidro(forma: Circle(), ns: ns, painel: false, puro: true))
         .accessibilityLabel("Abrir o menu")
         .accessibilityAddTraits(.isButton)
     }
@@ -111,7 +112,7 @@ struct MenuVidro<Pecas: View>: View {
     }
 
     private var separador: some View {
-        Rectangle().fill(Color(hex: 0x281e0f, alpha: 0.1)).frame(height: 1).padding(.vertical, 14)
+        Rectangle().fill(Estilo.pelicula(0.1)).frame(height: 1).padding(.vertical, 14)
     }
 
     /// .lp-menu-sec h3: versalete pequeno, espaçado, cinza.
@@ -126,7 +127,7 @@ struct MenuVidro<Pecas: View>: View {
         Button(action: alternar) {
             Image(systemName: "xmark").font(.system(size: 14, weight: .semibold))
                 .foregroundStyle(Estilo.tinta).frame(width: 36, height: 36)
-                .background(Circle().fill(Color(hex: 0x281e0f, alpha: 0.07)))
+                .background(Circle().fill(Estilo.pelicula(0.07)))
                 .contentShape(Circle())
         }
         .buttonStyle(.plain)
@@ -316,10 +317,10 @@ struct Pontos: View {
             let p = CGFloat(i) / CGFloat(n - 1)
             let y = g.size.height / 2
             ZStack(alignment: .leading) {
-                Capsule().fill(Color(hex: 0x281e0f, alpha: 0.12)).frame(height: 2)
+                Capsule().fill(Estilo.pelicula(0.12)).frame(height: 2)
                 Capsule().fill(Estilo.vermelho).frame(width: w * p, height: 2)
                 ForEach(0..<n, id: \.self) { k in
-                    Circle().fill(k <= i ? Estilo.vermelho : Color(hex: 0xd3cdc3))
+                    Circle().fill(k <= i ? Estilo.vermelho : Estilo.apagado)
                         .frame(width: 8, height: 8)
                         .position(x: 4 + (w - 8) * CGFloat(k) / CGFloat(n - 1), y: y)
                 }
@@ -347,21 +348,23 @@ struct Vidro<S: Shape>: ViewModifier {
     let painel: Bool
     /// "menu": o botão e o painel (o mesmo id faz o morph); as outras peças da barra têm o seu.
     var id = "menu"
+    /// O vidro da Apple sem véu de papel: o botão do menu combina com a barra de abas do sistema.
+    var puro = false
 
     func body(content: Content) -> some View {
         if #available(iOS 26, *) {
             content
                 // as peças da barra passam sobre o texto: um véu de papel deixa o ícone legível (.lp-tabs: 0.74)
-                .background(forma.fill(Color(hex: 0xfdfcfa, alpha: painel ? 0 : 0.5)))
-                .glassEffect(painel ? .regular.tint(Color(hex: 0xfdfcfa, alpha: 0.55))
-                                    : .regular.tint(Color(hex: 0xfdfcfa, alpha: 0.72)).interactive(),
+                .background(forma.fill(Estilo.papelVidro(painel || puro ? 0 : 0.5)))
+                .glassEffect(painel ? .regular.tint(Estilo.papelVidro(0.55))
+                                    : puro ? .regular.interactive() : .regular.tint(Estilo.papelVidro(0.72)).interactive(),
                              in: forma)
                 .glassEffectID(id, in: ns)
         } else {
             content
                 .background(forma.fill(.ultraThinMaterial))
-                .background(forma.fill(Color(hex: 0xfdfcfa, alpha: painel ? 0.7 : 0.74)))
-                .overlay(forma.stroke(Color(hex: 0x281e0f, alpha: 0.1), lineWidth: 0.5))
+                .background(forma.fill(Estilo.papelVidro(painel ? 0.7 : 0.74)))
+                .overlay(forma.stroke(Estilo.pelicula(0.1), lineWidth: 0.5))
                 .clipShape(forma)
                 .shadow(color: Color(hex: 0x281e0f, alpha: 0.22), radius: painel ? 24 : 12, y: painel ? 12 : 5)
                 .matchedGeometryEffect(id: id, in: ns)
@@ -400,7 +403,7 @@ struct CapsulaAntiga: ButtonStyle {
             .padding(.horizontal, circulo ? 9 : 16).padding(.vertical, 9)
             .foregroundStyle(destaque ? Color.white : Estilo.tinta)
             .background(Capsule().fill(destaque ? AnyShapeStyle(Estilo.vermelho) : AnyShapeStyle(.thinMaterial)))
-            .overlay(Capsule().stroke(Color(hex: 0x281e0f, alpha: destaque ? 0 : 0.1), lineWidth: 0.5))
+            .overlay(Capsule().stroke(Estilo.pelicula(destaque ? 0 : 0.1), lineWidth: 0.5))
             .scaleEffect(configuration.isPressed ? 0.96 : 1)
             .opacity(ativo ? 1 : 0.35)
             .animation(.easeOut(duration: 0.15), value: configuration.isPressed)

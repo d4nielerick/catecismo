@@ -1,0 +1,19 @@
+{
+  "celebracao": "Nossa Senhora de Fátima",
+  "artigos": [
+    {
+      "titulo": "Nossa Senhora de Fátima",
+      "url": "https://pt.wikipedia.org/wiki/Nossa_Senhora_de_F%C3%A1tima",
+      "resumo": [
+        "Nossa Senhora de Fátima, ou Nossa Senhora do Rosário de Fátima, é o título dado à Virgem Maria pelas aparições de 1917 na Cova da Iria, em Fátima, Portugal. Quem a viu foram três pastorinhos: Lúcia dos Santos e seus primos, São Francisco e Santa Jacinta Marto.",
+        "A primeira aparição foi em 13 de maio. As outras se repetiram a cada mês, sempre no dia 13, com exceção de agosto, até 13 de outubro, quando ela disse ser \"a Senhora do Rosário\".",
+        "A mensagem de Fátima é um apelo à conversão, à penitência e à oração, sobretudo a do Rosário. O Santuário de Fátima, erguido no lugar das aparições, recebe peregrinos do mundo inteiro."
+      ],
+      "imagem": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/First_Sculpture_of_Our_Lady_of_Fatima.jpg/500px-First_Sculpture_of_Our_Lady_of_Fatima.jpg",
+        "largura": 480,
+        "altura": 824
+      }
+    }
+  ]
+}

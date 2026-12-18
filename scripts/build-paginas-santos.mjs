@@ -58,9 +58,20 @@ export function carregar() {
   const pinturas = new Map(lerJson(path.join(DADOS, 'cards-imagens.json')).imagens.map(i => [i.id, i]));
   const hoje = hojeLocal();
 
+  // Santos lembrados em dia comum ou domingo (não são a celebração do dia): os das bolinhas do calendário
+  // (São Sebastião, Santa Rita…) e os que têm frase em "porData". Entram na página da data.
+  const lembrados = new Map(Object.entries(frases.porData || {}).map(([md, f]) => [md, f.nome]));
+  const diasLembrados = new Map(); // nome → datas
+  for (const { data, nome } of lerJson(path.join(pastaLit, 'indice.json')).destaques) {
+    if (porCelebracao.has(nome)) continue;
+    lembrados.set(data.slice(5), nome);
+    if (!diasLembrados.has(nome)) diasLembrados.set(nome, []);
+    diasLembrados.get(nome).push(data);
+  }
+
   const santos = [];
   for (const [celebracao, slug] of Object.entries(indiceSantos)) {
-    const ocorrencias = porCelebracao.get(celebracao) || [];
+    const ocorrencias = porCelebracao.get(celebracao) || diasLembrados.get(celebracao) || [];
     if (!ocorrencias.length) continue; // o verificador da liturgia já acusa isso
     const fixa = new Set(ocorrencias.map(d => d.slice(5))).size === 1;
     // A missa que a página detalha: a próxima vez que a celebração cai; se já passou em todos os anos, a última.
@@ -69,7 +80,7 @@ export function carregar() {
     const frase = frases.frases[celebracao] || Object.values(frases.porData || {}).find(f => f.nome === celebracao) || null;
     const pintura = frase?.imagem ? pinturas.get(frase.imagem) || null : null;
     santos.push({
-      celebracao, slug, ocorrencias, fixa, principal, md: principal.slice(5),
+      celebracao, slug, ocorrencias, fixa, lembrado: diasLembrados.has(celebracao), principal, md: principal.slice(5),
       dia: dias.get(principal), frase, pintura, dados: lerJson(path.join(DADOS, 'santos', `${slug}.json`)),
     });
   }
@@ -83,9 +94,6 @@ export function carregar() {
     const mds = new Set(ocorrencias.map(d => d.slice(5)));
     if (mds.size === 1) semPagina.push({ celebracao, md: [...mds][0], ocorrencias });
   }
-
-  // Santos lembrados em dia comum ou domingo (não são a celebração do dia): entram na página da data.
-  const lembrados = new Map(Object.entries(frases.porData || {}).map(([md, f]) => [md, f.nome]));
 
   return { datas, dias, porCelebracao, santos, semPagina, lembrados, hoje };
 }
@@ -105,15 +113,15 @@ export function porData({ santos, semPagina, lembrados, porCelebracao }) {
     if (!e.santos.some(x => x.santo.celebracao === nome)) e.lembrado = { nome, santo: santos.find(s => s.celebracao === nome) || null };
   }
   for (const e of mapa.values()) {
-    // Primeiro quem é fixo nesse dia (todo ano), depois as festas móveis que passaram por ele.
-    e.santos.sort((a, b) => Number(b.santo.fixa) - Number(a.santo.fixa) || b.anos.length - a.anos.length);
+    // Primeiro quem é fixo nesse dia (todo ano), depois as festas móveis que passaram por ele; o lembrado, depois da celebração.
+    e.santos.sort((a, b) => Number(a.santo.lembrado) - Number(b.santo.lembrado) || Number(b.santo.fixa) - Number(a.santo.fixa) || b.anos.length - a.anos.length);
   }
   // Só ganha página a data com ao menos um santo que tem página.
   return [...mapa.values()].filter(e => e.santos.length).sort((a, b) => a.md.localeCompare(b.md));
 }
 
 // ── Pedaços de HTML ──────────────────────────────────────────────────────────
-const CREDITO_WIKIPEDIA = 'Texto da <a href="https://pt.wikipedia.org/" target="_blank" rel="noopener">Wikipédia</a>, a enciclopédia livre, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR" target="_blank" rel="noopener">CC BY-SA 4.0</a>.';
+const CREDITO_WIKIPEDIA = 'Texto adaptado da <a href="https://pt.wikipedia.org/" target="_blank" rel="noopener">Wikipédia</a>, a enciclopédia livre, sob a licença <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR" target="_blank" rel="noopener">CC BY-SA 4.0</a>.';
 
 const fitaHtml = cor => NOME_COR[cor] ? `
   <span class="sd-fita" data-cor="${cor}" role="img" aria-label="Cor litúrgica: ${NOME_COR[cor]}" title="Cor litúrgica: ${NOME_COR[cor]}">
@@ -239,6 +247,7 @@ const imagemDe = s => s.pintura
 
 /** "Celebrado em 1 de outubro" ou, nas festas móveis, "em 2026, 5 de abril; em 2027, 28 de março". */
 export function quandoHtml(s) {
+  if (s.lembrado) return `Lembrado em ${diaMes(s.md)}`;
   if (s.fixa) return `Celebrado em ${diaMes(s.md)}`;
   return `Festa móvel: ${s.ocorrencias.map(d => `em ${ano(d)}, ${formatar(d, { day: 'numeric', month: 'long' })}`).join('; ')}`;
 }
@@ -351,7 +360,7 @@ export function paginaDaData(e, ctx, lista) {
       ${s.pintura ? `<a href="${urlSanto(s.slug)}"><img class="sd-cartao-img" src="/assets/img/cards/mini/${s.pintura.id}.webp" width="200" height="150" alt="${esc(s.pintura.titulo)}, pintura" loading="lazy"></a>` : ''}
       <div class="sd-cartao-texto">
         <h2><a href="${urlSanto(s.slug)}">${esc(s.celebracao)}</a></h2>
-        <p class="sd-cartao-anos">${s.fixa ? `Celebrado todo ano em ${esc(diaMes(e.md))}` : `Neste dia em ${anos.join(', ')}`}${s.fixa && anos.length < 4 ? ` (no calendário: ${anos.join(', ')})` : ''}</p>
+        <p class="sd-cartao-anos">${s.lembrado ? `Lembrado em ${esc(diaMes(e.md))}` : s.fixa ? `Celebrado todo ano em ${esc(diaMes(e.md))}` : `Neste dia em ${anos.join(', ')}`}${s.fixa && !s.lembrado && anos.length < 4 ? ` (no calendário: ${anos.join(', ')})` : ''}</p>
         ${s.frase ? `<p class="sd-cartao-frase">“${esc(s.frase.frase)}”</p>` : ''}
         <p>${esc(cortar(s.dados.artigos[0].resumo[0].replace(/\s+/g, ' ').trim(), 320))}</p>
         <a class="sd-link" href="${urlSanto(s.slug)}">${vidaOuHistoria(s)[0].toUpperCase()}${vidaOuHistoria(s).slice(1)}${s.frase ? ', frase' : ''} e leituras de ${esc(s.celebracao)} →</a>

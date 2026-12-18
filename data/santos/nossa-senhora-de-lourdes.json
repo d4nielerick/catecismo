@@ -1,0 +1,19 @@
+{
+  "celebracao": "Nossa Senhora de Lourdes",
+  "artigos": [
+    {
+      "titulo": "Nossa Senhora de Lourdes",
+      "url": "https://pt.wikipedia.org/wiki/Nossa_Senhora_de_Lourdes",
+      "resumo": [
+        "Nossa Senhora de Lourdes é o título dado à Virgem Maria pelas aparições de 1858 na gruta de Massabielle, em Lourdes, no sul da França. Quem a viu foi Santa Bernadette Soubirous, uma pastora de 14 anos. A primeira das 18 aparições foi em 11 de fevereiro, dia em que se celebra a sua memória.",
+        "Em 25 de fevereiro, Bernadette cavou o chão da gruta, como a Senhora lhe pediu, e ali brotou a fonte em que os doentes ainda hoje se banham. Em 25 de março, a Senhora disse quem era: \"Eu sou a Imaculada Conceição\".",
+        "As aparições foram reconhecidas pela Igreja, e o santuário de Lourdes se tornou um dos maiores centros de peregrinação do mundo, ligado sobretudo à oração pelos enfermos."
+      ],
+      "imagem": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Virgilio_Tojetti_1877_Our_Lady_of_Lourdes.jpg/500px-Virgilio_Tojetti_1877_Our_Lady_of_Lourdes.jpg",
+        "largura": 500,
+        "altura": 582
+      }
+    }
+  ]
+}
