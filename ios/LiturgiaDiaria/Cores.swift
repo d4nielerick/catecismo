@@ -47,7 +47,9 @@ enum Estilo {
     /// A faixa floral das laterais no papel noturno: o marrom do fundo (0x17140f), mais claro.
     static let faixaNoturna = Color(uiColor: UIColor(hex: 0x40362b, alpha: 1))
     /// O papel dos vidros (menu, barra): claro no dia, marrom-escuro à noite.
-    static func papelVidro(_ a: Double) -> Color { .dupla(0xfdfcfa, 0x231e18, alpha: a) }
+    static func papelVidro(_ a: Double, escuro: Double? = nil) -> Color { .dupla(0xfdfcfa, 0x231e18, alpha: a, alphaEscuro: escuro) }
+    /// "Você está no dia de hoje": aviso, não botão. No escuro pede mais tinta que o `suave`.
+    static let avisoMenu = Color.dupla(0x000000, 0xf2ebdf, alpha: 0.45, alphaEscuro: 0.68)
 
     /// Margens do celular: a moldura ocupa 26pt de cada lado, o texto começa a 50pt.
     static let lado: CGFloat = 50
@@ -97,15 +99,15 @@ enum Estilo {
 
 /// Cores litúrgicas, as mesmas de render.mjs e do CSS da fita.
 enum CorLiturgica {
-    /// COR_TITULO: tom pastel para "Liturgia Diária".
+    /// COR_TITULO: tom pastel para "Liturgia Diária"; no papel noturno, o mesmo tom mais claro, para ler.
     static func titulo(_ cor: String) -> Color {
         switch cor {
-        case "roxo": return Color(hex: 0x9585b3)
-        case "verde": return Color(hex: 0x7ba287)
-        case "vermelho": return Color(hex: 0xcc8b82)
-        case "rosa": return Color(hex: 0xd7a3b5)
-        case "preto": return Color(hex: 0x8a837c)
-        default: return Color(hex: 0xc9b27a)
+        case "roxo": return .dupla(0x9585b3, 0xb9aad8)
+        case "verde": return .dupla(0x7ba287, 0x9cc4a8)
+        case "vermelho": return .dupla(0xcc8b82, 0xe3a79e)
+        case "rosa": return .dupla(0xd7a3b5, 0xe8bccb)
+        case "preto": return .dupla(0x8a837c, 0xaba49a)
+        default: return .dupla(0xc9b27a, 0xdcc892)
         }
     }
     /// COR_CALENDARIO (corDia): a cor que tinge o fundo da tela de ouvir; sem cor, o marrom do site.
