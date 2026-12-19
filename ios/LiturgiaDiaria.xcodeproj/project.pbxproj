@@ -45,6 +45,7 @@
 		CEA7367686C8427D1EB6DE5A /* inria-serif-400-italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = EF90680B53D386F79B33C82E /* inria-serif-400-italic.ttf */; };
 		CFF208B95D35FF5E678479F0 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97F26EF38D94915AB3F4293B /* Models.swift */; };
 		F09D5980B94D6C7108899154 /* IconesLeitura.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EF785995AD318646A9C3DFB /* IconesLeitura.swift */; };
+		F980C63FBE7DF22CDB5CF884 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D6CA6A060F5300FCE6F50C79 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -102,6 +103,7 @@
 		BC3C42A78CF1FBD70C54CB58 /* Player.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Player.swift; sourceTree = "<group>"; };
 		C68A47FB8FD822FEEEAD5ED5 /* LiturgiaDiaria.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LiturgiaDiaria.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D2E6634A405F99640B5E8C03 /* LeituraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeituraView.swift; sourceTree = "<group>"; };
+		D6CA6A060F5300FCE6F50C79 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		DC62C1BF5475659B23FA2865 /* Versos.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Versos.swift; sourceTree = "<group>"; };
 		E18C6238766A5A55604FC059 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		E2C50D4EE877352043AC4DFD /* ProsaCapitular.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProsaCapitular.swift; sourceTree = "<group>"; };
@@ -115,6 +117,7 @@
 		1063E7C2CB153625FB839870 /* LiturgiaWidget */ = {
 			isa = PBXGroup;
 			children = (
+				D6CA6A060F5300FCE6F50C79 /* Assets.xcassets */,
 				AAA729F93B48A9D800153BD7 /* Info.plist */,
 				59602116FCADFFA448CC2AD3 /* LiturgiaWidget.swift */,
 			);
@@ -272,6 +275,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F980C63FBE7DF22CDB5CF884 /* Assets.xcassets in Resources */,
 				CEA7367686C8427D1EB6DE5A /* inria-serif-400-italic.ttf in Resources */,
 				6E457BEC7A1458F67B07E53F /* inria-serif-400.ttf in Resources */,
 				B0ECA16F52CB3022C491B163 /* inria-serif-700.ttf in Resources */,
