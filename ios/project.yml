@@ -36,6 +36,12 @@ targets:
         UIStatusBarStyle: UIStatusBarStyleDarkContent
         NSPhotoLibraryAddUsageDescription: Para salvar nas suas Fotos os cards e as páginas das leituras que você escolher.
         LSApplicationQueriesSchemes: [whatsapp]
+        # liturgia://evangelho: o toque no widget abre o app no Evangelho de hoje.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.danielerick.liturgia
+            CFBundleURLSchemes: [liturgia]
+    dependencies:
+      - target: LiturgiaWidget
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.danielerick.liturgia
@@ -43,3 +49,29 @@ targets:
         CODE_SIGN_STYLE: Automatic
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  # Widget da tela inicial (pequeno e médio): a frase do Evangelho do dia. Lê o site por conta própria,
+  # então não precisa de pasta compartilhada (App Group) com o app.
+  LiturgiaWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: LiturgiaWidget
+      - path: LiturgiaDiaria/Models.swift
+      - path: LiturgiaDiaria/Fontes
+        buildPhase: resources
+    info:
+      path: LiturgiaWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Liturgia Diária
+        CFBundleLocalizations: [pt-BR]
+        CFBundleDevelopmentRegion: pt-BR
+        ITSAppUsesNonExemptEncryption: false
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.danielerick.liturgia.widget
+        DEVELOPMENT_TEAM: NM33KUNYGF
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES

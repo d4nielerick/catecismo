@@ -9,22 +9,27 @@
 /* Begin PBXBuildFile section */
 		24E319DCF7F1E5860E9308FC /* Compartilhar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DD9E0042A1ACB748993CBC8 /* Compartilhar.swift */; };
 		289200FA7BAEBE6B42198B7D /* Calendario.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72CC7E54A2A118A2D53E53C7 /* Calendario.swift */; };
+		2B8652A933DCBCFF44892E36 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97F26EF38D94915AB3F4293B /* Models.swift */; };
 		417E38CDF24B05A52FEFB47F /* GestoVoltar.swift in Sources */ = {isa = PBXBuildFile; fileRef = E350353D9501C6A02A72FBB1 /* GestoVoltar.swift */; };
 		4734208D7CC2A2C339510982 /* Servidor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 746B5751B43279AFA8CA4B43 /* Servidor.swift */; };
 		476011C0D03AF5B91F759487 /* HojeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AB9FDDFE812EEF7BBF0B894 /* HojeView.swift */; };
 		492F3A99DEFC9014B4A786BC /* Dicas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10C9593793970079EFBDB90A /* Dicas.swift */; };
+		4D9F3F72FC87B9393816CFD5 /* LiturgiaWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59602116FCADFFA448CC2AD3 /* LiturgiaWidget.swift */; };
 		504E7F087B29F85FA3D31F46 /* Texto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ED4D239CE4EE2CC97116C48 /* Texto.swift */; };
 		5149541A598577298D919564 /* inria-serif-700.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 919A68FB000B2BB46AC6739C /* inria-serif-700.ttf */; };
 		5D333B0B507E4DCF06C8B7EE /* LeituraView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2E6634A405F99640B5E8C03 /* LeituraView.swift */; };
 		60F2DBC139EC894F86665565 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 62E40CF7C116A852E657F9B7 /* AppIcon.icon */; };
 		6A949C3762FBC60D92A95669 /* SelecaoFrase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21311F4404B9E85FC4AED3B3 /* SelecaoFrase.swift */; };
+		6E457BEC7A1458F67B07E53F /* inria-serif-400.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A46843BAB3C751CBAE84A7F7 /* inria-serif-400.ttf */; };
 		7675515C58BE94D1FAE2DBF9 /* MenuVidro.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03532BD461DBB3CEF65BD973 /* MenuVidro.swift */; };
 		82777FA3B20D31AFBEC616AE /* LiturgiaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 865CC68321DA2103DA7C55AD /* LiturgiaApp.swift */; };
+		8E065E5722B02FA1FD5A708F /* LiturgiaWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 86A26B29D4F5DE4DF197B457 /* LiturgiaWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		9A26B18377FB3759FB68B845 /* LeitorAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08379E826A02BD9CD9C6727B /* LeitorAudio.swift */; };
 		9A9463C4B32F593B207CB702 /* Retomada.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37772B084221AD76B995EA73 /* Retomada.swift */; };
 		9B00DEFD68CB578CBEAA5BF1 /* inria-serif-400.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A46843BAB3C751CBAE84A7F7 /* inria-serif-400.ttf */; };
 		A864720EFD9A1057539CD84F /* Cards.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8917A2989A1D56764D329D43 /* Cards.swift */; };
 		AF7C5A0BBEEC81C9C90F6D48 /* Extras.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19D41804088A504BF266BBE7 /* Extras.swift */; };
+		B0ECA16F52CB3022C491B163 /* inria-serif-700.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 919A68FB000B2BB46AC6739C /* inria-serif-700.ttf */; };
 		B2959721656914E4D4CCD095 /* BarraNativa.swift in Sources */ = {isa = PBXBuildFile; fileRef = 288CE026BBBD75FE2D534FBD /* BarraNativa.swift */; };
 		B95359598521F344E17B46C0 /* Secoes.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1BB0337F133B79EB9E5C984 /* Secoes.swift */; };
 		B998489518EF80A81FE6A256 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 751D8D29E3E1A822C5905B4D /* PrivacyInfo.xcprivacy */; };
@@ -37,9 +42,34 @@
 		CA693A5E61CA853DDB91DBC1 /* Player.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC3C42A78CF1FBD70C54CB58 /* Player.swift */; };
 		CAF64107A3FFB9843DFB2CBB /* Avisos.swift in Sources */ = {isa = PBXBuildFile; fileRef = F43333D1D74E69775F6224CB /* Avisos.swift */; };
 		CDFAD8D82B590723B3B26818 /* Cores.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C9B9D897E66735B1CD70094 /* Cores.swift */; };
+		CEA7367686C8427D1EB6DE5A /* inria-serif-400-italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = EF90680B53D386F79B33C82E /* inria-serif-400-italic.ttf */; };
 		CFF208B95D35FF5E678479F0 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97F26EF38D94915AB3F4293B /* Models.swift */; };
 		F09D5980B94D6C7108899154 /* IconesLeitura.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EF785995AD318646A9C3DFB /* IconesLeitura.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		33ADA49D368DF808D6140AE9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 170DEAC8EB8BA549BCC00287 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 439AAB296F27986E1055B676;
+			remoteInfo = LiturgiaWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		87D48095F8629CE5954D0EE8 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				8E065E5722B02FA1FD5A708F /* LiturgiaWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		03532BD461DBB3CEF65BD973 /* MenuVidro.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuVidro.swift; sourceTree = "<group>"; };
@@ -54,6 +84,7 @@
 		3ED4D239CE4EE2CC97116C48 /* Texto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Texto.swift; sourceTree = "<group>"; };
 		495E03E070606537C9FEE694 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		4C9B9D897E66735B1CD70094 /* Cores.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cores.swift; sourceTree = "<group>"; };
+		59602116FCADFFA448CC2AD3 /* LiturgiaWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiturgiaWidget.swift; sourceTree = "<group>"; };
 		5DD9E0042A1ACB748993CBC8 /* Compartilhar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Compartilhar.swift; sourceTree = "<group>"; };
 		62E40CF7C116A852E657F9B7 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		6506CBB3B6D667FBC8071217 /* BarraLeituras.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarraLeituras.swift; sourceTree = "<group>"; };
@@ -62,10 +93,12 @@
 		74C005B32F54A537AC5DEA37 /* Guardados.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Guardados.swift; sourceTree = "<group>"; };
 		751D8D29E3E1A822C5905B4D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		865CC68321DA2103DA7C55AD /* LiturgiaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiturgiaApp.swift; sourceTree = "<group>"; };
+		86A26B29D4F5DE4DF197B457 /* LiturgiaWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = LiturgiaWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		8917A2989A1D56764D329D43 /* Cards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cards.swift; sourceTree = "<group>"; };
 		919A68FB000B2BB46AC6739C /* inria-serif-700.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "inria-serif-700.ttf"; sourceTree = "<group>"; };
 		97F26EF38D94915AB3F4293B /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		A46843BAB3C751CBAE84A7F7 /* inria-serif-400.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "inria-serif-400.ttf"; sourceTree = "<group>"; };
+		AAA729F93B48A9D800153BD7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		BC3C42A78CF1FBD70C54CB58 /* Player.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Player.swift; sourceTree = "<group>"; };
 		C68A47FB8FD822FEEEAD5ED5 /* LiturgiaDiaria.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LiturgiaDiaria.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D2E6634A405F99640B5E8C03 /* LeituraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeituraView.swift; sourceTree = "<group>"; };
@@ -79,6 +112,15 @@
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		1063E7C2CB153625FB839870 /* LiturgiaWidget */ = {
+			isa = PBXGroup;
+			children = (
+				AAA729F93B48A9D800153BD7 /* Info.plist */,
+				59602116FCADFFA448CC2AD3 /* LiturgiaWidget.swift */,
+			);
+			path = LiturgiaWidget;
+			sourceTree = "<group>";
+		};
 		175C741A480634167E669629 /* LiturgiaDiaria */ = {
 			isa = PBXGroup;
 			children = (
@@ -121,6 +163,7 @@
 			isa = PBXGroup;
 			children = (
 				C68A47FB8FD822FEEEAD5ED5 /* LiturgiaDiaria.app */,
+				86A26B29D4F5DE4DF197B457 /* LiturgiaWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -139,6 +182,7 @@
 			isa = PBXGroup;
 			children = (
 				175C741A480634167E669629 /* LiturgiaDiaria */,
+				1063E7C2CB153625FB839870 /* LiturgiaWidget */,
 				7A67AACD6BE90388A93D18AE /* Products */,
 			);
 			sourceTree = "<group>";
@@ -146,16 +190,36 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		439AAB296F27986E1055B676 /* LiturgiaWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E29C1ECDEAC68DB7FEB67BDB /* Build configuration list for PBXNativeTarget "LiturgiaWidget" */;
+			buildPhases = (
+				6FC433CA8A4ECBB7B7096F96 /* Sources */,
+				386F674068D38904F25804B8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LiturgiaWidget;
+			packageProductDependencies = (
+			);
+			productName = LiturgiaWidget;
+			productReference = 86A26B29D4F5DE4DF197B457 /* LiturgiaWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		F2A0087C8BF6BE4F8EDBF96F /* LiturgiaDiaria */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = EFCAEA341426987A1BAF7196 /* Build configuration list for PBXNativeTarget "LiturgiaDiaria" */;
 			buildPhases = (
 				C9F36DF2DD0606EF467CB9B4 /* Sources */,
 				8E8BDA4EC7F83C661BBCE4D7 /* Resources */,
+				87D48095F8629CE5954D0EE8 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				5C0399AE41B1626EA8246C84 /* PBXTargetDependency */,
 			);
 			name = LiturgiaDiaria;
 			packageProductDependencies = (
@@ -173,6 +237,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					439AAB296F27986E1055B676 = {
+						DevelopmentTeam = NM33KUNYGF;
+						ProvisioningStyle = Automatic;
+					};
 					F2A0087C8BF6BE4F8EDBF96F = {
 						DevelopmentTeam = NM33KUNYGF;
 						ProvisioningStyle = Automatic;
@@ -194,11 +262,22 @@
 			projectRoot = "";
 			targets = (
 				F2A0087C8BF6BE4F8EDBF96F /* LiturgiaDiaria */,
+				439AAB296F27986E1055B676 /* LiturgiaWidget */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		386F674068D38904F25804B8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CEA7367686C8427D1EB6DE5A /* inria-serif-400-italic.ttf in Resources */,
+				6E457BEC7A1458F67B07E53F /* inria-serif-400.ttf in Resources */,
+				B0ECA16F52CB3022C491B163 /* inria-serif-700.ttf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		8E8BDA4EC7F83C661BBCE4D7 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -215,6 +294,15 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		6FC433CA8A4ECBB7B7096F96 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4D9F3F72FC87B9393816CFD5 /* LiturgiaWidget.swift in Sources */,
+				2B8652A933DCBCFF44892E36 /* Models.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C9F36DF2DD0606EF467CB9B4 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -249,6 +337,14 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5C0399AE41B1626EA8246C84 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 439AAB296F27986E1055B676 /* LiturgiaWidget */;
+			targetProxy = 33ADA49D368DF808D6140AE9 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		2A03590584D568E96421D6B0 /* Debug */ = {
@@ -313,6 +409,42 @@
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		50AD0562F883A1DCD1DCF8BF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = NM33KUNYGF;
+				INFOPLIST_FILE = LiturgiaWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.danielerick.liturgia.widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		71AEA42F974CEB515886F0A8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = NM33KUNYGF;
+				INFOPLIST_FILE = LiturgiaWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.danielerick.liturgia.widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -418,6 +550,15 @@
 			buildConfigurations = (
 				2A03590584D568E96421D6B0 /* Debug */,
 				BAF557AE57429F9A08FF603A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E29C1ECDEAC68DB7FEB67BDB /* Build configuration list for PBXNativeTarget "LiturgiaWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				71AEA42F974CEB515886F0A8 /* Debug */,
+				50AD0562F883A1DCD1DCF8BF /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
