@@ -180,9 +180,13 @@ struct HojeView: View {
         guard abas.indices.contains(i) else { return }
         travadaAte = Date().addingTimeInterval(1.2)
         withAnimation(molaLuz) { ativa = i }
-        withAnimation(.easeInOut(duration: 0.55)) {
-            rolagem.scrollTo("aba-\(i)", anchor: UnitPoint(x: 0.5, y: 0.03))
+        let rolar = {
+            withAnimation(.easeInOut(duration: 0.55)) {
+                rolagem.scrollTo("aba-\(i)", anchor: UnitPoint(x: 0.5, y: 0.03))
+            }
         }
+        // página ainda deslizando: corta o embalo e só então rola, no passo seguinte
+        if pagina.parar() { DispatchQueue.main.async(execute: rolar) } else { rolar() }
     }
 
     /// Depuração: `-abrirCompartilhar evangelho|trecho|santo|sobre|comentario` abre a janela ao carregar.
@@ -491,15 +495,17 @@ struct Moldura: View {
             let n = Int(ceil(g.size.height / altura)) + 1
             let faixa = VStack(spacing: 0) {
                 ForEach(0..<n, id: \.self) { _ in
-                    Image("Faixa").resizable().interpolation(.high).frame(width: largura, height: altura)
+                    Image("Faixa").renderingMode(esquema == .dark ? .template : .original)
+                        .resizable().interpolation(.high).frame(width: largura, height: altura)
                 }
             }
             .frame(width: largura, height: g.size.height, alignment: .top).clipped()
             faixa.position(x: -30 + largura / 2, y: g.size.height / 2)
             faixa.position(x: g.size.width - 26 + largura / 2, y: g.size.height / 2)
         }
-        // no papel noturno a faixa vermelha inteira ofuscava o texto: fica mais baixa
-        .opacity(esquema == .dark ? 0.62 : 1)
+        // no papel noturno a faixa deixa o vermelho e vira um tom do próprio fundo, um pouco mais claro
+        // (pedido do Daniel em 19/12): o vermelho nas laterais disputava com o texto
+        .foregroundStyle(Estilo.faixaNoturna)
         .allowsHitTesting(false)
         .accessibilityHidden(true)
     }
