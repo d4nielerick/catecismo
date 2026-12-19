@@ -54,6 +54,9 @@ struct BarraLeituras: View {
                 if #available(iOS 26, *), blocos.count <= Barra.maxNativa {
                     BarraNativa(blocos: blocos, ativa: ativa, tocarAba: tocarAba)
                         .frame(width: CGFloat(blocos.count) * larguraAba + 2 * Barra.folga(lado) + 2 * BarraNativa.folgaLateral, height: lado)
+                        // no papel noturno, um véu atrás do vidro da Apple: sem ele a capitular vermelha,
+                        // ao passar por trás, manchava a aba ativa
+                        .background(Capsule().fill(Estilo.papelVidro(0, escuro: 0.85)).padding(.horizontal, BarraNativa.folgaLateral))
                         .padding(.horizontal, -BarraNativa.folgaLateral)
                 } else { abas }
             }

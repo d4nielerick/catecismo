@@ -169,13 +169,15 @@ struct MenuVidro<Pecas: View>: View {
             Button { mover(Date()) } label: {
                 Text(ehHoje ? "Você está no dia de hoje" : "Voltar para hoje")
                     .font(Estilo.sans(13.5, ehHoje ? .regular : .semibold))
-                    .foregroundStyle(ehHoje ? Estilo.suave : Estilo.vermelho)
+                    .foregroundStyle(ehHoje ? Estilo.avisoMenu : Estilo.vermelho)
                     .frame(maxWidth: .infinity, minHeight: 36)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .disabled(ehHoje)
+            // sem .disabled: o sistema apagava o aviso até quase sumir no papel noturno
+            .allowsHitTesting(!ehHoje)
             .accessibilityLabel(ehHoje ? "Já está no dia de hoje" : "Hoje")
+            .accessibilityRemoveTraits(ehHoje ? .isButton : [])
         }
     }
 
@@ -354,10 +356,11 @@ struct Vidro<S: Shape>: ViewModifier {
     func body(content: Content) -> some View {
         if #available(iOS 26, *) {
             content
+                // no escuro o véu é mais fechado: a capitular vermelha manchava a aba ao passar por trás
                 // as peças da barra passam sobre o texto: um véu de papel deixa o ícone legível (.lp-tabs: 0.74)
-                .background(forma.fill(Estilo.papelVidro(painel || puro ? 0 : 0.5)))
+                .background(forma.fill(Estilo.papelVidro(painel || puro ? 0 : 0.5, escuro: painel || puro ? 0 : 0.78)))
                 .glassEffect(painel ? .regular.tint(Estilo.papelVidro(0.55))
-                                    : puro ? .regular.interactive() : .regular.tint(Estilo.papelVidro(0.72)).interactive(),
+                                    : puro ? .regular.interactive() : .regular.tint(Estilo.papelVidro(0.72, escuro: 0.9)).interactive(),
                              in: forma)
                 .glassEffectID(id, in: ns)
         } else {
