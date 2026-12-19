@@ -29,6 +29,14 @@ final class Rolagem {
     var y: CGFloat { vista.map { max(0, $0.contentOffset.y + $0.adjustedContentInset.top) } ?? 0 }
     var altura: CGFloat { vista?.contentSize.height ?? 0 }
 
+    /// Corta o embalo da rolagem. Com a página ainda deslizando, o scrollTo do SwiftUI é ignorado
+    /// (o toque numa aba da barra só valia depois de a página parar). Devolve se havia embalo.
+    @discardableResult func parar() -> Bool {
+        guard let v = vista, v.isDecelerating || v.isDragging else { return false }
+        v.setContentOffset(v.contentOffset, animated: false)
+        return true
+    }
+
     /// Espera o texto ser montado (até 1 s) e volta à altura guardada, sem animação. Se a pessoa já
     /// começou a rolar, não mexe.
     @MainActor func voltar(a p: Posicao) async {

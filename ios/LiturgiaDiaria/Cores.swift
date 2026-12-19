@@ -44,6 +44,8 @@ enum Estilo {
     static let iconeBarra = Color.dupla(0x7d776f, 0xa29a8f)
     /// Pontos e setas desligados.
     static let apagado = Color.dupla(0xd3cdc3, 0x4d463e)
+    /// A faixa floral das laterais no papel noturno: o marrom do fundo (0x17140f), mais claro.
+    static let faixaNoturna = Color(uiColor: UIColor(hex: 0x40362b, alpha: 1))
     /// O papel dos vidros (menu, barra): claro no dia, marrom-escuro à noite.
     static func papelVidro(_ a: Double) -> Color { .dupla(0xfdfcfa, 0x231e18, alpha: a) }
 
