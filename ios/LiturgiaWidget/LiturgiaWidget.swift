@@ -192,33 +192,56 @@ struct LiturgiaWidgetView: View {
     private func data(_ t: Tinta) -> some View {
         Text(dataCurta.string(from: entrada.date)).font(Letra.miuda()).foregroundStyle(t.suave).lineLimit(1)
     }
+    /// O L do ícone, na cor do tempo litúrgico: a assinatura do app no canto.
+    private func marca(_ r: ResumoDoDia, _ t: Tinta) -> some View {
+        Image("Marca").resizable().scaledToFit().frame(width: 22, height: 22)
+            .foregroundStyle(t.titulo(r.cor)).accessibilityHidden(true)
+    }
+    /// As aspas grandes e apagadas atrás da frase.
+    private func aspas(_ t: Tinta, _ tamanho: CGFloat) -> some View {
+        Text("“").font(.custom("TimesNewRomanPSMT", fixedSize: tamanho)).foregroundStyle(t.texto.opacity(0.07))
+            .frame(height: tamanho * 0.52, alignment: .top).accessibilityHidden(true)
+    }
 
+    /// A frase é o widget: grande, com a referência embaixo. Sem frase, a referência toma o lugar dela.
     private func pequeno(_ r: ResumoDoDia, _ t: Tinta) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            cabeca(r, t)
-            data(t).padding(.top, 2)
-            Spacer(minLength: 4)
-            Text("Evangelho").font(Letra.miuda()).foregroundStyle(t.vermelho)
-            Text(r.referencia).font(Letra.leitura(24)).foregroundStyle(t.texto)
-                .lineLimit(1).minimumScaleFactor(0.6)
-            Text(celebracaoCurta(r.celebracao)).font(Letra.miuda()).foregroundStyle(t.suave)
-                .lineLimit(2).minimumScaleFactor(0.85).padding(.top, 5)
+            if let f = r.frase {
+                Text(f).font(Letra.leitura(17)).foregroundStyle(t.texto)
+                    .lineSpacing(1.5).lineLimit(5).minimumScaleFactor(0.7)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(alignment: .topLeading) { aspas(t, 96).offset(x: -6, y: -26) }
+            } else {
+                data(t)
+                Spacer(minLength: 4)
+                Text("Evangelho").font(Letra.miuda()).foregroundStyle(t.vermelho)
+                Text(r.referencia).font(Letra.leitura(24)).foregroundStyle(t.texto).lineLimit(1).minimumScaleFactor(0.6)
+            }
+            Spacer(minLength: 6)
+            HStack(alignment: .bottom) {
+                Text(r.frase == nil ? celebracaoCurta(r.celebracao) : r.referencia)
+                    .font(Letra.miuda(12)).foregroundStyle(r.frase == nil ? t.suave : t.vermelho)
+                    .lineLimit(r.frase == nil ? 2 : 1).minimumScaleFactor(0.8)
+                Spacer(minLength: 6)
+                marca(r, t)
+            }
         }
         .accessibilityElement(children: .combine)
     }
 
     private func medio(_ r: ResumoDoDia, _ t: Tinta) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .firstTextBaseline) {
-                cabeca(r, t)
-                Spacer(minLength: 8)
+            HStack(alignment: .top) {
                 data(t)
+                Spacer(minLength: 8)
+                marca(r, t)
             }
-            Spacer(minLength: 6)
+            Spacer(minLength: 4)
             if let f = r.frase {
-                Text("“\(f)”").font(Letra.leitura(18)).foregroundStyle(t.texto)
-                    .lineSpacing(2).lineLimit(4).minimumScaleFactor(0.7)
+                Text(f).font(Letra.leitura(22)).foregroundStyle(t.texto)
+                    .lineSpacing(2).lineLimit(3).minimumScaleFactor(0.65)
                     .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(alignment: .topLeading) { aspas(t, 120).offset(x: -7, y: -36) }
             } else {
                 // Dia ainda sem frase escolhida: só a referência, como no pequeno.
                 Text("Evangelho").font(Letra.miuda()).foregroundStyle(t.vermelho)
@@ -227,7 +250,7 @@ struct LiturgiaWidgetView: View {
             Spacer(minLength: 6)
             HStack(alignment: .firstTextBaseline) {
                 if r.frase != nil {
-                    Text(r.referencia).font(Letra.miuda()).foregroundStyle(t.vermelho).lineLimit(1).layoutPriority(1)
+                    Text(r.referencia).font(Letra.miuda(12)).foregroundStyle(t.vermelho).lineLimit(1).layoutPriority(1)
                     Spacer(minLength: 10)
                 }
                 Text(r.celebracao).font(Letra.miuda()).foregroundStyle(t.suave).lineLimit(1).truncationMode(.tail)
