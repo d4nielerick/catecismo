@@ -11,6 +11,8 @@ struct HojeView: View {
     /// Onde a pessoa parou hoje (só na primeira carga) e a rolagem da página.
     @State private var retomar = UserDefaults.standard.string(forKey: "dia") == nil ? Posicao.deHoje() : nil
     @State private var pagina = Rolagem()
+    /// O que um link pediu (liturgia://evangelho, do widget) e ainda não foi atendido.
+    @State private var linkPendente: String?
     /// O dia do calendário em que o app esteve na tela pela última vez.
     @State private var hojeVisto = Datas.chave(Date())
     /// As dicas não entram quando a pessoa volta ao meio do texto (empurrariam a leitura).
@@ -99,6 +101,11 @@ struct HojeView: View {
                         retomar = nil
                         if p.dia == chave, dia != nil { await pagina.voltar(a: p) }
                     }
+                    if let alvo = linkPendente, chave == Datas.chave(Date()), dia != nil {
+                        linkPendente = nil
+                        try? await Task.sleep(for: .milliseconds(350))
+                        if let i = indiceDaAba(alvo) { irPara(i, rolagem) }
+                    }
                     if let alvo = UserDefaults.standard.string(forKey: "irPara"), ["resumo", "comentario", "alternativa"].contains(alvo) {
                         try? await Task.sleep(for: .milliseconds(500))
                         rolagem.scrollTo(alvo, anchor: UnitPoint(x: 0.5, y: 0.08))
@@ -106,6 +113,14 @@ struct HojeView: View {
                         try? await Task.sleep(for: .milliseconds(500))
                         irPara(i, rolagem)
                     }
+                }
+                // Toque no widget: mostra hoje e vai à leitura pedida. Com o dia já na tela, vai na hora;
+                // senão o pedido espera a carga (acima).
+                .onOpenURL { url in
+                    guard url.scheme == "liturgia", let alvo = url.host else { return }
+                    if chave == Datas.chave(Date()), dia != nil, let i = indiceDaAba(alvo) { irPara(i, rolagem); return }
+                    linkPendente = alvo
+                    if chave != Datas.chave(Date()) { data = Date() }
                 }
             }
         }
