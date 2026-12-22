@@ -98,10 +98,6 @@ struct LeituraView: View {
             .fixedSize(horizontal: false, vertical: true)
     }
 
-    private func versiculo(_ v: String) -> Text {
-        Text(v + "\u{2009}").font(Estilo.leitura(versoT)).foregroundColor(Estilo.vermelho).baselineOffset(corpoT * 0.36)
-    }
-
     private func rotuloR(_ r: String) -> Text { Text(r + " ").foregroundColor(Estilo.tinta) }
 
     /// renderSalmo: refrão ("R." preto + texto corrido) e as estrofes em parágrafos corridos, em texto
