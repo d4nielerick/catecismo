@@ -49,8 +49,20 @@ enum Estilo {
     static func titulo(_ t: CGFloat) -> Font { .custom("TimesNewRomanPS-ItalicMT", fixedSize: t) }
     static func leitura(_ t: CGFloat) -> Font { .custom("InriaSerif-Regular", fixedSize: t) }
     static func leituraItalico(_ t: CGFloat) -> Font { .custom("InriaSerif-Italic", fixedSize: t) }
-    /// Rótulos: nunca abaixo de 11 pt, o mínimo de leitura da Apple.
-    static func sans(_ t: CGFloat, _ peso: Font.Weight = .regular) -> Font { .system(size: max(t, minimo), weight: peso) }
+    /// Rótulos: nunca abaixo de 11 pt, o mínimo de leitura da Apple, e crescem com a letra do iPhone
+    /// (Dynamic Type), como o texto corrido. (No Liturgia o rótulo ainda tem tamanho fixo.)
+    static func sans(_ t: CGFloat, _ peso: Font.Weight = .regular) -> Font {
+        let base = UIFont.systemFont(ofSize: max(t, minimo), weight: uiPeso(peso))
+        return Font(UIFontMetrics(forTextStyle: .footnote).scaledFont(for: base))
+    }
+    private static func uiPeso(_ p: Font.Weight) -> UIFont.Weight {
+        switch p {
+        case .bold: .bold
+        case .semibold: .semibold
+        case .medium: .medium
+        default: .regular
+        }
+    }
 
     // Texto corrido: acompanha o tamanho de letra escolhido no iPhone (Dynamic Type).
     static func leituraD(_ t: CGFloat) -> Font { .custom("InriaSerif-Regular", size: t, relativeTo: .body) }

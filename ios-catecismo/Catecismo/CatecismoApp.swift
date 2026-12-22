@@ -27,6 +27,10 @@ struct CatecismoApp: App {
             item.selected.iconColor = Estilo.uiVermelho
             item.selected.titleTextAttributes = [.foregroundColor: Estilo.uiVermelho]
         }
+        // No vidro do iOS 26 em diante a aparência acima não pinta os ícones parados: esta cor, sim.
+        UITabBar.appearance().unselectedItemTintColor = Estilo.uiIcone
+        UITabBarItem.appearance().setTitleTextAttributes([.foregroundColor: Estilo.uiIcone], for: .normal)
+        UITabBarItem.appearance().setTitleTextAttributes([.foregroundColor: Estilo.uiVermelho], for: .selected)
         UITabBar.appearance().standardAppearance = abas
         UITabBar.appearance().scrollEdgeAppearance = abas
     }

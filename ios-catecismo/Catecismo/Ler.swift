@@ -17,6 +17,7 @@ struct LerView: View {
     @Environment(Acervo.self) private var acervo
     @AppStorage(Retomada.chave) private var ultimo = 0
     @State private var caminho: [Destino] = []
+    @State private var sobre = false
 
     var body: some View {
         NavigationStack(path: $caminho) {
@@ -29,7 +30,10 @@ struct LerView: View {
                     if let g = acervo.grupo(do: ultimo) { continuar(g) }
                     ForEach(acervo.partes) { parte in
                         VStack(alignment: .leading, spacing: 0) {
-                            CabecalhoSumario(titulo: parte.titulo, numeros: "§§ \(parte.primeiro)–\(parte.ultimo)")
+                            // O Prólogo é um trecho só: a linha já diz o nome, o cabeçalho repetiria.
+                            if !parte.eUmTrechoSo {
+                                CabecalhoSumario(titulo: parte.titulo, numeros: "§§ \(parte.primeiro)–\(parte.ultimo)")
+                            }
                             ForEach(parte.entradas) { entrada in
                                 switch entrada {
                                 case .folha(let f):
@@ -41,8 +45,19 @@ struct LerView: View {
                         }
                         .padding(.top, 12)
                     }
+                    Button { sobre = true } label: {
+                        Text("Sobre o app")
+                            .font(Estilo.sans(14, .semibold))
+                            .foregroundStyle(Estilo.suave)
+                            .underline()
+                            .frame(minHeight: 44, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.top, 8)
                 }
             }
+            .sheet(isPresented: $sobre) { SobreView() }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Destino.self) { destino in
                 switch destino {

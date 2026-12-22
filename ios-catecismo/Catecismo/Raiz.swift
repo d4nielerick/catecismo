@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 enum Aba: Hashable { case buscar, ler, guardados }
 
@@ -9,16 +10,35 @@ struct Raiz: View {
     var body: some View {
         TabView(selection: $aba) {
             BuscarView()
-                .tabItem { Label("Buscar", systemImage: "magnifyingglass") }
+                .tabItem { rotulo("Buscar", "magnifyingglass", .buscar) }
                 .tag(Aba.buscar)
             LerView()
-                .tabItem { Label("Ler", systemImage: "book") }
+                .tabItem { rotulo("Ler", "book", .ler) }
                 .tag(Aba.ler)
             GuardadosView()
-                .tabItem { Label("Guardados", systemImage: "bookmark") }
+                .tabItem { rotulo("Guardados", "bookmark", .guardados) }
                 .tag(Aba.guardados)
         }
         .tint(Estilo.vermelho)
+    }
+
+    /// A aba escolhida segue o vermelho do app. As paradas vão em cinza: no vidro do iOS 26 em diante a barra
+    /// ignora a cor pedida na aparência e pinta de preto, então o ícone parado já vai pintado.
+    private func rotulo(_ nome: String, _ simbolo: String, _ qual: Aba) -> some View {
+        Label {
+            Text(nome)
+        } icon: {
+            if aba == qual {
+                Image(systemName: simbolo)
+            } else {
+                Image(uiImage: Self.parado(simbolo))
+            }
+        }
+    }
+
+    private static func parado(_ simbolo: String) -> UIImage {
+        let desenho = UIImage(systemName: simbolo + ".fill") ?? UIImage(systemName: simbolo) ?? UIImage()
+        return desenho.withTintColor(Estilo.uiIcone, renderingMode: .alwaysOriginal)
     }
 }
 

@@ -32,6 +32,8 @@ targets:
       path: Catecismo/Info.plist
       properties:
         CFBundleDisplayName: Catecismo
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         ITSAppUsesNonExemptEncryption: false
