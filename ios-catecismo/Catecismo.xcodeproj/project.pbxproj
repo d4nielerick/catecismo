@@ -1,0 +1,361 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01DAF4281134EAAD89DBFA5A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 84840DF2D1E5EAC63C3F6CB7 /* PrivacyInfo.xcprivacy */; };
+		3FA6C92F3EDA53934D5D462E /* inria-serif-400-italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 74F85674F49EC07BF7C79681 /* inria-serif-400-italic.ttf */; };
+		4212759DFA9B7333D4FD3C35 /* inria-serif-400.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 369D42ED51776BD9C658441B /* inria-serif-400.ttf */; };
+		6D61878E3251D08189256734 /* catecismo.json in Resources */ = {isa = PBXBuildFile; fileRef = E399CB3F5601B182F52C352F /* catecismo.json */; };
+		71B1DD8A87D2AB31777E5CE2 /* Acervo.swift in Sources */ = {isa = PBXBuildFile; fileRef = C38D299FA97D0FE1C968220B /* Acervo.swift */; };
+		76B5513A9EFE912774B162BC /* CatecismoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 419DB85FAB4898074785F1FF /* CatecismoApp.swift */; };
+		9A7D2DD3E32C7BBDDE543489 /* inria-serif-700.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2D246D77C6C12C9660C1CADF /* inria-serif-700.ttf */; };
+		DF3C5E0D5690A493B930C708 /* Cores.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BEA4BA60CB5FD744467C751 /* Cores.swift */; };
+		E59E97D8794AF5539F019576 /* Raiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C4AB84270C3A253725F1151 /* Raiz.swift */; };
+		F588CF5B65A35301E9E4473A /* indice_analitico.json in Resources */ = {isa = PBXBuildFile; fileRef = 349DD140441CE36B48EEBBA5 /* indice_analitico.json */; };
+		F89E085CE4CF3E1B64903B37 /* notas.json in Resources */ = {isa = PBXBuildFile; fileRef = CCF3BD0CE971DAAB10727FC5 /* notas.json */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		1C4AB84270C3A253725F1151 /* Raiz.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Raiz.swift; sourceTree = "<group>"; };
+		2D246D77C6C12C9660C1CADF /* inria-serif-700.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "inria-serif-700.ttf"; sourceTree = "<group>"; };
+		349DD140441CE36B48EEBBA5 /* indice_analitico.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = indice_analitico.json; path = ../data/indice_analitico.json; sourceTree = "<group>"; };
+		369D42ED51776BD9C658441B /* inria-serif-400.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "inria-serif-400.ttf"; sourceTree = "<group>"; };
+		419DB85FAB4898074785F1FF /* CatecismoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatecismoApp.swift; sourceTree = "<group>"; };
+		4BEA4BA60CB5FD744467C751 /* Cores.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cores.swift; sourceTree = "<group>"; };
+		74F85674F49EC07BF7C79681 /* inria-serif-400-italic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "inria-serif-400-italic.ttf"; sourceTree = "<group>"; };
+		84840DF2D1E5EAC63C3F6CB7 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		982744E2F080FEF828827B87 /* Catecismo.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Catecismo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A778DA55DB29B729ED98CF10 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		C38D299FA97D0FE1C968220B /* Acervo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Acervo.swift; sourceTree = "<group>"; };
+		CCF3BD0CE971DAAB10727FC5 /* notas.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = notas.json; path = ../data/notas.json; sourceTree = "<group>"; };
+		E399CB3F5601B182F52C352F /* catecismo.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = catecismo.json; path = ../data/catecismo.json; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		17806FAA8746EB0EC1235C8D = {
+			isa = PBXGroup;
+			children = (
+				EE6EA1F5F14140E79A983D3D /* Catecismo */,
+				72368C1608480B470F3FAEE5 /* Dados */,
+				FF5CC4D27A659B82ED602052 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		72368C1608480B470F3FAEE5 /* Dados */ = {
+			isa = PBXGroup;
+			children = (
+				E399CB3F5601B182F52C352F /* catecismo.json */,
+				349DD140441CE36B48EEBBA5 /* indice_analitico.json */,
+				CCF3BD0CE971DAAB10727FC5 /* notas.json */,
+			);
+			name = Dados;
+			sourceTree = "<group>";
+		};
+		CA5207B9066F459DFDF07FC7 /* Fontes */ = {
+			isa = PBXGroup;
+			children = (
+				74F85674F49EC07BF7C79681 /* inria-serif-400-italic.ttf */,
+				369D42ED51776BD9C658441B /* inria-serif-400.ttf */,
+				2D246D77C6C12C9660C1CADF /* inria-serif-700.ttf */,
+			);
+			path = Fontes;
+			sourceTree = "<group>";
+		};
+		EE6EA1F5F14140E79A983D3D /* Catecismo */ = {
+			isa = PBXGroup;
+			children = (
+				C38D299FA97D0FE1C968220B /* Acervo.swift */,
+				419DB85FAB4898074785F1FF /* CatecismoApp.swift */,
+				4BEA4BA60CB5FD744467C751 /* Cores.swift */,
+				A778DA55DB29B729ED98CF10 /* Info.plist */,
+				84840DF2D1E5EAC63C3F6CB7 /* PrivacyInfo.xcprivacy */,
+				1C4AB84270C3A253725F1151 /* Raiz.swift */,
+				CA5207B9066F459DFDF07FC7 /* Fontes */,
+			);
+			path = Catecismo;
+			sourceTree = "<group>";
+		};
+		FF5CC4D27A659B82ED602052 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				982744E2F080FEF828827B87 /* Catecismo.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E1D3C22F3050C294E50226D9 /* Catecismo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8BD4DFB7EEB543E721E8CBA5 /* Build configuration list for PBXNativeTarget "Catecismo" */;
+			buildPhases = (
+				C27A2E91C70D9F360B8CCC76 /* Sources */,
+				FF0B20EA4B03AF5B20F8CB2D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Catecismo;
+			packageProductDependencies = (
+			);
+			productName = Catecismo;
+			productReference = 982744E2F080FEF828827B87 /* Catecismo.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D9D2898B2DF47DF9E40C89CC /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					E1D3C22F3050C294E50226D9 = {
+						DevelopmentTeam = NM33KUNYGF;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 6BE568D930FCF046A415B640 /* Build configuration list for PBXProject "Catecismo" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 17806FAA8746EB0EC1235C8D;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = FF5CC4D27A659B82ED602052 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E1D3C22F3050C294E50226D9 /* Catecismo */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		FF0B20EA4B03AF5B20F8CB2D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01DAF4281134EAAD89DBFA5A /* PrivacyInfo.xcprivacy in Resources */,
+				6D61878E3251D08189256734 /* catecismo.json in Resources */,
+				F588CF5B65A35301E9E4473A /* indice_analitico.json in Resources */,
+				3FA6C92F3EDA53934D5D462E /* inria-serif-400-italic.ttf in Resources */,
+				4212759DFA9B7333D4FD3C35 /* inria-serif-400.ttf in Resources */,
+				9A7D2DD3E32C7BBDDE543489 /* inria-serif-700.ttf in Resources */,
+				F89E085CE4CF3E1B64903B37 /* notas.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C27A2E91C70D9F360B8CCC76 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				71B1DD8A87D2AB31777E5CE2 /* Acervo.swift in Sources */,
+				76B5513A9EFE912774B162BC /* CatecismoApp.swift in Sources */,
+				DF3C5E0D5690A493B930C708 /* Cores.swift in Sources */,
+				E59E97D8794AF5539F019576 /* Raiz.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		5D50DDFE41BF1BF1191BE621 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = NM33KUNYGF;
+				INFOPLIST_FILE = Catecismo/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.danielerick.catecismo;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		763A306995C40617D46D07E7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = NM33KUNYGF;
+				INFOPLIST_FILE = Catecismo/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.danielerick.catecismo;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		CB5726EB04C110BD44072566 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		D03F0E48D1EF0E2AB8DF18EF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6BE568D930FCF046A415B640 /* Build configuration list for PBXProject "Catecismo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D03F0E48D1EF0E2AB8DF18EF /* Debug */,
+				CB5726EB04C110BD44072566 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8BD4DFB7EEB543E721E8CBA5 /* Build configuration list for PBXNativeTarget "Catecismo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5D50DDFE41BF1BF1191BE621 /* Debug */,
+				763A306995C40617D46D07E7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D9D2898B2DF47DF9E40C89CC /* Project object */;
+}

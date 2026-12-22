@@ -1,0 +1,44 @@
+name: Catecismo
+options:
+  bundleIdPrefix: com.danielerick
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Catecismo:
+    type: application
+    platform: iOS
+    sources:
+      - path: Catecismo
+      # O texto vai dentro do app e vem direto de data/ (os arquivos gerados do site): não há cópia
+      # do lado do iOS, então não existe texto para editar à mão aqui. O app funciona sem internet.
+      - path: ../data/catecismo.json
+        group: Dados
+        buildPhase: resources
+      - path: ../data/notas.json
+        group: Dados
+        buildPhase: resources
+      - path: ../data/indice_analitico.json
+        group: Dados
+        buildPhase: resources
+    info:
+      path: Catecismo/Info.plist
+      properties:
+        CFBundleDisplayName: Catecismo
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        ITSAppUsesNonExemptEncryption: false
+        CFBundleLocalizations: [pt-BR]
+        CFBundleDevelopmentRegion: pt-BR
+        UIAppFonts: [inria-serif-400.ttf, inria-serif-400-italic.ttf, inria-serif-700.ttf]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.danielerick.catecismo
+        DEVELOPMENT_TEAM: NM33KUNYGF
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1"
