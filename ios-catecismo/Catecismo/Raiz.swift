@@ -56,19 +56,3 @@ struct EmBreve: View {
             .lineSpacing(4)
     }
 }
-
-struct BuscarView: View {
-    var body: some View {
-        Pagina(titulo: "Buscar") {
-            EmBreve(texto: "A busca no Catecismo e o índice de temas entram aqui.")
-        }
-    }
-}
-
-struct GuardadosView: View {
-    var body: some View {
-        Pagina(titulo: "Guardados") {
-            EmBreve(texto: "Os parágrafos que você guardar aparecem aqui.")
-        }
-    }
-}

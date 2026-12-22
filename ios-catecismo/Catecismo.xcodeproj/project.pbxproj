@@ -9,10 +9,12 @@
 /* Begin PBXBuildFile section */
 		01DAF4281134EAAD89DBFA5A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 84840DF2D1E5EAC63C3F6CB7 /* PrivacyInfo.xcprivacy */; };
 		0F5A59B0B7E8C08ED56DB864 /* Sumario.swift in Sources */ = {isa = PBXBuildFile; fileRef = B70D50CAF115551D150B340D /* Sumario.swift */; };
+		27E90B21AD9FF5BF1C4096DA /* Buscar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B8BDFCA12ABF27DBA531995 /* Buscar.swift */; };
 		2E8EAA44B53BFCEDEE78EF41 /* Titulos.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2178D7BD8687222A49BA5A82 /* Titulos.swift */; };
 		3FA6C92F3EDA53934D5D462E /* inria-serif-400-italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 74F85674F49EC07BF7C79681 /* inria-serif-400-italic.ttf */; };
 		4212759DFA9B7333D4FD3C35 /* inria-serif-400.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 369D42ED51776BD9C658441B /* inria-serif-400.ttf */; };
 		4A0B82F93A6CDF7492732084 /* Ler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A935E7192846B64BE66A65C3 /* Ler.swift */; };
+		6C251ED5772EC97AB4080192 /* Guardados.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96E1A007BB407610C671797C /* Guardados.swift */; };
 		6D61878E3251D08189256734 /* catecismo.json in Resources */ = {isa = PBXBuildFile; fileRef = E399CB3F5601B182F52C352F /* catecismo.json */; };
 		71B1DD8A87D2AB31777E5CE2 /* Acervo.swift in Sources */ = {isa = PBXBuildFile; fileRef = C38D299FA97D0FE1C968220B /* Acervo.swift */; };
 		76B5513A9EFE912774B162BC /* CatecismoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 419DB85FAB4898074785F1FF /* CatecismoApp.swift */; };
@@ -30,10 +32,12 @@
 		2D246D77C6C12C9660C1CADF /* inria-serif-700.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "inria-serif-700.ttf"; sourceTree = "<group>"; };
 		349DD140441CE36B48EEBBA5 /* indice_analitico.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = indice_analitico.json; path = ../data/indice_analitico.json; sourceTree = "<group>"; };
 		369D42ED51776BD9C658441B /* inria-serif-400.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "inria-serif-400.ttf"; sourceTree = "<group>"; };
+		3B8BDFCA12ABF27DBA531995 /* Buscar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Buscar.swift; sourceTree = "<group>"; };
 		419DB85FAB4898074785F1FF /* CatecismoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatecismoApp.swift; sourceTree = "<group>"; };
 		4BEA4BA60CB5FD744467C751 /* Cores.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cores.swift; sourceTree = "<group>"; };
 		74F85674F49EC07BF7C79681 /* inria-serif-400-italic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "inria-serif-400-italic.ttf"; sourceTree = "<group>"; };
 		84840DF2D1E5EAC63C3F6CB7 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		96E1A007BB407610C671797C /* Guardados.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Guardados.swift; sourceTree = "<group>"; };
 		982744E2F080FEF828827B87 /* Catecismo.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Catecismo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A43DAA136E033DE4927599FA /* Leitura.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Leitura.swift; sourceTree = "<group>"; };
 		A778DA55DB29B729ED98CF10 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -78,8 +82,10 @@
 			isa = PBXGroup;
 			children = (
 				C38D299FA97D0FE1C968220B /* Acervo.swift */,
+				3B8BDFCA12ABF27DBA531995 /* Buscar.swift */,
 				419DB85FAB4898074785F1FF /* CatecismoApp.swift */,
 				4BEA4BA60CB5FD744467C751 /* Cores.swift */,
+				96E1A007BB407610C671797C /* Guardados.swift */,
 				A778DA55DB29B729ED98CF10 /* Info.plist */,
 				A43DAA136E033DE4927599FA /* Leitura.swift */,
 				A935E7192846B64BE66A65C3 /* Ler.swift */,
@@ -178,8 +184,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				71B1DD8A87D2AB31777E5CE2 /* Acervo.swift in Sources */,
+				27E90B21AD9FF5BF1C4096DA /* Buscar.swift in Sources */,
 				76B5513A9EFE912774B162BC /* CatecismoApp.swift in Sources */,
 				DF3C5E0D5690A493B930C708 /* Cores.swift in Sources */,
+				6C251ED5772EC97AB4080192 /* Guardados.swift in Sources */,
 				A11C113E0CC365B9DE075915 /* Leitura.swift in Sources */,
 				4A0B82F93A6CDF7492732084 /* Ler.swift in Sources */,
 				E59E97D8794AF5539F019576 /* Raiz.swift in Sources */,
