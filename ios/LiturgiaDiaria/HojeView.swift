@@ -92,9 +92,7 @@ struct HojeView: View {
                     MenuVidro(data: $data, avisos: $avisos, aberto: $menuAberto, limites: limites, lado: lado, ns: vidro) {
                         BarraLeituras(blocos: abas, ativa: ativa, lado: lado,
                                       larguraAba: Barra.larguraAba(largura: tela.size.width, abas: abas.count, lado: lado), ns: vidro,
-                                      anterior: existe(-1), proximo: existe(1),
-                                      tocarAba: { irPara($0, rolagem) },
-                                      mudarDia: { n in withAnimation(.easeInOut(duration: 0.2)) { mover(n) } })
+                                      tocarAba: { irPara($0, rolagem) })
                     }
                     .animation(.spring(response: 0.4, dampingFraction: 0.82), value: abas.count)
                 }

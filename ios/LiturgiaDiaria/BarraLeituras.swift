@@ -41,10 +41,7 @@ struct BarraLeituras: View {
     let lado: CGFloat
     let larguraAba: CGFloat
     let ns: Namespace.ID
-    let anterior: Bool                // existe dia anterior com leituras?
-    let proximo: Bool
     var tocarAba: (Int) -> Void
-    var mudarDia: (Int) -> Void
     @Namespace private var luzNS
 
     var body: some View {
@@ -95,56 +92,11 @@ struct BarraLeituras: View {
     }
 }
 
-/// .lp-tabs-dia: bolinha de vidro com a seta; afunda com mola e a seta dá um passo ao toque.
-struct BotaoDia: View {
-    let sentido: Int
-    let lado: CGFloat
-    let ns: Namespace.ID
-    let ativo: Bool
-    var acao: () -> Void
-    @State private var passo = false
-
-    var body: some View {
-        Button {
-            acao()
-            withAnimation(.spring(response: 0.18, dampingFraction: 0.5)) { passo = true }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.16) {
-                withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) { passo = false }
-            }
-        } label: {
-            IconeSeta(sentido: sentido)
-                .stroke(style: StrokeStyle(lineWidth: 2.4 * lado * 0.41 / 24, lineCap: .round, lineJoin: .round))
-                .foregroundStyle(!ativo ? Estilo.apagado : passo ? Estilo.vermelho : Estilo.tinta)
-                .frame(width: lado * 0.41, height: lado * 0.41)
-                .offset(x: passo ? CGFloat(sentido) * 4 : 0)
-                .frame(width: lado, height: lado)
-                .contentShape(Circle())
-        }
-        .buttonStyle(Afunda())
-        .disabled(!ativo)
-        .modifier(Vidro(forma: Circle(), ns: ns, painel: false, id: sentido < 0 ? "ant" : "prox"))
-    }
-}
-
 /// O "afundar" das peças da barra ao toque (scale 0.92 do CSS).
 struct Afunda: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .scaleEffect(configuration.isPressed ? 0.9 : 1)
             .animation(.spring(response: 0.25, dampingFraction: 0.55), value: configuration.isPressed)
-    }
-}
-
-// MARK: Seta (icones-leituras.mjs, viewBox 24×24); os ícones das leituras estão em IconesLeitura.swift
-
-/// SETA_ANT / SETA_PROX: "M14.5 5.5 8 12l6.5 6.5" (e o espelho).
-struct IconeSeta: Shape {
-    let sentido: Int
-    func path(in r: CGRect) -> Path {
-        let s = r.width / 24
-        func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: (sentido < 0 ? x : 24 - x) * s, y: y * s) }
-        var c = Path()
-        c.move(to: p(14.5, 5.5)); c.addLine(to: p(8, 12)); c.addLine(to: p(14.5, 18.5))
-        return c
     }
 }
