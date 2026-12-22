@@ -3,6 +3,7 @@ import SwiftUI
 @main
 struct CatecismoApp: App {
     @State private var acervo = Acervo()
+    @State private var marcados = Marcados()
 
     init() { Self.vestirBarras() }
 
@@ -10,6 +11,7 @@ struct CatecismoApp: App {
         WindowGroup {
             Raiz()
                 .environment(acervo)
+                .environment(marcados)
                 .task { await acervo.carregar() }
         }
     }
