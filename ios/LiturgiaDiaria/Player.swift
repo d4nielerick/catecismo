@@ -66,8 +66,23 @@ final class Player: ObservableObject {
     private var fadeMusica: Timer?
     private var capa: MPMediaItemArtwork?
     private var pulouDepuracao = false
+    /// Uma ligação (ou a Siri, um alarme) parou a voz enquanto ela tocava: volta sozinha quando o sistema avisa.
+    private var interrompido = false
+    private var falha: NSObjectProtocol?
 
     init() {
+        let avisos = NotificationCenter.default
+        avisos.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] n in
+            let tipo = (n.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt).flatMap(AVAudioSession.InterruptionType.init)
+            let opcoes = AVAudioSession.InterruptionOptions(rawValue: n.userInfo?[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0)
+            MainActor.assumeIsolated { self?.interrupcao(tipo, retomar: opcoes.contains(.shouldResume)) }
+        }
+        // tirou o fone (ou a caixa desligou): pausa, em vez de seguir pelo alto-falante
+        avisos.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak self] n in
+            let motivo = (n.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt).flatMap(AVAudioSession.RouteChangeReason.init)
+            guard motivo == .oldDeviceUnavailable else { return }
+            MainActor.assumeIsolated { if self?.aberto == true, self?.tocando == true { self?.pausar() } }
+        }
         let c = MPRemoteCommandCenter.shared()
         c.playCommand.addTarget { [weak self] _ in self?.tocar(); return .success }
         c.pauseCommand.addTarget { [weak self] _ in self?.pausar(); return .success }
@@ -122,7 +137,7 @@ final class Player: ObservableObject {
         }
     }
 
-    /// Fechar a tela (ou trocar de dia): para a voz e a música.
+    /// Fechar a tela (ou trocar de dia): para a voz e a música e devolve o som a quem tocava antes.
     func parar() {
         fecharAviso()
         voz?.pause()
@@ -131,14 +146,52 @@ final class Player: ObservableObject {
         observadores = []
         if let fim { NotificationCenter.default.removeObserver(fim) }
         fim = nil
+        if let falha { NotificationCenter.default.removeObserver(falha) }
+        falha = nil
         voz = nil
         fadeMusica?.invalidate()
         musica?.pause()
         musica?.seek(to: .zero)
         tocando = false
         esperando = false
+        interrompido = false
         aberto = false
         MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
+        // a música de outro app (Spotify, podcast) volta quando o leitor fecha
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+    }
+
+    // MARK: Ligação, Siri, alarme
+
+    private func interrupcao(_ tipo: AVAudioSession.InterruptionType?, retomar: Bool) {
+        guard aberto else { return }
+        switch tipo {
+        case .began:
+            interrompido = tocando
+            if tocando { pausar() }
+        case .ended:
+            let voltar = interrompido && retomar
+            interrompido = false
+            if voltar {
+                try? AVAudioSession.sharedInstance().setActive(true)
+                tocar()
+            }
+        default: break
+        }
+    }
+
+    // MARK: Falha (sem internet, arquivo que não veio)
+
+    /// Em vez de ficar "tocando" em silêncio: para tudo e oferece tentar de novo.
+    private func falhou() {
+        guard aberto else { return }
+        voz?.pause()
+        tocando = false
+        esperando = false
+        if let m = musica, m.rate > 0 { fade(para: 0, em: 0.6) { m.pause() } }
+        infoTelaDeBloqueio()
+        aviso = AvisoFim(texto: "Não foi possível carregar o áudio. Confira a internet.",
+                         botoes: [("tentar", "Tentar de novo"), ("sair", "Sair")])
     }
 
     // MARK: Uma leitura da fila
@@ -155,7 +208,10 @@ final class Player: ObservableObject {
             dados = d
             atual = -1
             geracao += 1
-            prepararVoz(Servidor.urlAudio(dia: alvoDia, nome: nome))
+            // Depuração: `-audioQuebrado YES` aponta para um arquivo que não existe, para ver o aviso de falha
+            let url = Depuracao.ligado("audioQuebrado") ? Servidor.base.appendingPathComponent("nao-existe.mp3")
+                                                         : Servidor.urlAudio(dia: alvoDia, nome: nome)
+            prepararVoz(url)
             tocar()
             // Depuração: `-ouvirEm 40` começa a primeira leitura aberta nesse segundo
             let em = Double(Depuracao.texto("ouvirEm") ?? "") ?? 0
@@ -168,6 +224,7 @@ final class Player: ObservableObject {
         voz?.pause()
         if let observadorTempo { voz?.removeTimeObserver(observadorTempo) }
         if let fim { NotificationCenter.default.removeObserver(fim) }
+        if let falha { NotificationCenter.default.removeObserver(falha) }
         let item = AVPlayerItem(url: url)
         let p = AVPlayer(playerItem: item)
         p.automaticallyWaitsToMinimizeStalling = true
@@ -181,10 +238,17 @@ final class Player: ObservableObject {
                 Task { @MainActor in self?.esperando = s == .waitingToPlayAtSpecifiedRate }
             },
             item.observe(\.status, options: [.new]) { [weak self] i, _ in
-                let pronto = i.status != .unknown
-                Task { @MainActor in if pronto { self?.esperando = false; self?.infoTelaDeBloqueio() } }
+                let estado = i.status
+                Task { @MainActor in
+                    guard let self, self.voz?.currentItem === i else { return }
+                    if estado == .failed { self.falhou() }
+                    else if estado == .readyToPlay { self.esperando = false; self.infoTelaDeBloqueio() }
+                }
             },
         ]
+        falha = NotificationCenter.default.addObserver(forName: .AVPlayerItemFailedToPlayToEndTime, object: item, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.falhou() }
+        }
         fim = NotificationCenter.default.addObserver(forName: .AVPlayerItemDidPlayToEndTime, object: item, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.terminou() }
         }
@@ -204,6 +268,8 @@ final class Player: ObservableObject {
 
     func tocar() {
         guard let voz else { return }
+        // o arquivo não veio: tocar de novo é buscar de novo, não insistir no que falhou
+        if voz.currentItem?.status == .failed { carregar(pos); return }
         fecharAviso()
         if voz.currentItem.map({ $0.currentTime() >= $0.duration && $0.duration.isNumeric }) == true { voz.seek(to: .zero) }
         voz.play()
@@ -312,6 +378,7 @@ final class Player: ObservableObject {
         case "continuar":
             seguirSozinho = true
             carregar(pos + 1)
+        case "tentar": carregar(pos)
         case "novamente":
             // na última, volta ao começo do que a pessoa ouviu; no meio, repete a que acabou
             carregar(proxima != nil ? pos : inicioFila)
