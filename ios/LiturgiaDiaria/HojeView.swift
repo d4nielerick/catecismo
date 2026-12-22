@@ -6,10 +6,10 @@ import TipKit
 struct HojeView: View {
     /// Depuração: `-dia AAAA-MM-DD` abre num dia; `-irPara salmo` rola até essa aba depois de carregar
     /// (primeira, salmo, segunda, evangelho ou o número da aba).
-    @State private var data = UserDefaults.standard.string(forKey: "dia").flatMap(Datas.data)
+    @State private var data = Depuracao.texto("dia").flatMap(Datas.data)
         ?? Posicao.deHoje().flatMap { Datas.data($0.dia) } ?? Date()
     /// Onde a pessoa parou hoje (só na primeira carga) e a rolagem da página.
-    @State private var retomar = UserDefaults.standard.string(forKey: "dia") == nil ? Posicao.deHoje() : nil
+    @State private var retomar = Depuracao.texto("dia") == nil ? Posicao.deHoje() : nil
     @State private var pagina = Rolagem()
     /// O que um link pediu (liturgia://evangelho, do widget) e ainda não foi atendido.
     @State private var linkPendente: String?
@@ -23,7 +23,7 @@ struct HojeView: View {
     @State private var audios: Set<String> = []
     @State private var avisos = Avisos.ligados()
     /// Depuração: `-abrirMenu YES` nos argumentos de lançamento abre o menu ao iniciar.
-    @State private var menuAberto = UserDefaults.standard.bool(forKey: "abrirMenu")
+    @State private var menuAberto = Depuracao.ligado("abrirMenu")
     @State private var destaques: [String: Indice.Destaque] = [:]
     @State private var limites: (String, String)?
     @StateObject private var player = Player()
@@ -106,10 +106,10 @@ struct HojeView: View {
                         try? await Task.sleep(for: .milliseconds(350))
                         if let i = indiceDaAba(alvo) { irPara(i, rolagem) }
                     }
-                    if let alvo = UserDefaults.standard.string(forKey: "irPara"), ["resumo", "comentario", "alternativa"].contains(alvo) {
+                    if let alvo = Depuracao.texto("irPara"), ["resumo", "comentario", "alternativa"].contains(alvo) {
                         try? await Task.sleep(for: .milliseconds(500))
                         rolagem.scrollTo(alvo, anchor: UnitPoint(x: 0.5, y: 0.08))
-                    } else if let alvo = UserDefaults.standard.string(forKey: "irPara"), let i = indiceDaAba(alvo) {
+                    } else if let alvo = Depuracao.texto("irPara"), let i = indiceDaAba(alvo) {
                         try? await Task.sleep(for: .milliseconds(500))
                         irPara(i, rolagem)
                     }
@@ -206,7 +206,7 @@ struct HojeView: View {
 
     /// Depuração: `-abrirCompartilhar evangelho|trecho|santo|sobre|comentario` abre a janela ao carregar.
     private func abrirDepuracao(_ d: Dia) {
-        let q = UserDefaults.standard.string(forKey: "abrirCompartilhar") ?? ""
+        let q = Depuracao.texto("abrirCompartilhar") ?? ""
         switch q {
         case "santo": compartilharSanto()
         case "sobre": abrirSobre()
@@ -418,8 +418,8 @@ struct HojeView: View {
                 guard alvo == chave else { return }
                 dia = copia; extras = e; audios = Servidor.audiosGuardados(alvo)
                 Task { await atualizarPelaRede(alvo) }
-                if UserDefaults.standard.string(forKey: "abrirCompartilhar") != nil { abrirDepuracao(copia) }
-                if let q = UserDefaults.standard.string(forKey: "ouvir"), audios.contains(q) { ouvir(q, copia) }
+                if Depuracao.texto("abrirCompartilhar") != nil { abrirDepuracao(copia) }
+                if let q = Depuracao.texto("ouvir"), audios.contains(q) { ouvir(q, copia) }
                 return
             }
             let d = try await Servidor.compartilhado.dia(alvo)
@@ -441,9 +441,9 @@ struct HojeView: View {
                 guard alvo == chave else { return }
                 audios = a
             }
-            if UserDefaults.standard.string(forKey: "abrirCompartilhar") != nil { abrirDepuracao(d) }
+            if Depuracao.texto("abrirCompartilhar") != nil { abrirDepuracao(d) }
             // Depuração: `-ouvir evangelho` (ou salmo, primeira-leitura…) abre a tela de ouvir ao carregar
-            if let q = UserDefaults.standard.string(forKey: "ouvir"), audios.contains(q), alvo == chave { ouvir(q, d) }
+            if let q = Depuracao.texto("ouvir"), audios.contains(q), alvo == chave { ouvir(q, d) }
         } catch { if alvo == chave { erro = true } }
     }
 

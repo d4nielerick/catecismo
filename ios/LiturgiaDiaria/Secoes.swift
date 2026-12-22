@@ -70,7 +70,7 @@ struct ResumoView: View {
     let texto: String
     let hoje: Bool
     let cor: String
-    @State private var aberto = UserDefaults.standard.bool(forKey: "abrirResumo")   // depuração
+    @State private var aberto = Depuracao.ligado("abrirResumo")   // depuração
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -147,7 +147,7 @@ struct MissaExtra: View {
 struct Alternativa: View {
     let leitura: Leitura
     let dia: Dia
-    @State private var aberta = UserDefaults.standard.bool(forKey: "abrirAlternativas")   // depuração
+    @State private var aberta = Depuracao.ligado("abrirAlternativas")   // depuração
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {

@@ -3,8 +3,9 @@
 <!--
   Manifesto de privacidade exigido pela App Store.
   O app não rastreia nem coleta dados de quem usa: só lê os arquivos públicos de santadoutrina.com
-  (e o resumo do santo na Wikipédia). A única API com motivo declarado é o UserDefaults, que guarda
-  no próprio aparelho as escolhas da pessoa (tamanho do texto, avisos das 6h, música ao ouvir, card).
+  (e o resumo do santo na Wikipédia). APIs com motivo declarado: o UserDefaults (CA92.1), que guarda
+  no próprio aparelho as escolhas da pessoa (tamanho do texto, avisos das 6h, música ao ouvir, card),
+  e a data dos arquivos (C617.1), só das cópias guardadas na pasta do app, para saber quando renovar.
 -->
 <plist version="1.0">
 <dict>
@@ -22,6 +23,14 @@
 			<key>NSPrivacyAccessedAPITypeReasons</key>
 			<array>
 				<string>CA92.1</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryFileTimestamp</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>C617.1</string>
 			</array>
 		</dict>
 	</array>

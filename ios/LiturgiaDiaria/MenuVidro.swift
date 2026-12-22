@@ -23,6 +23,7 @@ struct MenuVidro<Pecas: View>: View {
     @ViewBuilder let barra: () -> Pecas
     @AppStorage(TamanhoTexto.chave) private var escala = TamanhoTexto.padrao
     @State private var avisoNegado = false
+    @State private var sobreApp = false
     @Environment(\.openURL) private var abrirURL
 
     private let raio: CGFloat = 34
@@ -100,7 +101,15 @@ struct MenuVidro<Pecas: View>: View {
             secaoAvisos
             separador
             compartilhar
+            Button { sobreApp = true } label: {
+                Text("Sobre o app").font(Estilo.sans(13, .medium)).foregroundStyle(Estilo.suave)
+                    .frame(maxWidth: .infinity).frame(minHeight: 44).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .padding(.top, 6).padding(.bottom, -12)
+            .accessibilityHint("Créditos dos textos, privacidade e contato")
         }
+        .sheet(isPresented: $sobreApp) { SobreAppView() }
         .padding(.horizontal, 22)
         .padding(.top, 22)
         .padding(.bottom, 20)

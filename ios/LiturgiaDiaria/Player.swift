@@ -158,7 +158,7 @@ final class Player: ObservableObject {
             prepararVoz(Servidor.urlAudio(dia: alvoDia, nome: nome))
             tocar()
             // Depuração: `-ouvirEm 40` começa a primeira leitura aberta nesse segundo
-            let em = UserDefaults.standard.double(forKey: "ouvirEm")
+            let em = Double(Depuracao.texto("ouvirEm") ?? "") ?? 0
             if em > 0, !pulouDepuracao { pulouDepuracao = true; ir(para: em) }
         }
     }
