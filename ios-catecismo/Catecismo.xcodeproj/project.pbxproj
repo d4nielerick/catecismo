@@ -9,20 +9,26 @@
 /* Begin PBXBuildFile section */
 		01DAF4281134EAAD89DBFA5A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 84840DF2D1E5EAC63C3F6CB7 /* PrivacyInfo.xcprivacy */; };
 		0F5A59B0B7E8C08ED56DB864 /* Sumario.swift in Sources */ = {isa = PBXBuildFile; fileRef = B70D50CAF115551D150B340D /* Sumario.swift */; };
+		1D8E6DD701C7AB2F94B9451B /* TemasTelas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46F281208EEC5A9368E0B3C7 /* TemasTelas.swift */; };
 		27E90B21AD9FF5BF1C4096DA /* Buscar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B8BDFCA12ABF27DBA531995 /* Buscar.swift */; };
 		2E8EAA44B53BFCEDEE78EF41 /* Titulos.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2178D7BD8687222A49BA5A82 /* Titulos.swift */; };
 		3FA6C92F3EDA53934D5D462E /* inria-serif-400-italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 74F85674F49EC07BF7C79681 /* inria-serif-400-italic.ttf */; };
 		4212759DFA9B7333D4FD3C35 /* inria-serif-400.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 369D42ED51776BD9C658441B /* inria-serif-400.ttf */; };
 		4A0B82F93A6CDF7492732084 /* Ler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A935E7192846B64BE66A65C3 /* Ler.swift */; };
+		62CF47D82FE3DAFFE2C1A8DF /* Temas.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6956A44CFC2DDE7BACB4DCB /* Temas.swift */; };
 		6C251ED5772EC97AB4080192 /* Guardados.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96E1A007BB407610C671797C /* Guardados.swift */; };
 		6D61878E3251D08189256734 /* catecismo.json in Resources */ = {isa = PBXBuildFile; fileRef = E399CB3F5601B182F52C352F /* catecismo.json */; };
 		71B1DD8A87D2AB31777E5CE2 /* Acervo.swift in Sources */ = {isa = PBXBuildFile; fileRef = C38D299FA97D0FE1C968220B /* Acervo.swift */; };
 		76B5513A9EFE912774B162BC /* CatecismoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 419DB85FAB4898074785F1FF /* CatecismoApp.swift */; };
 		78AF2C5E203B63A981E35B11 /* CompartilharTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A722E1993F085503991ADA6 /* CompartilharTests.swift */; };
 		7F39BE6DD297F5B6534DB17F /* Marcados.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7396C4D1ABC4EEF884E5B4C /* Marcados.swift */; };
+		917EE3EBCBDD5C224FADDC2E /* Busca.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8963C18DAC7F98F2813042C3 /* Busca.swift */; };
 		9A7D2DD3E32C7BBDDE543489 /* inria-serif-700.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2D246D77C6C12C9660C1CADF /* inria-serif-700.ttf */; };
+		A08D575B41DECA9549572CBC /* BuscaTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BDF7C38481454EF30C70CED /* BuscaTests.swift */; };
 		A11C113E0CC365B9DE075915 /* Leitura.swift in Sources */ = {isa = PBXBuildFile; fileRef = A43DAA136E033DE4927599FA /* Leitura.swift */; };
+		AAC6DC9A6A08376C895FF019 /* TemasTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B97F5FCE63DC4729DBE695DC /* TemasTests.swift */; };
 		B92BAFD2D86F8AEB403E39F3 /* Compartilhar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D08FB1ECDB09EE377142881 /* Compartilhar.swift */; };
+		C23BB0C0DCFD6A40258D5415 /* esperados-busca.json in Resources */ = {isa = PBXBuildFile; fileRef = 676BD6521FE19D2D401845BB /* esperados-busca.json */; };
 		C7A2EBC2A8AD3A1E35EBF3D3 /* MarcadosTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F749DDE28A9A30E3497E184 /* MarcadosTests.swift */; };
 		DF3C5E0D5690A493B930C708 /* Cores.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BEA4BA60CB5FD744467C751 /* Cores.swift */; };
 		E59E97D8794AF5539F019576 /* Raiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C4AB84270C3A253725F1151 /* Raiz.swift */; };
@@ -51,16 +57,22 @@
 		369D42ED51776BD9C658441B /* inria-serif-400.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "inria-serif-400.ttf"; sourceTree = "<group>"; };
 		3B8BDFCA12ABF27DBA531995 /* Buscar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Buscar.swift; sourceTree = "<group>"; };
 		419DB85FAB4898074785F1FF /* CatecismoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatecismoApp.swift; sourceTree = "<group>"; };
+		46F281208EEC5A9368E0B3C7 /* TemasTelas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemasTelas.swift; sourceTree = "<group>"; };
 		4BEA4BA60CB5FD744467C751 /* Cores.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cores.swift; sourceTree = "<group>"; };
+		676BD6521FE19D2D401845BB /* esperados-busca.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "esperados-busca.json"; sourceTree = "<group>"; };
+		6BDF7C38481454EF30C70CED /* BuscaTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuscaTests.swift; sourceTree = "<group>"; };
 		74F85674F49EC07BF7C79681 /* inria-serif-400-italic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "inria-serif-400-italic.ttf"; sourceTree = "<group>"; };
 		84840DF2D1E5EAC63C3F6CB7 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		8963C18DAC7F98F2813042C3 /* Busca.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Busca.swift; sourceTree = "<group>"; };
 		8F749DDE28A9A30E3497E184 /* MarcadosTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarcadosTests.swift; sourceTree = "<group>"; };
 		96E1A007BB407610C671797C /* Guardados.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Guardados.swift; sourceTree = "<group>"; };
 		982744E2F080FEF828827B87 /* Catecismo.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Catecismo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A43DAA136E033DE4927599FA /* Leitura.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Leitura.swift; sourceTree = "<group>"; };
+		A6956A44CFC2DDE7BACB4DCB /* Temas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Temas.swift; sourceTree = "<group>"; };
 		A778DA55DB29B729ED98CF10 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		A935E7192846B64BE66A65C3 /* Ler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ler.swift; sourceTree = "<group>"; };
 		B70D50CAF115551D150B340D /* Sumario.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sumario.swift; sourceTree = "<group>"; };
+		B97F5FCE63DC4729DBE695DC /* TemasTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemasTests.swift; sourceTree = "<group>"; };
 		C38D299FA97D0FE1C968220B /* Acervo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Acervo.swift; sourceTree = "<group>"; };
 		CCF3BD0CE971DAAB10727FC5 /* notas.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = notas.json; path = ../data/notas.json; sourceTree = "<group>"; };
 		E399CB3F5601B182F52C352F /* catecismo.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = catecismo.json; path = ../data/catecismo.json; sourceTree = "<group>"; };
@@ -91,8 +103,11 @@
 		97C433706189EA0CCB2446F2 /* CatecismoTests */ = {
 			isa = PBXGroup;
 			children = (
+				6BDF7C38481454EF30C70CED /* BuscaTests.swift */,
 				0A722E1993F085503991ADA6 /* CompartilharTests.swift */,
+				676BD6521FE19D2D401845BB /* esperados-busca.json */,
 				8F749DDE28A9A30E3497E184 /* MarcadosTests.swift */,
+				B97F5FCE63DC4729DBE695DC /* TemasTests.swift */,
 			);
 			path = CatecismoTests;
 			sourceTree = "<group>";
@@ -111,6 +126,7 @@
 			isa = PBXGroup;
 			children = (
 				C38D299FA97D0FE1C968220B /* Acervo.swift */,
+				8963C18DAC7F98F2813042C3 /* Busca.swift */,
 				3B8BDFCA12ABF27DBA531995 /* Buscar.swift */,
 				419DB85FAB4898074785F1FF /* CatecismoApp.swift */,
 				2D08FB1ECDB09EE377142881 /* Compartilhar.swift */,
@@ -123,6 +139,8 @@
 				84840DF2D1E5EAC63C3F6CB7 /* PrivacyInfo.xcprivacy */,
 				1C4AB84270C3A253725F1151 /* Raiz.swift */,
 				B70D50CAF115551D150B340D /* Sumario.swift */,
+				A6956A44CFC2DDE7BACB4DCB /* Temas.swift */,
+				46F281208EEC5A9368E0B3C7 /* TemasTelas.swift */,
 				2178D7BD8687222A49BA5A82 /* Titulos.swift */,
 				CA5207B9066F459DFDF07FC7 /* Fontes */,
 			);
@@ -146,6 +164,7 @@
 			buildConfigurationList = 4B2B1171981355BD510EBB6A /* Build configuration list for PBXNativeTarget "CatecismoTests" */;
 			buildPhases = (
 				11030A544E26A7674F4BC979 /* Sources */,
+				2F5CED4570281CAF123D5AC9 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -216,6 +235,14 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		2F5CED4570281CAF123D5AC9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C23BB0C0DCFD6A40258D5415 /* esperados-busca.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		FF0B20EA4B03AF5B20F8CB2D /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -237,8 +264,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A08D575B41DECA9549572CBC /* BuscaTests.swift in Sources */,
 				78AF2C5E203B63A981E35B11 /* CompartilharTests.swift in Sources */,
 				C7A2EBC2A8AD3A1E35EBF3D3 /* MarcadosTests.swift in Sources */,
+				AAC6DC9A6A08376C895FF019 /* TemasTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -247,6 +276,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				71B1DD8A87D2AB31777E5CE2 /* Acervo.swift in Sources */,
+				917EE3EBCBDD5C224FADDC2E /* Busca.swift in Sources */,
 				27E90B21AD9FF5BF1C4096DA /* Buscar.swift in Sources */,
 				76B5513A9EFE912774B162BC /* CatecismoApp.swift in Sources */,
 				B92BAFD2D86F8AEB403E39F3 /* Compartilhar.swift in Sources */,
@@ -257,6 +287,8 @@
 				7F39BE6DD297F5B6534DB17F /* Marcados.swift in Sources */,
 				E59E97D8794AF5539F019576 /* Raiz.swift in Sources */,
 				0F5A59B0B7E8C08ED56DB864 /* Sumario.swift in Sources */,
+				62CF47D82FE3DAFFE2C1A8DF /* Temas.swift in Sources */,
+				1D8E6DD701C7AB2F94B9451B /* TemasTelas.swift in Sources */,
 				2E8EAA44B53BFCEDEE78EF41 /* Titulos.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

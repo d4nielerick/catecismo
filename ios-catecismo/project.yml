@@ -48,7 +48,9 @@ targets:
     type: bundle.unit-test
     platform: iOS
     sources:
+      # gera-esperados.mjs roda a busca do site com node e grava esperados-busca.json; não entra no pacote.
       - path: CatecismoTests
+        excludes: ["*.mjs"]
     dependencies:
       - target: Catecismo
     settings:
