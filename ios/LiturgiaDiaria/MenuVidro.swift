@@ -17,6 +17,8 @@ struct MenuVidro<Pecas: View>: View {
     @Binding var data: Date
     @Binding var avisos: Bool
     @Binding var aberto: Bool
+    /// Primeiro e último dia com leituras: fora disso as setas de dia ficam apagadas.
+    var limites: (String, String)? = nil
     /// Diâmetro das peças da barra (--lp-barra).
     let lado: CGFloat
     let ns: Namespace.ID
@@ -156,6 +158,7 @@ struct MenuVidro<Pecas: View>: View {
                     Text("← " + Cabecalho.dataCurta(ant)).font(Estilo.titulo(19)).lineLimit(1).fixedSize()
                 }
                 .modifier(BotaoVidro(compacto: true))
+                .disabled(!tem(ant)).opacity(tem(ant) ? 1 : 0.35)
                 .accessibilityLabel("Dia anterior, \(Datas.longa(ant))")
                 Spacer(minLength: 0)
                 VStack(spacing: 2) {
@@ -172,6 +175,7 @@ struct MenuVidro<Pecas: View>: View {
                     Text(Cabecalho.dataCurta(prox) + " →").font(Estilo.titulo(19)).lineLimit(1).fixedSize()
                 }
                 .modifier(BotaoVidro(compacto: true))
+                .disabled(!tem(prox)).opacity(tem(prox) ? 1 : 0.35)
                 .accessibilityLabel("Próximo dia, \(Datas.longa(prox))")
             }
             .foregroundStyle(Estilo.tinta)
@@ -188,6 +192,12 @@ struct MenuVidro<Pecas: View>: View {
             .accessibilityLabel(ehHoje ? "Já está no dia de hoje" : "Hoje")
             .accessibilityRemoveTraits(ehHoje ? .isButton : [])
         }
+    }
+
+    private func tem(_ d: Date) -> Bool {
+        guard let l = limites else { return true }
+        let k = Datas.chave(d)
+        return k >= l.0 && k <= l.1
     }
 
     private func mover(_ d: Date) {

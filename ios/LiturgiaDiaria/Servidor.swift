@@ -1,6 +1,9 @@
 import Foundation
 import UIKit
 
+/// O site respondeu que o dia não existe (404): não é falta de internet, e tentar de novo não adianta.
+enum ErroDia: Error { case semLeituras }
+
 /// Lê o que o site já publica. O app não tem servidor próprio: tudo vem de santadoutrina.com.
 actor Servidor {
     static let compartilhado = Servidor()
@@ -69,12 +72,14 @@ actor Servidor {
 
     private func baixar(_ chave: String) async throws -> Dia? { try await baixarComDados(chave)?.0 }
 
-    /// Baixa o dia do site e guarda no disco e na memória. nil se o site não respondeu 200.
+    /// Baixa o dia do site e guarda no disco e na memória. nil se o site não respondeu 200;
+    /// no 404 (dia que o site não tem) lança ErroDia.semLeituras.
     private func baixarComDados(_ chave: String) async throws -> (Dia, Data)? {
         var req = URLRequest(url: Self.base.appendingPathComponent("data/liturgia/\(chave).json"))
         req.cachePolicy = .reloadRevalidatingCacheData
         req.timeoutInterval = 8
         let (dados, resp) = try await sessao.data(for: req)
+        if (resp as? HTTPURLResponse)?.statusCode == 404 { throw ErroDia.semLeituras }
         guard (resp as? HTTPURLResponse)?.statusCode == 200 else { return nil }
         let d = try JSONDecoder().decode(Dia.self, from: dados)
         try? dados.write(to: arquivoDia(chave), options: .atomic)
