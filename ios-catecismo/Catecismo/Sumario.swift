@@ -125,3 +125,11 @@ enum Sumario {
         }
     }
 }
+
+extension ParteSumario {
+    /// A parte inteira é uma linha só, com o mesmo nome (o Prólogo).
+    var eUmTrechoSo: Bool {
+        if entradas.count == 1, case .folha(let f) = entradas[0] { return f.titulo == titulo }
+        return false
+    }
+}
