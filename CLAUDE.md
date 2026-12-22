@@ -138,7 +138,7 @@ Deploy a partir de um clone local com a `main` atualizada:
 
 ```bash
 rsync -az --delete \
-  --exclude={.git,.gitignore,api-server.mjs,'api-server.mjs.bak*','.env*',/.claude/,/.vercel/,/catecismo/,/instagram-posts/,'*.bak','*.bak.*',.DS_Store,/liturgiadiaria/hoje.html,/liturgiadiaria/instagram/reels/,/ios/,/liturgiadiaria/missa/,/data/liturgia-oracoes/,'*.bak-*',/liturgiadiaria/instagram/stories/,/video/,/scripts/reels/transicoes/,/_abertura-teste.html,/.vscode/,/.impeccable/,__pycache__,/.github/,/.vercelignore} \
+  --exclude={.git,.gitignore,api-server.mjs,'api-server.mjs.bak*','.env*',/.claude/,/.vercel/,/catecismo/,/instagram-posts/,'*.bak','*.bak.*',.DS_Store,/liturgiadiaria/hoje.html,/liturgiadiaria/instagram/reels/,/ios/,/ios-catecismo/,/liturgiadiaria/missa/,/data/liturgia-oracoes/,'*.bak-*',/liturgiadiaria/instagram/stories/,/video/,/scripts/reels/transicoes/,/_abertura-teste.html,/.vscode/,/.impeccable/,__pycache__,/.github/,/.vercelignore} \
   ./ vps:/opt/mediaserver/catecismo/
 ```
 

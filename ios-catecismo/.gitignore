@@ -1,0 +1,6 @@
+*.xcodeproj/xcuserdata
+build/
+DerivedData/
+
+# O .gitignore da raiz ignora "catecismo/" (uma pasta antiga) e, no Mac, isso pega esta também.
+!Catecismo/
