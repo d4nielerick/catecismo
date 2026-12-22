@@ -19,7 +19,10 @@ struct HojeView: View {
     @State private var comDicas = (Posicao.deHoje()?.y ?? 0) < 200
     @Environment(\.scenePhase) private var fase
     @State private var dia: Dia?
-    @State private var erro = false
+    /// Por que o dia não abriu: sem internet (tenta de novo sozinho) ou dia que o site não tem.
+    enum Falha { case rede, semLeituras }
+    @State private var erro: Falha?
+    @StateObject private var rede = Rede()
     @State private var audios: Set<String> = []
     @State private var avisos = Avisos.ligados()
     /// Depuração: `-abrirMenu YES` nos argumentos de lançamento abre o menu ao iniciar.
@@ -59,7 +62,7 @@ struct HojeView: View {
                             Color.clear.frame(height: 0).id("topo")
                             cabecalho
                             Rectangle().fill(Estilo.linha).frame(height: 1).padding(.top, 28)
-                            Calendario(selecionado: $data, destaques: destaques)
+                            Calendario(selecionado: $data, destaques: destaques, limites: limites)
                                 .padding(.top, 28)
                             conteudo
                             if dia != nil, comDicas {
@@ -86,7 +89,7 @@ struct HojeView: View {
                         Estilo.fundo.frame(height: g.safeAreaInsets.top).ignoresSafeArea(edges: .top)
                     }.allowsHitTesting(false)
                     Moldura().ignoresSafeArea()
-                    MenuVidro(data: $data, avisos: $avisos, aberto: $menuAberto, lado: lado, ns: vidro) {
+                    MenuVidro(data: $data, avisos: $avisos, aberto: $menuAberto, limites: limites, lado: lado, ns: vidro) {
                         BarraLeituras(blocos: abas, ativa: ativa, lado: lado,
                                       larguraAba: Barra.larguraAba(largura: tela.size.width, abas: abas.count, lado: lado), ns: vidro,
                                       anterior: existe(-1), proximo: existe(1),
@@ -127,10 +130,18 @@ struct HojeView: View {
         .environmentObject(player)
         .onChange(of: fase) { _, f in
             if f == .background { Guardados.pedirProxima() }
-            if f == .active { virouODia() }
+            if f == .active {
+                virouODia()
+                if erro == .rede { Task { await carregar() } }
+                // as notificações podem ter sido desligadas nos Ajustes enquanto o app estava fechado
+                Task { let ok = await Avisos.conferir(); if avisos != ok { avisos = ok } }
+            }
             else if dia != nil {
                 Posicao(hoje: hojeVisto, dia: chave, y: pagina.y, altura: pagina.altura).guardar()
             }
+        }
+        .onChange(of: rede.ligada) { _, voltou in
+            if voltou, erro == .rede { Task { await carregar() } }   // a internet voltou: tenta sozinho
         }
         .onChange(of: avisos) { _, ligado in
             DicaAvisos.desligados = !ligado
@@ -157,6 +168,8 @@ struct HojeView: View {
                 destaques = Dictionary(i.destaques.map { ($0.data, $0) }, uniquingKeysWith: { a, _ in a })
                 if let a = i.inicio, let b = i.fim { limites = (a, b) }
             }
+            let ok = await Avisos.conferir()
+            if avisos != ok { avisos = ok }
             await Guardados.renovar()
         }
     }
@@ -331,12 +344,21 @@ struct HojeView: View {
                 }
             }
             .padding(.top, 56)
-        } else if erro {
+        } else if let erro {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Sem conexão").font(Estilo.titulo(32)).foregroundStyle(Estilo.tinta)
-                Text("Não foi possível carregar as leituras deste dia.").font(Estilo.leituraD(16)).foregroundStyle(Estilo.texto)
-                Button("TENTAR DE NOVO") { Task { await carregar() } }
-                    .font(Estilo.sans(11, .semibold)).kerning(0.9).foregroundStyle(Estilo.vermelho)
+                if erro == .semLeituras {
+                    Text("Sem leituras").font(Estilo.titulo(32)).foregroundStyle(Estilo.tinta)
+                    Text("Ainda não há leituras para este dia.").font(Estilo.leituraD(16)).foregroundStyle(Estilo.texto)
+                    Button("VOLTAR PARA HOJE") { player.parar(); data = Date() }
+                        .font(Estilo.sans(11, .semibold)).kerning(0.9).foregroundStyle(Estilo.vermelho)
+                        .frame(minHeight: 44)
+                } else {
+                    Text("Sem conexão").font(Estilo.titulo(32)).foregroundStyle(Estilo.tinta)
+                    Text("Não foi possível carregar as leituras deste dia.").font(Estilo.leituraD(16)).foregroundStyle(Estilo.texto)
+                    Button("TENTAR DE NOVO") { Task { await carregar() } }
+                        .font(Estilo.sans(11, .semibold)).kerning(0.9).foregroundStyle(Estilo.vermelho)
+                        .frame(minHeight: 44)
+                }
             }
             .padding(.top, 56)
         } else {
@@ -350,11 +372,11 @@ struct HojeView: View {
         HStack {
             Button { mover(-1); rolagem.scrollTo("topo") } label: {
                 Text("← " + Cabecalho.dataCurta(Calendar.current.date(byAdding: .day, value: -1, to: data)!))
-            }.accessibilityLabel("Dia anterior")
+            }.accessibilityLabel("Dia anterior").disabled(!existe(-1)).opacity(existe(-1) ? 1 : 0.3)
             Spacer()
             Button { mover(1); rolagem.scrollTo("topo") } label: {
                 Text(Cabecalho.dataCurta(Calendar.current.date(byAdding: .day, value: 1, to: data)!) + " →")
-            }.accessibilityLabel("Próximo dia")
+            }.accessibilityLabel("Próximo dia").disabled(!existe(1)).opacity(existe(1) ? 1 : 0.3)
         }
         .font(Estilo.titulo(24)).foregroundStyle(Estilo.tinta)
         .padding(.top, 64)
@@ -407,7 +429,7 @@ struct HojeView: View {
     }
 
     private func carregar() async {
-        dia = nil; erro = false; audios = []; ativa = 0; travadaAte = .distantPast; extras = ExtrasDoDia()
+        dia = nil; erro = nil; audios = []; ativa = 0; travadaAte = .distantPast; extras = ExtrasDoDia()
         player.parar()
         let alvo = chave
         do {
@@ -444,7 +466,7 @@ struct HojeView: View {
             if Depuracao.texto("abrirCompartilhar") != nil { abrirDepuracao(d) }
             // Depuração: `-ouvir evangelho` (ou salmo, primeira-leitura…) abre a tela de ouvir ao carregar
             if let q = Depuracao.texto("ouvir"), audios.contains(q), alvo == chave { ouvir(q, d) }
-        } catch { if alvo == chave { erro = true } }
+        } catch { if alvo == chave { erro = (error as? ErroDia) == .semLeituras ? .semLeituras : .rede } }
     }
 
     /// Depois de abrir pela cópia: pergunta ao site pelo dia, pelos extras e pelas vozes, e troca só o que mudou.
