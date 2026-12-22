@@ -14,6 +14,7 @@
 		2E8EAA44B53BFCEDEE78EF41 /* Titulos.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2178D7BD8687222A49BA5A82 /* Titulos.swift */; };
 		3FA6C92F3EDA53934D5D462E /* inria-serif-400-italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 74F85674F49EC07BF7C79681 /* inria-serif-400-italic.ttf */; };
 		4212759DFA9B7333D4FD3C35 /* inria-serif-400.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 369D42ED51776BD9C658441B /* inria-serif-400.ttf */; };
+		42D3E49BC6A65054D9A11AE9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2964B71ACE8A726F5A6B1FEC /* Assets.xcassets */; };
 		4A0B82F93A6CDF7492732084 /* Ler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A935E7192846B64BE66A65C3 /* Ler.swift */; };
 		62CF47D82FE3DAFFE2C1A8DF /* Temas.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6956A44CFC2DDE7BACB4DCB /* Temas.swift */; };
 		6C251ED5772EC97AB4080192 /* Guardados.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96E1A007BB407610C671797C /* Guardados.swift */; };
@@ -36,6 +37,7 @@
 		EEE7FA4E14EDAB708CDA45B7 /* Sobre.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6865012CD3F1336F7B0F6E0D /* Sobre.swift */; };
 		F588CF5B65A35301E9E4473A /* indice_analitico.json in Resources */ = {isa = PBXBuildFile; fileRef = 349DD140441CE36B48EEBBA5 /* indice_analitico.json */; };
 		F89E085CE4CF3E1B64903B37 /* notas.json in Resources */ = {isa = PBXBuildFile; fileRef = CCF3BD0CE971DAAB10727FC5 /* notas.json */; };
+		FD58C30CD77369306C79E9A7 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = FC5023FE3A4F29C9E8385BAB /* AppIcon.icon */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -53,6 +55,7 @@
 		1C4AB84270C3A253725F1151 /* Raiz.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Raiz.swift; sourceTree = "<group>"; };
 		2178D7BD8687222A49BA5A82 /* Titulos.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Titulos.swift; sourceTree = "<group>"; };
 		295B72C09EC0AB16917AD35D /* CatecismoTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CatecismoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		2964B71ACE8A726F5A6B1FEC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		2D08FB1ECDB09EE377142881 /* Compartilhar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Compartilhar.swift; sourceTree = "<group>"; };
 		2D246D77C6C12C9660C1CADF /* inria-serif-700.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "inria-serif-700.ttf"; sourceTree = "<group>"; };
 		349DD140441CE36B48EEBBA5 /* indice_analitico.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = indice_analitico.json; path = ../data/indice_analitico.json; sourceTree = "<group>"; };
@@ -81,6 +84,7 @@
 		CCF3BD0CE971DAAB10727FC5 /* notas.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = notas.json; path = ../data/notas.json; sourceTree = "<group>"; };
 		E399CB3F5601B182F52C352F /* catecismo.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = catecismo.json; path = ../data/catecismo.json; sourceTree = "<group>"; };
 		F7396C4D1ABC4EEF884E5B4C /* Marcados.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Marcados.swift; sourceTree = "<group>"; };
+		FC5023FE3A4F29C9E8385BAB /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -131,6 +135,8 @@
 			isa = PBXGroup;
 			children = (
 				C38D299FA97D0FE1C968220B /* Acervo.swift */,
+				FC5023FE3A4F29C9E8385BAB /* AppIcon.icon */,
+				2964B71ACE8A726F5A6B1FEC /* Assets.xcassets */,
 				8963C18DAC7F98F2813042C3 /* Busca.swift */,
 				3B8BDFCA12ABF27DBA531995 /* Buscar.swift */,
 				419DB85FAB4898074785F1FF /* CatecismoApp.swift */,
@@ -253,6 +259,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FD58C30CD77369306C79E9A7 /* AppIcon.icon in Resources */,
+				42D3E49BC6A65054D9A11AE9 /* Assets.xcassets in Resources */,
 				01DAF4281134EAAD89DBFA5A /* PrivacyInfo.xcprivacy in Resources */,
 				6D61878E3251D08189256734 /* catecismo.json in Resources */,
 				F588CF5B65A35301E9E4473A /* indice_analitico.json in Resources */,
