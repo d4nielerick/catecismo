@@ -13,14 +13,11 @@ struct Dia: Codable, Equatable {
 
     /// blocosDaMissa (render.mjs): a leitura "à escolha" (alternativa) entra no bloco da anterior,
     /// então a Páscoa, com duas 2ª Leituras e dois Evangelhos, tem um bloco (e uma aba) de cada.
-    var blocos: [Bloco] {
-        var bs: [Bloco] = []
-        for l in leituras {
-            if l.alternativa, !bs.isEmpty { bs[bs.count - 1].alternativas.append(l); continue }
-            bs.append(Bloco(leitura: l, alternativas: []))
-        }
-        return bs
-    }
+    var blocos: [Bloco] { missas.first?.blocos ?? [] }
+
+    /// As outras missas do dia (Vigília e Noite do Natal, Aurora, Vigília Pascal…), que o site
+    /// mostra recolhidas depois da principal (conteudoDoDia em render.mjs).
+    var outrasMissas: [Missa] { Array(missas.dropFirst()) }
 }
 
 /// Uma leitura da página com as suas alternativas ("ou…").
@@ -33,7 +30,17 @@ struct Bloco: Identifiable {
 }
 
 struct Missa: Codable, Equatable {
+    let nome: String?         // só nas missas além da principal: "Missa da Noite"
     let leituras: [Leitura]
+
+    var blocos: [Bloco] {
+        var bs: [Bloco] = []
+        for l in leituras {
+            if l.alternativa, !bs.isEmpty { bs[bs.count - 1].alternativas.append(l); continue }
+            bs.append(Bloco(leitura: l, alternativas: []))
+        }
+        return bs
+    }
 }
 
 struct Leitura: Codable, Equatable, Identifiable {

@@ -326,6 +326,9 @@ struct HojeView: View {
                         }
                     }
                 }
+                ForEach(Array(dia.outrasMissas.enumerated()), id: \.offset) { _, m in
+                    MissaExtra(missa: m, dia: dia)
+                }
             }
             .padding(.top, 56)
         } else if erro {
