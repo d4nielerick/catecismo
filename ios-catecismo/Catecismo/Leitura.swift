@@ -144,17 +144,15 @@ struct LeituraView: View {
 /// Um parágrafo: o número em vermelho e o texto, com os números das notas tocáveis.
 struct ParagrafoView: View {
     static let esquema = "catecismo-nota"
-    private static let marcador = try! NSRegularExpression(pattern: #" ?\((\d+)\)"#)
+    private static let marcador = Compartilhar.marcador
 
+    @Environment(Marcados.self) private var marcados
     let paragrafo: Paragrafo
     let notas: [String: String]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(verbatim: String(paragrafo.numero))
-                .font(Estilo.sans(13, .bold))
-                .foregroundStyle(Estilo.vermelho)
-                .accessibilityLabel("Parágrafo \(paragrafo.numero)")
+        VStack(alignment: .leading, spacing: 2) {
+            numero
             ForEach(Array(blocos.enumerated()), id: \.offset) { _, bloco in
                 Text(bloco)
                     .font(Estilo.leituraD(Estilo.corpo))
@@ -164,6 +162,36 @@ struct ParagrafoView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
+    }
+
+    /// O número abre o menu de guardar e compartilhar; o marcador cheio ao lado diz que o parágrafo está guardado.
+    private var numero: some View {
+        let guardado = marcados.tem(paragrafo.numero)
+        return Menu {
+            Button {
+                marcados.alternar(paragrafo.numero)
+            } label: {
+                Label(guardado ? "Tirar dos guardados" : "Guardar", systemImage: guardado ? "bookmark.slash" : "bookmark")
+            }
+            ShareLink(item: Compartilhar.texto(paragrafo, notas: notas)) {
+                Label("Compartilhar", systemImage: "square.and.arrow.up")
+            }
+        } label: {
+            HStack(spacing: 6) {
+                Text(verbatim: String(paragrafo.numero))
+                    .font(Estilo.sans(13, .bold))
+                    .foregroundStyle(Estilo.vermelho)
+                Image(systemName: guardado ? "bookmark.fill" : "ellipsis")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(guardado ? Estilo.vermelho : Estilo.suave)
+            }
+            .padding(.vertical, 6)
+            .padding(.trailing, 16)
+            .contentShape(Rectangle())
+        }
+        .sensoryFeedback(.selection, trigger: guardado)
+        .accessibilityLabel(guardado ? "Parágrafo \(paragrafo.numero), guardado" : "Parágrafo \(paragrafo.numero)")
+        .accessibilityHint("Guardar ou compartilhar")
     }
 
     /// Cada linha do texto vira um bloco; "(578)" vira o número da nota no alto, quando a nota existe.
