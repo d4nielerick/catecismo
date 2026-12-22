@@ -16,8 +16,8 @@ enum Dados {
 }
 
 /// A busca em Swift tem de dar o mesmo que `buscar()` de assets/js/search.js.
-/// Os valores esperados saem de Testes/gera-esperados.mjs, que roda o search.js de verdade.
-final class BuscaTestes: XCTestCase {
+/// Os valores esperados saem de CatecismoTests/gera-esperados.mjs, que roda o search.js de verdade.
+final class BuscaTests: XCTestCase {
     private struct Esperados: Decodable {
         struct Caso: Decodable { let consulta: String; let total: Int; let numeros: [Int] }
         let paragrafos: Int
@@ -25,12 +25,12 @@ final class BuscaTestes: XCTestCase {
     }
 
     private func esperados() throws -> Esperados {
-        try Dados.ler("esperados-busca", Esperados.self, em: Bundle(for: BuscaTestes.self))
+        try Dados.ler("esperados-busca", Esperados.self, em: Bundle(for: BuscaTests.self))
     }
 
     func testIgualAoSite() throws {
         let esperados = try esperados()
-        XCTAssertEqual(Dados.paragrafos.count, esperados.paragrafos, "o Catecismo mudou: rode Testes/gera-esperados.mjs")
+        XCTAssertEqual(Dados.paragrafos.count, esperados.paragrafos, "o Catecismo mudou: rode CatecismoTests/gera-esperados.mjs")
         XCTAssertGreaterThanOrEqual(esperados.consultas.count, 15)
         for caso in esperados.consultas {
             let r = Dados.motor.buscar(caso.consulta)

@@ -14,7 +14,7 @@ targets:
     type: application
     platform: iOS
     scheme:
-      testTargets: [CatecismoTestes]
+      testTargets: [CatecismoTests]
     sources:
       - path: Catecismo
       # O texto vai dentro do app e vem direto de data/ (os arquivos gerados do site): não há cópia
@@ -44,18 +44,17 @@ targets:
         DEVELOPMENT_TEAM: NM33KUNYGF
         CODE_SIGN_STYLE: Automatic
         TARGETED_DEVICE_FAMILY: "1"
-  # Testes: comparam a busca em Swift com a do site. Os valores esperados saem de Testes/gera-esperados.mjs.
-  CatecismoTestes:
+  CatecismoTests:
     type: bundle.unit-test
     platform: iOS
     sources:
-      - path: Testes
+      # gera-esperados.mjs roda a busca do site com node e grava esperados-busca.json; não entra no pacote.
+      - path: CatecismoTests
         excludes: ["*.mjs"]
     dependencies:
       - target: Catecismo
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.danielerick.catecismo.testes
+        PRODUCT_BUNDLE_IDENTIFIER: com.danielerick.catecismo.tests
         GENERATE_INFOPLIST_FILE: YES
         DEVELOPMENT_TEAM: NM33KUNYGF
-        TARGETED_DEVICE_FAMILY: "1"

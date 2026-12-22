@@ -5,6 +5,8 @@ import SwiftUI
 struct Calendario: View {
     @Binding var selecionado: Date
     let destaques: [String: Indice.Destaque]
+    /// Primeiro e último dia com leituras ("AAAA-MM-DD"). Fora disso o dia fica apagado e não abre.
+    var limites: (String, String)? = nil
     @State private var mes: Date = Date()
 
     private let cal: Calendar = {
@@ -22,10 +24,12 @@ struct Calendario: View {
             HStack(spacing: 0) {   // setas com 44 pt de toque (o mínimo da Apple), o mesmo desenho de antes
                 Button { trocarMes(-1) } label: { Text("‹").font(.system(size: 22)).frame(width: 44, height: 44).contentShape(Rectangle()) }
                     .accessibilityLabel("Mês anterior")
+                    .disabled(!temMes(-1)).opacity(temMes(-1) ? 1 : 0.3)
                 Text(Self.nomeMes.string(from: mes).capitalizedFirst)
                     .font(Estilo.sans(15, .semibold)).foregroundStyle(Estilo.tinta).frame(minWidth: 148)
                 Button { trocarMes(1) } label: { Text("›").font(.system(size: 22)).frame(width: 44, height: 44).contentShape(Rectangle()) }
                     .accessibilityLabel("Próximo mês")
+                    .disabled(!temMes(1)).opacity(temMes(1) ? 1 : 0.3)
             }
             .foregroundStyle(Estilo.suave)
             .padding(.bottom, 3)
@@ -48,6 +52,7 @@ struct Calendario: View {
         let hoje = cal.isDateInToday(d)
         let sel = cal.isDate(d, inSameDayAs: selecionado)
         let destaque = destaques[Datas.chave(d)]
+        let tem = dentro(d)
         let ponto: Color? = destaque.map { hoje ? Estilo.fundo.opacity(0.85) : ($0.tipo == "santo" ? Color(hex: 0xc9ab6b) : Color(hex: 0x8fa6c4)) }
         return Button { selecionado = d } label: {
             Text("\(cal.component(.day, from: d))")
@@ -65,7 +70,8 @@ struct Calendario: View {
                 }
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(Datas.longa(d) + (destaque.map { ", " + $0.nome } ?? ""))
+        .disabled(!tem).opacity(tem ? 1 : 0.28)
+        .accessibilityLabel(Datas.longa(d) + (destaque.map { ", " + $0.nome } ?? "") + (tem ? "" : ", sem leituras"))
     }
 
     private var celulas: [Date?] {
@@ -76,5 +82,22 @@ struct Calendario: View {
     }
 
     private func inicioDoMes(_ d: Date) -> Date { cal.date(from: cal.dateComponents([.year, .month], from: d))! }
+    /// O dia tem leituras? (sem o índice, deixa abrir)
+    private func dentro(_ d: Date) -> Bool {
+        guard let l = limites else { return true }
+        let k = Datas.chave(d)
+        return k >= l.0 && k <= l.1
+    }
+
+    /// O mês ao lado tem algum dia com leituras?
+    private func temMes(_ n: Int) -> Bool {
+        guard let l = limites, let outro = cal.date(byAdding: .month, value: n, to: inicioDoMes(mes)) else { return true }
+        if n < 0 {
+            guard let ultimo = cal.date(byAdding: .day, value: -1, to: inicioDoMes(mes)) else { return true }
+            return Datas.chave(ultimo) >= l.0
+        }
+        return Datas.chave(outro) <= l.1
+    }
+
     private func trocarMes(_ n: Int) { mes = cal.date(byAdding: .month, value: n, to: mes)! }
 }

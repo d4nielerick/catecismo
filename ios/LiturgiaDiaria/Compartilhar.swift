@@ -53,12 +53,12 @@ struct CompartilharView: View {
         _conteudo = State(initialValue: c)
         var s = Slide(modo: pedido.dia != nil && pedido.leitura != nil && !pedido.noTrecho ? .leitura : .trecho)
         // depuração: -modoCard trecho|todas e -layoutCard 0…2
-        switch UserDefaults.standard.string(forKey: "modoCard") {
+        switch Depuracao.texto("modoCard") {
         case "trecho": s.modo = .trecho
         case "todas" where pedido.dia != nil: s.modo = .todas
         default: break
         }
-        if s.modo == .trecho { s.i = min(max(UserDefaults.standard.integer(forKey: "layoutCard"), 0), 2) }
+        if s.modo == .trecho { s.i = min(max(Depuracao.inteiro("layoutCard"), 0), 2) }
         _slide = State(initialValue: s)
     }
 
@@ -355,10 +355,10 @@ struct CompartilharView: View {
             }
         }
         if comPaginas { await prepararPaginas(modo) }
-        if UserDefaults.standard.bool(forKey: "escolherTrecho"), versos != nil { escolhendo = true }   // depuração
+        if Depuracao.ligado("escolherTrecho"), versos != nil { escolhendo = true }   // depuração
         if let p = pedido.fotos.first { arte = await Servidor.compartilhado.imagem(p.caminho) }
         await desenharCards()
-        if let a = UserDefaults.standard.string(forKey: "acaoCard") {   // depuração: -acaoCard mais|salvar|instagram
+        if let a = Depuracao.texto("acaoCard") {   // depuração: -acaoCard mais|salvar|instagram
             try? await Task.sleep(for: .milliseconds(600))
             enviar(a == "salvar" ? .salvar : a == "instagram" ? .instagram : .mais)
         }

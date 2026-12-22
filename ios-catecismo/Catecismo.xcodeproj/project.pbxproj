@@ -20,12 +20,16 @@
 		6D61878E3251D08189256734 /* catecismo.json in Resources */ = {isa = PBXBuildFile; fileRef = E399CB3F5601B182F52C352F /* catecismo.json */; };
 		71B1DD8A87D2AB31777E5CE2 /* Acervo.swift in Sources */ = {isa = PBXBuildFile; fileRef = C38D299FA97D0FE1C968220B /* Acervo.swift */; };
 		76B5513A9EFE912774B162BC /* CatecismoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 419DB85FAB4898074785F1FF /* CatecismoApp.swift */; };
+		78AF2C5E203B63A981E35B11 /* CompartilharTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A722E1993F085503991ADA6 /* CompartilharTests.swift */; };
+		7F39BE6DD297F5B6534DB17F /* Marcados.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7396C4D1ABC4EEF884E5B4C /* Marcados.swift */; };
 		917EE3EBCBDD5C224FADDC2E /* Busca.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8963C18DAC7F98F2813042C3 /* Busca.swift */; };
 		9A7D2DD3E32C7BBDDE543489 /* inria-serif-700.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2D246D77C6C12C9660C1CADF /* inria-serif-700.ttf */; };
-		9FEB8EC057852FF23DDA81C6 /* TemasTestes.swift in Sources */ = {isa = PBXBuildFile; fileRef = A647AB2E200E39CE1607F2C4 /* TemasTestes.swift */; };
+		A08D575B41DECA9549572CBC /* BuscaTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BDF7C38481454EF30C70CED /* BuscaTests.swift */; };
 		A11C113E0CC365B9DE075915 /* Leitura.swift in Sources */ = {isa = PBXBuildFile; fileRef = A43DAA136E033DE4927599FA /* Leitura.swift */; };
-		B1FE6EAB7EF460EB04707E92 /* BuscaTestes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D8A812F4FD14542FF03E048 /* BuscaTestes.swift */; };
-		D8CDB9F4BA9AA022EC1DC2FC /* esperados-busca.json in Resources */ = {isa = PBXBuildFile; fileRef = 382AA5DCD365CBF345CD57DC /* esperados-busca.json */; };
+		AAC6DC9A6A08376C895FF019 /* TemasTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B97F5FCE63DC4729DBE695DC /* TemasTests.swift */; };
+		B92BAFD2D86F8AEB403E39F3 /* Compartilhar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D08FB1ECDB09EE377142881 /* Compartilhar.swift */; };
+		C23BB0C0DCFD6A40258D5415 /* esperados-busca.json in Resources */ = {isa = PBXBuildFile; fileRef = 676BD6521FE19D2D401845BB /* esperados-busca.json */; };
+		C7A2EBC2A8AD3A1E35EBF3D3 /* MarcadosTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F749DDE28A9A30E3497E184 /* MarcadosTests.swift */; };
 		DF3C5E0D5690A493B930C708 /* Cores.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BEA4BA60CB5FD744467C751 /* Cores.swift */; };
 		E59E97D8794AF5539F019576 /* Raiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C4AB84270C3A253725F1151 /* Raiz.swift */; };
 		F588CF5B65A35301E9E4473A /* indice_analitico.json in Resources */ = {isa = PBXBuildFile; fileRef = 349DD140441CE36B48EEBBA5 /* indice_analitico.json */; };
@@ -33,7 +37,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		2192DE72AC31D9120C1301DB /* PBXContainerItemProxy */ = {
+		D9A4F263C86BB241B36DB21F /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = D9D2898B2DF47DF9E40C89CC /* Project object */;
 			proxyType = 1;
@@ -43,32 +47,36 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		0A722E1993F085503991ADA6 /* CompartilharTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompartilharTests.swift; sourceTree = "<group>"; };
 		1C4AB84270C3A253725F1151 /* Raiz.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Raiz.swift; sourceTree = "<group>"; };
 		2178D7BD8687222A49BA5A82 /* Titulos.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Titulos.swift; sourceTree = "<group>"; };
+		295B72C09EC0AB16917AD35D /* CatecismoTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CatecismoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		2D08FB1ECDB09EE377142881 /* Compartilhar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Compartilhar.swift; sourceTree = "<group>"; };
 		2D246D77C6C12C9660C1CADF /* inria-serif-700.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "inria-serif-700.ttf"; sourceTree = "<group>"; };
 		349DD140441CE36B48EEBBA5 /* indice_analitico.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = indice_analitico.json; path = ../data/indice_analitico.json; sourceTree = "<group>"; };
 		369D42ED51776BD9C658441B /* inria-serif-400.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "inria-serif-400.ttf"; sourceTree = "<group>"; };
-		382AA5DCD365CBF345CD57DC /* esperados-busca.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "esperados-busca.json"; sourceTree = "<group>"; };
 		3B8BDFCA12ABF27DBA531995 /* Buscar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Buscar.swift; sourceTree = "<group>"; };
 		419DB85FAB4898074785F1FF /* CatecismoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatecismoApp.swift; sourceTree = "<group>"; };
 		46F281208EEC5A9368E0B3C7 /* TemasTelas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemasTelas.swift; sourceTree = "<group>"; };
 		4BEA4BA60CB5FD744467C751 /* Cores.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cores.swift; sourceTree = "<group>"; };
+		676BD6521FE19D2D401845BB /* esperados-busca.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "esperados-busca.json"; sourceTree = "<group>"; };
+		6BDF7C38481454EF30C70CED /* BuscaTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuscaTests.swift; sourceTree = "<group>"; };
 		74F85674F49EC07BF7C79681 /* inria-serif-400-italic.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "inria-serif-400-italic.ttf"; sourceTree = "<group>"; };
-		7D8A812F4FD14542FF03E048 /* BuscaTestes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuscaTestes.swift; sourceTree = "<group>"; };
 		84840DF2D1E5EAC63C3F6CB7 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		8963C18DAC7F98F2813042C3 /* Busca.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Busca.swift; sourceTree = "<group>"; };
+		8F749DDE28A9A30E3497E184 /* MarcadosTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarcadosTests.swift; sourceTree = "<group>"; };
 		96E1A007BB407610C671797C /* Guardados.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Guardados.swift; sourceTree = "<group>"; };
 		982744E2F080FEF828827B87 /* Catecismo.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Catecismo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A43DAA136E033DE4927599FA /* Leitura.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Leitura.swift; sourceTree = "<group>"; };
-		A647AB2E200E39CE1607F2C4 /* TemasTestes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemasTestes.swift; sourceTree = "<group>"; };
 		A6956A44CFC2DDE7BACB4DCB /* Temas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Temas.swift; sourceTree = "<group>"; };
 		A778DA55DB29B729ED98CF10 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		A935E7192846B64BE66A65C3 /* Ler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ler.swift; sourceTree = "<group>"; };
 		B70D50CAF115551D150B340D /* Sumario.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sumario.swift; sourceTree = "<group>"; };
-		BF1D8517259B765C504864D8 /* CatecismoTestes.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CatecismoTestes.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B97F5FCE63DC4729DBE695DC /* TemasTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemasTests.swift; sourceTree = "<group>"; };
 		C38D299FA97D0FE1C968220B /* Acervo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Acervo.swift; sourceTree = "<group>"; };
 		CCF3BD0CE971DAAB10727FC5 /* notas.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = notas.json; path = ../data/notas.json; sourceTree = "<group>"; };
 		E399CB3F5601B182F52C352F /* catecismo.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = catecismo.json; path = ../data/catecismo.json; sourceTree = "<group>"; };
+		F7396C4D1ABC4EEF884E5B4C /* Marcados.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Marcados.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -76,20 +84,10 @@
 			isa = PBXGroup;
 			children = (
 				EE6EA1F5F14140E79A983D3D /* Catecismo */,
+				97C433706189EA0CCB2446F2 /* CatecismoTests */,
 				72368C1608480B470F3FAEE5 /* Dados */,
-				2893E658D3967BA4B29AEBB1 /* Testes */,
 				FF5CC4D27A659B82ED602052 /* Products */,
 			);
-			sourceTree = "<group>";
-		};
-		2893E658D3967BA4B29AEBB1 /* Testes */ = {
-			isa = PBXGroup;
-			children = (
-				7D8A812F4FD14542FF03E048 /* BuscaTestes.swift */,
-				382AA5DCD365CBF345CD57DC /* esperados-busca.json */,
-				A647AB2E200E39CE1607F2C4 /* TemasTestes.swift */,
-			);
-			path = Testes;
 			sourceTree = "<group>";
 		};
 		72368C1608480B470F3FAEE5 /* Dados */ = {
@@ -100,6 +98,18 @@
 				CCF3BD0CE971DAAB10727FC5 /* notas.json */,
 			);
 			name = Dados;
+			sourceTree = "<group>";
+		};
+		97C433706189EA0CCB2446F2 /* CatecismoTests */ = {
+			isa = PBXGroup;
+			children = (
+				6BDF7C38481454EF30C70CED /* BuscaTests.swift */,
+				0A722E1993F085503991ADA6 /* CompartilharTests.swift */,
+				676BD6521FE19D2D401845BB /* esperados-busca.json */,
+				8F749DDE28A9A30E3497E184 /* MarcadosTests.swift */,
+				B97F5FCE63DC4729DBE695DC /* TemasTests.swift */,
+			);
+			path = CatecismoTests;
 			sourceTree = "<group>";
 		};
 		CA5207B9066F459DFDF07FC7 /* Fontes */ = {
@@ -119,11 +129,13 @@
 				8963C18DAC7F98F2813042C3 /* Busca.swift */,
 				3B8BDFCA12ABF27DBA531995 /* Buscar.swift */,
 				419DB85FAB4898074785F1FF /* CatecismoApp.swift */,
+				2D08FB1ECDB09EE377142881 /* Compartilhar.swift */,
 				4BEA4BA60CB5FD744467C751 /* Cores.swift */,
 				96E1A007BB407610C671797C /* Guardados.swift */,
 				A778DA55DB29B729ED98CF10 /* Info.plist */,
 				A43DAA136E033DE4927599FA /* Leitura.swift */,
 				A935E7192846B64BE66A65C3 /* Ler.swift */,
+				F7396C4D1ABC4EEF884E5B4C /* Marcados.swift */,
 				84840DF2D1E5EAC63C3F6CB7 /* PrivacyInfo.xcprivacy */,
 				1C4AB84270C3A253725F1151 /* Raiz.swift */,
 				B70D50CAF115551D150B340D /* Sumario.swift */,
@@ -139,7 +151,7 @@
 			isa = PBXGroup;
 			children = (
 				982744E2F080FEF828827B87 /* Catecismo.app */,
-				BF1D8517259B765C504864D8 /* CatecismoTestes.xctest */,
+				295B72C09EC0AB16917AD35D /* CatecismoTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -147,23 +159,23 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		1EE9F14C61207709CF73E640 /* CatecismoTestes */ = {
+		9BBF7DB7E93278BFB693F53F /* CatecismoTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = CA671A077FCEA2CAE5A06334 /* Build configuration list for PBXNativeTarget "CatecismoTestes" */;
+			buildConfigurationList = 4B2B1171981355BD510EBB6A /* Build configuration list for PBXNativeTarget "CatecismoTests" */;
 			buildPhases = (
-				3B74399C354F4F198570C06D /* Sources */,
-				1E0F88599D7D0112FFED872F /* Resources */,
+				11030A544E26A7674F4BC979 /* Sources */,
+				2F5CED4570281CAF123D5AC9 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				15FE7EDC4E26235139C175BE /* PBXTargetDependency */,
+				D5AB28F0D579A41089B8D3D6 /* PBXTargetDependency */,
 			);
-			name = CatecismoTestes;
+			name = CatecismoTests;
 			packageProductDependencies = (
 			);
-			productName = CatecismoTestes;
-			productReference = BF1D8517259B765C504864D8 /* CatecismoTestes.xctest */;
+			productName = CatecismoTests;
+			productReference = 295B72C09EC0AB16917AD35D /* CatecismoTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
 		E1D3C22F3050C294E50226D9 /* Catecismo */ = {
@@ -193,7 +205,7 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
-					1EE9F14C61207709CF73E640 = {
+					9BBF7DB7E93278BFB693F53F = {
 						DevelopmentTeam = NM33KUNYGF;
 					};
 					E1D3C22F3050C294E50226D9 = {
@@ -217,17 +229,17 @@
 			projectRoot = "";
 			targets = (
 				E1D3C22F3050C294E50226D9 /* Catecismo */,
-				1EE9F14C61207709CF73E640 /* CatecismoTestes */,
+				9BBF7DB7E93278BFB693F53F /* CatecismoTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		1E0F88599D7D0112FFED872F /* Resources */ = {
+		2F5CED4570281CAF123D5AC9 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				D8CDB9F4BA9AA022EC1DC2FC /* esperados-busca.json in Resources */,
+				C23BB0C0DCFD6A40258D5415 /* esperados-busca.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -248,12 +260,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		3B74399C354F4F198570C06D /* Sources */ = {
+		11030A544E26A7674F4BC979 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				B1FE6EAB7EF460EB04707E92 /* BuscaTestes.swift in Sources */,
-				9FEB8EC057852FF23DDA81C6 /* TemasTestes.swift in Sources */,
+				A08D575B41DECA9549572CBC /* BuscaTests.swift in Sources */,
+				78AF2C5E203B63A981E35B11 /* CompartilharTests.swift in Sources */,
+				C7A2EBC2A8AD3A1E35EBF3D3 /* MarcadosTests.swift in Sources */,
+				AAC6DC9A6A08376C895FF019 /* TemasTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -265,10 +279,12 @@
 				917EE3EBCBDD5C224FADDC2E /* Busca.swift in Sources */,
 				27E90B21AD9FF5BF1C4096DA /* Buscar.swift in Sources */,
 				76B5513A9EFE912774B162BC /* CatecismoApp.swift in Sources */,
+				B92BAFD2D86F8AEB403E39F3 /* Compartilhar.swift in Sources */,
 				DF3C5E0D5690A493B930C708 /* Cores.swift in Sources */,
 				6C251ED5772EC97AB4080192 /* Guardados.swift in Sources */,
 				A11C113E0CC365B9DE075915 /* Leitura.swift in Sources */,
 				4A0B82F93A6CDF7492732084 /* Ler.swift in Sources */,
+				7F39BE6DD297F5B6534DB17F /* Marcados.swift in Sources */,
 				E59E97D8794AF5539F019576 /* Raiz.swift in Sources */,
 				0F5A59B0B7E8C08ED56DB864 /* Sumario.swift in Sources */,
 				62CF47D82FE3DAFFE2C1A8DF /* Temas.swift in Sources */,
@@ -280,15 +296,15 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		15FE7EDC4E26235139C175BE /* PBXTargetDependency */ = {
+		D5AB28F0D579A41089B8D3D6 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = E1D3C22F3050C294E50226D9 /* Catecismo */;
-			targetProxy = 2192DE72AC31D9120C1301DB /* PBXContainerItemProxy */;
+			targetProxy = D9A4F263C86BB241B36DB21F /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		09BC753345534102F9C88A3D /* Debug */ = {
+		0A8F5612291A1D99B35C7689 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -299,12 +315,12 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.danielerick.catecismo.testes;
+				PRODUCT_BUNDLE_IDENTIFIER = com.danielerick.catecismo.tests;
 				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Catecismo.app/Catecismo";
 			};
-			name = Debug;
+			name = Release;
 		};
 		5D50DDFE41BF1BF1191BE621 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -341,6 +357,24 @@
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
+		};
+		C410ACFA3A65441BCDBA4B55 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = NM33KUNYGF;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.danielerick.catecismo.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Catecismo.app/Catecismo";
+			};
+			name = Debug;
 		};
 		CB5726EB04C110BD44072566 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -465,27 +499,18 @@
 			};
 			name = Debug;
 		};
-		FEF48096F435139C29358937 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				DEVELOPMENT_TEAM = NM33KUNYGF;
-				GENERATE_INFOPLIST_FILE = YES;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.danielerick.catecismo.testes;
-				SDKROOT = iphoneos;
-				TARGETED_DEVICE_FAMILY = 1;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Catecismo.app/Catecismo";
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		4B2B1171981355BD510EBB6A /* Build configuration list for PBXNativeTarget "CatecismoTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C410ACFA3A65441BCDBA4B55 /* Debug */,
+				0A8F5612291A1D99B35C7689 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		6BE568D930FCF046A415B640 /* Build configuration list for PBXProject "Catecismo" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -500,15 +525,6 @@
 			buildConfigurations = (
 				5D50DDFE41BF1BF1191BE621 /* Debug */,
 				763A306995C40617D46D07E7 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
-		};
-		CA671A077FCEA2CAE5A06334 /* Build configuration list for PBXNativeTarget "CatecismoTestes" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				09BC753345534102F9C88A3D /* Debug */,
-				FEF48096F435139C29358937 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

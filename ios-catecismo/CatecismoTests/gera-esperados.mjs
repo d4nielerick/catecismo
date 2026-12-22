@@ -1,5 +1,5 @@
 // Roda a busca do site (assets/js/search.js) de verdade e grava o que ela devolve, para o teste em Swift comparar.
-// Uso, de qualquer pasta:  node ios-catecismo/Testes/gera-esperados.mjs
+// Uso, de qualquer pasta:  node ios-catecismo/CatecismoTests/gera-esperados.mjs
 // Rode de novo quando data/catecismo.json ou assets/js/search.js mudarem.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

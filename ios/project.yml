@@ -7,7 +7,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.9"
-    MARKETING_VERSION: "0.1.0"
+    MARKETING_VERSION: "1.0"
     CURRENT_PROJECT_VERSION: "1"
 targets:
   LiturgiaDiaria:
@@ -25,6 +25,9 @@ targets:
       path: LiturgiaDiaria/Info.plist
       properties:
         CFBundleDisplayName: Liturgia Diária
+        # A versão vem daqui de cima (MARKETING_VERSION e CURRENT_PROJECT_VERSION): a cada envio à loja, subir o número.
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
         UIBackgroundModes: [audio, fetch]
         BGTaskSchedulerPermittedIdentifiers: [com.danielerick.liturgia.renovar]
@@ -35,7 +38,6 @@ targets:
         UIAppFonts: [inria-serif-400.ttf, inria-serif-400-italic.ttf, inria-serif-700.ttf]
         UIStatusBarStyle: UIStatusBarStyleDarkContent
         NSPhotoLibraryAddUsageDescription: Para salvar nas suas Fotos os cards e as páginas das leituras que você escolher.
-        LSApplicationQueriesSchemes: [whatsapp]
         # liturgia://evangelho: o toque no widget abre o app no Evangelho de hoje.
         CFBundleURLTypes:
           - CFBundleURLName: com.danielerick.liturgia
@@ -63,6 +65,9 @@ targets:
       path: LiturgiaWidget/Info.plist
       properties:
         CFBundleDisplayName: Liturgia Diária
+        # A versão vem daqui de cima (MARKETING_VERSION e CURRENT_PROJECT_VERSION): a cada envio à loja, subir o número.
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleLocalizations: [pt-BR]
         CFBundleDevelopmentRegion: pt-BR
         ITSAppUsesNonExemptEncryption: false

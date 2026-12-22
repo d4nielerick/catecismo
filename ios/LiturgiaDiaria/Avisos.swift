@@ -13,8 +13,18 @@ enum Avisos {
     static func ligar() async -> Bool {
         let ok = (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
         UserDefaults.standard.set(ok, forKey: chaveLigado)
-        if ok { await reagendar() }
+        // agendar 30 dias pode ir à rede e demorar: o botão responde já, e os avisos entram por trás
+        if ok { Task { await reagendar() } }
         return ok
+    }
+
+    /// A pessoa desligou as notificações do app nos Ajustes do iPhone: o menu não pode continuar dizendo
+    /// "ligado". Devolve o estado de verdade e, se foi negado, desliga a escolha guardada.
+    static func conferir() async -> Bool {
+        guard ligados() else { return false }
+        let estado = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
+        if estado == .denied { desligar(); return false }
+        return true
     }
 
     static func desligar() {

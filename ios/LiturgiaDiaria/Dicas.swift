@@ -6,7 +6,7 @@ import TipKit
 enum Dicas {
     /// Depuração: `-dicas YES` mostra todas, sem esperar os dias.
     static func preparar() {
-        if UserDefaults.standard.bool(forKey: "dicas") { Tips.showAllTipsForTesting() }
+        if Depuracao.ligado("dicas") { Tips.showAllTipsForTesting() }
         try? Tips.configure([.displayFrequency(.daily)])
         contarDia()
     }

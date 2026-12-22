@@ -2,7 +2,7 @@ import XCTest
 @testable import Catecismo
 
 /// O índice de temas como a tela o mostra: nomes sem remissão colada e parágrafos que existem.
-final class TemasTestes: XCTestCase {
+final class TemasTests: XCTestCase {
     private static let indice = IndiceTemas(Dados.temas)
     private var indice: IndiceTemas { Self.indice }
 

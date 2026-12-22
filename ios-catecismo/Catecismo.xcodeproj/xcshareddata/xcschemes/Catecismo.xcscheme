@@ -44,9 +44,9 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "1EE9F14C61207709CF73E640"
-               BuildableName = "CatecismoTestes.xctest"
-               BlueprintName = "CatecismoTestes"
+               BlueprintIdentifier = "9BBF7DB7E93278BFB693F53F"
+               BuildableName = "CatecismoTests.xctest"
+               BlueprintName = "CatecismoTests"
                ReferencedContainer = "container:Catecismo.xcodeproj">
             </BuildableReference>
          </TestableReference>

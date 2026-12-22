@@ -70,7 +70,7 @@ struct ResumoView: View {
     let texto: String
     let hoje: Bool
     let cor: String
-    @State private var aberto = UserDefaults.standard.bool(forKey: "abrirResumo")   // depuração
+    @State private var aberto = Depuracao.ligado("abrirResumo")   // depuração
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -101,12 +101,53 @@ struct ResumoView: View {
     }
 }
 
+// MARK: Outra missa do dia (.missa-extra)
+
+/// Missa além da principal (Vigília, Noite, Aurora…): o nome em Times itálico, recolhida;
+/// aberta, mostra as leituras no mesmo desenho, sem voz nem compartilhar.
+struct MissaExtra: View {
+    let missa: Missa
+    let dia: Dia
+    @State private var aberta = false
+
+    var body: some View {
+        let bs = missa.blocos
+        VStack(alignment: .leading, spacing: 0) {
+            Divisor()
+            Button { withAnimation(.easeInOut(duration: 0.3)) { aberta.toggle() } } label: {
+                HStack(alignment: .center, spacing: 10) {
+                    Text(missa.nome ?? "Outra missa").font(Estilo.titulo(32)).foregroundStyle(Estilo.tinta)
+                        .multilineTextAlignment(.leading)
+                    Spacer(minLength: 0)
+                    Image(systemName: aberta ? "minus" : "plus").font(.system(size: 15, weight: .regular))
+                        .foregroundStyle(Estilo.vermelho).accessibilityHidden(true)
+                }
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint(aberta ? "Recolhe as leituras desta missa" : "Mostra as leituras desta missa")
+            if aberta {
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(Array(bs.enumerated()), id: \.offset) { i, b in
+                        if i > 0 { Divisor() }
+                        LeituraView(leitura: b.leitura, dia: dia, audio: nil)
+                        ForEach(b.alternativas) { l in Alternativa(leitura: l, dia: dia) }
+                    }
+                }
+                .padding(.top, 40)
+                .transition(.opacity)
+            }
+        }
+    }
+}
+
 // MARK: Leitura alternativa (.leitura-alt)
 
 struct Alternativa: View {
     let leitura: Leitura
     let dia: Dia
-    @State private var aberta = UserDefaults.standard.bool(forKey: "abrirAlternativas")   // depuração
+    @State private var aberta = Depuracao.ligado("abrirAlternativas")   // depuração
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {

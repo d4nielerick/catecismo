@@ -17,12 +17,15 @@ struct MenuVidro<Pecas: View>: View {
     @Binding var data: Date
     @Binding var avisos: Bool
     @Binding var aberto: Bool
+    /// Primeiro e último dia com leituras: fora disso as setas de dia ficam apagadas.
+    var limites: (String, String)? = nil
     /// Diâmetro das peças da barra (--lp-barra).
     let lado: CGFloat
     let ns: Namespace.ID
     @ViewBuilder let barra: () -> Pecas
     @AppStorage(TamanhoTexto.chave) private var escala = TamanhoTexto.padrao
     @State private var avisoNegado = false
+    @State private var sobreApp = false
     @Environment(\.openURL) private var abrirURL
 
     private let raio: CGFloat = 34
@@ -100,7 +103,15 @@ struct MenuVidro<Pecas: View>: View {
             secaoAvisos
             separador
             compartilhar
+            Button { sobreApp = true } label: {
+                Text("Sobre o app").font(Estilo.sans(13, .medium)).foregroundStyle(Estilo.suave)
+                    .frame(maxWidth: .infinity).frame(minHeight: 44).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .padding(.top, 6).padding(.bottom, -12)
+            .accessibilityHint("Créditos dos textos, privacidade e contato")
         }
+        .sheet(isPresented: $sobreApp) { SobreAppView() }
         .padding(.horizontal, 22)
         .padding(.top, 22)
         .padding(.bottom, 20)
@@ -147,6 +158,7 @@ struct MenuVidro<Pecas: View>: View {
                     Text("← " + Cabecalho.dataCurta(ant)).font(Estilo.titulo(19)).lineLimit(1).fixedSize()
                 }
                 .modifier(BotaoVidro(compacto: true))
+                .disabled(!tem(ant)).opacity(tem(ant) ? 1 : 0.35)
                 .accessibilityLabel("Dia anterior, \(Datas.longa(ant))")
                 Spacer(minLength: 0)
                 VStack(spacing: 2) {
@@ -163,6 +175,7 @@ struct MenuVidro<Pecas: View>: View {
                     Text(Cabecalho.dataCurta(prox) + " →").font(Estilo.titulo(19)).lineLimit(1).fixedSize()
                 }
                 .modifier(BotaoVidro(compacto: true))
+                .disabled(!tem(prox)).opacity(tem(prox) ? 1 : 0.35)
                 .accessibilityLabel("Próximo dia, \(Datas.longa(prox))")
             }
             .foregroundStyle(Estilo.tinta)
@@ -179,6 +192,12 @@ struct MenuVidro<Pecas: View>: View {
             .accessibilityLabel(ehHoje ? "Já está no dia de hoje" : "Hoje")
             .accessibilityRemoveTraits(ehHoje ? .isButton : [])
         }
+    }
+
+    private func tem(_ d: Date) -> Bool {
+        guard let l = limites else { return true }
+        let k = Datas.chave(d)
+        return k >= l.0 && k <= l.1
     }
 
     private func mover(_ d: Date) {
