@@ -35,6 +35,8 @@ enum Estilo {
     static let texto = Color.dupla(0x000000, 0xf2ebdf, alpha: 0.67, alphaEscuro: 0.8)
     static let suave = Color.dupla(0x000000, 0xf2ebdf, alpha: 0.6, alphaEscuro: 0.6)
     static let linha = Color.dupla(0x000000, 0xf2ebdf, alpha: 0.08, alphaEscuro: 0.12)
+    /// Fundo de cartão sobre o papel (o "continuar de onde parei").
+    static let cartao = Color.dupla(0xffffff, 0x231e18)
     static let vermelho = Color(uiColor: uiVermelho)
     static let uiVermelho = UIColor.dupla(0xcb2e2e, 0xe8665c)
     /// Ícones cinza (abas inativas).

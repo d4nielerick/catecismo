@@ -32,6 +32,11 @@ final class Acervo {
     /// notas[§][marcador] = texto da nota de rodapé (data/notas.json).
     private(set) var notas: [String: [String: String]] = [:]
     private(set) var temas: [Tema] = []
+    /// Os trechos de leitura, na ordem do livro, e o sumário montado sobre eles.
+    private(set) var grupos: [Grupo] = []
+    private(set) var partes: [ParteSumario] = []
+    /// Em que grupo está cada parágrafo (posição em `grupos`), pelo número.
+    private var grupoDoNumero: [Int: Int] = [:]
     private(set) var pronto = false
     private(set) var erro: String?
 
@@ -46,11 +51,24 @@ final class Acervo {
                  try Self.ler("notas", [String: [String: String]].self),
                  try Self.ler("indice_analitico", [Tema].self))
             }.value
-            paragrafos = p; notas = n; temas = t; pronto = true
+            paragrafos = p; notas = n; temas = t
+            grupos = Sumario.grupos(p)
+            partes = Sumario.partes(grupos)
+            for g in grupos { for i in g.faixa { grupoDoNumero[p[i].numero] = g.id } }
+            pronto = true
         } catch {
             erro = "Não foi possível abrir o texto do Catecismo."
         }
     }
+
+    func grupo(do numero: Int) -> Grupo? { grupoDoNumero[numero].map { grupos[$0] } }
+
+    /// O nome do trecho como aparece no sumário (artigo, capítulo, seção ou parte, o que houver de mais perto).
+    func titulo(de g: Grupo) -> String {
+        [g.artigo, g.capitulo, g.secao, g.parte].first { !$0.isEmpty } ?? ""
+    }
+
+    func nota(_ marcador: String, paragrafo: Int) -> String? { notas[String(paragrafo)]?[marcador] }
 
     private static func ler<T: Decodable>(_ nome: String, _ tipo: T.Type) throws -> T {
         guard let url = Bundle.main.url(forResource: nome, withExtension: "json") else {
