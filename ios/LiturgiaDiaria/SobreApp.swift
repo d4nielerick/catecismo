@@ -16,7 +16,7 @@ struct SobreAppView: View {
     }
 
     var body: some View {
-        Folhinha(sobre: "Santa Doutrina", titulo: "Liturgia Diária", fechar: { fechar() }) {
+        Folhinha(sobre: "Santa Doutrina", titulo: "Liturgia Hoje", fechar: { fechar() }) {
             texto("As leituras da missa de cada dia, o santo do dia e o comentário dos Padres da Igreja. Gratuito e sem anúncios.")
                 .padding(.bottom, 26)
 
