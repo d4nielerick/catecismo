@@ -1,0 +1,95 @@
+{
+  "data": "2027-01-02",
+  "evangelho": "Jo 1,19-28",
+  "leituras": "1Jo 2,22-28 | Sl 97(98),1.2-3ab.3cd-4 (R. 3a) | Jo 1,19-28",
+  "catena": [
+    {
+      "ev": "Jo",
+      "cap": 1,
+      "lectio": 19,
+      "versos": [
+        19,
+        23
+      ]
+    },
+    {
+      "ev": "Jo",
+      "cap": 1,
+      "lectio": 20,
+      "versos": [
+        24,
+        28
+      ]
+    }
+  ],
+  "catecismo": [
+    {
+      "numero": 575,
+      "comum": [
+        19
+      ],
+      "direto": true,
+      "ref": "Jo 1,19",
+      "frase": "Muitas atitudes e palavras de Jesus foram, portanto, «sinal de contradição» para as autoridades religiosas de Jerusalém, a quem o Evangelho de São João muitas vezes chama simplesmente «os Judeus», mais ainda do que para o comum do Povo de Deus.",
+      "texto": "Muitas atitudes e palavras de Jesus foram, portanto, «sinal de contradição» para as autoridades religiosas de Jerusalém, a quem o Evangelho de São João muitas vezes chama simplesmente «os Judeus», mais ainda do que para o comum do Povo de Deus. Sem dúvida que as suas relações com os fariseus não foram unicamente polêmicas: são fariseus que O previnem do perigo que corre. Jesus louva alguns de entre eles, como o escriba de Mc 12, 34, e em várias ocasiões come em casa de fariseus. Jesus confirma doutrinas partilhadas por esta elite religiosa do povo de Deus: a ressurreição dos mortos formas de piedade (esmola, jejum e oração) e o hábito de se dirigir a Deus como Pai, o caráter central do mandamento do amor de Deus e do próximo.",
+      "local": "Creio em Jesus Cristo, Filho único de Deus › «Jesus Cristo padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado»"
+    },
+    {
+      "numero": 719,
+      "comum": [
+        23
+      ],
+      "direto": false,
+      "ref": "Jo 1,23",
+      "frase": "Anuncia como iminente a consolação de Israel; é ele a «voz» do Consolador que vai chegar.",
+      "texto": "João é «mais do que um profeta». Nele, o Espírito Santo consuma o «falar pelos profetas». João termina o ciclo dos profetas inaugurado por Elias. Anuncia como iminente a consolação de Israel; é ele a «voz» do Consolador que vai chegar. Tal como fará o Espírito da verdade, «ele vem como testemunha, para dar testemunho da Luz» (Jo 1, 7). A respeito de João, o Espírito cumpre assim as «indagações dos profetas» e o «desejo» dos anjos: «Aquele sobre Quem vires o Espírito Santo descer e permanecer, é Ele que batiza no Espírito Santo. Ora, eu vi e dou testemunho de que Ele é o Filho de Deus [...] Eis o Cordeiro de Deus!» (Jo 1, 33-36).",
+      "local": "Creio no Espírito Santo › «Creio no Espírito Santo»"
+    }
+  ],
+  "outrasLeituras": [
+    {
+      "rotulo": "1ª Leitura",
+      "referencia": "1Jo 2,22-28",
+      "catecismo": [
+        {
+          "numero": 454,
+          "comum": [
+            23
+          ],
+          "direto": false,
+          "ref": "1Jo 2,23",
+          "frase": "Crer que Jesus Cristo é o Filho de Deus é condição necessária para ser cristão.",
+          "texto": "O nome de Filho de Deus significa a relação única e eterna de Jesus Cristo com Deus seu Pai: Ele é o Filho único do Pai e, Ele próprio, Deus. Crer que Jesus Cristo é o Filho de Deus é condição necessária para ser cristão.",
+          "local": "Creio em Jesus Cristo, Filho único de Deus › «E em Jesus Cristo, seu único Filho, nosso Senhor»"
+        },
+        {
+          "numero": 2778,
+          "comum": [
+            28
+          ],
+          "direto": false,
+          "ref": "1Jo 2,28",
+          "frase": "Este poder do Espírito que nos introduz na oração do Senhor é expresso, nas liturgias do Oriente e do Ocidente, pela bela expressão tipicamente cristã: «parrêsía», simplicidade sem desvio, confiança filial, segurança alegre, ousadia humilde, certeza de ser amado.",
+          "texto": "Este poder do Espírito que nos introduz na oração do Senhor é expresso, nas liturgias do Oriente e do Ocidente, pela bela expressão tipicamente cristã: «parrêsía», simplicidade sem desvio, confiança filial, segurança alegre, ousadia humilde, certeza de ser amado.",
+          "local": "A oração cristã › A oração do Senhor: «Pai nosso»"
+        }
+      ]
+    }
+  ],
+  "padres": [],
+  "tema": "A voz que precede o Verbo e prepara o caminho",
+  "destaques": [
+    {
+      "lectio": 19,
+      "i": 16
+    },
+    {
+      "lectio": 19,
+      "i": 21
+    },
+    {
+      "lectio": 20,
+      "i": 11
+    }
+  ]
+}

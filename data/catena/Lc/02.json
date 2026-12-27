@@ -315,92 +315,218 @@
       {
         "autor": "Graecus",
         "obra": "",
-        "latim": "Quae visa sunt et relata stuporem ingesserunt pastoribus; et sic ovilia sua omiserunt, et profecti sunt nocte Bethlehem, lucem indagantes salvatoris; unde dicitur et factum est ut discesserunt ab eis Angeli in caelum, pastores loquebantur ad invicem: transeamus usque Bethlehem, et videamus hoc verbum quod factum est"
+        "latim": "Quae visa sunt et relata stuporem ingesserunt pastoribus; et sic ovilia sua omiserunt, et profecti sunt nocte Bethlehem, lucem indagantes salvatoris; unde dicitur et factum est ut discesserunt ab eis Angeli in caelum, pastores loquebantur ad invicem: transeamus usque Bethlehem, et videamus hoc verbum quod factum est",
+        "pt": "As coisas que foram vistas e relatadas causaram assombro aos pastores; e assim deixaram os seus apriscos e partiram de noite para Belém, procurando a luz do Salvador; por isso se diz: “E aconteceu que, quando os Anjos se afastaram deles para o céu, os pastores diziam entre si: Vamos até Belém e vejamos esta palavra que aconteceu”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "Vere quasi vigilantes non dixerunt: videamus puerum, sed verbum quod factum est; idest, verbum quod semper erat videamus quomodo pro nobis caro factum est: siquidem hoc ipsum verbum dominus est; sequitur enim quod fecit dominus et ostendit nobis; idest, videamus quomodo verbum ipsum se fecerit, et ostenderit nobis carnem suam"
+        "latim": "Vere quasi vigilantes non dixerunt: videamus puerum, sed verbum quod factum est; idest, verbum quod semper erat videamus quomodo pro nobis caro factum est: siquidem hoc ipsum verbum dominus est; sequitur enim quod fecit dominus et ostendit nobis; idest, videamus quomodo verbum ipsum se fecerit, et ostenderit nobis carnem suam",
+        "pt": "Verdadeiramente, como quem vigia, não disseram: “vejamos o menino”, mas “a palavra que aconteceu”; isto é, vejamos como o Verbo, que sempre existia, se fez carne por nós: pois este mesmo Verbo é o Senhor; segue-se, com efeito: “que o Senhor fez e nos mostrou”; isto é, vejamos como o próprio Verbo se fez e nos mostrou a sua carne.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Ambrosius",
         "obra": "in Lucam",
-        "latim": "Vide quam singulariter Scriptura singulorum libret momenta verborum: etenim cum caro domini videtur, videtur verbum, quod est filius. Non mediocre fidei tibi hoc videatur exemplum: non vilis persona pastorum: simplicitas enim quaeritur, non ambitio desideratur. Sequitur et venerunt festinantes; nemo enim cum desidia Christum requirit"
+        "latim": "Vide quam singulariter Scriptura singulorum libret momenta verborum: etenim cum caro domini videtur, videtur verbum, quod est filius. Non mediocre fidei tibi hoc videatur exemplum: non vilis persona pastorum: simplicitas enim quaeritur, non ambitio desideratur. Sequitur et venerunt festinantes; nemo enim cum desidia Christum requirit",
+        "pt": "Vê de que modo singular a Escritura pesa a importância de cada uma das palavras: com efeito, quando se vê a carne do Senhor, vê-se o Verbo, que é o Filho. Que este não te pareça um pequeno exemplo de fé: não é desprezível a pessoa dos pastores: pois busca-se a simplicidade, não se deseja a ambição. Segue-se: “E foram apressadamente”; pois ninguém procura Cristo com preguiça.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Origenes",
         "obra": "in Lucam",
-        "latim": "Quia vero festinantes venerunt, et non pedetentim, ideo sequitur et invenerunt Mariam, quae scilicet fudit Iesum in partu, et Ioseph, scilicet dispensatorem ortus dominici, et infantem positum in praesepio, scilicet ipsum salvatorem"
+        "latim": "Quia vero festinantes venerunt, et non pedetentim, ideo sequitur et invenerunt Mariam, quae scilicet fudit Iesum in partu, et Ioseph, scilicet dispensatorem ortus dominici, et infantem positum in praesepio, scilicet ipsum salvatorem",
+        "pt": "E porque foram apressadamente, e não a passo lento, por isso segue-se: “e encontraram Maria”, a saber, aquela que deu à luz Jesus, “e José”, isto é, o administrador do nascimento do Senhor, “e o menino deitado na manjedoura”, a saber, o próprio Salvador.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "Est autem iusti ordinis, ut honore digno celebrata verbi incarnatione, ad ipsam quandoque verbi gloriam intuendam pertingatur; unde sequitur videntes autem cognoverunt de verbo quod dictum erat illis de puero hoc"
+        "latim": "Est autem iusti ordinis, ut honore digno celebrata verbi incarnatione, ad ipsam quandoque verbi gloriam intuendam pertingatur; unde sequitur videntes autem cognoverunt de verbo quod dictum erat illis de puero hoc",
+        "pt": "É, porém, de justa ordem que, depois de celebrada com a devida honra a encarnação do Verbo, se chegue um dia a contemplar a própria glória do Verbo; por isso segue-se: “Tendo-o visto, conheceram o que lhes fora dito sobre este menino”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Graecus",
         "obra": "",
-        "latim": "Occulta scilicet fide felicia relata contuentes, nec contenti de veritate stupere, quae primitus viderant et perceperant Angelo nuntiante, non solum Mariae et Ioseph promebant, sed etiam ceteris; et, quod est amplius, eorum mentibus infigebant; unde sequitur et omnes qui audierunt mirati sunt, et de his quae dicta erant a pastoribus ad ipsos. Quomodo enim non erat mirandum videre caelicolam in terrenis, et terram pace conciliari caelestibus, et ineffabilem illum infantulum numine quidem caelestia, humanitate vero terrestria connectentem ad invicem, et sui compagine foedus mirandum praestantem?"
+        "latim": "Occulta scilicet fide felicia relata contuentes, nec contenti de veritate stupere, quae primitus viderant et perceperant Angelo nuntiante, non solum Mariae et Ioseph promebant, sed etiam ceteris; et, quod est amplius, eorum mentibus infigebant; unde sequitur et omnes qui audierunt mirati sunt, et de his quae dicta erant a pastoribus ad ipsos. Quomodo enim non erat mirandum videre caelicolam in terrenis, et terram pace conciliari caelestibus, et ineffabilem illum infantulum numine quidem caelestia, humanitate vero terrestria connectentem ad invicem, et sui compagine foedus mirandum praestantem?",
+        "pt": "Contemplando com fé secreta as coisas felizes que lhes tinham sido relatadas, e não contentes em admirar a verdade, aquilo que primeiro tinham visto e percebido pelo anúncio do Anjo, não só o referiam a Maria e a José, mas também aos outros; e, o que é mais, o gravavam nas suas mentes; por isso segue-se: “E todos os que ouviram se admiraram também daquilo que os pastores lhes diziam”. Pois como não seria admirável ver um habitante do céu nas regiões da terra, e a terra reconciliada em paz com o céu, e aquele inefável menino unindo entre si as coisas celestes pela divindade e as terrenas pela humanidade, e oferecendo, pela sua própria união, uma admirável aliança?",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Glossa",
         "obra": "",
-        "latim": "Nec solum mirantur de incarnationis mysterio, sed etiam de tanta pastorum attestatione qui fingere inaudita nescirent, sed simplici facundia vera praedicarent"
+        "latim": "Nec solum mirantur de incarnationis mysterio, sed etiam de tanta pastorum attestatione qui fingere inaudita nescirent, sed simplici facundia vera praedicarent",
+        "pt": "E não se admiram somente do mistério da encarnação, mas também de tão grande testemunho dos pastores, que não saberiam inventar coisas inauditas, mas com simples linguagem anunciavam coisas verdadeiras.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Ambrosius",
         "obra": "",
-        "latim": "Nec contemnenda putes quasi vilia verba pastorum: a pastoribus enim Maria colligit fidem: unde sequitur Maria autem conservabat omnia verba haec, conferens in corde suo. Discamus sanctae virginis in omnibus castitatem, quae non minus ore pudica quam corpore argumenta fidei conferebat in corde"
+        "latim": "Nec contemnenda putes quasi vilia verba pastorum: a pastoribus enim Maria colligit fidem: unde sequitur Maria autem conservabat omnia verba haec, conferens in corde suo. Discamus sanctae virginis in omnibus castitatem, quae non minus ore pudica quam corpore argumenta fidei conferebat in corde",
+        "pt": "E não julgues desprezíveis, como se fossem vis, as palavras dos pastores: pois Maria recolhe dos pastores a fé; por isso segue-se: “Maria, porém, conservava todas estas palavras, meditando-as no seu coração”. Aprendamos em tudo a castidade da santa Virgem, que, não menos recatada na boca que no corpo, meditava no coração os argumentos da fé.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "Virginalis enim pudicitiae iura custodiens, secreta Christi quae noverat, nemini divulgare volebat; sed conferebat ea quae facienda legerat cum his quae iam facta cognovit; non ore promens, sed clausa in corde custodiens"
+        "latim": "Virginalis enim pudicitiae iura custodiens, secreta Christi quae noverat, nemini divulgare volebat; sed conferebat ea quae facienda legerat cum his quae iam facta cognovit; non ore promens, sed clausa in corde custodiens",
+        "pt": "Guardando, pois, os direitos do pudor virginal, não queria divulgar a ninguém os segredos de Cristo que conhecia; mas comparava o que tinha lido que havia de acontecer com aquilo que já conheceu como acontecido; não o proferindo com a boca, mas guardando-o fechado no coração.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Graecus",
         "obra": "",
-        "latim": "Quicquid etiam ei retulerat Angelus, quicquid a pastoribus audierat, cuncta congerebat in mente; et ad invicem comparans, unam in omnibus mater sapientiae cernebat concordiam. Vere Deus erat qui natus erat ex ea"
+        "latim": "Quicquid etiam ei retulerat Angelus, quicquid a pastoribus audierat, cuncta congerebat in mente; et ad invicem comparans, unam in omnibus mater sapientiae cernebat concordiam. Vere Deus erat qui natus erat ex ea",
+        "pt": "Tudo o que o Anjo lhe dissera, tudo o que ouvira dos pastores, tudo reunia na mente; e, comparando entre si, a mãe da Sabedoria percebia em tudo uma única concórdia. Verdadeiramente era Deus aquele que dela tinha nascido.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Athanasius",
         "obra": "",
-        "latim": "Singuli autem in Christi nativitate exultabant, non humanitus, sicut in puero nato soliti sunt homines congaudere, sed in Christi praesentia, et lucis divinae fulgore; unde sequitur et reversi sunt pastores glorificantes et laudantes Deum in omnibus quae audierant"
+        "latim": "Singuli autem in Christi nativitate exultabant, non humanitus, sicut in puero nato soliti sunt homines congaudere, sed in Christi praesentia, et lucis divinae fulgore; unde sequitur et reversi sunt pastores glorificantes et laudantes Deum in omnibus quae audierant",
+        "pt": "Todos exultavam no nascimento de Cristo, não de modo humano, como os homens costumam alegrar-se quando nasce um menino, mas pela presença de Cristo e pelo fulgor da luz divina; por isso segue-se: “E os pastores voltaram, glorificando e louvando a Deus por tudo o que tinham ouvido”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "Scilicet ab Angelis; et viderant, scilicet in Bethlehem, sicut dictum est ad illos; idest in hoc glorificant quod non aliud venientes invenerant, quam dictum est ad illos: sive sicut dictum est ad illos, gloriam Deo laudesque referunt: etenim hoc illis facere dictum est ab Angelis, non quidem verbo imperantibus, sed formam suae devotionis offerentibus, cum Deo in excelsis gloriam resonarent"
+        "latim": "Scilicet ab Angelis; et viderant, scilicet in Bethlehem, sicut dictum est ad illos; idest in hoc glorificant quod non aliud venientes invenerant, quam dictum est ad illos: sive sicut dictum est ad illos, gloriam Deo laudesque referunt: etenim hoc illis facere dictum est ab Angelis, non quidem verbo imperantibus, sed formam suae devotionis offerentibus, cum Deo in excelsis gloriam resonarent",
+        "pt": "A saber, ouvido dos Anjos; “e visto”, a saber, em Belém, “como lhes fora dito”; isto é, glorificam nisto: que, ao chegar, não encontraram outra coisa senão o que lhes fora dito: ou, “como lhes fora dito”, rendem a Deus glória e louvores: com efeito, foi-lhes dito pelos Anjos que fizessem isto, não por palavras de quem ordena, mas oferecendo-lhes o modelo da sua devoção, quando faziam ressoar a glória a Deus nas alturas.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "Mystice autem intellectualium pastores gregum, immo cuncti fideles, exemplo horum pastorum transeant cogitatione usque in Bethlehem, et incarnationem Christi dignis celebrent honoribus. Transeamus autem abiectis concupiscentiis carnalibus toto mentis desiderio usque in Bethlehem supernam, idest domum panis vivi; ut quem illi in praesepio videre vagientem, nos in patris solio mereamur videre regnantem; non est autem tanta beatitudo cum desidia ac torpore quaerenda; sed alacriter sunt Christi sequenda vestigia. Videntes autem cognoverunt. Et nos quae dicta sunt de salvatore nostro, plena dilectione festinemus amplecti, ut hoc in futuro perfectae cognitionis visu comprehendere valeamus"
+        "latim": "Mystice autem intellectualium pastores gregum, immo cuncti fideles, exemplo horum pastorum transeant cogitatione usque in Bethlehem, et incarnationem Christi dignis celebrent honoribus. Transeamus autem abiectis concupiscentiis carnalibus toto mentis desiderio usque in Bethlehem supernam, idest domum panis vivi; ut quem illi in praesepio videre vagientem, nos in patris solio mereamur videre regnantem; non est autem tanta beatitudo cum desidia ac torpore quaerenda; sed alacriter sunt Christi sequenda vestigia. Videntes autem cognoverunt. Et nos quae dicta sunt de salvatore nostro, plena dilectione festinemus amplecti, ut hoc in futuro perfectae cognitionis visu comprehendere valeamus",
+        "pt": "Misticamente, porém, os pastores dos rebanhos espirituais, e mais ainda todos os fiéis, a exemplo destes pastores, passem pelo pensamento até Belém, e celebrem com dignas honras a encarnação de Cristo. Passemos, pois, lançando fora as concupiscências carnais, com todo o desejo da mente, até a Belém do alto, isto é, a casa do pão vivo; para que aquele que eles viram vagindo na manjedoura, nós mereçamos vê-lo reinando no trono do Pai; ora, uma felicidade tão grande não se há de procurar com preguiça e torpor; mas as pegadas de Cristo devem ser seguidas com prontidão. “Tendo visto, conheceram.” E nós apressemo-nos a abraçar com pleno amor o que foi dito sobre o nosso Salvador, para que no futuro possamos compreendê-lo pela visão do conhecimento perfeito.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "Dominici etiam gregis pastores praecedentium patrum vitam, in qua panis vitae servatur, quasi Bethlehem portas contemplando subeunt; nihilque in hac aliud reperiunt quam virginalem Ecclesiae pulchritudinem, quasi Mariam, virilem spiritualium doctorum coetum, quasi Ioseph, et humilem Christi adventum Scripturae paginis sacrae insertum, quasi in praesepio positum Christum infantem"
+        "latim": "Dominici etiam gregis pastores praecedentium patrum vitam, in qua panis vitae servatur, quasi Bethlehem portas contemplando subeunt; nihilque in hac aliud reperiunt quam virginalem Ecclesiae pulchritudinem, quasi Mariam, virilem spiritualium doctorum coetum, quasi Ioseph, et humilem Christi adventum Scripturae paginis sacrae insertum, quasi in praesepio positum Christum infantem",
+        "pt": "Também os pastores do rebanho do Senhor, ao contemplar a vida dos Padres que os precederam, na qual se conserva o pão da vida, entram como que pelas portas de Belém; e nela não encontram outra coisa senão a beleza virginal da Igreja, como Maria; a assembleia viril dos doutores espirituais, como José; e a humilde vinda de Cristo inserida nas páginas da Sagrada Escritura, como o menino Cristo posto na manjedoura.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Origenes",
         "obra": "in Lucam",
-        "latim": "Vel praesepe illud Israel erat, secundum illud: cognovit bos possessorem suum, et asinus praesepe domini sui"
+        "latim": "Vel praesepe illud Israel erat, secundum illud: cognovit bos possessorem suum, et asinus praesepe domini sui",
+        "pt": "Ou aquela manjedoura era Israel, segundo estas palavras: “O boi conheceu o seu dono, e o jumento, a manjedoura do seu senhor”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "Non celavere autem silentio pastores quae agnoverant: quia Ecclesiae pastores in hoc ordinati sunt ut quae in Scripturis didicerunt, auditoribus ostendant"
+        "latim": "Non celavere autem silentio pastores quae agnoverant: quia Ecclesiae pastores in hoc ordinati sunt ut quae in Scripturis didicerunt, auditoribus ostendant",
+        "pt": "Os pastores não ocultaram no silêncio o que tinham conhecido: porque os pastores da Igreja foram ordenados para isto, para que manifestem aos ouvintes o que aprenderam nas Escrituras.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "Magistri etiam spiritualium gregum modo ceteris dormientibus contemplando caelestia subeunt, modo fidelium exempla quaerendo circumeunt, modo ad publicum pastoralis officii docendo revertuntur"
+        "latim": "Magistri etiam spiritualium gregum modo ceteris dormientibus contemplando caelestia subeunt, modo fidelium exempla quaerendo circumeunt, modo ad publicum pastoralis officii docendo revertuntur",
+        "pt": "Também os mestres dos rebanhos espirituais ora se elevam à contemplação das coisas celestes, enquanto os outros dormem, ora percorrem em busca dos exemplos dos fiéis, ora voltam, ensinando, ao exercício público do ofício pastoral.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "Unusquisque etiam qui privatus vivere creditur, pastoris officium tenet, si bonorum actuum cogitationumque mundarum aggregans multitudinem, hanc iusto moderamine gubernare, Scripturarum pastu nutrire, et contra Daemonum insidias servare contendit"
+        "latim": "Unusquisque etiam qui privatus vivere creditur, pastoris officium tenet, si bonorum actuum cogitationumque mundarum aggregans multitudinem, hanc iusto moderamine gubernare, Scripturarum pastu nutrire, et contra Daemonum insidias servare contendit",
+        "pt": "Também cada um que se julga viver como particular exerce o ofício de pastor, se, reunindo uma multidão de boas ações e de pensamentos puros, procura governá-la com justa moderação, nutri-la com o alimento das Escrituras e guardá-la contra as insídias dos demônios.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       }
     ]
   },
@@ -414,67 +540,158 @@
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "Exposita nativitate dominica, subiungit Evangelista atque ait et postquam consummati sunt dies octo ut circumcideretur puer"
+        "latim": "Exposita nativitate dominica, subiungit Evangelista atque ait et postquam consummati sunt dies octo ut circumcideretur puer",
+        "pt": "Exposto o nascimento do Senhor, o Evangelista acrescenta e diz: “E, completados os oito dias para que o menino fosse circuncidado”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Ambrosius",
         "obra": "",
-        "latim": "Quis puer, nisi ille de quo dictum est: puer natus est nobis, et filius datus est nobis et: factus est enim sub lege, ut eos qui sub lege erant lucrifaceret?"
+        "latim": "Quis puer, nisi ille de quo dictum est: puer natus est nobis, et filius datus est nobis et: factus est enim sub lege, ut eos qui sub lege erant lucrifaceret?",
+        "pt": "Que menino, senão aquele de quem foi dito: “Um menino nos nasceu, e um filho nos foi dado”, e: “Nasceu sujeito à Lei, para ganhar os que estavam sob a Lei”?",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Epiphanius Adver",
         "obra": "Haeres",
-        "latim": "Dicunt autem Ebionis et Cerinthi sequaces: sufficit discipulo, si sit sicut magister eius: circumcidit autem se Christus; tu ergo circumcidaris. Falluntur autem destruentes sua principia. Si enim fateretur Ebion Christum Deum caelitus descendentem octavo die fuisse circumcisum, tunc praeberet circumcisioni materiam argumenti; sed cum nudum hunc asserit hominem, non puer est causa ut circumcidatur, sicut nec infantes sunt suae circumcisionis auctores. Nos enim Deum ipsum fatemur caelitus descendentem, et in claustro virgineo moram debitam fetibus protraxisse, quoadusque sibi ex utero virgineo humanitatis carnem perfecte componeret, in qua circumcisus est veraciter, non apparenter octavo die, quatenus cum ad spiritualem effectum figurae pervenerint, tam ab ipso, quam a suis discipulis divulgentur non ultra figurae, sed veritas"
+        "latim": "Dicunt autem Ebionis et Cerinthi sequaces: sufficit discipulo, si sit sicut magister eius: circumcidit autem se Christus; tu ergo circumcidaris. Falluntur autem destruentes sua principia. Si enim fateretur Ebion Christum Deum caelitus descendentem octavo die fuisse circumcisum, tunc praeberet circumcisioni materiam argumenti; sed cum nudum hunc asserit hominem, non puer est causa ut circumcidatur, sicut nec infantes sunt suae circumcisionis auctores. Nos enim Deum ipsum fatemur caelitus descendentem, et in claustro virgineo moram debitam fetibus protraxisse, quoadusque sibi ex utero virgineo humanitatis carnem perfecte componeret, in qua circumcisus est veraciter, non apparenter octavo die, quatenus cum ad spiritualem effectum figurae pervenerint, tam ab ipso, quam a suis discipulis divulgentur non ultra figurae, sed veritas",
+        "pt": "Dizem os seguidores de Ebion e de Cerinto: basta ao discípulo ser como o seu mestre: ora, Cristo se circuncidou; logo, circuncida-te tu também. Mas enganam-se, destruindo os seus próprios princípios. Pois, se Ebion confessasse que Cristo, Deus descido do céu, foi circuncidado no oitavo dia, então forneceria matéria de argumento em favor da circuncisão; mas, como afirma que ele é um puro homem, o menino não é causa de ser circuncidado, assim como as crianças não são autoras da própria circuncisão. Nós, porém, confessamos que o próprio Deus desceu do céu e permaneceu no seio virginal o tempo devido aos que hão de nascer, até compor perfeitamente para si, do ventre virginal, a carne da humanidade, na qual foi verdadeiramente, e não em aparência, circuncidado no oitavo dia; para que, tendo as figuras chegado ao seu efeito espiritual, se divulgasse, tanto por ele como por seus discípulos, não mais a figura, mas a verdade.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Origenes",
         "obra": "in Lucam",
-        "latim": "Sicut enim mortui sumus cum illo moriente, et consurreximus resurgenti; sic cum eo circumcisi sumus: unde nequaquam nunc indigemus circumcisione carnali"
+        "latim": "Sicut enim mortui sumus cum illo moriente, et consurreximus resurgenti; sic cum eo circumcisi sumus: unde nequaquam nunc indigemus circumcisione carnali",
+        "pt": "Pois, assim como morremos com ele quando morreu, e ressurgimos com ele quando ressuscitou, assim também com ele fomos circuncidados: por isso de modo nenhum precisamos agora da circuncisão carnal.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Epiphanius",
         "obra": "",
-        "latim": "Pluribus autem ex causis circumcisus est Christus. Et primo quidem ut ostendat carnis veritatem contra Manichaeum et illos qui apparenter eum dicunt prodiisse: deinde ut pateat quod nequaquam deitati consubstantiale corpus extiterit, ut fatur Apollinaris; neque caelitus detulit illud, ut asserit Valentinus: et ut confirmet circumcisionem, quam olim instituerat eius adventui servientem: quin etiam ut nulla sit Iudaeis excusatio: nam nisi circumcisus fuisset, obicere poterant quod non possent incircumcisum Christum recipere"
+        "latim": "Pluribus autem ex causis circumcisus est Christus. Et primo quidem ut ostendat carnis veritatem contra Manichaeum et illos qui apparenter eum dicunt prodiisse: deinde ut pateat quod nequaquam deitati consubstantiale corpus extiterit, ut fatur Apollinaris; neque caelitus detulit illud, ut asserit Valentinus: et ut confirmet circumcisionem, quam olim instituerat eius adventui servientem: quin etiam ut nulla sit Iudaeis excusatio: nam nisi circumcisus fuisset, obicere poterant quod non possent incircumcisum Christum recipere",
+        "pt": "Por várias causas Cristo foi circuncidado. Primeiro, para mostrar a verdade da sua carne, contra Maniqueu e aqueles que dizem que ele veio ao mundo em aparência; depois, para tornar manifesto que o corpo não era consubstancial à divindade, como diz Apolinário; e que não o trouxe do céu, como afirma Valentino; e para confirmar a circuncisão, que outrora instituíra para servir à sua vinda; e também para que os judeus não tivessem nenhuma desculpa: pois, se não tivesse sido circuncidado, poderiam objetar que não podiam receber um Cristo incircunciso.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "Ut etiam nobis obediendi virtutem commendaret exemplo, et ut eos qui sub lege positi legis onera portare nequiverant, sua compassione iuvaret; ut qui in similitudine carnis peccati advenit, remedium quo caro peccati consueverat mundari, non respuat. Idem enim salutiferae curationis auxilium circumcisio in lege contra originalis peccati vulnus agebat quod nunc Baptismus revelatae gratiae tempore consuevit; excepto quod regni caelestis ianuam nondum intrare poterant, sed in sinu Abrahae post mortem beata requie consolati supernae pacis ingressum spe felici expectabant"
+        "latim": "Ut etiam nobis obediendi virtutem commendaret exemplo, et ut eos qui sub lege positi legis onera portare nequiverant, sua compassione iuvaret; ut qui in similitudine carnis peccati advenit, remedium quo caro peccati consueverat mundari, non respuat. Idem enim salutiferae curationis auxilium circumcisio in lege contra originalis peccati vulnus agebat quod nunc Baptismus revelatae gratiae tempore consuevit; excepto quod regni caelestis ianuam nondum intrare poterant, sed in sinu Abrahae post mortem beata requie consolati supernae pacis ingressum spe felici expectabant",
+        "pt": "Também para nos recomendar com o exemplo a virtude da obediência, e para socorrer com a sua compaixão aqueles que, postos sob a Lei, não tinham podido carregar os fardos da Lei; de modo que aquele que veio na semelhança da carne de pecado não recusasse o remédio pelo qual a carne de pecado costumava ser purificada. Pois a circuncisão na Lei operava, contra a ferida do pecado original, o mesmo auxílio de cura salutar que agora, no tempo da graça revelada, o Batismo costuma operar; exceto que ainda não podiam entrar pela porta do reino celeste, mas, consolados depois da morte no seio de Abraão com um feliz repouso, aguardavam com ditosa esperança o ingresso na paz do alto.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Athanasius",
         "obra": "",
-        "latim": "Nihil enim aliud exprimebat circumcisio nisi generationis vetustae spoliationem per hoc quod circumcidebatur pars corporis quae corporalis nativitatis causa existit. Hoc autem tunc temporis agebatur in signum futuri per Christum Baptismatis. Idcirco postquam venit signatum, cessavit figura: ubi namque tota vetustas tollitur per Baptismum, superfluum est quod partis sectio praefigurat"
+        "latim": "Nihil enim aliud exprimebat circumcisio nisi generationis vetustae spoliationem per hoc quod circumcidebatur pars corporis quae corporalis nativitatis causa existit. Hoc autem tunc temporis agebatur in signum futuri per Christum Baptismatis. Idcirco postquam venit signatum, cessavit figura: ubi namque tota vetustas tollitur per Baptismum, superfluum est quod partis sectio praefigurat",
+        "pt": "Pois a circuncisão não exprimia outra coisa senão o despojamento da antiga geração, pelo fato de se cortar a parte do corpo que é causa do nascimento corporal. Isto se fazia naquele tempo como sinal do futuro Batismo por Cristo. Por isso, depois que veio a realidade significada, cessou a figura: pois, onde toda a velhice é tirada pelo Batismo, é supérfluo aquilo que o corte de uma parte prefigura.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Cyrillus",
         "obra": "",
-        "latim": "Octavo autem die consuetum erat carnalem celebrari circumcisionem: octavo enim die Christus a mortuis resurrexit, et insinuavit nobis spiritualem circumcisionem, dicens: euntes, docete omnes gentes, baptizantes eos"
+        "latim": "Octavo autem die consuetum erat carnalem celebrari circumcisionem: octavo enim die Christus a mortuis resurrexit, et insinuavit nobis spiritualem circumcisionem, dicens: euntes, docete omnes gentes, baptizantes eos",
+        "pt": "No oitavo dia era costume celebrar a circuncisão carnal: pois no oitavo dia Cristo ressuscitou dos mortos e nos insinuou a circuncisão espiritual, dizendo: “Ide, ensinai todas as nações, batizando-as”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "In eius autem resurrectione praefigurata est utraque nostra resurrectio, et carnis et spiritus: Christus enim circumcisus nostram naturam docuit et nunc per ipsum a vitiorum labe purgandam, et in novissimo die a mortis peste restaurandam; et sicut dominus octava die, hoc est post septimam sabbati, resurrexit; ita et ipsi post sex huius saeculi aetates et septimam sabbati animarum, quae nunc interim in alia vita geritur, quasi octavo tempore surgemus"
+        "latim": "In eius autem resurrectione praefigurata est utraque nostra resurrectio, et carnis et spiritus: Christus enim circumcisus nostram naturam docuit et nunc per ipsum a vitiorum labe purgandam, et in novissimo die a mortis peste restaurandam; et sicut dominus octava die, hoc est post septimam sabbati, resurrexit; ita et ipsi post sex huius saeculi aetates et septimam sabbati animarum, quae nunc interim in alia vita geritur, quasi octavo tempore surgemus",
+        "pt": "Na sua ressurreição foi prefigurada a nossa dupla ressurreição, a da carne e a do espírito: pois Cristo, circuncidado, ensinou que a nossa natureza deve ser agora, por ele, purificada da mancha dos vícios, e no último dia restaurada da peste da morte; e, assim como o Senhor ressuscitou no oitavo dia, isto é, depois do sétimo, o sábado, assim também nós, depois das seis idades deste mundo e da sétima, o sábado das almas, que entretanto agora decorre na outra vida, ressurgiremos como que no oitavo tempo.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Cyrillus",
         "obra": "",
-        "latim": "Secundum legis praeceptum eodem die impositionem nominis recipit; unde sequitur vocatum est nomen eius Iesus, quod interpretatur salvator: editus enim fuit ad totius orbis salutem, quam sua circumcisione praefiguravit: secundum quod apostolus dicit: circumcisi estis circumcisione non manufacta in expoliatione corporis carnis, scilicet in circumcisione Christi"
+        "latim": "Secundum legis praeceptum eodem die impositionem nominis recipit; unde sequitur vocatum est nomen eius Iesus, quod interpretatur salvator: editus enim fuit ad totius orbis salutem, quam sua circumcisione praefiguravit: secundum quod apostolus dicit: circumcisi estis circumcisione non manufacta in expoliatione corporis carnis, scilicet in circumcisione Christi",
+        "pt": "Segundo o preceito da Lei, no mesmo dia recebe a imposição do nome; por isso segue-se: “Foi-lhe dado o nome de Jesus”, que se interpreta Salvador: pois nasceu para a salvação do mundo inteiro, a qual prefigurou pela sua circuncisão: segundo o que diz o Apóstolo: “Fostes circuncidados com uma circuncisão não feita por mão de homem, pelo despojamento do corpo carnal, isto é, na circuncisão de Cristo”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "Sed et hoc quod eodem die suae circumcisionis nomen accepit, ad imitationem priscae observationis fecit: Abraham enim, qui primum circumcisionis sacramentum accepit, in die suae circumcisionis amplificatione nominis benedici promeruit"
+        "latim": "Sed et hoc quod eodem die suae circumcisionis nomen accepit, ad imitationem priscae observationis fecit: Abraham enim, qui primum circumcisionis sacramentum accepit, in die suae circumcisionis amplificatione nominis benedici promeruit",
+        "pt": "Mas também o ter recebido o nome no mesmo dia da sua circuncisão, ele o fez à imitação da antiga observância: pois Abraão, que primeiro recebeu o sacramento da circuncisão, mereceu, no dia da sua circuncisão, ser abençoado com o engrandecimento do seu nome.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Origenes",
         "obra": "in Lucam",
-        "latim": "Nomen autem Iesu gloriosum omnique cultu dignissimum, nomen quod est super omne nomen, non decuit primum ab hominibus appellari, neque ab eis afferri in mundum: unde signanter Evangelista subdit quod vocatum est ab Angelo priusquam in utero conciperetur"
+        "latim": "Nomen autem Iesu gloriosum omnique cultu dignissimum, nomen quod est super omne nomen, non decuit primum ab hominibus appellari, neque ab eis afferri in mundum: unde signanter Evangelista subdit quod vocatum est ab Angelo priusquam in utero conciperetur",
+        "pt": "Ora, o nome de Jesus, glorioso e digníssimo de todo culto, nome que está acima de todo nome, não convinha que fosse primeiro pronunciado pelos homens, nem por eles trazido ao mundo: por isso o Evangelista acrescenta expressamente que “foi chamado pelo Anjo antes de ser concebido no ventre”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "Huius autem nominis etiam electi in sua spirituali circumcisione participes existere gaudent; ut sicut a Christo Christiani, ita etiam a salvatore salvati vocentur; quod illis a Deo vocabulum non solum priusquam in utero Ecclesiae per fidem conciperentur, sed etiam ante tempora saecularia vocatum est"
+        "latim": "Huius autem nominis etiam electi in sua spirituali circumcisione participes existere gaudent; ut sicut a Christo Christiani, ita etiam a salvatore salvati vocentur; quod illis a Deo vocabulum non solum priusquam in utero Ecclesiae per fidem conciperentur, sed etiam ante tempora saecularia vocatum est",
+        "pt": "Deste nome também os eleitos, na sua circuncisão espiritual, se alegram de participar; de modo que, assim como de Cristo são chamados cristãos, assim também do Salvador são chamados salvos; nome que lhes foi dado por Deus não só antes de serem concebidos pela fé no ventre da Igreja, mas também antes dos tempos dos séculos.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       }
     ]
   },

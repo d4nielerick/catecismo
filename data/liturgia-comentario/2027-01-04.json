@@ -1,0 +1,110 @@
+{
+  "data": "2027-01-04",
+  "evangelho": "Mt 4,12-17.23-25",
+  "leituras": "1Jo 3,22-4,6 | Sl 2,7-8.10-11 (R.8a) | Mt 4,12-17.23-25",
+  "catena": [
+    {
+      "ev": "Mt",
+      "cap": 4,
+      "lectio": 5,
+      "versos": [
+        12,
+        16
+      ]
+    },
+    {
+      "ev": "Mt",
+      "cap": 4,
+      "lectio": 6,
+      "versos": [
+        17,
+        17
+      ]
+    },
+    {
+      "ev": "Mt",
+      "cap": 4,
+      "lectio": 8,
+      "versos": [
+        23,
+        25
+      ]
+    }
+  ],
+  "catecismo": [
+    {
+      "numero": 1503,
+      "comum": [
+        24
+      ],
+      "direto": false,
+      "ref": "Mt 4,24",
+      "frase": "A compaixão de Cristo para com os doentes e as suas numerosas curas de enfermos de toda a espécie são um sinal claro de que «Deus visitou o seu povo» e de que o Reino de Deus está próximo.",
+      "texto": "A compaixão de Cristo para com os doentes e as suas numerosas curas de enfermos de toda a espécie são um sinal claro de que «Deus visitou o seu povo» e de que o Reino de Deus está próximo. Jesus tem poder não somente para curar, mas também para perdoar os pecados: veio curar o homem na sua totalidade, alma e corpo: é o médico de que os doentes precisam. A sua compaixão para com todos os que sofrem vai ao ponto de identificar-Se com eles: «Estive doente e visitastes-Me» (Mt 25, 36). O seu amor de predileção para com os enfermos não cessou, ao longo dos séculos, de despertar a atenção particular dos cristãos para aqueles que sofrem no corpo ou na alma. Ele está na origem de incansáveis esforços para os aliviar.",
+      "local": "Os sacramentos de cura › Artigo 5: A Unção dos Enfermos"
+    },
+    {
+      "numero": 1720,
+      "comum": [
+        17
+      ],
+      "direto": false,
+      "ref": "Mt 4,17",
+      "frase": "O Novo Testamento emprega muitas expressões para caracterizar a bem-aventurança a que Deus chama o homem: a chegada do Reino de Deus; a visão de Deus: «Bem-aventurados os puros de coração, porque verão a Deus» (Mt 5, 8); a entrada na alegria do Senhor a entrada no repouso de Deus: «Lá, descansaremos e veremos: veremos e amaremos; amaremos e louvaremos.",
+      "texto": "O Novo Testamento emprega muitas expressões para caracterizar a bem-aventurança a que Deus chama o homem: a chegada do Reino de Deus; a visão de Deus: «Bem-aventurados os puros de coração, porque verão a Deus» (Mt 5, 8); a entrada na alegria do Senhor a entrada no repouso de Deus: «Lá, descansaremos e veremos: veremos e amaremos; amaremos e louvaremos. Eis o que acontecerá no fim sem fim. E que outro fim temos nós, sendo chegar ao Reino que não tem fim?».",
+      "local": "A dignidade da pessoa humana › Artigo 2: A nossa vocação para a bem-aventurança"
+    }
+  ],
+  "outrasLeituras": [
+    {
+      "rotulo": "1ª Leitura",
+      "referencia": "1Jo 3,22-4,6",
+      "catecismo": [
+        {
+          "numero": 2845,
+          "comum": [
+            22
+          ],
+          "direto": false,
+          "ref": "1Jo 3,22",
+          "frase": "A comunhão da Santíssima Trindade é a fonte e o critério da verdade de toda a relação.",
+          "texto": "Não há limite nem medida para este perdão essencialmente divino. Quando se trata de ofensas (de «pecados», segundo Lc 11, 4, ou de «dívidas» segundo Mt 6, 12), de fato nós somos sempre devedores: «Não devais a ninguém coisa alguma, a não ser o amor de uns para com os outros» (Rm 13, 8). A comunhão da Santíssima Trindade é a fonte e o critério da verdade de toda a relação. E é vivida na oração, sobretudo na Eucaristia: «Deus não aceita o sacrifício do dissidente e manda-o retirar-se do altar e reconciliar-se primeiro com o irmão: só com orações pacíficas se podem fazer as pazes com Deus. O maior sacrifício para Deus é a nossa paz, a concórdia fraterna e um povo reunido na unidade do Pai e do Filho e do Espírito Santo».",
+          "local": "A oração cristã › A oração do Senhor: «Pai nosso»"
+        }
+      ]
+    },
+    {
+      "rotulo": "Salmo",
+      "referencia": "Sl 2,7-8.10-11 (R.8a)",
+      "catecismo": [
+        {
+          "numero": 745,
+          "comum": [
+            7
+          ],
+          "direto": false,
+          "ref": "Sl 2,7",
+          "frase": "O Filho de Deus é consagrado Cristo (Messias) pela unção do Espírito Santo, na sua Encarnação.",
+          "texto": "O Filho de Deus é consagrado Cristo (Messias) pela unção do Espírito Santo, na sua Encarnação.",
+          "local": "Creio no Espírito Santo › «Creio no Espírito Santo»"
+        }
+      ]
+    }
+  ],
+  "padres": [],
+  "tema": "A penitência, o Reino dos céus e o médico dos enfermos",
+  "destaques": [
+    {
+      "lectio": 6,
+      "i": 5
+    },
+    {
+      "lectio": 6,
+      "i": 6
+    },
+    {
+      "lectio": 8,
+      "i": 2
+    }
+  ]
+}

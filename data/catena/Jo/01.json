@@ -2440,11 +2440,11 @@
         "autor": "Gregorius",
         "obra": "in Evang",
         "latim": "Scitis autem quod unigenitus filius verbum patris vocatur. Ex ipsa autem nostra locutione cognoscimus, quia prius vox sonat, ut verbum possit audiri. Ioannes ergo vocem se asserit esse, quia verbum praecedit, et per eius ministerium, patris verbum ab hominibus auditur",
-        "pt": "Sabeis que o Filho Unigênito é chamado o Verbo do Pai. Pela nossa própria fala sabemos que primeiro soa a voz, para que a palavra possa ser ouvida. João afirma, pois, ser a voz, porque precede o Verbo, e por seu ministério o Verbo do Pai é ouvido pelos homens",
+        "pt": "Sabeis que o Filho Unigênito é chamado o Verbo do Pai. Pela nossa própria fala sabemos que primeiro soa a voz, para que a palavra possa ser ouvida. João afirma, pois, ser a voz, porque precede o Verbo, e por seu ministério o Verbo do Pai é ouvido pelos homens.",
         "traducao": {
           "de": "latim",
-          "por": "claude-sonnet (subagente)",
-          "em": "2026-10-29",
+          "por": "claude-sonnet (subagente), revisto",
+          "em": "2026-12-27",
           "revisado": false
         }
       },
@@ -2500,11 +2500,11 @@
         "autor": "Gregorius",
         "obra": "",
         "latim": "Via domini ad cor dirigitur, cum veritatis sermo humiliter auditur; via domini ad cor dirigitur, cum ad praeceptum vita praeparatur",
-        "pt": "A via do Senhor é dirigida ao coração quando a palavra da verdade é ouvida com humildade; a via do Senhor é dirigida ao coração quando a vida se prepara para o preceito",
+        "pt": "A via do Senhor é dirigida ao coração quando a palavra da verdade é ouvida com humildade; a via do Senhor é dirigida ao coração quando a vida se prepara para o preceito.",
         "traducao": {
           "de": "latim",
-          "por": "claude-sonnet (subagente)",
-          "em": "2026-10-29",
+          "por": "claude-sonnet (subagente), revisto",
+          "em": "2026-12-27",
           "revisado": false
         }
       }
@@ -2922,52 +2922,122 @@
       {
         "autor": "Chrysostomus",
         "obra": "in Ioannem",
-        "latim": "Quia multi his quae a principio Ioannes dicebat non attendebant, secunda rursus eos excitat voce; unde dicitur altera die iterum stabat Ioannes, et ex discipulis eius duo"
+        "latim": "Quia multi his quae a principio Ioannes dicebat non attendebant, secunda rursus eos excitat voce; unde dicitur altera die iterum stabat Ioannes, et ex discipulis eius duo",
+        "pt": "Porque muitos não prestavam atenção ao que João dizia desde o princípio, ele os desperta de novo com uma segunda palavra; por isso se diz: “No dia seguinte, João estava lá de novo, com dois dos seus discípulos”",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "Stabat quidem Ioannes, quia illam virtutum arcem conscenderat, a qua nullis tentationum posset improbitatibus deici: stabant cum illo discipuli, quia magisterium illius corde sequebantur immobili"
+        "latim": "Stabat quidem Ioannes, quia illam virtutum arcem conscenderat, a qua nullis tentationum posset improbitatibus deici: stabant cum illo discipuli, quia magisterium illius corde sequebantur immobili",
+        "pt": "João “estava” de pé, porque tinha subido àquela fortaleza das virtudes, da qual não podia ser derrubado por nenhuma maldade das tentações; com ele estavam os discípulos, porque seguiam o seu magistério com coração inabalável",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Chrysostomus",
         "obra": "",
-        "latim": "Sed quare non totum mundum circuivit, in omni loco Iudaeae praedicans eum; sed stabat circa flumen, expectans eum venire, ut ostenderet venientem? Quia scilicet per opera Christi hoc fieri volebat. Vide etiam qualiter hoc maioris aedificationis fuit: quia enim parvam immisit scintillam, repente flamma in altum elevata est. Alter autem etsi circumiens hoc dixisset, videretur ex studio quodam humano fieri quae fiebant, et suspicione plenum esset eius praeconium. Igitur prophetae quidem et apostoli omnes absentem Christum praedicaverunt; hi quidem ante praesentiam secundum carnem, illi vero post assumptionem: unde ut ostendatur quod non voce solum, sed et oculis eum ostendebat, subditur et respiciens Iesum ambulantem, dixit: ecce agnus Dei"
+        "latim": "Sed quare non totum mundum circuivit, in omni loco Iudaeae praedicans eum; sed stabat circa flumen, expectans eum venire, ut ostenderet venientem? Quia scilicet per opera Christi hoc fieri volebat. Vide etiam qualiter hoc maioris aedificationis fuit: quia enim parvam immisit scintillam, repente flamma in altum elevata est. Alter autem etsi circumiens hoc dixisset, videretur ex studio quodam humano fieri quae fiebant, et suspicione plenum esset eius praeconium. Igitur prophetae quidem et apostoli omnes absentem Christum praedicaverunt; hi quidem ante praesentiam secundum carnem, illi vero post assumptionem: unde ut ostendatur quod non voce solum, sed et oculis eum ostendebat, subditur et respiciens Iesum ambulantem, dixit: ecce agnus Dei",
+        "pt": "Mas por que não percorreu o mundo inteiro, pregando-o em todo lugar da Judeia, e ficava junto ao rio, esperando que ele viesse, para mostrá-lo quando chegasse? Porque queria que isso se fizesse pelas obras de Cristo. Vê também como isso foi de maior edificação: porque lançou uma pequena centelha, e de repente a chama se elevou ao alto. De outro modo, se tivesse dito isso andando por toda parte, pareceria que o que se fazia era feito por algum empenho humano, e o seu anúncio estaria cheio de suspeita. Assim, todos os profetas e apóstolos pregaram Cristo ausente: aqueles, antes de sua presença segundo a carne; estes, depois da assunção; por isso, para mostrar que o indicava não só com a voz, mas também com os olhos, acrescenta: “E, vendo Jesus passar, disse: Eis o Cordeiro de Deus”",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Theophylactus",
         "obra": "",
-        "latim": "Respiciens, inquit, quasi oculis innuens gratiam et admirationem quam habebat in Christo"
+        "latim": "Respiciens, inquit, quasi oculis innuens gratiam et admirationem quam habebat in Christo",
+        "pt": "Olhando, diz, como que indicando com os olhos a graça e a admiração que tinha em Cristo",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Augustinus",
         "obra": "in Ioannem",
-        "latim": "Ioannes quidem amicus sponsi erat; non quaerebat gloriam suam, sed testimonium perhibebat veritati: non enim voluit apud se remanere discipulos suos, ut non sequerentur dominum; sed magis ostendit quem sequerentur, dicens ecce agnus Dei"
+        "latim": "Ioannes quidem amicus sponsi erat; non quaerebat gloriam suam, sed testimonium perhibebat veritati: non enim voluit apud se remanere discipulos suos, ut non sequerentur dominum; sed magis ostendit quem sequerentur, dicens ecce agnus Dei",
+        "pt": "João era, na verdade, amigo do esposo; não procurava a própria glória, mas dava testemunho da verdade: pois não quis que os seus discípulos permanecessem junto de si, deixando de seguir o Senhor; antes, mostrou-lhes a quem deviam seguir, dizendo: “Eis o Cordeiro de Deus”",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Chrysostomus",
         "obra": "",
-        "latim": "Non longum facit sermonem: quoniam unum solum in studio habebat, adducere eos, et coniungere Christo: sciebat enim quoniam de reliquo non indigerent eo testante. Non autem singulariter discipulis loquitur de his Ioannes, sed eis publice cum omnibus: quia ex communi doctrina suscipientes sequelam Christi, firmi de reliquo permanserunt, non propter gratiam Christi sequentes eum, sed propter suum lucrum: et non facit sermonem suum deprecativum, sed admiratur solum praesentem, et demonstrat eis praeparationem propter quam venit, et modum praeparationis: agnus enim utrumque insinuat: et dicit agnus, cum articuli adiectione, excellentiam eius ostendens"
+        "latim": "Non longum facit sermonem: quoniam unum solum in studio habebat, adducere eos, et coniungere Christo: sciebat enim quoniam de reliquo non indigerent eo testante. Non autem singulariter discipulis loquitur de his Ioannes, sed eis publice cum omnibus: quia ex communi doctrina suscipientes sequelam Christi, firmi de reliquo permanserunt, non propter gratiam Christi sequentes eum, sed propter suum lucrum: et non facit sermonem suum deprecativum, sed admiratur solum praesentem, et demonstrat eis praeparationem propter quam venit, et modum praeparationis: agnus enim utrumque insinuat: et dicit agnus, cum articuli adiectione, excellentiam eius ostendens",
+        "pt": "Não faz um longo discurso, porque tinha um só empenho: conduzi-los e uni-los a Cristo; sabia, pois, que no mais não precisariam do seu testemunho. E João não fala dessas coisas em particular aos discípulos, mas publicamente, com todos, porque, assumindo o seguimento de Cristo a partir da doutrina comum, permaneceram firmes no restante, seguindo-o não por favor a Cristo, mas pelo próprio proveito; e não faz o seu discurso em tom de súplica, mas apenas admira aquele que está presente, e mostra-lhes a preparação para a qual veio e o modo da preparação: pois o cordeiro insinua ambas as coisas; e diz “o cordeiro”, com o acréscimo do artigo, mostrando a sua excelência",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Augustinus",
         "obra": "in Ioannem",
-        "latim": "Iste enim singulariter dicitur agnus solus sine macula, sine peccato; non cuius maculae abstersae sunt, sed cuius macula nulla fuerit: singulariter hic est agnus Dei, quia singulariter huius agni sanguine solo homines redimi potuerunt. Hic est agnus quem lupi timent, qui leonem occisus occidit"
+        "latim": "Iste enim singulariter dicitur agnus solus sine macula, sine peccato; non cuius maculae abstersae sunt, sed cuius macula nulla fuerit: singulariter hic est agnus Dei, quia singulariter huius agni sanguine solo homines redimi potuerunt. Hic est agnus quem lupi timent, qui leonem occisus occidit",
+        "pt": "Pois só este é chamado de modo singular cordeiro sem mancha, sem pecado; não como alguém cujas manchas foram limpas, mas como quem nunca teve mancha alguma: este é de modo singular o Cordeiro de Deus, porque só pelo sangue deste cordeiro os homens puderam ser remidos. Este é o cordeiro que os lobos temem, que, morto, mata o leão.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente), revisto",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "Ideo etiam agnum vocat, quia dona sui velleris sponte largiturum, ex quo vestem nobis nuptialem facere possumus, idest exempla vivendi nobis relicturum, praevidit, quibus in dilectione calefieri deberemus"
+        "latim": "Ideo etiam agnum vocat, quia dona sui velleris sponte largiturum, ex quo vestem nobis nuptialem facere possumus, idest exempla vivendi nobis relicturum, praevidit, quibus in dilectione calefieri deberemus",
+        "pt": "Por isso também o chama cordeiro, porque previu que ele haveria de dar-nos espontaneamente os dons de sua lã, com a qual podemos fazer para nós a veste nupcial, isto é, que haveria de deixar-nos exemplos de vida, pelos quais devêssemos aquecer-nos no amor",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Alcuinus",
         "obra": "",
-        "latim": "Mystice autem stat Ioannes, cessat lex, et venit Iesus, idest gratia Evangelii, cui ipsa lex perhibet testimonium. Ambulat Iesus discipulos collecturus"
+        "latim": "Mystice autem stat Ioannes, cessat lex, et venit Iesus, idest gratia Evangelii, cui ipsa lex perhibet testimonium. Ambulat Iesus discipulos collecturus",
+        "pt": "Em sentido místico, João está parado, a lei cessa, e vem Jesus, isto é, a graça do Evangelho, da qual a própria lei dá testemunho. Jesus caminha para reunir discípulos",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "Ambulatio etiam Iesu dispensationem incarnationis, qua ad nos venire ac nobis exempla vivendi praebere dignatus est, insinuat"
+        "latim": "Ambulatio etiam Iesu dispensationem incarnationis, qua ad nos venire ac nobis exempla vivendi praebere dignatus est, insinuat",
+        "pt": "O caminhar de Jesus insinua também a dispensação da encarnação, pela qual se dignou vir a nós e oferecer-nos exemplos de vida",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       }
     ]
   },
@@ -2981,82 +3051,194 @@
       {
         "autor": "Alcuinus",
         "obra": "",
-        "latim": "Ioanne perhibente testimonium quia Iesus esset agnus Dei, discipuli qui prius erant cum Ioanne, magistri imperium implentes, secuti sunt Iesum; unde dicitur et audierunt eum duo discipuli loquentem, et secuti sunt Iesum"
+        "latim": "Ioanne perhibente testimonium quia Iesus esset agnus Dei, discipuli qui prius erant cum Ioanne, magistri imperium implentes, secuti sunt Iesum; unde dicitur et audierunt eum duo discipuli loquentem, et secuti sunt Iesum",
+        "pt": "Dando João testemunho de que Jesus era o Cordeiro de Deus, os discípulos que antes estavam com João, cumprindo a ordem do mestre, seguiram Jesus; por isso se diz: “E os dois discípulos ouviram-no falar e seguiram Jesus”",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Chrysostomus",
         "obra": "in Ioannem",
-        "latim": "Considera autem, quia quando dixit: post me veniens ante me factus est, et quoniam non sum dignus solvere corrigiam calceamenti eius, nullum cepit; sed quando de dispensatione locutus est, et ad humiliora sermonem duxit dicens ecce agnus Dei, tunc secuti sunt eum discipuli. Multi enim non ita adducuntur cum aliquid magnum et excelsum de Deo dicatur, sicut cum benignum et amicum hominum audiunt, et aliquid ad salutem hominum pertinens. Considerandum autem, quod Ioannes dicit ecce agnus Dei, et Christus nihil loquitur: nam et sponsus cum silentio adest: alii eum inducunt, et sponsam in manu eius ponunt; quam cum acceperit, de ea disponit. Ita Christus venit copulaturus sibi Ecclesiam, nihil ipse dixit; sed accessit solum amicus eius Ioannes, dexteram ei sponsae imposuit, per sermones suos animas hominum in manus ei ponens; quos accipiens ita disposuit ut ultra ad Ioannem non redirent. Sed aliud hic observandum est: sicut enim in nuptiis non puella ad sponsum vadit, sed ipse ad eam festinat, ita hic contingit: non enim in caelum ascendit hominum natura; sed ad eam filius Dei accessit, et ad domum duxit paternam. Et quidem alii discipuli Ioannis erant qui non solum secuti non sunt, sed et zelotype ad Christum dispositi erant; qui autem meliores erant, simul audierunt et secuti sunt, non quasi magistrum priorem contemnentes, sed ab eo persuasi, promittente quod baptizaret in spiritu sancto Christus. Et vide discipulorum studium cum verecundia fieri: neque enim mox ascendentes interrogaverunt Iesum de necessariis et maximis rebus; neque publice, sed singulariter ei loqui studuerunt; unde sequitur conversus autem Iesus, et videns eos sequentes se, dicit eis: quid quaeritis? Hinc erudimur quia cum nos bene velle inceperimus, tunc Deus dat nobis multas salutis occasiones. Interrogat autem, non ut discat, sed ut per interrogationem magis eos familiares faciat, et ampliorem fiduciam det, et ostendat eos auditione dignos"
+        "latim": "Considera autem, quia quando dixit: post me veniens ante me factus est, et quoniam non sum dignus solvere corrigiam calceamenti eius, nullum cepit; sed quando de dispensatione locutus est, et ad humiliora sermonem duxit dicens ecce agnus Dei, tunc secuti sunt eum discipuli. Multi enim non ita adducuntur cum aliquid magnum et excelsum de Deo dicatur, sicut cum benignum et amicum hominum audiunt, et aliquid ad salutem hominum pertinens. Considerandum autem, quod Ioannes dicit ecce agnus Dei, et Christus nihil loquitur: nam et sponsus cum silentio adest: alii eum inducunt, et sponsam in manu eius ponunt; quam cum acceperit, de ea disponit. Ita Christus venit copulaturus sibi Ecclesiam, nihil ipse dixit; sed accessit solum amicus eius Ioannes, dexteram ei sponsae imposuit, per sermones suos animas hominum in manus ei ponens; quos accipiens ita disposuit ut ultra ad Ioannem non redirent. Sed aliud hic observandum est: sicut enim in nuptiis non puella ad sponsum vadit, sed ipse ad eam festinat, ita hic contingit: non enim in caelum ascendit hominum natura; sed ad eam filius Dei accessit, et ad domum duxit paternam. Et quidem alii discipuli Ioannis erant qui non solum secuti non sunt, sed et zelotype ad Christum dispositi erant; qui autem meliores erant, simul audierunt et secuti sunt, non quasi magistrum priorem contemnentes, sed ab eo persuasi, promittente quod baptizaret in spiritu sancto Christus. Et vide discipulorum studium cum verecundia fieri: neque enim mox ascendentes interrogaverunt Iesum de necessariis et maximis rebus; neque publice, sed singulariter ei loqui studuerunt; unde sequitur conversus autem Iesus, et videns eos sequentes se, dicit eis: quid quaeritis? Hinc erudimur quia cum nos bene velle inceperimus, tunc Deus dat nobis multas salutis occasiones. Interrogat autem, non ut discat, sed ut per interrogationem magis eos familiares faciat, et ampliorem fiduciam det, et ostendat eos auditione dignos",
+        "pt": "Considera, porém, que, quando disse: “Aquele que vem depois de mim passou adiante de mim”, e: “Não sou digno de desatar a correia de sua sandália”, não conquistou ninguém; mas, quando falou da dispensação e conduziu o discurso a coisas mais humildes, dizendo: “Eis o Cordeiro de Deus”, então os discípulos o seguiram. Pois muitos não se deixam conduzir tanto quando se diz de Deus algo grande e sublime, como quando ouvem que ele é benigno e amigo dos homens, e algo que diz respeito à salvação dos homens. Deve-se considerar que João diz: “Eis o Cordeiro de Deus”, e Cristo nada fala: pois também o esposo se apresenta em silêncio; outros o introduzem e põem a esposa em sua mão; e, tendo-a recebido, ele dispõe a seu respeito. Assim Cristo veio para unir a si a Igreja, e nada disse ele mesmo; apenas se aproximou, e seu amigo João lhe colocou a destra da esposa, pondo em suas mãos, por meio de suas palavras, as almas dos homens; e, recebendo-as, dispôs delas de tal modo que não voltaram mais para João. Mas aqui se deve observar outra coisa: assim como nas núpcias não é a moça que vai ao esposo, mas é ele que se apressa a ir a ela, assim acontece aqui: pois não foi a natureza humana que subiu ao céu, mas o Filho de Deus veio a ela e a conduziu à casa paterna. E havia outros discípulos de João que não só não o seguiram, mas até estavam movidos de ciúme contra Cristo; os que eram melhores, porém, logo que ouviram, o seguiram, não como quem despreza o antigo mestre, mas persuadidos por ele, que prometia que Cristo batizaria no Espírito Santo. E vê como o zelo dos discípulos se faz com recato: pois não interrogaram Jesus logo que se aproximaram sobre coisas necessárias e importantíssimas, nem em público, mas procuraram falar-lhe em particular; por isso segue: “Jesus voltou-se e, vendo que o seguiam, disse-lhes: Que procurais?” Daqui aprendemos que, quando começamos a querer o bem, então Deus nos dá muitas ocasiões de salvação. Pergunta, porém, não para aprender, mas para, pela pergunta, torná-los mais familiares, dar-lhes maior confiança e mostrar que são dignos de ouvi-lo",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Theophylactus",
         "obra": "",
-        "latim": "Vide autem quod sequentibus se dominus convertit faciem, et respexit: quia nisi per bonam operationem ipsum secutus fueris, ad visionem faciei eius numquam pertinges, neque ad domum eius poteris pervenire"
+        "latim": "Vide autem quod sequentibus se dominus convertit faciem, et respexit: quia nisi per bonam operationem ipsum secutus fueris, ad visionem faciei eius numquam pertinges, neque ad domum eius poteris pervenire",
+        "pt": "Vê que o Senhor voltou o rosto para os que o seguiam e olhou-os, porque, se não o seguires pela boa obra, nunca chegarás à visão do seu rosto, nem poderás alcançar a sua casa.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente), revisto",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Alcuinus",
         "obra": "",
-        "latim": "Ergo illi discipuli tergum ipsius sequebantur ut viderent, et faciem domini videre non poterant; ideo convertit se, et quodammodo de sua maiestate descendit, ut possint discipuli faciem illius contemplari"
+        "latim": "Ergo illi discipuli tergum ipsius sequebantur ut viderent, et faciem domini videre non poterant; ideo convertit se, et quodammodo de sua maiestate descendit, ut possint discipuli faciem illius contemplari",
+        "pt": "Portanto, aqueles discípulos seguiam atrás dele para vê-lo, e não podiam ver o rosto do Senhor; por isso ele se voltou e, de certo modo, desceu de sua majestade, para que os discípulos pudessem contemplar o seu rosto",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Origenes",
         "obra": "",
-        "latim": "Forte autem non frustra post sextum testimonium desinit Ioannes eos contestari, et Iesus secundum septimum dicit quid quaeritis?"
+        "latim": "Forte autem non frustra post sextum testimonium desinit Ioannes eos contestari, et Iesus secundum septimum dicit quid quaeritis?",
+        "pt": "Talvez não sem motivo João cessa de dar testemunho depois do sexto testemunho, e Jesus, segundo o sétimo, diz: “Que procurais?”",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Chrysostomus",
         "obra": "in Ioannem",
-        "latim": "Sed illi non solum sequendo, sed interrogando amorem suum ad Christum manifestaverunt; unde sequitur qui dixerunt ei: Rabbi (quod dicitur interpretatum magister), ubi habitas? Nondum ab eo aliquid discentes, magistrum eum vocant, ad discipulatum se impellentes, et causam ostendentes propter quid sequebantur"
+        "latim": "Sed illi non solum sequendo, sed interrogando amorem suum ad Christum manifestaverunt; unde sequitur qui dixerunt ei: Rabbi (quod dicitur interpretatum magister), ubi habitas? Nondum ab eo aliquid discentes, magistrum eum vocant, ad discipulatum se impellentes, et causam ostendentes propter quid sequebantur",
+        "pt": "Mas eles manifestaram o seu amor a Cristo não só seguindo-o, mas também interrogando-o; por isso segue: “Eles disseram-lhe: Rabi (que, traduzido, quer dizer Mestre), onde moras?” Sem ter ainda aprendido nada dele, chamam-no mestre, impelindo-se ao discipulado e mostrando a causa por que o seguiam",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Origenes",
         "obra": "",
-        "latim": "Congrua vero provectis ex Ioannis testimonio prolatio depromens Christum doctorem, ac exprimens desiderare habitaculum filii Dei contueri"
+        "latim": "Congrua vero provectis ex Ioannis testimonio prolatio depromens Christum doctorem, ac exprimens desiderare habitaculum filii Dei contueri",
+        "pt": "É uma expressão adequada aos que progrediram a partir do testemunho de João, proclamando Cristo como doutor e exprimindo o desejo de contemplar a morada do Filho de Deus",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Alcuinus",
         "obra": "",
-        "latim": "Nolunt enim transitorie uti eius magisterio, sed inquirunt ubi maneat, ut et tunc in secreto verbis illius imbui, et exinde saepius possent eum visitare et plenius instrui. Mystice autem volunt sibi ostendi in quibus Christus habitet, ut eorum exemplo se tales exhibeant in quibus velit habitare. Vel quod Iesum ambulantem vident, et statim ubi maneat quaerunt, nos monet, ut cum incarnationem eius ad mentem reducimus, sollicito corde eum rogemus ut mansionem aeterni habitaculi nobis ostendat: unde quia videt bene petentes, libere eis sua reserat arcana; unde sequitur dicit eis: venite et videte; quasi dicat: habitaculum meum explicari non potest sermone, sed opere demonstratur. Venite ergo credendo et operando, et videte intelligendo"
+        "latim": "Nolunt enim transitorie uti eius magisterio, sed inquirunt ubi maneat, ut et tunc in secreto verbis illius imbui, et exinde saepius possent eum visitare et plenius instrui. Mystice autem volunt sibi ostendi in quibus Christus habitet, ut eorum exemplo se tales exhibeant in quibus velit habitare. Vel quod Iesum ambulantem vident, et statim ubi maneat quaerunt, nos monet, ut cum incarnationem eius ad mentem reducimus, sollicito corde eum rogemus ut mansionem aeterni habitaculi nobis ostendat: unde quia videt bene petentes, libere eis sua reserat arcana; unde sequitur dicit eis: venite et videte; quasi dicat: habitaculum meum explicari non potest sermone, sed opere demonstratur. Venite ergo credendo et operando, et videte intelligendo",
+        "pt": "Pois não querem usufruir do seu magistério de modo passageiro, mas perguntam onde mora, para que então, em segredo, sejam instruídos por suas palavras, e depois possam visitá-lo com mais frequência e ser ensinados mais plenamente. Em sentido místico, querem que lhes seja mostrado em quem Cristo habita, para que, pelo exemplo deles, se tornem tais que ele queira habitar neles. Ou então, o fato de verem Jesus caminhando e logo perguntarem onde mora nos adverte a que, quando trazemos à mente a sua encarnação, lhe peçamos com coração solícito que nos mostre a mansão da morada eterna; por isso, porque vê que pedem bem, abre-lhes livremente os seus segredos; por isso segue: “Disse-lhes: Vinde e vede”; como se dissesse: a minha morada não pode ser explicada com palavras, mas se demonstra pela obra. Vinde, pois, crendo e agindo, e vede entendendo",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Origenes",
         "obra": "",
-        "latim": "Vel per hoc quod dicit venite, ad actionem invitat; per hoc autem quod dicit videte, ad contemplationem"
+        "latim": "Vel per hoc quod dicit venite, ad actionem invitat; per hoc autem quod dicit videte, ad contemplationem",
+        "pt": "Ou então, ao dizer “vinde”, convida à ação; e ao dizer “vede”, à contemplação",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Chrysostomus",
         "obra": "",
-        "latim": "Christus autem non dicit eis signa domus neque locum, sed attrahit eos ad sequendum. Non dixit: non est tempus nunc, audietis cras, si quid vultis discere; sed ut ad amicos et familiares loquitur. Qualiter ergo alibi ait: filius hominis non habet ubi caput reclinet, hic autem dicit venite et videte ubi habito? Sed per hoc quod dixit: non habet ubi caput suum reclinet demonstravit quod habitaculum proprium non habebat, non quod in domo non maneret; sequitur enim venerunt, et viderunt ubi maneret, et manserunt ibi die illo. Cuius autem gratia manserunt non adiungit Evangelista, quia manifestum erat quod propter doctrinam"
+        "latim": "Christus autem non dicit eis signa domus neque locum, sed attrahit eos ad sequendum. Non dixit: non est tempus nunc, audietis cras, si quid vultis discere; sed ut ad amicos et familiares loquitur. Qualiter ergo alibi ait: filius hominis non habet ubi caput reclinet, hic autem dicit venite et videte ubi habito? Sed per hoc quod dixit: non habet ubi caput suum reclinet demonstravit quod habitaculum proprium non habebat, non quod in domo non maneret; sequitur enim venerunt, et viderunt ubi maneret, et manserunt ibi die illo. Cuius autem gratia manserunt non adiungit Evangelista, quia manifestum erat quod propter doctrinam",
+        "pt": "Cristo, porém, não lhes diz os sinais da casa nem o lugar, mas os atrai a segui-lo. Não disse: agora não é tempo, amanhã ouvireis, se quereis aprender alguma coisa; mas fala como a amigos e familiares. Como, então, diz em outro lugar: “O Filho do homem não tem onde reclinar a cabeça”, e aqui diz: “Vinde e vede onde moro”? Mas, ao dizer que não tem onde reclinar a cabeça, demonstrou que não tinha morada própria, não que não permanecesse em casa; pois segue: “Foram, viram onde morava e permaneceram ali aquele dia”. Por que motivo permaneceram, o Evangelista não acrescenta, porque era manifesto que foi por causa da doutrina",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Augustinus",
         "obra": "",
-        "latim": "Quam beatum autem diem duxerunt, quam beatam noctem. Aedificemus ergo et nosmetipsi in corde nostro, et faciamus domum, quo veniat ille et doceat nos"
+        "latim": "Quam beatum autem diem duxerunt, quam beatam noctem. Aedificemus ergo et nosmetipsi in corde nostro, et faciamus domum, quo veniat ille et doceat nos",
+        "pt": "Que dia feliz passaram, que noite feliz! Edifiquemos também nós em nosso coração e façamos uma casa, para que ele venha a ela e nos ensine",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Theophylactus",
         "obra": "",
-        "latim": "Non frustra autem et tempus notavit Evangelista, cum subdit hora autem erat quasi decima; ut tam doctores quam discipulos erudiret, quod doctrina propter tempus non est praetermittenda"
+        "latim": "Non frustra autem et tempus notavit Evangelista, cum subdit hora autem erat quasi decima; ut tam doctores quam discipulos erudiret, quod doctrina propter tempus non est praetermittenda",
+        "pt": "Não sem motivo o Evangelista também anotou o tempo, quando acrescenta: “Era por volta da hora décima”, para instruir tanto os mestres como os discípulos de que a doutrina não deve ser omitida por causa do tempo",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Chrysostomus",
         "obra": "",
-        "latim": "Multum enim studium demonstrabant ad audiendum, in eo quia neque ab hora aversi sunt, cum sol esset ad occasum. Et multis quidem carni servientibus tempus quod est post escas, non est aptum ad quippiam necessariorum, eo quod corpus escis gravatur. Ioannes vero, cuius isti erant discipuli, non erat talis: sed cum multo maiori sobrietate vespere degens quam nos mane"
+        "latim": "Multum enim studium demonstrabant ad audiendum, in eo quia neque ab hora aversi sunt, cum sol esset ad occasum. Et multis quidem carni servientibus tempus quod est post escas, non est aptum ad quippiam necessariorum, eo quod corpus escis gravatur. Ioannes vero, cuius isti erant discipuli, non erat talis: sed cum multo maiori sobrietate vespere degens quam nos mane",
+        "pt": "Demonstravam grande empenho em ouvir, pois nem a hora os afastou, estando o sol para se pôr. E para muitos que servem à carne, o tempo que vem depois das refeições não é apto para nada de necessário, porque o corpo está pesado com os alimentos. Mas João, de quem estes eram discípulos, não era assim: passava a tarde com muito maior sobriedade do que nós a manhã",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Augustinus",
         "obra": "",
-        "latim": "Numerus etiam iste legem significat, quia in decem praeceptis data est lex. Venerat autem tempus ut impleretur lex per dilectionem, quae a Iudaeis impleri non poterat per timorem; unde et decima hora dominus audivit Rabbi: magister enim legis non est nisi dator legis. Sequitur erat autem Andreas frater Simonis Petri unus ex duobus qui audierant a Ioanne, et secuti fuerant eum"
+        "latim": "Numerus etiam iste legem significat, quia in decem praeceptis data est lex. Venerat autem tempus ut impleretur lex per dilectionem, quae a Iudaeis impleri non poterat per timorem; unde et decima hora dominus audivit Rabbi: magister enim legis non est nisi dator legis. Sequitur erat autem Andreas frater Simonis Petri unus ex duobus qui audierant a Ioanne, et secuti fuerant eum",
+        "pt": "Esse número significa também a lei, porque a lei foi dada em dez preceitos. Tinha chegado, porém, o tempo de a lei ser cumprida pelo amor, ela que os judeus não podiam cumprir pelo temor; por isso, à hora décima, o Senhor se ouviu chamar Rabi: pois o mestre da lei não é senão o doador da lei. Segue: “André, irmão de Simão Pedro, era um dos dois que tinham ouvido João e o tinham seguido”",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Chrysostomus",
         "obra": "in Ioannem",
-        "latim": "Cuius autem gratia alterius nomen non ponitur? Quidam dicunt, propterea quia hic qui scribit est qui secutus est eum. Quidam vero dicunt, quod ille alius non insignis erat: quae igitur utilitas si didicerimus nomen illius? Neque enim septuaginta duorum discipulorum nomina Evangelista posuit"
+        "latim": "Cuius autem gratia alterius nomen non ponitur? Quidam dicunt, propterea quia hic qui scribit est qui secutus est eum. Quidam vero dicunt, quod ille alius non insignis erat: quae igitur utilitas si didicerimus nomen illius? Neque enim septuaginta duorum discipulorum nomina Evangelista posuit",
+        "pt": "Por que motivo não se põe o nome do outro? Alguns dizem que é porque este que escreve é o que o seguiu. Outros dizem que aquele outro não era pessoa notável: que utilidade haveria, pois, se soubéssemos o seu nome? Também não pôs o Evangelista os nomes dos setenta e dois discípulos",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Alcuinus",
         "obra": "",
-        "latim": "Vel duo discipuli qui secuti sunt Iesum, sunt Andreas et Philippus"
+        "latim": "Vel duo discipuli qui secuti sunt Iesum, sunt Andreas et Philippus",
+        "pt": "Ou os dois discípulos que seguiram Jesus são André e Filipe",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       }
     ]
   },
@@ -3070,52 +3252,122 @@
       {
         "autor": "Chrysostomus",
         "obra": "in Ioannem",
-        "latim": "Andreas quae a Iesu didicit non detinuit apud seipsum; sed festinat, et currit cito ad fratrem, traditurus ei bona quae suscepit; unde dicitur invenit hic primum fratrem suum Simonem, et dixit ei: invenimus Messiam (quod est interpretatum Christus)"
+        "latim": "Andreas quae a Iesu didicit non detinuit apud seipsum; sed festinat, et currit cito ad fratrem, traditurus ei bona quae suscepit; unde dicitur invenit hic primum fratrem suum Simonem, et dixit ei: invenimus Messiam (quod est interpretatum Christus)",
+        "pt": "André não reteve para si o que aprendeu de Jesus, mas apressa-se e corre logo ao irmão, para lhe transmitir os bens que recebeu; por isso se diz: “Ele encontrou primeiro o seu próprio irmão Simão e disse-lhe: Encontramos o Messias (que quer dizer Cristo)”",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "Hoc est enim vere dominum invenire, vera illius dilectione fervere, fraternae quoque salutis curam gerere"
+        "latim": "Hoc est enim vere dominum invenire, vera illius dilectione fervere, fraternae quoque salutis curam gerere",
+        "pt": "Encontrar verdadeiramente o Senhor é isto: arder no verdadeiro amor por ele e cuidar também da salvação do irmão",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Chrysostomus",
         "obra": "in Ioannem",
-        "latim": "Et quidem non dixerat Evangelista quae Christus fuerat sequentibus se locutus; sed ex his quae hic dicuntur licet addiscere. Quaecumque enim Andreas didicit, in brevi ostendit, magistri virtutem, qui persuaserat eis, et eorum desiderium quod prius habuerant, repraesentans: hoc enim verbum invenimus, est patientis pressuram propter absentiam et exultantis postquam apparuit quod expectabatur"
+        "latim": "Et quidem non dixerat Evangelista quae Christus fuerat sequentibus se locutus; sed ex his quae hic dicuntur licet addiscere. Quaecumque enim Andreas didicit, in brevi ostendit, magistri virtutem, qui persuaserat eis, et eorum desiderium quod prius habuerant, repraesentans: hoc enim verbum invenimus, est patientis pressuram propter absentiam et exultantis postquam apparuit quod expectabatur",
+        "pt": "O Evangelista não tinha dito o que Cristo falara aos que o seguiam; mas pode-se aprendê-lo pelo que aqui se diz. Pois tudo o que André aprendeu, mostrou em poucas palavras, representando a força do mestre, que os persuadira, e o desejo que eles já antes tinham: pois esta palavra, “encontramos”, é de quem sofre angústia pela ausência e exulta depois que apareceu o que se esperava",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Augustinus",
         "obra": "in Ioannem",
-        "latim": "Messias autem Hebraice, Graece Christus, Latine unctus dicitur: chrisma enim unctio est: ille autem singulariter unctus est: unde omnes Christiani unguntur, secundum quod in Psal. 44 dicitur: unxit te Deus Deus tuus oleo exultationis prae participibus tuis: participes enim eius sunt omnes sancti; sed ille est singulariter sanctus, et singulariter unctus"
+        "latim": "Messias autem Hebraice, Graece Christus, Latine unctus dicitur: chrisma enim unctio est: ille autem singulariter unctus est: unde omnes Christiani unguntur, secundum quod in Psal. 44 dicitur: unxit te Deus Deus tuus oleo exultationis prae participibus tuis: participes enim eius sunt omnes sancti; sed ille est singulariter sanctus, et singulariter unctus",
+        "pt": "Messias em hebraico, Cristo em grego, ungido em latim: pois crisma é unção; e ele foi ungido de modo singular: por isso todos os cristãos são ungidos, segundo o que se diz no Salmo 44: “Deus, o teu Deus, te ungiu com o óleo da alegria, de preferência aos teus companheiros”: companheiros seus são todos os santos; mas ele é santo de modo singular e ungido de modo singular",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Chrysostomus",
         "obra": "",
-        "latim": "Et ideo non dixit Messiam simpliciter, sed cum adiectione articuli. Considera vero ex ipso principio obedientem Petri mentem: confestim enim cucurrit nihil tardans; unde sequitur et adduxit eum ad Iesum. Sed nullus facilitatem ei imponat, si non prius multa perquirens ita sermonem suscepit; conveniens enim est, et fratrem diligentius ei dixisse hoc, et per longa verba; sed Evangelistae ubique multa intermittunt, breviloquii curam habentes. Aliter autem neque dictum est quoniam credidit simpliciter, sed quoniam duxit eum ad Iesum, illum ei de quo dixerat traditurus, ut omnia ab illo discat. Ipse autem dominus incipit revelare ea quae deitatis sunt, et paulatim ea aperire praedicationibus. Non enim minus quam signa, prophetiae adducunt: hoc enim est maxime opus Dei, quod neque imitari Daemones possunt: nam in miraculis quidem et phantasia fit utique; futura autem praedicere cum certitudine, illius solius incorruptibilis est naturae; unde sequitur intuitus autem eum Iesus dixit: tu es Simon filius Ioanna; tu vocaberis Cephas (quod interpretatur Petrus)"
+        "latim": "Et ideo non dixit Messiam simpliciter, sed cum adiectione articuli. Considera vero ex ipso principio obedientem Petri mentem: confestim enim cucurrit nihil tardans; unde sequitur et adduxit eum ad Iesum. Sed nullus facilitatem ei imponat, si non prius multa perquirens ita sermonem suscepit; conveniens enim est, et fratrem diligentius ei dixisse hoc, et per longa verba; sed Evangelistae ubique multa intermittunt, breviloquii curam habentes. Aliter autem neque dictum est quoniam credidit simpliciter, sed quoniam duxit eum ad Iesum, illum ei de quo dixerat traditurus, ut omnia ab illo discat. Ipse autem dominus incipit revelare ea quae deitatis sunt, et paulatim ea aperire praedicationibus. Non enim minus quam signa, prophetiae adducunt: hoc enim est maxime opus Dei, quod neque imitari Daemones possunt: nam in miraculis quidem et phantasia fit utique; futura autem praedicere cum certitudine, illius solius incorruptibilis est naturae; unde sequitur intuitus autem eum Iesus dixit: tu es Simon filius Ioanna; tu vocaberis Cephas (quod interpretatur Petrus)",
+        "pt": "E por isso não disse simplesmente Messias, mas com o acréscimo do artigo. Considera, porém, desde o próprio princípio, a mente obediente de Pedro: pois logo correu, sem nenhuma demora; por isso segue: “E conduziu-o a Jesus”. Mas ninguém lhe atribua leviandade, se acolheu assim a palavra sem antes indagar muitas coisas; pois é conveniente que o irmão lhe tenha dito isso com mais cuidado e com longas palavras; mas os Evangelistas em toda parte omitem muitas coisas, tendo cuidado da brevidade. Aliás, nem se disse simplesmente que creu, mas que o conduziu a Jesus, para entregá-lo àquele de quem tinha falado, a fim de que dele aprendesse tudo. O próprio Senhor começa a revelar as coisas que são da divindade e a manifestá-las pouco a pouco por meio de predições. Pois as profecias não atraem menos que os sinais: isto é, sobretudo, obra de Deus, que os demônios nem sequer podem imitar; pois nos milagres pode haver também ilusão, mas predizer com certeza as coisas futuras é próprio somente daquela natureza incorruptível; por isso segue: “Fitando-o, Jesus disse: Tu és Simão, filho de João; serás chamado Cefas (que quer dizer Pedro)”",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "Intuitus autem est eum non exterioribus oculis solum, sed et aeterno divinitatis intuitu vidit cordis eius simplicitatem, animi sublimitatem, cuius merito cunctae esset praeferendus Ecclesiae. Neque autem in Petri vocabulo, quasi Hebraeo vel Syro, aliam interpretationem quaerere oportet: quia idem est Graece et Latine Petrus, quod Syriace Cephas; et in utraque lingua nomen a petra derivatur. Vocatur autem Petrus ob firmitatem fidei, qua illi petrae adhaesit de qua apostolus ait: petra autem erat Christus; qui sperantes in se ab hostis insidiis reddit tutos, et spiritualium charismatum fluenta ministrat"
+        "latim": "Intuitus autem est eum non exterioribus oculis solum, sed et aeterno divinitatis intuitu vidit cordis eius simplicitatem, animi sublimitatem, cuius merito cunctae esset praeferendus Ecclesiae. Neque autem in Petri vocabulo, quasi Hebraeo vel Syro, aliam interpretationem quaerere oportet: quia idem est Graece et Latine Petrus, quod Syriace Cephas; et in utraque lingua nomen a petra derivatur. Vocatur autem Petrus ob firmitatem fidei, qua illi petrae adhaesit de qua apostolus ait: petra autem erat Christus; qui sperantes in se ab hostis insidiis reddit tutos, et spiritualium charismatum fluenta ministrat",
+        "pt": "Fitou-o não só com os olhos exteriores, mas também com o eterno olhar da divindade viu a simplicidade do seu coração, a sublimidade do seu ânimo, por cujo mérito haveria de ser posto à frente de toda a Igreja. E no nome de Pedro, como se fosse hebraico ou siríaco, não se deve buscar outra interpretação: porque Pedro, em grego e latim, é o mesmo que Cefas em siríaco; e em ambas as línguas o nome deriva de pedra. É chamado Pedro pela firmeza da fé, com que aderiu àquela pedra da qual diz o Apóstolo: “E a pedra era Cristo”; a qual torna seguros das ciladas do inimigo os que nela esperam e derrama as torrentes dos carismas espirituais",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Augustinus",
         "obra": "in Ioannem",
-        "latim": "Non est autem magnum quia dominus dixit cuius filius esset iste: omnia enim nomina sanctorum suorum sciebat, quos ante constitutionem mundi praedestinavit. Illud autem magnum quia mutavit ei nomen, et fecit de Simone Petrum. Petrus autem a petra; petra vero Ecclesia: ergo in Petri nomine figurata est Ecclesia. Et quis securus est, nisi qui aedificat supra petram? Intentum autem te fecit dominus: nam si antea Petrus vocaretur, non ita videres mysterium petrae, et putares casu eum sic vocari, non providentia Dei. Ideo eum voluit aliud prius vocari, ut ex ipsa commutatione nominis, sacramenti vivacitas commendaretur"
+        "latim": "Non est autem magnum quia dominus dixit cuius filius esset iste: omnia enim nomina sanctorum suorum sciebat, quos ante constitutionem mundi praedestinavit. Illud autem magnum quia mutavit ei nomen, et fecit de Simone Petrum. Petrus autem a petra; petra vero Ecclesia: ergo in Petri nomine figurata est Ecclesia. Et quis securus est, nisi qui aedificat supra petram? Intentum autem te fecit dominus: nam si antea Petrus vocaretur, non ita videres mysterium petrae, et putares casu eum sic vocari, non providentia Dei. Ideo eum voluit aliud prius vocari, ut ex ipsa commutatione nominis, sacramenti vivacitas commendaretur",
+        "pt": "Não é grande coisa que o Senhor tenha dito de quem ele era filho: pois conhecia todos os nomes dos seus santos, que predestinou antes da criação do mundo. Grande coisa é que lhe mudou o nome e de Simão fez Pedro. Pedro vem de pedra, e a pedra é a Igreja: portanto, no nome de Pedro está figurada a Igreja. E quem está seguro, senão aquele que edifica sobre a pedra? O Senhor, porém, quis tornar-te atento: pois, se antes já se chamasse Pedro, não verias assim o mistério da pedra, e julgarias que era chamado assim por acaso, e não pela providência de Deus. Por isso quis que antes se chamasse de outro modo, para que, pela própria mudança do nome, se recomendasse a vivacidade do sacramento",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Chrysostomus",
         "obra": "",
-        "latim": "Ideo etiam nomen mutavit, ut ostendat quia ipse est qui vetus testamentum dedit et nomina transmutavit, qui Abram Abraham vocavit, et Sarai Saram, et Iacob Israelem. Igitur multis quidem et a nativitate nomina imposuit, ut Isaac et Samson; aliis autem post eam quae a progenitoribus est nuncupationem, ut Petro et filiis Zebedaei: nam quibus quidem a prima aetate debebat virtus clarescere, ex tunc nomina susceperunt; quibus autem postea debebat augeri, postea nuncupatio posita est"
+        "latim": "Ideo etiam nomen mutavit, ut ostendat quia ipse est qui vetus testamentum dedit et nomina transmutavit, qui Abram Abraham vocavit, et Sarai Saram, et Iacob Israelem. Igitur multis quidem et a nativitate nomina imposuit, ut Isaac et Samson; aliis autem post eam quae a progenitoribus est nuncupationem, ut Petro et filiis Zebedaei: nam quibus quidem a prima aetate debebat virtus clarescere, ex tunc nomina susceperunt; quibus autem postea debebat augeri, postea nuncupatio posita est",
+        "pt": "Por isso também mudou o nome, para mostrar que é o mesmo que deu o Antigo Testamento e transformou os nomes, que chamou Abrão de Abraão, Sarai de Sara e Jacó de Israel. A muitos, pois, impôs o nome desde o nascimento, como a Isaac e Sansão; a outros, depois da denominação recebida dos pais, como a Pedro e aos filhos de Zebedeu: pois aqueles cuja virtude devia resplandecer desde a primeira idade receberam os nomes desde então; aqueles que depois deviam crescer, depois receberam a denominação",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Augustinus",
         "obra": "de Cons. Evang",
-        "latim": "Non autem parva repugnantia potest putari si iuxta Iordanem, antequam Iesus isset in Galilaeam, ad testimonium Ioannis Baptistae secuti sunt eum duo, quorum unus erat Andreas, qui fratrem suum Simonem adduxit ad Iesum; quando et nomen ut Petrus nominaretur accepit; cum ab aliis Evangelistis dicatur, quod eos in Galilaea piscantes invenerit, atque ad discipulatum vocaverit: nisi quia intelligendum est, non sic eos vidisse dominum iuxta Iordanem ut ei iam inseparabiliter inhaererent; sed tantum cognovisse qui esset, eumque miratos ad propria remeasse. Non autem quis arbitretur quod tunc Petrus nomen accepit, ubi ait illi dominus: tu es Petrus, et super hanc petram aedificabo Ecclesiam meam; sed ubi commemoratur ei dictum esse tu vocaberis Cephas (quod interpretatur Petrus)"
+        "latim": "Non autem parva repugnantia potest putari si iuxta Iordanem, antequam Iesus isset in Galilaeam, ad testimonium Ioannis Baptistae secuti sunt eum duo, quorum unus erat Andreas, qui fratrem suum Simonem adduxit ad Iesum; quando et nomen ut Petrus nominaretur accepit; cum ab aliis Evangelistis dicatur, quod eos in Galilaea piscantes invenerit, atque ad discipulatum vocaverit: nisi quia intelligendum est, non sic eos vidisse dominum iuxta Iordanem ut ei iam inseparabiliter inhaererent; sed tantum cognovisse qui esset, eumque miratos ad propria remeasse. Non autem quis arbitretur quod tunc Petrus nomen accepit, ubi ait illi dominus: tu es Petrus, et super hanc petram aedificabo Ecclesiam meam; sed ubi commemoratur ei dictum esse tu vocaberis Cephas (quod interpretatur Petrus)",
+        "pt": "Poder-se-ia julgar não pequena contradição se junto ao Jordão, antes que Jesus tivesse ido para a Galileia, ao testemunho de João Batista o seguiram dois, dos quais um era André, que conduziu a Jesus seu irmão Simão, quando este também recebeu o nome, para ser chamado Pedro; ao passo que os outros Evangelistas dizem que os encontrou pescando na Galileia e os chamou ao discipulado: a não ser porque se deve entender que não viram o Senhor junto ao Jordão de tal modo que já aderissem a ele inseparavelmente, mas apenas conheceram quem era e, admirados dele, voltaram para suas casas. E ninguém julgue que Pedro recebeu o nome quando o Senhor lhe disse: “Tu és Pedro, e sobre esta pedra edificarei a minha Igreja”, mas sim quando se menciona que lhe foi dito: “Serás chamado Cefas (que quer dizer Pedro)”",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Alcuinus",
         "obra": "",
-        "latim": "Vel aliter. Nondum imponit ei nomen, sed praesignat quod postea fuit ei impositum, quando dixit ei Iesus: tu es Petrus, et super hanc petram aedificabo Ecclesiam meam. Mutaturus autem nomen Christus, voluit ostendere etiam nomen illud quod a parentibus datum erat, non carere virtutis significatione. Simon enim obediens interpretatur, Ioanna gratia, Iona columba; quasi dicat: tu es obediens, filius gratiae, vel filius columbae, idest spiritus sancti: quia humilitatem de spiritu sancto accepisti, ut vocante Andrea, videre me desiderares. Non enim dedignatus est maior minorem sequi: quia non est ordo aetatis ubi est meritum fidei"
+        "latim": "Vel aliter. Nondum imponit ei nomen, sed praesignat quod postea fuit ei impositum, quando dixit ei Iesus: tu es Petrus, et super hanc petram aedificabo Ecclesiam meam. Mutaturus autem nomen Christus, voluit ostendere etiam nomen illud quod a parentibus datum erat, non carere virtutis significatione. Simon enim obediens interpretatur, Ioanna gratia, Iona columba; quasi dicat: tu es obediens, filius gratiae, vel filius columbae, idest spiritus sancti: quia humilitatem de spiritu sancto accepisti, ut vocante Andrea, videre me desiderares. Non enim dedignatus est maior minorem sequi: quia non est ordo aetatis ubi est meritum fidei",
+        "pt": "Ou, de outro modo: ainda não lhe impõe o nome, mas anuncia de antemão o que depois lhe foi imposto, quando Jesus lhe disse: “Tu és Pedro, e sobre esta pedra edificarei a minha Igreja”. Estando para mudar o nome, Cristo quis mostrar que também aquele nome dado pelos pais não carecia de significação de virtude. Pois Simão se interpreta obediente; Joana, graça; Jona, pomba; como se dissesse: tu és obediente, filho da graça, ou filho da pomba, isto é, do Espírito Santo, porque recebeste do Espírito Santo a humildade, de modo que, chamando-te André, desejaste ver-me. Pois o maior não se dedignou de seguir o menor, porque não há ordem de idade onde há o mérito da fé",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       }
     ]
   },

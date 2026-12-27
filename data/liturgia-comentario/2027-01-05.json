@@ -1,0 +1,83 @@
+{
+  "data": "2027-01-05",
+  "evangelho": "Mc 6,34-44",
+  "leituras": "1Jo 4,7-10 | Sl 71(72),1-2.3-4ab.7-8 (R. Cf. 11) | Mc 6,34-44",
+  "catena": [
+    {
+      "ev": "Mc",
+      "cap": 6,
+      "lectio": 5,
+      "versos": [
+        30,
+        34
+      ]
+    },
+    {
+      "ev": "Mc",
+      "cap": 6,
+      "lectio": 6,
+      "versos": [
+        35,
+        44
+      ]
+    }
+  ],
+  "catecismo": [],
+  "outrasLeituras": [
+    {
+      "rotulo": "1ª Leitura",
+      "referencia": "1Jo 4,7-10",
+      "catecismo": [
+        {
+          "numero": 516,
+          "comum": [
+            9
+          ],
+          "direto": false,
+          "ref": "1Jo 4,9",
+          "frase": "Tendo-Se nosso Senhor feito homem para cumprir a vontade do Pai, os mais pequenos pormenores dos seus mistérios manifestam «o amor de Deus para conosco».",
+          "texto": "Toda a vida de Cristo é revelação do Pai: as suas palavras e atos, os seus silêncios e sofrimentos, a maneira de ser e de falar. Jesus pode dizer: «Quem Me vê, vê o Pai» (Jo 14, 9); e o Pai: «Este é o meu Filho predileto: escutai-O» (Lc 9, 35). Tendo-Se nosso Senhor feito homem para cumprir a vontade do Pai, os mais pequenos pormenores dos seus mistérios manifestam «o amor de Deus para conosco».",
+          "local": "Creio em Jesus Cristo, Filho único de Deus › «Jesus Cristo foi concebido pelo poder do Espírito Santo e nasceu da Virgem Maria»"
+        },
+        {
+          "numero": 614,
+          "comum": [
+            10
+          ],
+          "direto": false,
+          "ref": "1Jo 4,10",
+          "frase": "Antes de mais, é um dom do próprio Deus Pai: é o Pai que entrega o seu Filho para nos reconciliar consigo.",
+          "texto": "Este sacrifício de Cristo é único, leva à perfeição e ultrapassa todos os sacrifícios. Antes de mais, é um dom do próprio Deus Pai: é o Pai que entrega o seu Filho para nos reconciliar consigo. Ao mesmo tempo, é oblação do Filho de Deus feito homem, que livremente e por amor oferece a sua vida ao Pai pelo Espírito Santo para reparar a nossa desobediência.",
+          "local": "Creio em Jesus Cristo, Filho único de Deus › «Jesus Cristo padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado»"
+        },
+        {
+          "numero": 1428,
+          "comum": [
+            10
+          ],
+          "direto": false,
+          "ref": "1Jo 4,10",
+          "frase": "É o movimento do «coração contrito» atraído e movido pela graça para responder ao amor misericordioso de Deus, que nos amou primeiro.",
+          "texto": "Ora, o apelo de Cristo à conversão continua a fazer-se ouvir na vida dos cristãos. Esta segunda conversão é uma tarefa ininterrupta para toda a Igreja, que «contém pecadores no seu seio» e que é, «ao mesmo tempo, santa e necessitada de purificação, prosseguindo constantemente no seu esforço de penitência e de renovação». Este esforço de conversão não é somente obra humana. É o movimento do «coração contrito» atraído e movido pela graça para responder ao amor misericordioso de Deus, que nos amou primeiro.",
+          "local": "Os sacramentos de cura › Artigo 4: O sacramento da Penitência e da Reconciliação"
+        }
+      ]
+    }
+  ],
+  "padres": [],
+  "tema": "O alimento da palavra e o pão repartido pelos discípulos",
+  "destaques": [
+    {
+      "lectio": 6,
+      "i": 0
+    },
+    {
+      "lectio": 6,
+      "i": 2
+    },
+    {
+      "lectio": 6,
+      "i": 9
+    }
+  ]
+}

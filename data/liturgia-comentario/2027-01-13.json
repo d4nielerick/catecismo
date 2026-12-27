@@ -1,0 +1,93 @@
+{
+  "data": "2027-01-13",
+  "evangelho": "Mc 1,29-39",
+  "leituras": "Hb 2,14-18 | Sl 104(105),1-2.3-4.6-7.8-9 (R. 8a) | Mc 1,29-39",
+  "catena": [
+    {
+      "ev": "Mc",
+      "cap": 1,
+      "lectio": 10,
+      "versos": [
+        29,
+        31
+      ]
+    },
+    {
+      "ev": "Mc",
+      "cap": 1,
+      "lectio": 11,
+      "versos": [
+        32,
+        34
+      ]
+    },
+    {
+      "ev": "Mc",
+      "cap": 1,
+      "lectio": 12,
+      "versos": [
+        35,
+        39
+      ]
+    }
+  ],
+  "catecismo": [
+    {
+      "numero": 2602,
+      "comum": [
+        35
+      ],
+      "direto": false,
+      "ref": "Mc 1,35",
+      "frase": "Jesus retira-Se muitas vezes sozinho para a solidão, no cimo da montanha, preferentemente de noite, a fim de orar.",
+      "texto": "Jesus retira-Se muitas vezes sozinho para a solidão, no cimo da montanha, preferentemente de noite, a fim de orar. Na sua oração Ele leva os homens, porquanto Ele próprio assumiu a humanidade na sua encarnação, e oferece-os ao Pai oferecendo-Se a Si mesmo. Ele, o Verbo que «assumiu a carne», na sua oração humana partilha tudo quanto vivem os «seus irmãos»; e compadece-Se das suas fraquezas para os livrar delas. Foi para isso que o Pai O enviou. As suas palavras e as suas obras aparecem então como a manifestação visível da sua oração «no segredo».",
+      "local": "A oração na vida cristã › A revelação da oração"
+    }
+  ],
+  "outrasLeituras": [
+    {
+      "rotulo": "1ª Leitura",
+      "referencia": "Hb 2,14-18",
+      "catecismo": [
+        {
+          "numero": 407,
+          "comum": [
+            14
+          ],
+          "direto": false,
+          "ref": "Hb 2,14",
+          "frase": "O pecado original traz consigo «a escravidão, sob o poder daquele que possuía o império da morte, isto é, do Diabo».",
+          "texto": "A doutrina sobre o pecado original – ligada à da redenção por Cristo – proporciona uma visão de lúcido discernimento sobre a situação do homem e da sua ação neste mundo. Pelo pecado dos primeiros pais, o Diabo adquiriu um certo domínio sobre o homem, embora este permanecesse livre. O pecado original traz consigo «a escravidão, sob o poder daquele que possuía o império da morte, isto é, do Diabo». Ignorar que o homem tem uma natureza ferida, inclinada para o mal, dá lugar a graves erros no domínio da educação, da política, da ação social e dos costumes.",
+          "local": "Creio em Deus Pai › «Creio em Deus Pai todo-poderoso, Criador do céu e da terra»"
+        },
+        {
+          "numero": 1520,
+          "comum": [
+            15
+          ],
+          "direto": false,
+          "ref": "Hb 2,15",
+          "frase": "Esta graça é um dom do Espírito Santo, que renova a confiança e a fé em Deus, e dá força contra as tentações do Maligno, especialmente a tentação do desânimo e da angústia da morte.",
+          "texto": "Um dom particular do Espírito Santo. A primeira graça deste sacramento é uma graça de reconforto, de paz e de coragem para vencer as dificuldades próprias do estado de doença grave ou da fragilidade da velhice. Esta graça é um dom do Espírito Santo, que renova a confiança e a fé em Deus, e dá força contra as tentações do Maligno, especialmente a tentação do desânimo e da angústia da morte. Esta assistência do Senhor pela força do seu Espírito visa levar o doente à cura da alma, mas também à do corpo, se tal for a vontade de Deus. Além disso, «se ele cometeu pecados, ser-lhe-ão perdoados» (Tg 5, 15).",
+          "local": "Os sacramentos de cura › Artigo 5: A Unção dos Enfermos"
+        }
+      ]
+    }
+  ],
+  "padres": [],
+  "tema": "A cura ao pôr do sol e a oração no deserto",
+  "destaques": [
+    {
+      "lectio": 11,
+      "i": 7
+    },
+    {
+      "lectio": 12,
+      "i": 0
+    },
+    {
+      "lectio": 12,
+      "i": 7
+    }
+  ]
+}

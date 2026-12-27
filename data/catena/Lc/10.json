@@ -9,27 +9,62 @@
       {
         "autor": "Cyrillus",
         "obra": "",
-        "latim": "Certificaverat Deus per prophetas quod Evangelii praedicatio salutaris comprehensura erat non solum Israel, sed etiam gentium greges: et ideo a Christo post duodecim apostolos et alii septuaginta duo sunt instituti; unde dicitur post haec autem designavit dominus et alios septuaginta duos"
+        "latim": "Certificaverat Deus per prophetas quod Evangelii praedicatio salutaris comprehensura erat non solum Israel, sed etiam gentium greges: et ideo a Christo post duodecim apostolos et alii septuaginta duo sunt instituti; unde dicitur post haec autem designavit dominus et alios septuaginta duos",
+        "pt": "Deus tinha assegurado pelos profetas que a pregação salutar do Evangelho haveria de abranger não só Israel, mas também os rebanhos das nações; e por isso, depois dos doze apóstolos, Cristo instituiu também outros setenta e dois; por isso se diz: “Depois disso, o Senhor designou outros setenta e dois”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "Bene septuaginta duo mittuntur, quia totidem mundi gentibus Evangelium praedicandum erat: ut quomodo duodecim primo, propter duodecim tribus Israel; ita et hi propter exteras gentes destinarentur imbuendas"
+        "latim": "Bene septuaginta duo mittuntur, quia totidem mundi gentibus Evangelium praedicandum erat: ut quomodo duodecim primo, propter duodecim tribus Israel; ita et hi propter exteras gentes destinarentur imbuendas",
+        "pt": "Com razão são enviados setenta e dois, porque a outros tantos povos do mundo devia ser pregado o Evangelho: de modo que, assim como primeiro foram enviados doze, por causa das doze tribos de Israel, assim também estes fossem destinados a instruir as nações estrangeiras.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Augustinus",
         "obra": "de quaest. Evang",
-        "latim": "Sicut etiam viginti quatuor horis totus orbis peragitur atque lustratur, ita mysterium illustrandi orbis per Evangelium Trinitatis in septuaginta duobus discipulis intimatur: ter enim viginti quatuor septuaginta duo faciunt"
+        "latim": "Sicut etiam viginti quatuor horis totus orbis peragitur atque lustratur, ita mysterium illustrandi orbis per Evangelium Trinitatis in septuaginta duobus discipulis intimatur: ter enim viginti quatuor septuaginta duo faciunt",
+        "pt": "Assim como em vinte e quatro horas todo o orbe é percorrido e iluminado, assim o mistério de iluminar o orbe pelo Evangelho da Trindade é insinuado nos setenta e dois discípulos: pois três vezes vinte e quatro fazem setenta e dois.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "Sicut autem duodecim apostolos formam episcoporum praemonstrare nemo est qui dubitet; sic et hos septuaginta duos figuram presbyterorum, idest secundi ordinis sacerdotum, gessisse sciendum est; tametsi primis Ecclesiae temporibus, ut apostolica Scriptura testis est, utrique presbyteri, utrique vocabantur et episcopi; quorum unum sapientiae maturitatem, aliud industriam curae pastoralis significat"
+        "latim": "Sicut autem duodecim apostolos formam episcoporum praemonstrare nemo est qui dubitet; sic et hos septuaginta duos figuram presbyterorum, idest secundi ordinis sacerdotum, gessisse sciendum est; tametsi primis Ecclesiae temporibus, ut apostolica Scriptura testis est, utrique presbyteri, utrique vocabantur et episcopi; quorum unum sapientiae maturitatem, aliud industriam curae pastoralis significat",
+        "pt": "Assim como ninguém duvida de que os doze apóstolos prefiguraram a forma dos bispos, assim também se deve saber que estes setenta e dois representaram a figura dos presbíteros, isto é, dos sacerdotes de segunda ordem; embora nos primeiros tempos da Igreja, como atesta a Escritura apostólica, uns e outros fossem chamados presbíteros, uns e outros fossem chamados também bispos; dos quais um nome significa a maturidade da sabedoria, o outro a diligência no cuidado pastoral.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Cyrillus",
         "obra": "",
-        "latim": "Huius etiam forma in verbis Moysi figurabatur, qui iubente Deo septuaginta elegit, quibus Deus spiritum infundebat. In numeris etiam scriptum est de filiis Israel, quod venerunt in Helim, quod interpretatur ascensus; et erant ibi duodecim fontes aquarum, et septuaginta palmae. Convolantes enim ad augmentum spirituale reperiemus duodecim fontes, scilicet sacros apostolos, a quibus haurimus salutis scientiam sicut a fontibus salvatoris; et septuaginta palmas, hos scilicet qui nunc destinati sunt a Christo. Est enim palma arbor bonae medullae, bene radicata et fertilis, et semper nascens in aquis, alta simul, et frondes porrigens sursum. Sequitur et misit illos binos"
+        "latim": "Huius etiam forma in verbis Moysi figurabatur, qui iubente Deo septuaginta elegit, quibus Deus spiritum infundebat. In numeris etiam scriptum est de filiis Israel, quod venerunt in Helim, quod interpretatur ascensus; et erant ibi duodecim fontes aquarum, et septuaginta palmae. Convolantes enim ad augmentum spirituale reperiemus duodecim fontes, scilicet sacros apostolos, a quibus haurimus salutis scientiam sicut a fontibus salvatoris; et septuaginta palmas, hos scilicet qui nunc destinati sunt a Christo. Est enim palma arbor bonae medullae, bene radicata et fertilis, et semper nascens in aquis, alta simul, et frondes porrigens sursum. Sequitur et misit illos binos",
+        "pt": "A figura disto estava também representada nas palavras de Moisés, que, por ordem de Deus, escolheu setenta, sobre os quais Deus derramava o espírito. No livro dos Números também está escrito sobre os filhos de Israel que chegaram a Elim, que se interpreta “subida”; e havia ali doze fontes de água e setenta palmeiras. De fato, voando juntos para o crescimento espiritual, encontraremos doze fontes, isto é, os santos apóstolos, dos quais haurimos a ciência da salvação como das fontes do Salvador; e setenta palmeiras, isto é, estes que agora foram destinados por Cristo. Pois a palmeira é uma árvore de boa medula, bem enraizada e fértil, e que sempre nasce junto às águas, alta ao mesmo tempo, e que estende as folhas para o alto. Segue-se: “e os enviou dois a dois”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Gregorius",
@@ -46,52 +81,122 @@
       {
         "autor": "Origenes",
         "obra": "",
-        "latim": "Sicut etiam ex duodecim bini et bini numerati fuerunt, ut in eorum catalogo Matthaeus ostendit: quod enim bini famularentur Dei verbo antiquum esse videtur: eduxit enim Deus Israel de Aegypto per manus Moysi et Aaron: Iosue quoque et Caleb concordantes pacaverunt provocatum a duodecim exploratoribus populum; unde dicitur: frater a fratre adiutus ut civitas vallata"
+        "latim": "Sicut etiam ex duodecim bini et bini numerati fuerunt, ut in eorum catalogo Matthaeus ostendit: quod enim bini famularentur Dei verbo antiquum esse videtur: eduxit enim Deus Israel de Aegypto per manus Moysi et Aaron: Iosue quoque et Caleb concordantes pacaverunt provocatum a duodecim exploratoribus populum; unde dicitur: frater a fratre adiutus ut civitas vallata",
+        "pt": "Assim como também dentre os doze foram contados dois a dois, como Mateus mostra no catálogo deles: pois que dois a dois servissem à palavra de Deus parece ser coisa antiga; de fato, Deus tirou Israel do Egito pela mão de Moisés e Aarão; também Josué e Caleb, concordes, pacificaram o povo provocado pelos doze exploradores; por isso se diz: “o irmão ajudado pelo irmão é como uma cidade fortificada”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Basilius",
         "obra": "",
-        "latim": "Simul etiam per hoc indicavit quod si aliqui pares sunt in spiritualibus donis, hoc non sinet in eis praevalere propriae opinionis passionem"
+        "latim": "Simul etiam per hoc indicavit quod si aliqui pares sunt in spiritualibus donis, hoc non sinet in eis praevalere propriae opinionis passionem",
+        "pt": "Ao mesmo tempo, indicou também com isso que, se alguns são iguais nos dons espirituais, isto não permitirá que prevaleça neles a paixão da própria opinião.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Gregorius",
         "obra": "in Evang",
-        "latim": "Bene autem subditur ante faciem suam in omnem civitatem et locum quo erat ipse venturus: praedicatores enim suos dominus sequitur: quia praedicatio praevenit, et tunc ad mentis nostrae habitaculum dominus venit quando verba exhortationis praecurrunt, atque per hoc veritas in mente suscipitur. Hinc praedicatoribus Isaias dicit: parate viam domini, rectas facite semitas Dei nostri"
+        "latim": "Bene autem subditur ante faciem suam in omnem civitatem et locum quo erat ipse venturus: praedicatores enim suos dominus sequitur: quia praedicatio praevenit, et tunc ad mentis nostrae habitaculum dominus venit quando verba exhortationis praecurrunt, atque per hoc veritas in mente suscipitur. Hinc praedicatoribus Isaias dicit: parate viam domini, rectas facite semitas Dei nostri",
+        "pt": "Com razão se acrescenta: “à sua frente, a toda cidade e lugar aonde ele próprio devia ir”: pois o Senhor segue os seus pregadores; porque a pregação vem antes, e então o Senhor vem à morada da nossa mente quando as palavras de exortação correm à frente, e por elas a verdade é recebida na mente. Daí Isaías dizer aos pregadores: “Preparai o caminho do Senhor, endireitai as veredas do nosso Deus”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Theophylactus",
         "obra": "",
-        "latim": "Designaverat autem dominus discipulos propter multitudinem doctoribus indigentem: sicut enim agri spicati multos messores desiderant, sic qui credituri erant innumerabiles existentes, multis doctoribus indigebant; unde sequitur messis quidem multa"
+        "latim": "Designaverat autem dominus discipulos propter multitudinem doctoribus indigentem: sicut enim agri spicati multos messores desiderant, sic qui credituri erant innumerabiles existentes, multis doctoribus indigebant; unde sequitur messis quidem multa",
+        "pt": "O Senhor tinha designado os discípulos por causa da multidão que necessitava de mestres: assim como os campos cheios de espigas requerem muitos ceifadores, assim os que haveriam de crer, sendo inumeráveis, necessitavam de muitos mestres; por isso se segue: “a messe é grande”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Chrysostomus",
         "obra": "",
-        "latim": "Sed qualiter messem vocat, cum res ad praesens exordium sumant? Nondum iacto aratro aut sulcis productis, de messibus tractat. Poterant enim discipuli vacillare et secum meditari, et dicere: qualiter nos numerus brevis emendare poterimus totum mundum, idiotae sophistas, munitos nudi, dominantes subiecti? Ne igitur consideratione talium turbarentur, vocat Evangelium messem; quasi dicat: parata sunt omnia, mitto vos ad paratam collectionem fructuum; eodem die et serere potestis et metere. Sicut ergo colonus exiens ad messes laetatur, sic etiam vos multo amplius et alacrius necessarium est exire in mundum: nam hoc negotium messis est, agros nobis exhibens praeparatos"
+        "latim": "Sed qualiter messem vocat, cum res ad praesens exordium sumant? Nondum iacto aratro aut sulcis productis, de messibus tractat. Poterant enim discipuli vacillare et secum meditari, et dicere: qualiter nos numerus brevis emendare poterimus totum mundum, idiotae sophistas, munitos nudi, dominantes subiecti? Ne igitur consideratione talium turbarentur, vocat Evangelium messem; quasi dicat: parata sunt omnia, mitto vos ad paratam collectionem fructuum; eodem die et serere potestis et metere. Sicut ergo colonus exiens ad messes laetatur, sic etiam vos multo amplius et alacrius necessarium est exire in mundum: nam hoc negotium messis est, agros nobis exhibens praeparatos",
+        "pt": "Mas como chama messe, quando as coisas estão apenas no começo? Sem ainda ter sido lançado o arado nem abertos os sulcos, fala de messes. Pois os discípulos podiam vacilar e refletir consigo, dizendo: como poderemos nós, em pequeno número, corrigir o mundo inteiro, ignorantes aos sofistas, desarmados aos armados, súditos aos dominadores? Para que, pois, não se perturbassem com a consideração de tais coisas, chama o Evangelho de messe; como se dissesse: tudo está preparado, envio-vos para uma colheita de frutos já pronta; no mesmo dia podeis semear e ceifar. Assim, pois, como o lavrador que sai para a messe se alegra, assim também vós deveis sair pelo mundo com muito maior alegria e prontidão: pois esta obra é a da messe, que nos apresenta os campos preparados.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Gregorius",
         "obra": "",
-        "latim": "Sed non sine gravi moerore loqui possumus quod subditur operarii vero pauci: quia etsi sunt qui bona audiant, desunt qui dicant. Ecce mundus sacerdotibus plenus; sed tamen in messe Dei rarus valde reperitur operator: quia officium quidem sacerdotale suscipimus, sed opus officii non implemus"
+        "latim": "Sed non sine gravi moerore loqui possumus quod subditur operarii vero pauci: quia etsi sunt qui bona audiant, desunt qui dicant. Ecce mundus sacerdotibus plenus; sed tamen in messe Dei rarus valde reperitur operator: quia officium quidem sacerdotale suscipimus, sed opus officii non implemus",
+        "pt": "Mas não é sem grave tristeza que podemos falar daquilo que se acrescenta: “mas os operários são poucos”; porque, embora haja quem ouça coisas boas, falta quem as diga. Eis que o mundo está cheio de sacerdotes; e, contudo, é muito raro encontrar um operário na messe de Deus: porque recebemos o ofício sacerdotal, mas não cumprimos a obra do ofício.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "Sicut autem messis multa est omnis turba credentium, ita operarii pauci sunt apostoli et imitatores eorum, qui mittuntur ad messem"
+        "latim": "Sicut autem messis multa est omnis turba credentium, ita operarii pauci sunt apostoli et imitatores eorum, qui mittuntur ad messem",
+        "pt": "Assim como a messe numerosa é toda a multidão dos que creem, assim os poucos operários são os apóstolos e os seus imitadores, que são enviados à messe.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Cyrillus",
         "obra": "",
-        "latim": "Sicut autem agri spatiosi messores multos exigunt, sic et multitudo crediturorum in Christum; unde subdit rogate autem dominum messis ut mittat operarios in messem suam. Illud autem attende, quod cum dixisset rogate dominum messis ut mittat operarios in messem suam, ipse postmodum hoc peregit. Ipse igitur est dominus messis, ac per eum et cum eo Deus pater omnibus dominatur"
+        "latim": "Sicut autem agri spatiosi messores multos exigunt, sic et multitudo crediturorum in Christum; unde subdit rogate autem dominum messis ut mittat operarios in messem suam. Illud autem attende, quod cum dixisset rogate dominum messis ut mittat operarios in messem suam, ipse postmodum hoc peregit. Ipse igitur est dominus messis, ac per eum et cum eo Deus pater omnibus dominatur",
+        "pt": "Assim como os campos extensos exigem muitos ceifadores, assim também a multidão dos que haveriam de crer em Cristo; por isso acrescenta: “rogai, pois, ao senhor da messe que envie operários para a sua messe”. Repara, porém, que, tendo dito “rogai ao senhor da messe que envie operários para a sua messe”, ele mesmo depois realizou isso. Ele próprio é, portanto, o senhor da messe, e por ele e com ele Deus Pai domina sobre todos.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Chrysostomus",
         "obra": "in Matthaeum",
-        "latim": "Multiplicavit autem postmodum eos, non addens ad numerum, sed concedens virtutem. Insinuat autem quam magnum donum est operarios mitti in messem divinam, per hoc quod dicit, dominum messis super hoc esse rogandum"
+        "latim": "Multiplicavit autem postmodum eos, non addens ad numerum, sed concedens virtutem. Insinuat autem quam magnum donum est operarios mitti in messem divinam, per hoc quod dicit, dominum messis super hoc esse rogandum",
+        "pt": "Multiplicou-os depois, não acrescentando ao número, mas concedendo-lhes poder. E insinua quão grande dom é serem enviados operários à messe divina, ao dizer que se deve rogar ao senhor da messe a este respeito.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Gregorius",
         "obra": "in Evang",
-        "latim": "Per hoc etiam inducendi sunt subditi ut pro suis pastoribus rogent, ut digna eis operari valeant, nec ab exhortatione torpeat lingua; saepe enim pro sua nequitia praedicantium restringitur lingua: saepe vero ex subiectorum culpa agitur ut eis qui praesunt, praedicationis sermo subtrahatur"
+        "latim": "Per hoc etiam inducendi sunt subditi ut pro suis pastoribus rogent, ut digna eis operari valeant, nec ab exhortatione torpeat lingua; saepe enim pro sua nequitia praedicantium restringitur lingua: saepe vero ex subiectorum culpa agitur ut eis qui praesunt, praedicationis sermo subtrahatur",
+        "pt": "Por isto também os súditos devem ser induzidos a rogar pelos seus pastores, para que estes consigam trabalhar dignamente por eles, e a sua língua não se entorpeça para a exortação; pois muitas vezes a língua dos pregadores é retida por causa da própria iniquidade; e muitas vezes, por culpa dos súditos, acontece que a palavra da pregação seja retirada aos que os presidem.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       }
     ]
   },
@@ -105,17 +210,38 @@
       {
         "autor": "Cyrillus",
         "obra": "",
-        "latim": "Narrat Lucas consequenter, septuaginta discipulos vindicasse sibi a Christo apostolicam eruditionem, modestiam, innocentiam, aequitatem, nihilque mundanorum sacris praedicationibus praeferre, aspirare autem adeo ad fortitudinem mentis ut nullum terribilium formident, neque ipsam mortem; unde dicit ite"
+        "latim": "Narrat Lucas consequenter, septuaginta discipulos vindicasse sibi a Christo apostolicam eruditionem, modestiam, innocentiam, aequitatem, nihilque mundanorum sacris praedicationibus praeferre, aspirare autem adeo ad fortitudinem mentis ut nullum terribilium formident, neque ipsam mortem; unde dicit ite",
+        "pt": "Lucas narra, em seguida, que os setenta discípulos obtiveram de Cristo a instrução apostólica, a modéstia, a inocência, a equidade, e a não preferir coisa alguma do mundo às santas pregações, e a aspirar a tal fortaleza de espírito que não temessem nada de terrível, nem a própria morte; por isso se diz: “Ide”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Chrysostomus",
         "obra": "in Matthaeum",
-        "latim": "Erat enim inter omnia pericula eorum solatium virtus mittentis eos, et ideo dicit ecce ego mitto vos; quasi dicat: hoc sufficit ad consolationem vestram, hoc sufficit ad sperandum, et non timendum supervenientia mala, quae significat subdens sicut agnos inter lupos"
+        "latim": "Erat enim inter omnia pericula eorum solatium virtus mittentis eos, et ideo dicit ecce ego mitto vos; quasi dicat: hoc sufficit ad consolationem vestram, hoc sufficit ad sperandum, et non timendum supervenientia mala, quae significat subdens sicut agnos inter lupos",
+        "pt": "Pois, em meio a todos os perigos, o consolo deles era o poder daquele que os enviava, e por isso diz: “Eis que vos envio”; como se dissesse: isto basta para a vossa consolação, isto basta para que espereis e não temais os males que sobrevierem, os quais significa ao acrescentar: “como cordeiros entre lobos”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Isidorus",
         "obra": "abbas",
-        "latim": "Denotans simplicitatem et innocentiam: nam debacchantes et sua enormitate iniuriantes naturae, non agnos appellat, sed hoedos"
+        "latim": "Denotans simplicitatem et innocentiam: nam debacchantes et sua enormitate iniuriantes naturae, non agnos appellat, sed hoedos",
+        "pt": "Denotando a simplicidade e a inocência: pois aos que se desenfreiam e com os seus excessos ultrajam a natureza não chama cordeiros, mas cabritos.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Ambrosius",
@@ -132,62 +258,146 @@
       {
         "autor": "Chrysostomus",
         "obra": "",
-        "latim": "Hoc enim fuit manifestum indicium praeclari triumphi, ut circumdati essent discipuli Christi ab hostibus, quasi agni inter lupos; eos tamen converterent"
+        "latim": "Hoc enim fuit manifestum indicium praeclari triumphi, ut circumdati essent discipuli Christi ab hostibus, quasi agni inter lupos; eos tamen converterent",
+        "pt": "Este foi, de fato, o sinal manifesto de um triunfo esplêndido: que os discípulos de Cristo, cercados pelos inimigos como cordeiros entre lobos, contudo os convertessem.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "Vel specialiter lupos vocat Scribas et Pharisaeos, qui sunt clerici Iudaeorum"
+        "latim": "Vel specialiter lupos vocat Scribas et Pharisaeos, qui sunt clerici Iudaeorum",
+        "pt": "Ou chama especialmente lobos os escribas e fariseus, que são os clérigos dos judeus.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Ambrosius",
         "obra": "",
-        "latim": "Vel lupis sunt haeretici comparandi: lupi enim bestiae sunt quae insidiantur ovilibus, et circa pastorales versantur casas. Habitacula domorum intrare non audent; somnum canum, absentiam aut desidiam pastorum explorant; ovium guttur invadunt ut cito strangulent; feri, rapaces, natura corporis rigidiores, ut se facile non possint inflectere, impetu quodam suo feruntur, et ideo saepe deluduntur. Si quem priores hominem viderint, vocem eius quadam naturae vi feruntur eripere; si autem homo prius eos viderit, exagitari memorantur. Sic haeretici insidiantur ovilibus Christi, fremunt circa caulas nocturno tempore: semper enim perfidis nox est, qui lucem Christi nebulis pravae interpretationis obducunt; stabula tamen Christi intrare non audent; et ideo non sanantur, sicut curatus est ille in stabulo qui incidit in latrones. Explorant pastoris absentiam, quia praesentibus pastoribus oves Christi incusare non possunt; quadam etiam mentis intentione duri ac rigidi nequaquam solent a suo errore deflectere; quos Scripturae verus interpres Christus illudit; ut in vanum suos effundant impetus, et nocere non possint: qui si quem versuta disputationis suae circumscriptione praeveniunt, faciunt obmutescere; mutus est enim qui verbum Dei non eadem qua est gloria confitetur. Cave igitur ne tibi vocem tollat haereticus, ne priorem non ipse deprehenderis: serpit enim dum latet eius perfidia. Si autem commenta impietatis eius agnoveris, iacturam piae vocis timere non poteris. Guttur invadunt, vitalibus vulnus affigunt, dum animam petunt. Si etiam audies aliquem sacerdotem dici, et rapinas eius cognoscis, foris ovis, intus lupus est, qui humanae necis insaturabili crudelitate rabiem suam desiderat explere"
+        "latim": "Vel lupis sunt haeretici comparandi: lupi enim bestiae sunt quae insidiantur ovilibus, et circa pastorales versantur casas. Habitacula domorum intrare non audent; somnum canum, absentiam aut desidiam pastorum explorant; ovium guttur invadunt ut cito strangulent; feri, rapaces, natura corporis rigidiores, ut se facile non possint inflectere, impetu quodam suo feruntur, et ideo saepe deluduntur. Si quem priores hominem viderint, vocem eius quadam naturae vi feruntur eripere; si autem homo prius eos viderit, exagitari memorantur. Sic haeretici insidiantur ovilibus Christi, fremunt circa caulas nocturno tempore: semper enim perfidis nox est, qui lucem Christi nebulis pravae interpretationis obducunt; stabula tamen Christi intrare non audent; et ideo non sanantur, sicut curatus est ille in stabulo qui incidit in latrones. Explorant pastoris absentiam, quia praesentibus pastoribus oves Christi incusare non possunt; quadam etiam mentis intentione duri ac rigidi nequaquam solent a suo errore deflectere; quos Scripturae verus interpres Christus illudit; ut in vanum suos effundant impetus, et nocere non possint: qui si quem versuta disputationis suae circumscriptione praeveniunt, faciunt obmutescere; mutus est enim qui verbum Dei non eadem qua est gloria confitetur. Cave igitur ne tibi vocem tollat haereticus, ne priorem non ipse deprehenderis: serpit enim dum latet eius perfidia. Si autem commenta impietatis eius agnoveris, iacturam piae vocis timere non poteris. Guttur invadunt, vitalibus vulnus affigunt, dum animam petunt. Si etiam audies aliquem sacerdotem dici, et rapinas eius cognoscis, foris ovis, intus lupus est, qui humanae necis insaturabili crudelitate rabiem suam desiderat explere",
+        "pt": "Ou os hereges devem ser comparados aos lobos: pois os lobos são feras que armam ciladas aos apriscos e rondam as cabanas dos pastores. Não ousam entrar nas habitações das casas; espreitam o sono dos cães, a ausência ou a preguiça dos pastores; atacam a garganta das ovelhas para estrangulá-las depressa; ferozes, rapaces, de natureza corporal mais rígida, de modo que não podem dobrar-se facilmente, são levados por um certo ímpeto próprio, e por isso muitas vezes são enganados. Se veem um homem antes de serem vistos, por uma certa força natural arrebatam-lhe a voz; mas, se o homem os vê primeiro, conta-se que são afugentados. Assim os hereges armam ciladas aos apriscos de Cristo, uivam em volta dos redis durante a noite: pois é sempre noite para os pérfidos, que encobrem a luz de Cristo com as névoas de uma interpretação perversa; contudo, não ousam entrar nos estábulos de Cristo; e por isso não são curados, como foi curado no estábulo aquele que caiu nas mãos dos ladrões. Espreitam a ausência do pastor, porque, estando presentes os pastores, não podem atacar as ovelhas de Cristo; duros também e rígidos por uma certa intenção da mente, de modo algum costumam desviar-se do seu erro; deles zomba Cristo, verdadeiro intérprete da Escritura, para que derramem em vão os seus ímpetos e não possam causar dano: e, se surpreendem alguém com o cerco astuto da sua disputa, fazem-no emudecer; pois é mudo quem não confessa o Verbo de Deus na mesma glória que ele tem. Acautela-te, pois, para que o herege não te tire a voz, caso não sejas tu a surpreendê-lo primeiro: pois a sua perfídia rasteja enquanto se esconde. Mas, se reconheceres as invenções da sua impiedade, não poderás temer a perda da voz piedosa. Atacam a garganta, ferem os órgãos vitais, enquanto buscam a alma. Se também ouvires que alguém é chamado sacerdote, e conheces as suas rapinas, por fora é ovelha, por dentro é lobo, que deseja saciar a sua raiva com a insaciável crueldade da morte dos homens.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Gregorius",
         "obra": "",
-        "latim": "Multi enim cum regiminis iura suscipiunt, ad lacerandos subditos inardescunt, terrorem potestatis exhibent; et quia caritatis viscera non habent, domini videri appetunt, patres se esse minime recognoscunt: humilitatis locum in elationem dominationis immutant. Contra quae omnia considerandum nobis est, quia sicut agni inter lupos mittimur, ut sensum servantes innocentiae, morsum malitiae non habeamus: qui enim locum praedicationis suscipit, mala inferre non debet, sed tolerare; quem et si quando zelus rectitudinis exigit ut erga subiectos saeviat, intus paterna pietate diligat quos foris quasi insequendo castigat: quod tunc rector bene exhibet, cum terrenae cupiditatis oneribus nequaquam mentis colla supponit; unde subditur nolite portare sacculum neque peram"
+        "latim": "Multi enim cum regiminis iura suscipiunt, ad lacerandos subditos inardescunt, terrorem potestatis exhibent; et quia caritatis viscera non habent, domini videri appetunt, patres se esse minime recognoscunt: humilitatis locum in elationem dominationis immutant. Contra quae omnia considerandum nobis est, quia sicut agni inter lupos mittimur, ut sensum servantes innocentiae, morsum malitiae non habeamus: qui enim locum praedicationis suscipit, mala inferre non debet, sed tolerare; quem et si quando zelus rectitudinis exigit ut erga subiectos saeviat, intus paterna pietate diligat quos foris quasi insequendo castigat: quod tunc rector bene exhibet, cum terrenae cupiditatis oneribus nequaquam mentis colla supponit; unde subditur nolite portare sacculum neque peram",
+        "pt": "Muitos, de fato, quando recebem os direitos do governo, ardem por dilacerar os súditos, exibem o terror do poder; e, porque não têm entranhas de caridade, desejam parecer senhores, não se reconhecem de modo algum como pais: trocam o lugar da humildade pela soberba da dominação. Contra tudo isto devemos considerar que somos enviados como cordeiros entre lobos para que, guardando o sentimento da inocência, não tenhamos a mordida da malícia: pois quem assume o posto da pregação não deve infligir males, mas suportá-los; e, se alguma vez o zelo da retidão exige que se enfureça contra os súditos, ame por dentro com piedade paterna aqueles que por fora castiga como que perseguindo-os: o que o governante então cumpre bem quando não submete o pescoço da mente aos fardos da cobiça terrena; por isso se acrescenta: “não leveis bolsa nem sacola”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Gregorius Nazianzenus",
         "obra": "",
-        "latim": "Quorum summa est ut adeo virtuosi existant quod non minus propter vitae modum quam propter eorum verbum Evangelium proficiat"
+        "latim": "Quorum summa est ut adeo virtuosi existant quod non minus propter vitae modum quam propter eorum verbum Evangelium proficiat",
+        "pt": "Cuja suma é que sejam tão virtuosos que o Evangelho progrida não menos pelo modo de vida deles do que pela sua palavra.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Gregorius",
         "obra": "in Evang",
-        "latim": "Tanta enim praedicatorum debet esse in Deo fiducia ut praesentis vitae sumptibus quamvis non provideant, tamen sibi hos non deesse certissime sciant: ne dum mens eius occupatur ad temporalia, minus aliis provideat aeterna"
+        "latim": "Tanta enim praedicatorum debet esse in Deo fiducia ut praesentis vitae sumptibus quamvis non provideant, tamen sibi hos non deesse certissime sciant: ne dum mens eius occupatur ad temporalia, minus aliis provideat aeterna",
+        "pt": "Tão grande deve ser a confiança dos pregadores em Deus que, embora não provejam aos gastos da vida presente, saibam com toda a certeza que estes não lhes faltarão: para que, enquanto a sua mente se ocupa das coisas temporais, não proveja menos aos outros as eternas.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Cyrillus",
         "obra": "",
-        "latim": "Sic igitur praeceperat nec de ipso subiecto curam habere, cum dixerat mitto vos sicut agnos inter lupos. Nec etiam concessit sollicitos esse erga extrinseca corpori, cum dixit nolite portare sacculum neque peram. Nec etiam concessit portare aliquid eorum quae nondum unita sunt corpori; unde subdit neque calceamenta. Non solum autem sacculum et peram portare prohibuit, sed nec aliquam studii distractionem permisit assumere, quos nec ab obviantium salutatione distrahi voluit; unde subdit et neminem per viam salutaveritis: quod et dudum ab Eliseo dictum fuit; quasi dicat: recto tramite ad opus procedite, non alternantes benedictionibus benedictiones: damnum enim est expendere tempus praedicationibus competens"
+        "latim": "Sic igitur praeceperat nec de ipso subiecto curam habere, cum dixerat mitto vos sicut agnos inter lupos. Nec etiam concessit sollicitos esse erga extrinseca corpori, cum dixit nolite portare sacculum neque peram. Nec etiam concessit portare aliquid eorum quae nondum unita sunt corpori; unde subdit neque calceamenta. Non solum autem sacculum et peram portare prohibuit, sed nec aliquam studii distractionem permisit assumere, quos nec ab obviantium salutatione distrahi voluit; unde subdit et neminem per viam salutaveritis: quod et dudum ab Eliseo dictum fuit; quasi dicat: recto tramite ad opus procedite, non alternantes benedictionibus benedictiones: damnum enim est expendere tempus praedicationibus competens",
+        "pt": "Assim, pois, tinha ordenado que nem com o próprio sustento se preocupassem, quando disse: “envio-vos como cordeiros entre lobos”. Tampouco permitiu que andassem solícitos com as coisas exteriores ao corpo, quando disse: “não leveis bolsa nem sacola”. Nem permitiu que levassem alguma das coisas que ainda não estão unidas ao corpo; por isso acrescenta: “nem sandálias”. E não só proibiu levar bolsa e sacola, mas também não permitiu que se entregassem a alguma distração da sua ocupação, eles que não quis que se distraíssem nem mesmo com a saudação dos que encontrassem; por isso acrescenta: “e não saudeis ninguém pelo caminho”; o que também outrora foi dito por Eliseu; como se dissesse: ide à obra por vereda reta, sem trocar bênçãos por bênçãos: pois é um prejuízo gastar o tempo próprio das pregações.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Ambrosius",
         "obra": "",
-        "latim": "Non ergo haec dominus prohibuit quod benevolentiae displiceret officium, sed quod persequendae devotionis intentio plus placeret"
+        "latim": "Non ergo haec dominus prohibuit quod benevolentiae displiceret officium, sed quod persequendae devotionis intentio plus placeret",
+        "pt": "O Senhor, portanto, não proibiu estas coisas porque lhe desagradasse o dever da benevolência, mas porque lhe agradava mais o propósito de prosseguir a devoção.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Gregorius Nazianzenus",
         "obra": "",
-        "latim": "Mandavit etiam hoc eis dominus ad verbi gloriam, ne videretur in eis magis vigere blanditias: voluit etiam eos non esse sollicitos in verbis alienis"
+        "latim": "Mandavit etiam hoc eis dominus ad verbi gloriam, ne videretur in eis magis vigere blanditias: voluit etiam eos non esse sollicitos in verbis alienis",
+        "pt": "O Senhor ordenou-lhes isto também para a glória da palavra, para que não parecesse que neles tinham mais força as lisonjas; quis também que não andassem solícitos com palavras alheias.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Gregorius",
         "obra": "",
-        "latim": "Haec autem verba si quis etiam per allegoriam velit intelligi, pecunia clausa in sacculo est sapientia occulta. Qui igitur sapientiae verbum habet, et hoc erogare proximo negligit, quasi pecuniam in sacculo ligatam tenet. Per peram vero, onera saeculi, per calceamenta mortuorum operum exempla significantur. Qui ergo officium praedicationis suscipit, dignum non est ut onus saecularium negotiorum portet; ne dum hoc eius colla deprimit, ad praedicanda caelestia non assurgat: nec debet stultorum operum exempla conspicere, ne sua opera quasi ex mortuis pellibus credat munire; ne scilicet quia alios talia fecisse considerat, se etiam facere licenter putet"
+        "latim": "Haec autem verba si quis etiam per allegoriam velit intelligi, pecunia clausa in sacculo est sapientia occulta. Qui igitur sapientiae verbum habet, et hoc erogare proximo negligit, quasi pecuniam in sacculo ligatam tenet. Per peram vero, onera saeculi, per calceamenta mortuorum operum exempla significantur. Qui ergo officium praedicationis suscipit, dignum non est ut onus saecularium negotiorum portet; ne dum hoc eius colla deprimit, ad praedicanda caelestia non assurgat: nec debet stultorum operum exempla conspicere, ne sua opera quasi ex mortuis pellibus credat munire; ne scilicet quia alios talia fecisse considerat, se etiam facere licenter putet",
+        "pt": "Se alguém quiser entender estas palavras também por alegoria, o dinheiro fechado na bolsa é a sabedoria oculta. Quem, pois, tem a palavra da sabedoria e descuida de dispensá-la ao próximo, tem como que o dinheiro amarrado na bolsa. Pela sacola significam-se os fardos do século, pelas sandálias os exemplos das obras mortas. Portanto, quem assume o ofício da pregação não é digno que carregue o fardo dos negócios seculares; para que, enquanto este lhe oprime o pescoço, não deixe de elevar-se para pregar as coisas celestes; nem deve olhar os exemplos das obras dos insensatos, para não pensar que protege as suas obras como que com peles mortas; isto é, para que, ao considerar que outros fizeram tais coisas, não julgue que também lhe é lícito fazê-las.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Ambrosius",
         "obra": "",
-        "latim": "Nihil etiam dominus in nobis mortale vult esse. Mortale enim atque terrenum calceamentum Moyses iubetur solvere, cum mitteretur ad populum liberandum. Quod si quem movet qua ratione in Aegypto calceati iubentur edere agnum, apostoli autem sine calceamento ad praedicandum Evangelium diriguntur; is considerare debet, quia in Aegypto positus debet adhuc morsus cavere serpentis, multa enim venena in Aegypto: et qui typo Pascha celebrat, patere potest vulneri: qui autem minister est veritatis, venena non trepidat"
+        "latim": "Nihil etiam dominus in nobis mortale vult esse. Mortale enim atque terrenum calceamentum Moyses iubetur solvere, cum mitteretur ad populum liberandum. Quod si quem movet qua ratione in Aegypto calceati iubentur edere agnum, apostoli autem sine calceamento ad praedicandum Evangelium diriguntur; is considerare debet, quia in Aegypto positus debet adhuc morsus cavere serpentis, multa enim venena in Aegypto: et qui typo Pascha celebrat, patere potest vulneri: qui autem minister est veritatis, venena non trepidat",
+        "pt": "O Senhor também não quer que haja em nós nada de mortal. Pois Moisés recebe a ordem de desatar o calçado mortal e terreno quando era enviado para libertar o povo. E, se alguém se pergunta por que razão no Egito se manda comer o cordeiro com os pés calçados, ao passo que os apóstolos são enviados a pregar o Evangelho sem calçado, deve considerar que quem está no Egito deve ainda precaver-se da mordida da serpente, pois há muitos venenos no Egito; e quem celebra a Páscoa em figura pode estar exposto à ferida; mas quem é ministro da verdade não teme os venenos.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Gregorius",
         "obra": "",
-        "latim": "Omnis autem qui salutat in via, ex occasione salutat itineris, non ex studio optandae salutis. Qui igitur non amore aeternae patriae, sed praemiorum ambitu salutem audientibus praedicat, quasi in itinere salutat: quia ex occasione et non ex intentione salutem audientibus exoptat"
+        "latim": "Omnis autem qui salutat in via, ex occasione salutat itineris, non ex studio optandae salutis. Qui igitur non amore aeternae patriae, sed praemiorum ambitu salutem audientibus praedicat, quasi in itinere salutat: quia ex occasione et non ex intentione salutem audientibus exoptat",
+        "pt": "Todo aquele que saúda no caminho saúda por ocasião da viagem, não pelo empenho de desejar a salvação. Quem, portanto, prega a salvação aos ouvintes não por amor da pátria eterna, mas pela ambição de recompensas, é como se saudasse no caminho: porque deseja a salvação aos ouvintes por ocasião e não por intenção.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       }
     ]
   },
@@ -213,87 +423,206 @@
       {
         "autor": "Ambrosius",
         "obra": "",
-        "latim": "Ut scilicet pacis perferamus nuntium, ipse primus ingressus pacis benedictione celebretur"
+        "latim": "Ut scilicet pacis perferamus nuntium, ipse primus ingressus pacis benedictione celebretur",
+        "pt": "Isto é, para que levemos a mensagem da paz, a própria primeira entrada seja celebrada com a bênção da paz.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Chrysostomus",
         "obra": "",
-        "latim": "Unde pontifex Ecclesiae tradit eam, dicens: pax vobis. Implorant autem pacem sancti, non solum eam quae versatur inter homines ad invicem, sed et eam quae pertinet ad nos ipsos: nam saepius in pectore bellum gerimus, et nullo molestante turbamur, nec non prava desideria contra nos crebro insurgunt"
+        "latim": "Unde pontifex Ecclesiae tradit eam, dicens: pax vobis. Implorant autem pacem sancti, non solum eam quae versatur inter homines ad invicem, sed et eam quae pertinet ad nos ipsos: nam saepius in pectore bellum gerimus, et nullo molestante turbamur, nec non prava desideria contra nos crebro insurgunt",
+        "pt": "Por isso o pontífice da Igreja a transmite, dizendo: “A paz esteja convosco”. E os santos imploram a paz, não só a que existe entre os homens uns com os outros, mas também a que diz respeito a nós mesmos: pois muitas vezes travamos guerra no peito, e, sem que ninguém nos moleste, ficamos perturbados, e também os maus desejos se levantam com frequência contra nós.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Titus",
         "obra": "",
-        "latim": "Dicitur autem pax huic domui, scilicet habitantibus domum: omnes alloquantur, maiores pariter et minores, neque cum indignis vestra salutatio dirigetur; unde subditur et si ibi fuerit filius pacis, requiescet super illum pax vestra; quasi dicat: vos quidem proferetis verbum, res autem pacis applicabitur meo iudicio, ubicumque dignum esse videbitur. Si quis autem non sit dignus, non estis delusi, nec verborum vestrorum gratia periit; immo reciprocatur ad vos; et hoc est quod subditur sin autem, ad vos revertetur"
+        "latim": "Dicitur autem pax huic domui, scilicet habitantibus domum: omnes alloquantur, maiores pariter et minores, neque cum indignis vestra salutatio dirigetur; unde subditur et si ibi fuerit filius pacis, requiescet super illum pax vestra; quasi dicat: vos quidem proferetis verbum, res autem pacis applicabitur meo iudicio, ubicumque dignum esse videbitur. Si quis autem non sit dignus, non estis delusi, nec verborum vestrorum gratia periit; immo reciprocatur ad vos; et hoc est quod subditur sin autem, ad vos revertetur",
+        "pt": "Diz-se “Paz a esta casa”, isto é, aos que habitam a casa: que se dirijam a todos, grandes igualmente e pequenos, e a vossa saudação não será dirigida a indignos; por isso se acrescenta: “e, se ali houver um filho da paz, repousará sobre ele a vossa paz”; como se dissesse: vós proferireis a palavra, mas o efeito da paz será aplicado pelo meu juízo, onde quer que pareça haver dignidade. Mas, se alguém não for digno, não fostes enganados, nem se perdeu a graça das vossas palavras; antes, ela volta para vós; e é isto que se acrescenta: “caso contrário, voltará para vós”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Gregorius",
         "obra": "",
-        "latim": "Pax enim quae ab ore praedicatoris offertur, aut requiescet in domo, si in ea fuerit quisquam praedestinatus ad vitam, et caeleste verbum sequitur, quod audit; aut si nullus audire voluerit, ipse praedicator sine fructu non erit, quia ad eum pax revertitur, dum ei a domino pro labore sui operis merces recompensatur. Si autem pax nostra recipitur, dignum est ut ab eis terrena stipendia consequamur, quibus patriae caelestis praemia offerimus; unde sequitur in eadem autem domo manete edentes et bibentes quae apud illos sunt. Ecce qui peram et sacculum portari prohibuit, sumptus et alimenta ex eadem praedicatione concedit"
+        "latim": "Pax enim quae ab ore praedicatoris offertur, aut requiescet in domo, si in ea fuerit quisquam praedestinatus ad vitam, et caeleste verbum sequitur, quod audit; aut si nullus audire voluerit, ipse praedicator sine fructu non erit, quia ad eum pax revertitur, dum ei a domino pro labore sui operis merces recompensatur. Si autem pax nostra recipitur, dignum est ut ab eis terrena stipendia consequamur, quibus patriae caelestis praemia offerimus; unde sequitur in eadem autem domo manete edentes et bibentes quae apud illos sunt. Ecce qui peram et sacculum portari prohibuit, sumptus et alimenta ex eadem praedicatione concedit",
+        "pt": "Pois a paz que é oferecida pela boca do pregador ou repousará na casa, se nela houver alguém predestinado à vida, e ele segue a palavra celeste que ouve; ou, se ninguém quiser ouvir, o próprio pregador não ficará sem fruto, porque a paz volta para ele, quando o Senhor lhe retribui a recompensa pelo trabalho da sua obra. Se, porém, a nossa paz é recebida, é digno que obtenhamos os estipêndios terrenos daqueles a quem oferecemos os prêmios da pátria celeste; por isso se segue: “permanecei na mesma casa, comendo e bebendo do que houver entre eles”. Eis que aquele que proibiu levar sacola e bolsa concede o sustento e o alimento a partir da própria pregação.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Chrysostomus",
         "obra": "",
-        "latim": "Sed ne aliquis diceret: consumo res proprias parando advenis mensam, illum primo intrantem facit tibi pacis donum offerre, cui nihil est aequale, ut scias te maiora, quam des, suscipere"
+        "latim": "Sed ne aliquis diceret: consumo res proprias parando advenis mensam, illum primo intrantem facit tibi pacis donum offerre, cui nihil est aequale, ut scias te maiora, quam des, suscipere",
+        "pt": "Mas, para que ninguém dissesse: consumo os meus próprios bens preparando mesa para forasteiros, faz que aquele que entra primeiro te ofereça o dom da paz, ao qual nada é igual, para que saibas que recebes coisas maiores do que as que dás.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Titus",
         "obra": "",
-        "latim": "Vel aliter continua. Quia non estis constituti iudices eorum qui sunt digni vel indigni, edatis et bibatis quae vobis offeruntur ab eis. Dimittite autem mihi eorum qui vos recipiunt examen; nisi vobis quoque sit notum non esse ibi filium pacis; tunc enim fortassis retrocedere debetis"
+        "latim": "Vel aliter continua. Quia non estis constituti iudices eorum qui sunt digni vel indigni, edatis et bibatis quae vobis offeruntur ab eis. Dimittite autem mihi eorum qui vos recipiunt examen; nisi vobis quoque sit notum non esse ibi filium pacis; tunc enim fortassis retrocedere debetis",
+        "pt": "Ou de outro modo, continua. Porque não fostes constituídos juízes dos que são dignos ou indignos, comei e bebei o que eles vos oferecem. Deixai-me o exame dos que vos recebem; a não ser que também vos seja conhecido que ali não há um filho da paz; pois então talvez devais retirar-vos.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Theophylactus",
         "obra": "",
-        "latim": "Vide igitur qualiter discipulos mendicare instituit, et pro pretio eos nutrimentum habere voluit; nam subditur dignus est enim operarius mercede sua"
+        "latim": "Vide igitur qualiter discipulos mendicare instituit, et pro pretio eos nutrimentum habere voluit; nam subditur dignus est enim operarius mercede sua",
+        "pt": "Vê, pois, como instruiu os discípulos a mendigar e quis que tivessem o alimento como paga; pois se acrescenta: “o operário é digno da sua recompensa”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Gregorius",
         "obra": "in Evang",
-        "latim": "Sunt enim iam de mercede operarii ipsa alimenta sustentationis; ut hic merces de labore praedicationis inchoetur quae illic de veritatis visione perficitur. Qua in re considerandum est quod uni nostro operi duae mercedes debentur: una in via, quae nos in labore sustentat; alia in patria, quae nos in resurrectione remunerat. Merces itaque quae in praesenti recipitur, hoc in nobis debet agere ut ad sequentem mercedem robustius tendatur. Verus ergo quisque praedicator non ideo praedicare debet ut in hoc tempore mercedem accipiat; sed ideo mercedem recipere ut praedicare valeat. Quisque namque ideo praedicat ut hic laudis vel muneris mercedem recipiat, aeterna mercede se privat. Ambrosius. Subditur virtus alia, ne de domo in domum quis vaga facilitate demigret; sequitur enim nolite transire de domo in domum: ut scilicet amore hospitali servemus constantiam, neque aliquam amicitiae necessitudinem facile resolvamus"
+        "latim": "Sunt enim iam de mercede operarii ipsa alimenta sustentationis; ut hic merces de labore praedicationis inchoetur quae illic de veritatis visione perficitur. Qua in re considerandum est quod uni nostro operi duae mercedes debentur: una in via, quae nos in labore sustentat; alia in patria, quae nos in resurrectione remunerat. Merces itaque quae in praesenti recipitur, hoc in nobis debet agere ut ad sequentem mercedem robustius tendatur. Verus ergo quisque praedicator non ideo praedicare debet ut in hoc tempore mercedem accipiat; sed ideo mercedem recipere ut praedicare valeat. Quisque namque ideo praedicat ut hic laudis vel muneris mercedem recipiat, aeterna mercede se privat. Ambrosius. Subditur virtus alia, ne de domo in domum quis vaga facilitate demigret; sequitur enim nolite transire de domo in domum: ut scilicet amore hospitali servemus constantiam, neque aliquam amicitiae necessitudinem facile resolvamus",
+        "pt": "Pois os próprios alimentos do sustento já fazem parte da recompensa do operário; de modo que aqui começa a recompensa pelo trabalho da pregação, que lá se completa pela visão da verdade. Nisto se deve considerar que a uma única obra nossa são devidas duas recompensas: uma no caminho, que nos sustenta no trabalho; outra na pátria, que nos remunera na ressurreição. Assim, a recompensa que se recebe no presente deve produzir em nós o efeito de tendermos com mais vigor à recompensa seguinte. Todo verdadeiro pregador, portanto, não deve pregar para receber recompensa neste tempo, mas receber recompensa para que possa pregar. Pois todo aquele que prega para receber aqui a recompensa de um louvor ou de um presente priva-se da recompensa eterna. Ambrósio. Acrescenta-se outra virtude, para que ninguém se mude de casa em casa com facilidade inconstante; pois se segue: “não passeis de casa em casa”: isto é, para que no amor da hospitalidade guardemos a constância, e não desfaçamos facilmente nenhum laço de amizade.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "Descripto autem diversae domus hospitio, quid iam in civitatibus agere debeant docet: piis scilicet in omnibus communicare, ab impiorum vero per omnia societate secerni; unde sequitur et in quamcumque civitatem intraveritis, et susceperint vos, manducate quae apponuntur vobis"
+        "latim": "Descripto autem diversae domus hospitio, quid iam in civitatibus agere debeant docet: piis scilicet in omnibus communicare, ab impiorum vero per omnia societate secerni; unde sequitur et in quamcumque civitatem intraveritis, et susceperint vos, manducate quae apponuntur vobis",
+        "pt": "Descrita a hospedagem nas diversas casas, ensina o que já devem fazer nas cidades: isto é, ter comunhão em tudo com os piedosos, mas separar-se em tudo da companhia dos ímpios; por isso se segue: “e em qualquer cidade em que entrardes e vos receberem, comei o que vos for servido”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Theophylactus",
         "obra": "",
-        "latim": "Quamvis modica existant et vilia, nihil amplius inquirentes. Denuntiat etiam eis ut operantes miracula homines ad suas praedicationes attraherent; unde subdit et curate infirmos qui in illa sunt, et dicite illis: appropinquavit in vos regnum Dei. Si enim prius curaveritis, deinde docueritis, prosperabitur sermo, et homines credent regnum Dei appropinquare: non enim curarent, nisi hoc aliqua virtus divina perficeret. Sed etiam cum secundum animam curantur, appropinquat in eos regnum Dei, quod longe est ab eo cui dominatur peccatum"
+        "latim": "Quamvis modica existant et vilia, nihil amplius inquirentes. Denuntiat etiam eis ut operantes miracula homines ad suas praedicationes attraherent; unde subdit et curate infirmos qui in illa sunt, et dicite illis: appropinquavit in vos regnum Dei. Si enim prius curaveritis, deinde docueritis, prosperabitur sermo, et homines credent regnum Dei appropinquare: non enim curarent, nisi hoc aliqua virtus divina perficeret. Sed etiam cum secundum animam curantur, appropinquat in eos regnum Dei, quod longe est ab eo cui dominatur peccatum",
+        "pt": "Ainda que sejam coisas poucas e simples, não procurando nada além disso. Manda-lhes também que, operando milagres, atraiam os homens às suas pregações; por isso acrescenta: “e curai os enfermos que nela houver, e dizei-lhes: o reino de Deus aproximou-se de vós”. Pois, se primeiro curardes e depois ensinardes, a palavra prosperará, e os homens crerão que o reino de Deus se aproxima: pois não curariam, se não fosse algum poder divino a realizá-lo. Mas também, quando são curados segundo a alma, aproxima-se deles o reino de Deus, que está longe daquele a quem o pecado domina.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Chrysostomus",
         "obra": "in Matthaeum",
-        "latim": "Vide autem dignitatem apostolorum: nihil sensibile monentur proferre, qualia qui circa Moysen et prophetas, scilicet bona terrena; sed quaedam nova et mirabilia, scilicet regnum Dei"
+        "latim": "Vide autem dignitatem apostolorum: nihil sensibile monentur proferre, qualia qui circa Moysen et prophetas, scilicet bona terrena; sed quaedam nova et mirabilia, scilicet regnum Dei",
+        "pt": "Vê a dignidade dos apóstolos: não são advertidos a anunciar nada de sensível, como os que anunciavam Moisés e os profetas, isto é, os bens terrenos; mas coisas novas e admiráveis, isto é, o reino de Deus.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Maximus",
         "obra": "",
-        "latim": "Dicitur autem appropinquavit: non ut ostendat temporis brevitatem; neque enim regnum Dei venit cum observatione; sed ostendit dispositionem hominum ad regnum Dei; quod quidem potentia est in omnibus credentibus, actu vero in his qui respuunt corporalem vitam, et solam eligunt spiritualem, qui dicere possunt: vivo autem non ego, sed vivit in me Christus"
+        "latim": "Dicitur autem appropinquavit: non ut ostendat temporis brevitatem; neque enim regnum Dei venit cum observatione; sed ostendit dispositionem hominum ad regnum Dei; quod quidem potentia est in omnibus credentibus, actu vero in his qui respuunt corporalem vitam, et solam eligunt spiritualem, qui dicere possunt: vivo autem non ego, sed vivit in me Christus",
+        "pt": "Diz-se “aproximou-se”: não para mostrar a brevidade do tempo; pois o reino de Deus não vem de modo observável; mas mostra a disposição dos homens para o reino de Deus; o qual está em potência em todos os que creem, mas em ato naqueles que rejeitam a vida corporal e escolhem unicamente a espiritual, os quais podem dizer: “eu vivo, mas já não sou eu, é Cristo que vive em mim”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Ambrosius",
         "obra": "",
-        "latim": "Deinde docet excutiendum de pedibus pulverem, si quis recipiendos civitatis hospitio non putaverit, dicens in quamcumque civitatem intraveritis, et non receperint vos, exeuntes in plateas eius, dicite: etiam pulverem pedum, qui adhaesit nobis de civitate vestra, extergimus in vos"
+        "latim": "Deinde docet excutiendum de pedibus pulverem, si quis recipiendos civitatis hospitio non putaverit, dicens in quamcumque civitatem intraveritis, et non receperint vos, exeuntes in plateas eius, dicite: etiam pulverem pedum, qui adhaesit nobis de civitate vestra, extergimus in vos",
+        "pt": "Em seguida ensina que se deve sacudir o pó dos pés, se alguém na cidade não julgar que deve recebê-los em hospedagem, dizendo: “em qualquer cidade em que entrardes e não vos receberem, saindo pelas suas praças, dizei: até o pó dos pés, que da vossa cidade se pegou a nós, sacudimos contra vós”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "Vel ad contestationem terreni laboris quem pro illis inaniter susceperunt; vel ut ostendatur usque adeo se ab ipsis nihil terrenum quaerere ut etiam pulverem de terra eorum non sibi patiantur adhaerere. Vel per pedes ipsum opus et incessus praedicationis significatur; pulvis vero quo asperguntur, terrenae levitas est cogitationis, a qua et summi doctores immunes esse nequeunt. Qui ergo spreverint doctrinam, labores et pericula docentium, ad testimonium suae damnationis inflectunt. Origenes. Extergendo ergo pulverem pedum in eos, quodammodo dicunt: pulvis peccatorum vestrorum merito veniet super vos. Et attende, quod quaecumque civitates non suscipiunt apostolos sanamque doctrinam, habent plateas, iuxta illud: lata est via quae ducit ad perditionem"
+        "latim": "Vel ad contestationem terreni laboris quem pro illis inaniter susceperunt; vel ut ostendatur usque adeo se ab ipsis nihil terrenum quaerere ut etiam pulverem de terra eorum non sibi patiantur adhaerere. Vel per pedes ipsum opus et incessus praedicationis significatur; pulvis vero quo asperguntur, terrenae levitas est cogitationis, a qua et summi doctores immunes esse nequeunt. Qui ergo spreverint doctrinam, labores et pericula docentium, ad testimonium suae damnationis inflectunt. Origenes. Extergendo ergo pulverem pedum in eos, quodammodo dicunt: pulvis peccatorum vestrorum merito veniet super vos. Et attende, quod quaecumque civitates non suscipiunt apostolos sanamque doctrinam, habent plateas, iuxta illud: lata est via quae ducit ad perditionem",
+        "pt": "Ou para testemunho do trabalho terreno que em vão empreenderam por eles; ou para mostrar que a tal ponto nada de terreno buscam deles, que não suportam que nem sequer o pó da terra deles se lhes apegue. Ou pelos pés se significa a própria obra e o caminhar da pregação; e o pó com que são salpicados é a leviandade do pensamento terreno, da qual nem os maiores doutores podem estar isentos. Aqueles, pois, que desprezarem a doutrina convertem os trabalhos e os perigos dos que ensinam em testemunho da própria condenação. Orígenes. Ao sacudir, pois, o pó dos pés contra eles, de certo modo dizem: o pó dos vossos pecados merecidamente cairá sobre vós. E repara que todas as cidades que não recebem os apóstolos e a sã doutrina têm praças, segundo aquela palavra: “largo é o caminho que conduz à perdição”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Theophylactus",
         "obra": "",
-        "latim": "Et sicut recipientibus apostolos appropinquare regnum Dei dicitur in beneficium, sic non recipientibus in praeiudicium; unde subdit tamen hoc scitote, quia appropinquavit regnum Dei; sicut adventus regis est quibusdam ad poenam, quibusdam vero ad honorem; unde de eorum poena subditur dico autem vobis, quia Sodomis in illa die remissius erit quam illi civitati"
+        "latim": "Et sicut recipientibus apostolos appropinquare regnum Dei dicitur in beneficium, sic non recipientibus in praeiudicium; unde subdit tamen hoc scitote, quia appropinquavit regnum Dei; sicut adventus regis est quibusdam ad poenam, quibusdam vero ad honorem; unde de eorum poena subditur dico autem vobis, quia Sodomis in illa die remissius erit quam illi civitati",
+        "pt": "E assim como se diz aos que recebem os apóstolos que o reino de Deus se aproxima para seu benefício, assim aos que não os recebem, para seu dano; por isso acrescenta: “sabei, contudo, isto: que o reino de Deus se aproximou”; assim como a chegada do rei é para uns castigo, e para outros honra; por isso, sobre o castigo deles se acrescenta: “mas eu vos digo que naquele dia haverá menos rigor para Sodoma do que para aquela cidade”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Eusebius",
         "obra": "",
-        "latim": "Nam in civitate Sodomitarum non caruerunt Angeli hospitio; sed Lot inventus est dignus eos hospitari. Si ergo ad accessum discipulorum, nec unus invenietur in civitate qui eos recipiat, quomodo non peior erit civitate Sodomorum? Hic sermo docebat eos audacter aggredi regulam paupertatis: non enim posset consistere civitas et villa, nec vicus, sine aliquo incola noto Deo: nam nec Sodoma subsisteret non reperto Lot, quo recedente tota repente periit"
+        "latim": "Nam in civitate Sodomitarum non caruerunt Angeli hospitio; sed Lot inventus est dignus eos hospitari. Si ergo ad accessum discipulorum, nec unus invenietur in civitate qui eos recipiat, quomodo non peior erit civitate Sodomorum? Hic sermo docebat eos audacter aggredi regulam paupertatis: non enim posset consistere civitas et villa, nec vicus, sine aliquo incola noto Deo: nam nec Sodoma subsisteret non reperto Lot, quo recedente tota repente periit",
+        "pt": "Pois na cidade dos sodomitas não faltou hospedagem aos anjos; mas Lot foi achado digno de hospedá-los. Se, portanto, à chegada dos discípulos não se encontrar na cidade nem um só que os receba, como não será ela pior que a cidade dos sodomitas? Estas palavras ensinavam-nos a abraçar com ousadia a regra da pobreza: pois não poderia subsistir cidade, aldeia ou povoado sem algum habitante conhecido de Deus: pois nem Sodoma teria subsistido se não se tivesse encontrado Lot, e, quando ele se retirou, toda ela pereceu de repente.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "Sodomitae quoque ipsi etsi inhospitales fuerint inter cetera carnis animaeque flagitia, nulli tamen apud eos tales hospites quales apostoli reperti sunt: et Lot quidem aspectu et auditu iustus erat, non tamen ibi aliquid docuisse aut signa fecisse perhibetur"
+        "latim": "Sodomitae quoque ipsi etsi inhospitales fuerint inter cetera carnis animaeque flagitia, nulli tamen apud eos tales hospites quales apostoli reperti sunt: et Lot quidem aspectu et auditu iustus erat, non tamen ibi aliquid docuisse aut signa fecisse perhibetur",
+        "pt": "Também os próprios sodomitas, embora tenham sido inospitaleiros, entre as demais torpezas da carne e da alma, não tiveram, contudo, entre eles hóspedes tais como foram os apóstolos; e Lot, na verdade, era justo pelo que via e ouvia, mas não se conta que ali tenha ensinado coisa alguma ou feito sinais.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       }
     ]
   },

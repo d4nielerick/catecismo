@@ -1,0 +1,85 @@
+{
+  "data": "2027-01-29",
+  "evangelho": "Mc 4,26-34",
+  "leituras": "Hb 10,32-39 | Sl 36(37),3-4.5-6.23-24.39-40 (R. 39a) | Mc 4,26-34",
+  "catena": [
+    {
+      "ev": "Mc",
+      "cap": 4,
+      "lectio": 3,
+      "versos": [
+        26,
+        29
+      ]
+    },
+    {
+      "ev": "Mc",
+      "cap": 4,
+      "lectio": 4,
+      "versos": [
+        30,
+        34
+      ]
+    }
+  ],
+  "catecismo": [
+    {
+      "numero": 546,
+      "comum": [
+        33,
+        34
+      ],
+      "direto": false,
+      "ref": "Mc 4,33-34",
+      "frase": "Jesus chama para entrar no Reino, por meio de parábolas, traço característico do seu ensino.",
+      "texto": "Jesus chama para entrar no Reino, por meio de parábolas, traço característico do seu ensino. Por meio delas, convida para o banquete do Reino, mas exige também uma opção radical: para adquirir o Reino é preciso dar tudo. As palavras não bastam, exigem-se atos. As parábolas são, para o homem, uma espécie de espelho: como é que ele recebe a Palavra? Como chão duro, ou como terra boa? Que faz ele dos talentos recebidos? Jesus e a presença do Reino neste mundo estão secretamente no coração das parábolas. É preciso entrar no Reino, quer dizer, tornar-se discípulo de Cristo, para «conhecer os mistérios do Reino dos céus» (Mt 13, 11). Para os que ficam «fora» (Mc 4, 11), tudo permanece enigmático.",
+      "local": "Creio em Jesus Cristo, Filho único de Deus › «Jesus Cristo foi concebido pelo poder do Espírito Santo e nasceu da Virgem Maria»"
+    }
+  ],
+  "outrasLeituras": [
+    {
+      "rotulo": "1ª Leitura",
+      "referencia": "Hb 10,32-39",
+      "catecismo": [
+        {
+          "numero": 1216,
+          "comum": [
+            32
+          ],
+          "direto": false,
+          "ref": "Hb 10,32",
+          "frase": "Tendo recebido no Batismo o Verbo, «luz verdadeira que ilumina todo o homem» (Jo 1, 9), o batizado, «depois de ter sido iluminado», tornou-se «filho da luz» e ele próprio «luz» (Ef 5, 8): «O Batismo é o mais belo e magnífico dos dons de Deus [...] Chamamos-lhe dom, graça, unção, iluminação, veste de incorruptibilidade, banho de regeneração, selo e tudo o que há de mais precioso.",
+          "texto": "«Este banho é chamado iluminação, porque aqueles que recebem este ensinamento [catequético] ficam com o espírito iluminado...». Tendo recebido no Batismo o Verbo, «luz verdadeira que ilumina todo o homem» (Jo 1, 9), o batizado, «depois de ter sido iluminado», tornou-se «filho da luz» e ele próprio «luz» (Ef 5, 8): «O Batismo é o mais belo e magnífico dos dons de Deus [...] Chamamos-lhe dom, graça, unção, iluminação, veste de incorruptibilidade, banho de regeneração, selo e tudo o que há de mais precioso. Dom, porque é conferido àqueles que não trazem nada: graça, porque é dado mesmo aos culpados: batismo, porque o pecado é sepultado nas águas; unção, porque é sagrado e régio (como aqueles que são ungidos); iluminação, porque é luz irradiante; veste, porque cobre a nossa vergonha; banho, porque lava; selo, porque nos guarda e é sinal do senhorio de Deus».",
+          "local": "Os sacramentos da iniciação cristã › Artigo 1: O sacramento do Batismo"
+        },
+        {
+          "numero": 2826,
+          "comum": [
+            36
+          ],
+          "direto": false,
+          "ref": "Hb 10,36",
+          "frase": "É pela oração que podemos discernir qual é a vontade de Deus e obter perseverança para a cumprir.",
+          "texto": "É pela oração que podemos discernir qual é a vontade de Deus e obter perseverança para a cumprir. Jesus ensina-nos que se entra no Reino dos céus, não por palavras, mas «fazendo a vontade do meu Pai que está nos céus» (Mt 7, 21).",
+          "local": "A oração cristã › A oração do Senhor: «Pai nosso»"
+        }
+      ]
+    }
+  ],
+  "padres": [],
+  "tema": "A semente que cresce e o grão de mostarda",
+  "destaques": [
+    {
+      "lectio": 3,
+      "i": 3
+    },
+    {
+      "lectio": 3,
+      "i": 12
+    },
+    {
+      "lectio": 4,
+      "i": 1
+    }
+  ]
+}

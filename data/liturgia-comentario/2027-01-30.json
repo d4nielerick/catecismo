@@ -1,0 +1,30 @@
+{
+  "data": "2027-01-30",
+  "evangelho": "Mc 4,35-41",
+  "leituras": "Hb 11,1-2.8-19 | Lc 1,69-70.71-72.73-75 (R. cf. 68) | Mc 4,35-41",
+  "catena": [
+    {
+      "ev": "Mc",
+      "cap": 4,
+      "lectio": 5,
+      "versos": [
+        35,
+        41
+      ]
+    }
+  ],
+  "catecismo": [],
+  "outrasLeituras": [],
+  "padres": [],
+  "tema": "O sono de Cristo na barca e a fé dos discípulos",
+  "destaques": [
+    {
+      "lectio": 5,
+      "i": 7
+    },
+    {
+      "lectio": 5,
+      "i": 8
+    }
+  ]
+}

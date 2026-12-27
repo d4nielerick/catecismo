@@ -1,0 +1,52 @@
+{
+  "data": "2027-01-17",
+  "evangelho": "Jo 1,35-42",
+  "leituras": "1Sm 3,3b-10.19 | Sl 39(40),2.4ab.7-8a.8b-9.10 (R. 8a.9a) | 1Cor 6,13c-15a.17-20 | Jo 1,35-42",
+  "catena": [
+    {
+      "ev": "Jo",
+      "cap": 1,
+      "lectio": 23,
+      "versos": [
+        35,
+        36
+      ]
+    },
+    {
+      "ev": "Jo",
+      "cap": 1,
+      "lectio": 24,
+      "versos": [
+        37,
+        40
+      ]
+    },
+    {
+      "ev": "Jo",
+      "cap": 1,
+      "lectio": 25,
+      "versos": [
+        41,
+        42
+      ]
+    }
+  ],
+  "catecismo": [],
+  "outrasLeituras": [],
+  "padres": [],
+  "tema": "O Cordeiro de Deus e os primeiros que o seguiram",
+  "destaques": [
+    {
+      "lectio": 23,
+      "i": 6
+    },
+    {
+      "lectio": 24,
+      "i": 2
+    },
+    {
+      "lectio": 25,
+      "i": 0
+    }
+  ]
+}

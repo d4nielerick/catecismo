@@ -1,0 +1,84 @@
+{
+  "data": "2027-01-27",
+  "evangelho": "Mc 4,1-20",
+  "leituras": "Hb 10,11-18 | Sl 109(110),1.2.3.4 (R. 4bc) | Mc 4,1-20",
+  "catena": [
+    {
+      "ev": "Mc",
+      "cap": 4,
+      "lectio": 1,
+      "versos": [
+        1,
+        20
+      ]
+    }
+  ],
+  "catecismo": [
+    {
+      "numero": 2707,
+      "comum": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "direto": false,
+      "ref": "Mc 4,4-7",
+      "frase": "Um cristão deve querer meditar com regularidade; doutro modo, torna-se semelhante aos três primeiros terrenos da parábola do semeador.",
+      "texto": "Os métodos de meditação são tão diversos como os mestres espirituais. Um cristão deve querer meditar com regularidade; doutro modo, torna-se semelhante aos três primeiros terrenos da parábola do semeador. Mas um método não passa de um guia; o importante é avançar, com o Espírito Santo, no caminho único da oração: Cristo Jesus.",
+      "local": "A oração na vida cristã › A vida de oração"
+    }
+  ],
+  "outrasLeituras": [
+    {
+      "rotulo": "1ª Leitura",
+      "referencia": "Hb 10,11-18",
+      "catecismo": [
+        {
+          "numero": 64,
+          "comum": [
+            16
+          ],
+          "direto": false,
+          "ref": "Hb 10,16",
+          "frase": "Pelos profetas, Deus forma o seu povo na esperança da salvação, na expectativa duma aliança nova e eterna, destinada a todos os homens, e que será gravada nos corações.",
+          "texto": "Pelos profetas, Deus forma o seu povo na esperança da salvação, na expectativa duma aliança nova e eterna, destinada a todos os homens, e que será gravada nos corações. Os profetas anunciam uma redenção radical do povo de Deus, a purificação de todas as suas infidelidades, uma salvação que abrangerá todas as nações. Serão sobretudo os pobres e os humildes do Senhor os portadores desta esperança. As mulheres santas como Sara, Rebeca, Raquel, Míriam, Débora, Ana, Judite e Ester conservaram viva a esperança da salvação de Israel. Maria é a imagem puríssima desta esperança.",
+          "local": "Deus ao encontro do homem › A Revelação de Deus"
+        }
+      ]
+    },
+    {
+      "rotulo": "Salmo",
+      "referencia": "Sl 109(110),1.2.3.4 (R. 4bc)",
+      "catecismo": [
+        {
+          "numero": 659,
+          "comum": [
+            1
+          ],
+          "direto": false,
+          "ref": "Sl 110,1",
+          "frase": "onde a partir de então, está sentado à direita de Deus.",
+          "texto": "«Então, o Senhor Jesus, depois de lhes ter falado, foi elevado ao céu e sentou-se à direita de Deus» (Mc 16, 19). O corpo de Cristo foi glorificado desde o momento da sua ressurreição, como o provam as propriedades novas e sobrenaturais de que, a partir de então, ele goza permanentemente. Mas, durante os quarenta dias em que vai comer e beber familiarmente com os discípulos e instruí-los sobre o Reino, a sua glória fica ainda velada sob as aparências duma humanidade normal. A última aparição de Jesus termina com a entrada irreversível da sua humanidade na glória divina, simbolizada pela nuvem e pelo céu. onde a partir de então, está sentado à direita de Deus. Só de modo absolutamente excepcional e único é que Se mostrará a Paulo, «como a um aborto» (1 Cor 15, 8), numa última aparição que o constitui Apóstolo.",
+          "local": "Creio em Jesus Cristo, Filho único de Deus › «Jesus subiu aos céus e está sentado à direita de Deus, Pai todo-poderoso»"
+        }
+      ]
+    }
+  ],
+  "padres": [],
+  "tema": "A saída do semeador e a terra que recebe a palavra",
+  "destaques": [
+    {
+      "lectio": 1,
+      "i": 9
+    },
+    {
+      "lectio": 1,
+      "i": 17
+    },
+    {
+      "lectio": 1,
+      "i": 31
+    }
+  ]
+}

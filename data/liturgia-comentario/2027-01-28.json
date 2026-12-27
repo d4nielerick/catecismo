@@ -1,0 +1,65 @@
+{
+  "data": "2027-01-28",
+  "evangelho": "Mc 4,21-25",
+  "leituras": "Hb 10,19-25 | Sl 23(24),1-2.3-4ab.5-6 (R. cf. 6) | Mc 4,21-25",
+  "catena": [
+    {
+      "ev": "Mc",
+      "cap": 4,
+      "lectio": 2,
+      "versos": [
+        21,
+        25
+      ]
+    }
+  ],
+  "catecismo": [],
+  "outrasLeituras": [
+    {
+      "rotulo": "1ª Leitura",
+      "referencia": "Hb 10,19-25",
+      "catecismo": [
+        {
+          "numero": 1137,
+          "comum": [
+            19,
+            20,
+            21
+          ],
+          "direto": false,
+          "ref": "Hb 10,19-21",
+          "frase": "Depois, o Cordeiro «imolado e de pé» (Ap 5, 6): Cristo crucificado e ressuscitado, o único Sumo-Sacerdote do verdadeiro santuário, o mesmo «que oferece e é oferecido, que dá e é dado».",
+          "texto": "O Apocalipse de São João, lido na liturgia da Igreja, revela-nos, primeiramente, um trono preparado no céu, e Alguém sentado no trono, «o Senhor Deus» (Is 6, 1). Depois, o Cordeiro «imolado e de pé» (Ap 5, 6): Cristo crucificado e ressuscitado, o único Sumo-Sacerdote do verdadeiro santuário, o mesmo «que oferece e é oferecido, que dá e é dado». Enfim, «o rio da Vida [...] que corre do trono de Deus e do Cordeiro» (Ap 22, 1), um dos mais belos símbolos do Espírito Santo.",
+          "local": "A celebração sacramental do mistério pascal › Artigo 1: Celebrar a liturgia da Igreja"
+        },
+        {
+          "numero": 2778,
+          "comum": [
+            19
+          ],
+          "direto": false,
+          "ref": "Hb 10,19",
+          "frase": "Este poder do Espírito que nos introduz na oração do Senhor é expresso, nas liturgias do Oriente e do Ocidente, pela bela expressão tipicamente cristã: «parrêsía», simplicidade sem desvio, confiança filial, segurança alegre, ousadia humilde, certeza de ser amado.",
+          "texto": "Este poder do Espírito que nos introduz na oração do Senhor é expresso, nas liturgias do Oriente e do Ocidente, pela bela expressão tipicamente cristã: «parrêsía», simplicidade sem desvio, confiança filial, segurança alegre, ousadia humilde, certeza de ser amado.",
+          "local": "A oração cristã › A oração do Senhor: «Pai nosso»"
+        }
+      ]
+    }
+  ],
+  "padres": [],
+  "tema": "A lâmpada acesa e a medida com que se ouve",
+  "destaques": [
+    {
+      "lectio": 2,
+      "i": 0
+    },
+    {
+      "lectio": 2,
+      "i": 8
+    },
+    {
+      "lectio": 2,
+      "i": 9
+    }
+  ]
+}

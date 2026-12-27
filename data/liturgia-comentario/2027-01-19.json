@@ -1,0 +1,91 @@
+{
+  "data": "2027-01-19",
+  "evangelho": "Mc 2,23-28",
+  "leituras": "Hb 6,10-20 | Sl 110(111),1-2.4-5.9 e 10c (R. 5b) | Mc 2,23-28",
+  "catena": [
+    {
+      "ev": "Mc",
+      "cap": 2,
+      "lectio": 4,
+      "versos": [
+        23,
+        28
+      ]
+    }
+  ],
+  "catecismo": [
+    {
+      "numero": 581,
+      "comum": [
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "direto": false,
+      "ref": "Mc 2,23-27",
+      "frase": "Muitas vezes argumentou, no quadro da interpretação rabínica da Lei.",
+      "texto": "Jesus apareceu aos olhos dos Judeus e dos seus chefes espirituais como um «rabbi». Muitas vezes argumentou, no quadro da interpretação rabínica da Lei. Mas, ao mesmo tempo, Jesus tinha forçosamente de Se confrontar com os doutores da Lei porque não Se contentava com propor a sua interpretação a par das deles: «ensinava como quem tem autoridade e não como os escribas» (Mt 7, 28-29). N'Ele, era a própria Palavra de Deus, que Se fizera ouvir no Sinai, para dar a Moisés a Lei escrita, que de novo Se fazia ouvir sobre a montanha das bem-aventuranças. Esta Palavra de Deus não aboliu a Lei, mas cumpriu-a, ao fornecer, de modo divino, a sua interpretação última: «Ouvistes que foi dito aos antigos [...] Eu, porém, digo-vos» (Mt 5, 33-34). Com esta mesma autoridade divina, desaprova certas «tradições humanas» dos fariseus, que «anulam a Palavra de Deus».",
+      "local": "Creio em Jesus Cristo, Filho único de Deus › «Jesus Cristo padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado»"
+    },
+    {
+      "numero": 544,
+      "comum": [
+        23,
+        24,
+        25,
+        26
+      ],
+      "direto": false,
+      "ref": "Mc 2,23-26",
+      "frase": "Jesus partilha a vida dos pobres, desde o presépio até à cruz: sabe o que é sofrer a fome, a sede e a indigência.",
+      "texto": "O Reino é dos pobres e pequenos, quer dizer, dos que o acolheram com um coração humilde. Jesus foi enviado para «trazer a Boa-Nova aos pobres» (Lc 4, 18). Declara-os bem-aventurados, porque «é deles o Reino dos céus» (Mt 5, 3). Foi aos «pequenos» que o Pai se dignou revelar o que continua oculto aos sábios e inteligentes. Jesus partilha a vida dos pobres, desde o presépio até à cruz: sabe o que é sofrer a fome, a sede e a indigência. Mais ainda: identifica-se com os pobres de toda a espécie, e faz do amor ativo para com eles a condição da entrada no seu Reino.",
+      "local": "Creio em Jesus Cristo, Filho único de Deus › «Jesus Cristo foi concebido pelo poder do Espírito Santo e nasceu da Virgem Maria»"
+    },
+    {
+      "numero": 582,
+      "comum": [
+        25,
+        26,
+        27
+      ],
+      "direto": false,
+      "ref": "Mc 2,25-27",
+      "frase": "Isto vale sobretudo para a questão do sábado: Jesus lembra, e muitas vezes com argumentos rabínicos, que o repouso sabático não é violado pelo serviço de Deus ou do próximo que as suas curas realizam.",
+      "texto": "Indo mais longe, Jesus cumpriu a lei sobre a pureza dos alimentos, tão importante na vida quotidiana judaica, explicando o seu sentido «pedagógico» por uma interpretação divina: «Não há nada fora do homem que, ao entrar nele, o possa tornar impuro [...] – e assim declarava puros todos os alimentos – [...]. O que sai do homem é que o toma impuro. Pois, do interior do coração dos homens é que saem os pensamentos perversos» (Mc 7, 18-21). Proporcionando, com autoridade divina, a interpretação definitiva da Lei, Jesus colocou-Se numa situação de confronto com certos doutores da Lei, que não aceitavam a sua interpretação, muito embora garantida pelos sinais divinos que a acompanhavam. Isto vale sobretudo para a questão do sábado: Jesus lembra, e muitas vezes com argumentos rabínicos, que o repouso sabático não é violado pelo serviço de Deus ou do próximo que as suas curas realizam.",
+      "local": "Creio em Jesus Cristo, Filho único de Deus › «Jesus Cristo padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado»"
+    }
+  ],
+  "outrasLeituras": [
+    {
+      "rotulo": "1ª Leitura",
+      "referencia": "Hb 6,10-20",
+      "catecismo": [
+        {
+          "numero": 2810,
+          "comum": [
+            13
+          ],
+          "direto": false,
+          "ref": "Hb 6,13",
+          "frase": "Na promessa feita a Abraão e no juramento que a acompanha, Deus compromete-Se a Si mesmo, mas sem revelar o seu nome.",
+          "texto": "Na promessa feita a Abraão e no juramento que a acompanha, Deus compromete-Se a Si mesmo, mas sem revelar o seu nome. É a Moisés que começa a revelá-Lo, e manifesta-O aos olhos de todo o povo salvando-o dos Egípcios: «revestiu-Se de glória» (Ex 15, 1). A partir da Aliança do Sinai, este povo é «seu» e deve ser uma «nação santa» (ou consagrada; em hebreu é a mesma palavra), porque o nome de Deus habita nela.",
+          "local": "A oração cristã › A oração do Senhor: «Pai nosso»"
+        }
+      ]
+    }
+  ],
+  "padres": [],
+  "tema": "O Senhor do sábado e as espigas da Escritura",
+  "destaques": [
+    {
+      "lectio": 4,
+      "i": 7
+    },
+    {
+      "lectio": 4,
+      "i": 10
+    }
+  ]
+}

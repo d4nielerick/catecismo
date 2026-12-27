@@ -1,0 +1,83 @@
+{
+  "data": "2027-01-14",
+  "evangelho": "Mc 1,40-45",
+  "leituras": "Hb 3,7-14 | Sl 94(95),6-7.8-9.10-11 (R. 8) | Mc 1,40-45",
+  "catena": [
+    {
+      "ev": "Mc",
+      "cap": 1,
+      "lectio": 13,
+      "versos": [
+        40,
+        45
+      ]
+    }
+  ],
+  "catecismo": [
+    {
+      "numero": 2616,
+      "comum": [
+        40,
+        41
+      ],
+      "direto": false,
+      "ref": "Mc 1,40-41",
+      "frase": "A oração a Jesus já foi sendo atendida por Ele durante o seu ministério, mediante os sinais que antecipam o poder da sua morte e ressurreição: Jesus atende a oração da fé expressa em palavras (do leproso, de Jairo, da cananeia, do bom ladrão) ou feita em silêncio (dos que trouxeram o paralítico, da hemorroíssa que Lhe tocou na veste, as lágrimas e o perfume da pecadora).",
+      "texto": "A oração a Jesus já foi sendo atendida por Ele durante o seu ministério, mediante os sinais que antecipam o poder da sua morte e ressurreição: Jesus atende a oração da fé expressa em palavras (do leproso, de Jairo, da cananeia, do bom ladrão) ou feita em silêncio (dos que trouxeram o paralítico, da hemorroíssa que Lhe tocou na veste, as lágrimas e o perfume da pecadora). A súplica premente dos cegos: «Filho de David, tem piedade de nós!» (Mt 9, 27), ou «Jesus, filho de David, tem piedade de mim!» (Mc 10, 47), foi retomada na tradição da Oração a Jesus: «Jesus Cristo, Filho de Deus, Senhor, tem piedade de mim, pecador!». Seja a cura das doenças ou o perdão dos pecados, Jesus responde sempre à oração de quem Lhe implora com fé: «Vai em paz, a tua fé te salvou». Santo Agostinho resume admiravelmente as três dimensões da oração de Jesus: «sendo o nosso Sacerdote, ora por nós; sendo a nossa Cabeça, ora em nós; e sendo o nosso Deus, a Ele oramos. Reconheçamos, pois, n'Ele a nossa voz e a voz d'Ele em nós».",
+      "local": "A oração na vida cristã › A revelação da oração"
+    }
+  ],
+  "outrasLeituras": [
+    {
+      "rotulo": "1ª Leitura",
+      "referencia": "Hb 3,7-14",
+      "catecismo": [
+        {
+          "numero": 1165,
+          "comum": [
+            7,
+            11
+          ],
+          "direto": false,
+          "ref": "Hb 3,7.11",
+          "frase": "Quando a Igreja celebra o mistério de Cristo, há uma palavra que ritma a sua oração: Hoje!, como um eco da oração que lhe ensinou o seu Senhor e do chamamento do Espírito Santo.",
+          "texto": "Quando a Igreja celebra o mistério de Cristo, há uma palavra que ritma a sua oração: Hoje!, como um eco da oração que lhe ensinou o seu Senhor e do chamamento do Espírito Santo. Este «hoje» do Deus vivo, em que o homem é chamado a entrar, é a «Hora» da Páscoa de Jesus, que atravessa e sustenta toda a história: «A vida derramou-se sobre todos os seres e todos são inundados duma grande luz: o Oriente dos orientes invade o universo e Aquele que era \"antes da estrela da manhã\" e antes dos astros, imortal e imenso, o grande Cristo, brilha mais que o Sol sobre todos os seres. É por isso que, para nós que n'Ele cremos, se instaura um dia de luz, longo, eterno, que não se extingue: a Páscoa mística».",
+          "local": "A celebração sacramental do mistério pascal › Artigo 1: Celebrar a liturgia da Igreja"
+        }
+      ]
+    },
+    {
+      "rotulo": "Salmo",
+      "referencia": "Sl 94(95),6-7.8-9.10-11 (R. 8)",
+      "catecismo": [
+        {
+          "numero": 2628,
+          "comum": [
+            6
+          ],
+          "direto": false,
+          "ref": "Sl 95,6",
+          "frase": "Exalta a grandeza do Senhor que nos criou e a onipotência do Salvador que nos liberta do mal.",
+          "texto": "A adoração é a primeira atitude do homem que se reconhece criatura diante do seu Criador. Exalta a grandeza do Senhor que nos criou e a onipotência do Salvador que nos liberta do mal. É a prostração do espírito perante o «Rei da glória» e o silêncio respeitoso face ao Deus «sempre maior». A adoração do Deus três vezes santo e soberanamente amável enche-nos de humildade e dá segurança às nossas súplicas.",
+          "local": "A oração na vida cristã › A revelação da oração"
+        }
+      ]
+    }
+  ],
+  "padres": [],
+  "tema": "O toque que cura e o bem que não se esconde",
+  "destaques": [
+    {
+      "lectio": 13,
+      "i": 5
+    },
+    {
+      "lectio": 13,
+      "i": 12
+    },
+    {
+      "lectio": 13,
+      "i": 13
+    }
+  ]
+}

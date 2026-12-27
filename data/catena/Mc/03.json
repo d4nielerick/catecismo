@@ -1,0 +1,662 @@
+[
+  {
+    "lectio": 1,
+    "versos": [
+      1,
+      5
+    ],
+    "itens": [
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Postquam dominus Iudaeos, qui discipulos accusaverant, quod spicas sabbato evellebant, exemplo David confudit, nunc amplius ipsos ad veritatem reducens, miraculum in sabbato operatur, ostendens quod si operari sabbato miracula in salutem hominum pium est, non est malum in sabbato necessaria corporis operari. Dicit ergo et introivit iterum in synagogam, et erat ibi homo habens manum aridam. Et observabant eum si sabbatis curaret, ut accusarent eum",
+        "pt": "Depois que o Senhor confundiu com o exemplo de Davi os judeus que haviam acusado os discípulos por arrancarem espigas no sábado, agora, reconduzindo-os ainda mais à verdade, opera um milagre no sábado, mostrando que, se é piedoso operar milagres no sábado para a salvação dos homens, não é mau fazer no sábado o que é necessário ao corpo. Diz, pois: “E entrou de novo na sinagoga, e havia ali um homem que tinha a mão seca. E observavam-no, para ver se o curaria em dia de sábado, a fim de o acusarem”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Quia enim destructionem sabbati, quam in discipulis arguebant, probabili magister excusaverat exemplo, nunc ipsum observando calumniari volunt, ut si sabbato curet, transgressionis, si non curet, crudelitatis, aut imbecillitatis arguant. Sequitur et ait homini habenti manum aridam: surge in medium",
+        "pt": "Com efeito, como o Mestre havia desculpado com um exemplo convincente a violação do sábado que censuravam nos discípulos, agora querem caluniá-lo, observando-o, para que, se curar no sábado, o acusem de transgressão, e, se não curar, de crueldade ou de impotência. Segue-se: “E disse ao homem que tinha a mão seca: Levanta-te e vem para o meio”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "",
+        "latim": "Statuit quidem illum in medio, ut terrerentur aspectu, ac viso eo compatiantur, et malitiam deponant",
+        "pt": "Colocou-o no meio para que se comovessem ao vê-lo e, tendo-o visto, se compadecessem dele e depusessem a malícia.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Et praeveniens calumniam Iudaeorum, quam ei paraverant, arguit eos, quia legis praecepta prava tentatione violabant; unde sequitur et dicit eis: licet sabbato bene facere, an male? Hoc autem quaerit quia aestimabant in sabbato etiam a bonis operibus feriandum, cum lex a malis abstinere iubeat, dicens: omne opus servile non facietis in eo, id est peccatum: quia qui facit peccatum, servus est peccati. Idem autem est quod praemiserat bene facere, an male, et quod postea subdit animam salvam facere an perdere? Hoc est, hominem curare, an non: non quod Deus summe bonus, auctor perditionis nobis esse possit: sed quod eius non salvare Scripturae consuetudine perdere dicitur. Si quem vero movet quare dominus, cum corpus esset curaturus, de animae salvatione interrogaverit, intelligat vel animam more Scripturarum pro homine positam, sicut dicitur: hae sunt animae quae exierunt de femore Iacob; vel quod illa miracula propter animae salutem faciebat; vel quod ipsa manus sanatio salutem animae significabat",
+        "pt": "E, prevenindo a calúnia dos judeus, que lhe haviam preparado, acusa-os, porque violavam os preceitos da lei com uma interpretação perversa; por isso, segue-se: “E disse-lhes: É permitido no sábado fazer o bem ou o mal?”. E pergunta isso porque julgavam que no sábado se devia abster até das boas obras, quando a lei manda abster-se das más, dizendo: “Nenhuma obra servil fareis nele”, isto é, o pecado: porque quem comete pecado é escravo do pecado. E é o mesmo o que dissera antes, “fazer o bem ou o mal”, e o que depois acrescenta: “salvar uma vida ou perdê-la?”. Isto é, curar o homem ou não: não que Deus, sumamente bom, possa ser para nós autor de perdição, mas porque, segundo o costume da Escritura, se diz que o seu não salvar é perder. Se, porém, alguém se admira de que o Senhor, estando para curar o corpo, tenha interrogado sobre a salvação da alma, entenda ou que alma, à maneira das Escrituras, está posta em lugar de homem, como se diz: “Estas são as almas que saíram da coxa de Jacó”; ou que fazia aqueles milagres por causa da salvação da alma; ou que a própria cura da mão significava a salvação da alma.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Augustinus",
+        "obra": "de Cons. Evang",
+        "latim": "Sed potest movere quomodo Matthaeus dixerit, quod ipsi interrogaverint dominum, si licet sabbato curare; cum Marcus illos potius interrogatos a domino perhibeat licet sabbato bene facere an male? Itaque intelligendum est, quod illi prius interrogaverunt dominum, si licet sabbato curare, deinde quod intelligens cogitationes eorum aditum accusandi quaerentium, constituerit in medio illum quem fuerat sanaturus, et interrogaverit quae Marcus et Lucas eum interrogasse commemorant; ac tunc illis tacentibus proposuisse similitudinem de ove, et conclusisse, quod liceat sabbatis bene facere. Sequitur at illi tacebant",
+        "pt": "Mas pode causar dificuldade como é que Mateus disse que eles próprios perguntaram ao Senhor se era lícito curar no sábado, quando Marcos antes afirma que eles é que foram interrogados pelo Senhor: “É permitido no sábado fazer o bem ou o mal?”. Portanto, deve-se entender que eles primeiro perguntaram ao Senhor se era lícito curar no sábado; depois, que, compreendendo os pensamentos deles, que buscavam uma ocasião para acusá-lo, colocou no meio aquele que ia curar, e perguntou o que Marcos e Lucas recordam que ele perguntou; e então, calando-se eles, propôs a comparação da ovelha, e concluiu que é lícito fazer o bem nos sábados. Segue-se: “Mas eles se calavam”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "",
+        "latim": "Sciebant enim quod eum omnino curaret. Sequitur et circumspiciens eos cum ira. Quod eos cum ira circumspicit, ac tristatur super caecitate cordis eorum, humanitati convenit, quam pro nobis suscipere dignatus est. Verbo autem miraculum coniungit: unde sola voce homo curatur; unde sequitur et extendit, et restituta est manus illi; per haec omnia pro discipulis respondens, simulque ostendens suam vitam existere supra legem",
+        "pt": "Pois sabiam que ele certamente o curaria. Segue-se: “E, lançando sobre eles um olhar com indignação”. O fato de olhá-los com indignação e entristecer-se pela cegueira do coração deles convém à humanidade, que se dignou assumir por nós. E une o milagre à palavra: por isso o homem é curado só com a voz; por isso segue-se: “E ele a estendeu, e a mão lhe foi restituída”; por tudo isso respondendo pelos discípulos, e ao mesmo tempo mostrando que sua vida está acima da lei.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Mystice autem homo qui manum habebat aridam, humanum genus indicat infecunditate boni operis arefactum, sed domini miseratione curatum: cuius dextera, quae in primo parente, dum vetitae arboris poma decerperet, aruerat, per redemptoris gratiam, dum insontes manus in cruce arboris tenderet, bonorum operum succis est restituta saluti. Et bene in synagoga manus erat arida: quia ubi scientiae donum maius est, ibi gravius est inexcusabilis noxae periculum",
+        "pt": "Misticamente, porém, o homem que tinha a mão seca indica o gênero humano, ressequido pela esterilidade de boas obras, mas curado pela misericórdia do Senhor: a sua destra, que no primeiro pai havia secado ao colher os frutos da árvore proibida, pela graça do Redentor, quando ele estendeu as mãos inocentes na árvore da cruz, foi restituída à saúde pelos sucos das boas obras. E bem estava seca a mão na sinagoga: porque, onde é maior o dom da ciência, aí é mais grave o perigo de uma culpa indesculpável.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Hieronymus",
+        "obra": "",
+        "latim": "Vel significat avaros, qui valentes dare, volunt accipere, praedari, et non largiri; quibus dicitur ut extendant manus suas; id est: qui furabatur iam non furetur, magis autem laboret operans manu sua quod bonum est, ut habeat unde communicet indigentibus",
+        "pt": "Ou significa os avarentos, que, podendo dar, querem receber, saquear e não repartir; aos quais se diz que estendam as mãos; isto é: quem furtava já não furte, mas antes trabalhe, fazendo com as próprias mãos o que é bom, para que tenha com que socorrer os necessitados.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Vel aridam dexteram habet manum quisquis non operatur quae sunt dexterae partis: ex quo enim manus nostra constituitur in operibus prohibitis, ex tunc arescit in operatione boni. Iterum vero restaurabitur quando in virtute stabit; unde Christus dicit surge, scilicet a peccatis, et sta in medio; et neque ad diminutum, neque ad superabundantiam se extendit",
+        "pt": "Ou tem a mão direita seca todo aquele que não pratica as obras que são do lado direito: pois, desde que nossa mão se ocupa em obras proibidas, desde então ela seca para a prática do bem. Mas será de novo restaurada quando se firmar na virtude; por isso Cristo diz “Levanta-te”, isto é, dos pecados, e “põe-te no meio”; e que não se estenda nem para a falta nem para o excesso.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      }
+    ]
+  },
+  {
+    "lectio": 2,
+    "versos": [
+      6,
+      12
+    ],
+    "itens": [
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Pharisaei reputantes in crimen quod ad verbum domini salvam qui languebat extendit dexteram, de voce salvatoris fecerunt consilium; unde dicitur exeuntes autem Pharisaei, statim cum Herodianis consilium faciebant adversus eum, quomodo eum perderent: quasi non ipsorum quisque maiora sabbatis ageret, cibos portando, porrigendo calicem, et caetera quae victui sunt necessaria exequendo. Neque enim ille qui dixit, et facta sunt, sabbato laborasse poterat convinci",
+        "pt": "Os fariseus, considerando um crime que, à palavra do Senhor, o enfermo tenha estendido sã a mão direita, fizeram conselho a respeito da palavra do Salvador; por isso se diz: “Saindo os fariseus, logo deliberaram com os herodianos contra ele, sobre como o fariam perecer”: como se cada um deles não fizesse coisas maiores nos sábados, carregando alimentos, estendendo o cálice e executando as demais coisas necessárias ao sustento. Pois aquele que “disse, e tudo foi feito” não podia ser acusado de ter trabalhado no sábado.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Herodiani autem dicuntur milites Herodis regis. Haeresis namque quaedam nova surrexerat, quae Herodem Christum esse dicebat. Prophetia enim Iacob innuebat, quod quando deficerent principes de Iuda, tunc Christus veniret; et quia Herodis tempore nullus supererat Iudaicorum principum, sed ipse solus regnabat alienigena existens; quidam ipsum esse Christum putaverunt, et haeresim constituerunt. Isti ergo cum Pharisaeis Christum interficere conabantur",
+        "pt": "Chamam-se herodianos os soldados do rei Herodes. Pois havia surgido uma nova heresia, que dizia ser Herodes o Cristo. Com efeito, a profecia de Jacó indicava que, quando faltassem os príncipes de Judá, então viria o Cristo; e como, no tempo de Herodes, não restava nenhum dos príncipes judaicos, mas só ele reinava, sendo estrangeiro, alguns julgaram que ele era o Cristo e constituíram uma heresia. Estes, pois, juntamente com os fariseus, procuravam matar Cristo.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Vel Herodianos Herodis tetrarchae ministros dicit, qui propter inimicitias quas eorum dominus adversus Ioannem habebat, etiam salvatorem, quem Ioannes praedicabat, insidiis persequebantur, et odiis. Sequitur Iesus autem cum discipulis suis secessit ad mare; quasi homo fugiens persequentium insidias: quia neque adhuc venerat hora passionis eius, neque extra Ierusalem fuit locus passionis; ubi et exemplum dedit suis, si in una civitate persecutionem paterentur, in alteram fugiendi",
+        "pt": "Ou chama herodianos os servidores do tetrarca Herodes, que, por causa das inimizades que o senhor deles tinha contra João, perseguiam com ciladas e ódios também o Salvador, a quem João anunciava. Segue-se: “Jesus, porém, retirou-se com os seus discípulos para o mar”; como um homem que foge das ciladas dos perseguidores: porque ainda não havia chegado a hora da sua paixão, nem o lugar da paixão era fora de Jerusalém; no que também deu aos seus o exemplo de que, se sofressem perseguição numa cidade, fugissem para outra.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Simul etiam secedit, ut plurimis benefaciat ab ingratis recedens; etenim multi secuti sunt eum, et sanavit eos; sequitur enim et multa turba a Galilaea et Iudaea secuta est eum. Tyrii et Sidonii, alienigenae existentes, utilitatem a Christo accipiunt; propinqui vero eius, Iudaei scilicet, ipsum persequebantur; et sic nulla est propinquitatis utilitas, nisi similitudo bonitatis existat",
+        "pt": "Ao mesmo tempo, retira-se também para fazer o bem a muitíssimos, afastando-se dos ingratos; de fato, muitos o seguiram, e ele os curou; pois segue-se: “E uma grande multidão da Galileia e da Judeia o seguiu”. Os de Tiro e de Sidônia, sendo estrangeiros, recebem proveito de Cristo; os seus próximos, porém, isto é, os judeus, o perseguiam; e assim não há nenhum proveito na proximidade, se não houver semelhança na bondade.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Illi enim videntes opera virtutum eius, et verba doctrinae audientes, eum persequebantur; isti autem opinione tantum ducti virtutum eius, congesto agmine permaximo veniunt ad audiendum eum, opemque salutis flagitandam; unde sequitur et dixit discipulis suis ut in navicula sibi deservirent",
+        "pt": "Aqueles, com efeito, vendo as obras dos seus milagres e ouvindo as palavras da sua doutrina, o perseguiam; estes, porém, levados somente pela fama dos seus milagres, vêm em enorme multidão reunida para ouvi-lo e para implorar o auxílio da salvação; por isso, segue-se: “E disse aos seus discípulos que lhe deixassem pronta uma barca”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Vide autem occultatam gloriam eius: etenim ne laederet eum turba, petit naviculam, ut intrans in eam conservetur illaesus. Sequitur quotquot autem habebant plagas. Et spiritus immundi, cum illum videbant, procidebant ei. Plagas autem dicit infirmitates; ipse namque Deus nos vulnerat, ut filios pater",
+        "pt": "Vê, porém, como ocultava a sua glória: pois, para que a multidão não o ferisse, pede uma barca, para que, entrando nela, se conservasse ileso. Segue-se: “Todos os que tinham males. E os espíritos imundos, quando o viam, prostravam-se diante dele”. Chama males as enfermidades; pois o próprio Deus nos fere, como um pai aos filhos.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Procidebant ergo utrique domino, et qui habebant plagas infirmitatum corporalium, et qui a spiritibus vexabantur immundis; sed infirmi simplici intentione obtinendae salutis, daemoniaci autem vel potius in eis habitantes Daemones, vi divini timoris coacti, non solum ad procidendum ei, verum etiam ad confitendum eius maiestatem compulsi; unde sequitur et clamabant dicentes: tu es filius Dei. Ubi miranda est Arianorum caecitas, qui post resurrectionis gloriam filium Dei negant, quem Daemones adhuc mortali carne indutum filium Dei profitentur. Sequitur et vehementer comminabatur eis, ne manifestarent eum. Peccatori enim dixit Deus: quare tu enarras iustitias meas? Prohibetur ergo dominum praedicare peccator, ne quis dum praedicantem audit, sequatur errantem: improbus enim magister est Diabolus, qui falsa veris saepe permiscet, ut specie veritatis testimonium fraudis obtegat. Ceterum non solum Daemones, sed et a Christo sanati, et apostoli ante passionem praecipiuntur reticere de illo; ne, divina maiestate praedicata, passionis dispensatio differretur. Iuxta allegoriam vero in hoc quod dominus egressus de synagoga secessit ad mare, gentium salvationem praefiguravit, ad quas venire per fidem, relicta ob perfidiam Iudaea, dignatus est. Recte enim diversis errorum anfractibus iactatae nationes instabilitati pelagi comparantur. Multa autem turba a diversis provinciis secuta est eum; quia praedicantibus apostolis, multas nationes ad se venientes benigne suscepit. Navicula vero domino in mari deserviens Ecclesia est de gentibus congregata. Propter turbam autem, ne se comprimat, naviculam ascendit; quia turbidas carnalium mentes fugiens, ad eos qui gloriam saeculi spernunt, venire, et mansionem facere gaudet. Distat autem inter comprimere dominum et tangere: comprimunt enim cum carnalibus cogitationibus aut factis pacem turbant, in qua veritas manet; tangit vero qui per fidem et dilectionem eum suscepit corde: unde qui eum tetigerunt, salvati esse perhibentur",
+        "pt": "Prostravam-se, pois, diante do Senhor, tanto os que tinham os males das enfermidades corporais como os que eram atormentados pelos espíritos imundos; mas os enfermos, com a simples intenção de obter a saúde; os endemoninhados, ou antes os demônios que neles habitavam, constrangidos pela força do temor divino, foram compelidos não só a prostrar-se diante dele, mas também a confessar sua majestade; por isso, segue-se: “E clamavam, dizendo: Tu és o Filho de Deus”. Nisso é de admirar a cegueira dos arianos, que, depois da glória da ressurreição, negam o Filho de Deus, a quem os demônios confessam como Filho de Deus quando ainda revestido de carne mortal. Segue-se: “E ele os ameaçava severamente para que não o dessem a conhecer”. Pois Deus disse ao pecador: “Por que enumeras os meus preceitos?”. Portanto, o pecador é proibido de pregar o Senhor, para que ninguém, ouvindo-o pregar, o siga no erro: pois é um mestre perverso o Diabo, que muitas vezes mistura o falso com o verdadeiro, a fim de encobrir com a aparência de verdade o testemunho da fraude. Aliás, não só os demônios, mas também os curados por Cristo, e os apóstolos antes da paixão, recebem a ordem de calar a seu respeito, para que, sendo proclamada a majestade divina, não se adiasse a economia da paixão. Segundo a alegoria, porém, no fato de o Senhor, saindo da sinagoga, ter-se retirado para o mar, prefigurou a salvação dos gentios, aos quais se dignou vir pela fé, abandonada a Judeia por causa da sua perfídia. Com razão as nações, agitadas pelos diversos desvios dos erros, são comparadas à instabilidade do mar. E uma grande multidão de várias províncias o seguiu; porque, pela pregação dos apóstolos, acolheu benignamente muitas nações que vinham a ele. A barca que serve ao Senhor no mar é a Igreja congregada dentre os gentios. Por causa da multidão, para que não o comprimisse, sobe à barca; porque, fugindo das mentes agitadas dos carnais, alegra-se em vir e fazer morada naqueles que desprezam a glória do século. Há diferença entre comprimir o Senhor e tocá-lo: comprimem-no quando, com pensamentos ou atos carnais, perturbam a paz na qual permanece a verdade; toca-o, porém, quem o recebe no coração pela fé e pelo amor: por isso, dos que o tocaram se diz que foram salvos.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Moraliter autem Herodiani, idest carnales, Christum interficere volunt: Herodes enim pelliceus interpretatur. Qui vero de patria sua egrediuntur, idest a carnali habitudine, hi sequuntur Christum, et eorum plagae curantur, idest peccata, quae conscientiam vulnerant. Iesus autem in nobis est ratio quae praecipit ut navicula nostra, idest corpus ei deserviat, ne rationem turbationes opprimant rerum",
+        "pt": "Moralmente, porém, os herodianos, isto é, os carnais, querem matar Cristo: pois Herodes se interpreta como de pele. Aqueles, porém, que saem da sua pátria, isto é, do modo de viver carnal, estes seguem Cristo, e são curadas as suas chagas, isto é, os pecados, que ferem a consciência. E Jesus em nós é a razão, que manda que a nossa barca, isto é, o corpo, a sirva, para que as perturbações das coisas não oprimam a razão.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      }
+    ]
+  },
+  {
+    "lectio": 3,
+    "versos": [
+      13,
+      19
+    ],
+    "itens": [
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Postquam nefandos spiritus se praedicare prohibuit, elegit sanctos, qui et immundos spiritus eicerent et Evangelium praedicarent; unde dicitur et ascendens in montem vocavit ad se quos voluit ipse",
+        "pt": "Depois que proibiu os espíritos abomináveis de o proclamarem, escolheu os santos, que haviam de expulsar os espíritos imundos e pregar o Evangelho; por isso se diz: “E, subindo ao monte, chamou a si os que ele próprio quis”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Lucas autem dicit, quod ascendit ad orandum: post miraculorum enim ostensionem orat, docens nos quod oportet gratias agere cum consequimur aliquid boni, et hoc divinae virtuti appropriare",
+        "pt": "Lucas, porém, diz que subiu para orar: pois, depois de manifestar os milagres, ora, ensinando-nos que devemos dar graças quando alcançamos algum bem, e atribuí-lo ao poder divino.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "",
+        "latim": "Praelatos etiam Ecclesiae instruit in orationibus pernoctare antequam ordinationem faciant, ut eorum officium non frustretur. Cum ergo, secundum Lucam, dies factus esset, vocavit quos voluit: erant enim plures qui eum sequebantur",
+        "pt": "Instrui também os prelados da Igreja a passar a noite em oração antes de fazer uma ordenação, para que o ofício deles não se frustre. Portanto, quando, segundo Lucas, se fez dia, chamou os que quis: pois eram muitos os que o seguiam.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Non enim illorum electionis ac studii, sed divinae erat dignationis et gratiae ut in apostolatum vocarentur. Mons etiam ille in quo apostolos dominus elegit, altitudinem designat iustitiae in qua erant instituendi, et quam erant hominibus praedicaturi",
+        "pt": "Com efeito, ser chamados ao apostolado não era fruto da escolha e do empenho deles, mas da condescendência e da graça divinas. Também aquele monte no qual o Senhor escolheu os apóstolos designa a altura da justiça na qual haviam de ser instruídos e que haviam de pregar aos homens.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Hieronymus",
+        "obra": "",
+        "latim": "Vel Christus spiritualiter mons est, ex quo aquae vivae fluunt, lac in parvulorum salutem praeparatur, pinguedo spiritualis agnoscitur, et quicquid summe bonum creditur, in montis istius est gratia constitutum. In montem ergo vocantur excelsi meritis et verbis, ut locus congruat meritis altis. Sequitur et venerunt ad eum; et fecit ut essent duodecim cum illo, et ut mitteret eos praedicare. Speciem enim Iacob dilexit dominus, ut sint ipsi super thronos duodecim, iudicantes duodecim tribus Israel, qui etiam trini et quaterni circa tabernaculum domini excubant, et sancta domini verba humeris operum portant",
+        "pt": "Ou Cristo é espiritualmente o monte, do qual correm águas vivas, se prepara o leite para a salvação dos pequeninos, se reconhece a gordura espiritual, e tudo o que se crê sumamente bom está estabelecido na graça deste monte. Ao monte, pois, são chamados os eminentes em méritos e palavras, para que o lugar convenha aos altos méritos. Segue-se: “E foram a ele; e fez que doze ficassem com ele, e para enviá-los a pregar”. Pois o Senhor amou a beleza de Jacó, para que eles se sentem sobre doze tronos, julgando as doze tribos de Israel, os quais também, em grupos de três e de quatro, velam ao redor do tabernáculo do Senhor e carregam aos ombros das obras as santas palavras do Senhor.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "In hoc enim sacramento quondam filii Israel circa tabernaculum castrametabantur, ut ex omni parte per quadrum ternae tribus manerent. Ter autem quatuor duodecim faciunt, et ter quaterni ad praedicandum sunt missi apostoli; ut per universas quadrati orbis plagas baptizarent gentes in nomine patris, et filii, et spiritus sancti. Sequitur et dedit illis potestatem curandi infirmitates et eiciendi Daemonia; ut scilicet promissorum caelestium magnitudini attestaretur magnitudo factorum, et nova facerent qui nova praedicarent",
+        "pt": "Com efeito, para significar este mistério, outrora os filhos de Israel acampavam ao redor do tabernáculo, de modo que em cada um dos quatro lados permaneciam três tribos. Ora, três vezes quatro fazem doze, e em três grupos de quatro foram os apóstolos enviados a pregar, para que batizassem os povos em todas as regiões do mundo quadrado em nome do Pai, e do Filho, e do Espírito Santo. Segue-se: “E deu-lhes o poder de curar as enfermidades e de expulsar os demônios”; a fim de que a grandeza dos feitos atestasse a grandeza das promessas celestes, e fizessem coisas novas os que pregavam coisas novas.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Numerat autem apostolorum nomina, ut propter falsos apostolos evitandos sint noti et veri; et ideo sequitur et imposuit Simoni nomen Petrus",
+        "pt": "Enumera os nomes dos apóstolos para que, por causa dos falsos apóstolos que deviam ser evitados, fossem conhecidos os verdadeiros; e por isso segue-se: “E deu a Simão o nome de Pedro”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Augustinus",
+        "obra": "de Cons. Evang",
+        "latim": "Nullus autem putet nunc accepisse Simonem nomen ut Petrus vocaretur, ne sit contrarium Ioanni, qui longe ante dictum esse illi commemorat: tu vocaberis Cephas, quod interpretatur Petrus. Marcus autem recapitulando hoc commemoravit: cum enim vellet nomina duodecim apostolorum enumerare, et necesse haberet Petrum dicere, breviter insinuare voluit, quod non hoc antea vocaretur, sed hoc ei dominus nomen imposuerit",
+        "pt": "Ninguém, porém, pense que Simão recebeu agora o nome para ser chamado Pedro, para que isso não seja contrário a João, que recorda que muito antes lhe fora dito: “Tu te chamarás Cefas, que quer dizer Pedro”. Marcos o recordou recapitulando: pois, querendo enumerar os nomes dos doze apóstolos e tendo necessidade de dizer Pedro, quis brevemente insinuar que antes não era assim chamado, mas que o Senhor lhe impusera esse nome.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Ideo autem dominus voluit eum prius aliter vocari, ut ex ipsa commutatione nominis sacramentum commendaretur. Idem est ergo Graece, sive Latine Petrus quod Syriace Cephas; et in utraque lingua nomen a petra derivatum est, nec dubium quin illa de qua Paulus ait: petra autem erat Christus: nam sicut lux vera erat Christus, et donavit apostolis ut lux mundi vocentur, sic et Simoni, qui credebat in petram, Christus petrae largitus est nomen",
+        "pt": "Por isso o Senhor quis que ele antes se chamasse de outro modo, para que da própria mudança do nome se realçasse o mistério. Portanto, Pedro em grego ou em latim é o mesmo que Cefas em siríaco; e em ambas as línguas o nome deriva de pedra, e não há dúvida de que é aquela da qual Paulo diz: “E a pedra era Cristo”: pois, assim como Cristo era a verdadeira luz e concedeu aos apóstolos que fossem chamados luz do mundo, assim também a Simão, que acreditava na pedra, Cristo concedeu o nome de pedra.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Hieronymus",
+        "obra": "",
+        "latim": "De obedientia autem, quam Simon significat, ascenditur ad agnitionem, quam significat Petrus. Sequitur et Iacobum Zebedaei et Ioannem fratrem Iacobi",
+        "pt": "Da obediência, que Simão significa, sobe-se ao conhecimento, que Pedro significa. Segue-se: “E Tiago, filho de Zebedeu, e João, irmão de Tiago”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Subauditur a superioribus, vocavit ad se ascendens in montem",
+        "pt": "Subentende-se, a partir do que foi dito acima: subindo ao monte, chamou a si.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Hieronymus",
+        "obra": "",
+        "latim": "Iacobum, scilicet qui supplantata habet tota desideria carnis, et Ioannem, qui gratia accepit quod alii per laborem tenent. Sequitur et imposuit eis nomina Boanerges",
+        "pt": "A saber, Tiago, que tem suplantados todos os desejos da carne, e João, que recebeu por graça o que outros alcançam pelo trabalho. Segue-se: “E deu-lhes o nome de Boanerges”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "",
+        "latim": "Filios quidem Zebedaei sic nominat propter hoc quod magna et clara divinitatis edicta debebant orbi terrae diffundere",
+        "pt": "Chama assim os filhos de Zebedeu porque haviam de difundir pelo orbe da terra os grandes e ilustres decretos da divindade.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Hieronymus",
+        "obra": "",
+        "latim": "Vel per hoc trium superiorum sublime ostenditur meritum, qui in monte merentur audire tonitruum patris per nubem de filio tonantis: hic est filius meus dilectus; et ut ipsi per nubem carnis, et ignem verbi, quasi fulgura in pluviam, in terris spargerent: quoniam dominus fulgura in pluviam fecit, ut extinguat misericordia quod iudicium urit. Sequitur et Andream, qui viriliter vim facit perditioni, ut et responsum mortis in se semper habeat, et anima eius sit semper in manibus suis",
+        "pt": "Ou com isso se mostra o sublime mérito dos três acima mencionados, que no monte merecem ouvir o trovão do Pai, que através da nuvem troava a respeito do Filho: “Este é o meu Filho amado”; e para que eles próprios, através da nuvem da carne e do fogo da palavra, espalhassem na terra como que relâmpagos em chuva: pois o Senhor transformou os relâmpagos em chuva, para que a misericórdia apague o que o juízo abrasa. Segue-se: “E André”, que virilmente faz violência à perdição, para ter sempre em si a sentença de morte, e a sua alma estar sempre em suas mãos.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Andreas enim Graecum nomen est, et interpretatur virilis, ab andros, quod est vir: quia viriliter domino adhaesit. Sequitur et Philippum",
+        "pt": "Pois André é um nome grego, e se interpreta viril, de andros, que quer dizer homem: porque aderiu virilmente ao Senhor. Segue-se: “E Filipe”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Hieronymus",
+        "obra": "",
+        "latim": "Qui est os lampadis, qui illuminare potest ore quod corde concepit, cui dedit dominus apertionem oris illuminantis. Scimus hunc modum locutionis proprium esse divinarum Scripturarum, quod Hebraea nomina ad aliquod mysterium significationis sunt posita. Sequitur et Bartholomaeum, qui est filius suspendentis aquas, illius scilicet qui dixit: et mandabo nubibus meis ne pluant super eam imbrem. Nomen vero filii Dei per pacem et dilectionem acquiritur inimici: beati enim pacifici, quoniam filii Dei sunt; et: diligite inimicos vestros, ut filii Dei sitis. Sequitur et Matthaeum, qui est donatus, cui donatur a domino ut non solum remissionem peccatorum adipiscatur, sed numero ascribatur apostolorum. Et Thomam, qui est abyssus: multa enim profunda scientes Dei numine proferunt. Sequitur et Iacobum Alphaei, idest docti, vel millesimi, cuius a latere cadent mille. Hic alter Iacobus est, cui colluctatio non est adversus carnem et sanguinem, sed adversus spirituales nequitias. Sequitur et Thaddaeum: is est corculus, idest cordis cultor, qui conservat cor suum omni custodia",
+        "pt": "Que é a boca da lâmpada, que pode iluminar com a boca o que concebeu no coração, a quem o Senhor deu a abertura de uma boca que ilumina. Sabemos que é próprio das divinas Escrituras este modo de falar, que os nomes hebraicos são postos para algum mistério de significação. Segue-se: “E Bartolomeu”, que é o filho daquele que suspende as águas, isto é, daquele que disse: “E ordenarei às minhas nuvens que não chovam sobre ela”. Mas o nome de filho de Deus se adquire pela paz e pelo amor ao inimigo: pois “bem-aventurados os pacíficos, porque são filhos de Deus”; e: “Amai os vossos inimigos, para que sejais filhos de Deus”. Segue-se: “E Mateus”, que é o presenteado, a quem o Senhor concede não só que alcance a remissão dos pecados, mas que seja inscrito no número dos apóstolos. “E Tomé”, que é o abismo: pois os que conhecem coisas profundas as proferem pelo poder de Deus. Segue-se: “E Tiago, filho de Alfeu”, isto é, do instruído, ou do milésimo, de cujo lado cairão mil. Este é o outro Tiago, cuja luta não é contra a carne e o sangue, mas contra os espíritos do mal. Segue-se: “E Tadeu”: este é o coraçãozinho, isto é, o cultivador do coração, que guarda o seu coração com toda a vigilância.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Thaddaeus autem ipse est quem Lucas in Evangelio et in actibus apostolorum Iudam Iacobi nominat: erat enim frater Iacobi fratris domini, ut ipse in epistola sua scripsit. Sequitur et Simonem Chananaeum, et Iudam Iscariotem, qui et tradidit illum. Haec cum additamento posuit, ad distinctionem Simonis Petri et Iudae Iacobi. Simon autem Chananaeus dicitur ab Chana vico Galilaeae; Iudas autem Scarioth a vico in quo ortus est, aut ex tribu Isachar dicitur",
+        "pt": "Tadeu é o mesmo que Lucas, no Evangelho e nos Atos dos Apóstolos, chama Judas de Tiago: pois era irmão de Tiago, irmão do Senhor, como ele próprio escreveu em sua epístola. Segue-se: “E Simão, o Cananeu, e Judas Iscariotes, que o entregou”. Pôs isso como acréscimo, para distingui-los de Simão Pedro e de Judas de Tiago. Simão é chamado Cananeu por causa de Caná, aldeia da Galileia; e Judas é chamado Iscariotes por causa da aldeia em que nasceu, ou por ser da tribo de Issacar.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Sed cur inter apostolos computatur? Ut discamus quod Deus non repellit aliquem propter futuram malitiam, sed propter praesentem virtutem dignum facit haberi",
+        "pt": "Mas por que é contado entre os apóstolos? Para aprendermos que Deus não rejeita alguém por causa da malícia futura, mas, por causa da virtude presente, faz que seja tido por digno.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Hieronymus",
+        "obra": "",
+        "latim": "Simon autem ponens tristitiam interpretatur: beati namque qui lugent nunc, quoniam ipsi consolabuntur. Chananaeus autem, idest Zelotes dicitur, quem zelus domus Dei comedit. Iudas autem Scarioth est qui non delet peccatum suum per poenitentiam: Iudas enim confitens, vel gloriosus interpretatur; Scarioth autem memoria mortis. Sunt autem confessores multi in Ecclesia superbi et gloriosi, ut Simon magus et Arius et ceteri haeretici; quorum memoria mortalis ideo in Ecclesia celebratur, ut evitentur",
+        "pt": "Simão se interpreta como aquele que depõe a tristeza: pois “bem-aventurados os que agora choram, porque eles serão consolados”. E é chamado Cananeu, isto é, Zelote, aquele a quem devorou o zelo da casa de Deus. Judas Iscariotes é aquele que não apaga o seu pecado pela penitência: pois Judas se interpreta como o que confessa ou o glorioso; e Iscariotes, como memória da morte. Há na Igreja muitos confessores soberbos e gloriosos, como Simão Mago, Ario e os demais hereges; cuja memória mortal é por isso recordada na Igreja, para que sejam evitados.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      }
+    ]
+  },
+  {
+    "lectio": 4,
+    "versos": [
+      20,
+      22
+    ],
+    "itens": [
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Electos in monte apostolos dominus ad domum reducit, quasi eos admonens ut post acceptum apostolatus gradum ad conscientiam suam redeant; unde dicitur et veniunt in domum, et convenit iterum turba, ita ut non possent neque panem manducare",
+        "pt": "O Senhor reconduz para casa os apóstolos escolhidos no monte, como que advertindo-os de que, depois de receber o grau do apostolado, voltem à sua consciência; por isso se diz: “E vieram para casa, e de novo se reuniu a multidão, de modo que nem sequer podiam comer pão”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "",
+        "latim": "Ingratae quidem erant principum multitudines, quos impedit a cognitione elatio; grata vero populi multitudo venit ad Iesum",
+        "pt": "Ingratas eram as multidões dos chefes, aos quais o orgulho impede o conhecimento; grata, porém, a multidão do povo que veio a Jesus.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Quam beata vero frequentia turbae confluentis, cui tantum fuit curae ad obtinendam salutem, ut auctori salutis cum his qui secum erant nec vescendi quidem hora libera maneret; sed quem turba frequentat externa, hunc propinquorum aestimatio parvipendit; sequitur enim et cum audissent sui, exierunt tenere eum. Quia enim altitudinem sapientiae quam audiebant, capere non poterant, quasi in alieno eum sensu locutum esse credebant; unde sequitur dicebant enim, quoniam in furorem versus est",
+        "pt": "Quão feliz, porém, a afluência da multidão que acorria, à qual era tão grande o cuidado de obter a salvação, que ao autor da salvação e aos que estavam com ele não restava livre sequer a hora de comer; mas aquele a quem a multidão de fora procura com assiduidade é tido em pouca conta pelo juízo dos parentes; pois segue-se: “E, quando os seus o ouviram, saíram para detê-lo”. Com efeito, porque não podiam compreender a altura da sabedoria que ouviam, julgavam que ele falava como que fora de si; por isso, segue-se: “Pois diziam: Ficou fora de si”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Idest, Daemonium habet, et furit: et ideo eum tenere volebant, ut incarcerarent tamquam daemoniacum. Et quidem sui hoc volebant, idest propinqui, forte compatriotae eius, vel fratres eius. Stulta autem fuit insania, quod tantorum miraculorum divinae sapientiae factorem in furiam verti concipiunt",
+        "pt": "Isto é, tem um demônio e está louco: e por isso queriam detê-lo, para encarcerá-lo como endemoninhado. E eram os seus que queriam isso, isto é, os parentes, talvez os seus conterrâneos ou os seus irmãos. Ora, era uma insensata loucura conceberem que o autor de tantos milagres da divina sabedoria havia caído em delírio.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Multum autem distat inter eos qui verbum Dei pro mentis tarditate non intelligunt, quales fuerunt de quibus dictum est, et eos qui hoc quod intelligunt, de industria blasphemant, de quibus subditur et Scribae qui ab Hierosolymis descenderant dicebant quoniam Beelzebub habet. Quae enim negare nequiverant, sinistra interpretatione pervertere laborant; quasi non deitatis opera essent, sed immundissimi spiritus, idest Beelzebub, qui Deus erat Accaron. Nam Beel quidem ipse est vir, zebub autem musca vocatur; Beelzebub ergo, idest vir muscarum interpretatur, ob sordes immolatitii cruoris, ex cuius spurcissimo ritu principem Daemoniorum eum nominabant, cum subdunt et quia in principe Daemoniorum eicit Daemonia",
+        "pt": "Há, porém, muita diferença entre os que, por lentidão da mente, não entendem a palavra de Deus, como foram aqueles de quem se falou, e os que deliberadamente blasfemam contra aquilo que entendem, dos quais se acrescenta: “E os escribas que tinham descido de Jerusalém diziam que ele tinha Beelzebu”. O que não podiam negar, esforçam-se por perverter com uma interpretação maligna; como se não fossem obras da divindade, mas do espírito imundíssimo, isto é, Beelzebu, que era o deus de Acaron. Pois Beel é o mesmo que homem, e zebub se chama a mosca; Beelzebu, portanto, se interpreta como homem das moscas, por causa das imundícies do sangue das vítimas, de cujo rito sujíssimo o chamavam príncipe dos demônios, quando acrescentam: “E é pelo príncipe dos demônios que expulsa os demônios”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Hieronymus",
+        "obra": "",
+        "latim": "Mystice autem domus ad quam veniunt primitiva est Ecclesia; turbae quae impediunt panem manducari, peccata et vitia sunt, quia qui manducat indigne, iudicium sibi manducat et bibit",
+        "pt": "Misticamente, porém, a casa à qual vêm é a Igreja primitiva; as multidões que impedem de comer o pão são os pecados e os vícios, porque quem come indignamente come e bebe o próprio julgamento.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Scribae etiam ab Hierosolymis descendentes blasphemant; turba vero ab Hierosolymis veniens secuta est dominum, et ab aliis regionibus Iudaeorum sive gentium: quia sic erat passionis tempus futurum, ut turba illum populi Iudaeorum cum palmis ac laudibus Hierosolymam perduceret, gentiles videre desiderarent; sed Scribae et Pharisaei de eius morte tractarent",
+        "pt": "Também os escribas que descem de Jerusalém blasfemam; mas a multidão que vinha de Jerusalém, e de outras regiões dos judeus ou dos gentios, seguiu o Senhor: porque assim havia de ser no tempo da paixão, que a multidão do povo judeu o conduzisse a Jerusalém com palmas e louvores, e os gentios desejassem vê-lo; mas os escribas e os fariseus tratassem da sua morte.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      }
+    ]
+  },
+  {
+    "lectio": 5,
+    "versos": [
+      23,
+      30
+    ],
+    "itens": [
+      {
+        "autor": "Chrysostomus",
+        "obra": "in Matth. et super Matth",
+        "latim": "Posita blasphemia Scribarum, dominus ostendit impossibile fore quod dicebant, suam probationem exemplo confirmans; unde dicit et convocatis eis, in parabolis dicebat illis: quomodo potest Satanas Satanam eicere? Quasi diceret: regnum contra se intestino bello divisum necesse est desolari: quod et in domo et in civitate videtur. Quocirca etsi Satanae regnum in seipsum divisum est, ita quod Satanas ab hominibus repellat Satanam, desolatio regni Daemonum appropinquavit; regnum autem eorum est in hoc quod homines subditos teneant. Si igitur ab hominibus pelluntur, hoc non est aliud quam regnum eorum dissolvi. Si autem adhuc in hominibus tenent potestatem, manifestum est quod regnum maligni adhuc stat, et non est contra seipsum divisum"
+      },
+      {
+        "autor": "Glossa",
+        "obra": "",
+        "latim": "Et quia iam ostendit exemplo quod Daemon Daemonem non expellit, ostendit quomodo posset expelli, dicens nemo potest vasa fortis in domum ingressus diripere"
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Exemplum tale est. Fortis est Daemon, vasa eius sunt homines in quibus recipitur: nisi ergo quis prius vincat Daemonem et alliget, quomodo vasa eius, idest daemoniacos, ab eo diripiet? Sic et ego, qui diripio vasa eius, idest libero homines a daemoniaca passione, prius alligo Daemones, supero eos, et inimicus eorum sum. Quomodo ergo dicitis, quod Beelzebub habeo, et Daemonum amicus existens Daemonia eicio?"
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Alligavit etiam dominus fortem, idest Diabolum, hoc est ab electorum seductione compescuit, et ingressus in domum, idest in mundum, domum eius et vasa, idest homines, diripuit: quia ereptos a Diaboli laqueis, Ecclesiae suae adunavit. Vel domum eius diripuit, quia omnes mundi partes, quibus olim hostis dominabatur antiquus, apostolis, eorumque successoribus distribuit, ut populos ad viam vitae converterent. Ostendit autem dominus quod grande scelus committerent qui hoc quod Dei esse cognoverant, Diaboli esse clamabant, cum subdit amen dico vobis, quoniam omnia dimittentur filiis hominum peccata, et blasphemiae quibus blasphemaverint. Omnia quidem peccata et blasphemiae non passim dimittuntur omnibus hominibus, sed his qui dignam pro erroribus suis in hac vita poenitentiam egerint: et sic neque ullum habet locum vel Novatus, qui poenitentibus, qui in martyrio lapsi sunt, veniam neget esse tribuendam; vel Origenes, qui asserit post iudicium universale, transactis licet saeculorum voluminibus, cunctos peccatores veniam peccatorum esse consecuturos; cuius errorem sequentia domini verba redarguunt, cum subditur qui autem blasphemaverit in spiritum sanctum, non habet remissionem in aeternum"
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "in Matth",
+        "latim": "Et quidem blasphemiam quae circa eum erat, excusationem habere dicit, quia tunc videbatur homo despectus, et infimi generis; sed iniuria Dei remissionem non habet. Blasphemia autem in spiritum sanctum contra Deum fit. Est enim spiritus sancti operatio regnum Dei, et propter hoc irremissibilem dicit esse spiritus sancti blasphemiam. Pro eo autem quod hic subditur sed erit reus aeterni delicti, alius Evangelista dicit: neque in hoc saeculo, neque in futuro: per quod intelligitur iudicium quod est secundum legem et futurum. Cum enim lex maledicentem Deum occidi iubeat, in hoc legis secundae excusationem non habet: omnis autem qui baptizatur, extra hoc saeculum fit. Latebat autem Iudaeos remissio quae fit per Baptismum. Qui ergo miracula et Daemonum eiectionem, quae solum sunt propria spiritus sancti, Daemoni appropriat, nulla excusatio sibi de blasphemia relinquetur. Sed neque blasphemia talis, cum sit contra spiritum sanctum, remitti videtur; unde exponens subdit quoniam dicebant: spiritum habet immundum"
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Est autem intelligendum, quod veniam non consequentur, nisi poeniteant. Cum vero in carne Christi scandalizabantur, etiam si non poeniterent, aliquid excusationis habebant et remissionis aliquid consequebantur"
+      },
+      {
+        "autor": "Hieronymus",
+        "obra": "",
+        "latim": "Vel hoc dicit, quia non merebitur poenitentiam agere ut recipiatur qui Christum intelligens, principem Daemoniorum esse dicebat"
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Neque tamen hi qui spiritum sanctum non esse Deum credunt, irremissibilis blasphemiae crimine tenentur: quia non invidentia diabolica, sed humana ignorantia ducti hoc faciunt"
+      },
+      {
+        "autor": "Augustinus",
+        "obra": "de Verb. Dom",
+        "latim": "Vel ipsa impoenitentia est blasphemia spiritus sancti, quae non remittetur. Contra enim spiritum sanctum, quo peccata dimittuntur, verbum dicit, sive cogitatione, sive lingua, qui sibi cor impoenitens thesaurizat. Subiungit autem quoniam dicebant: spiritum immundum habet, ut ostenderet hinc fuisse exortam causam ut hoc diceret, eo quod dicerent eum in Beelzebub Daemonem expellere; non quia esset blasphemia quae non remittitur, cum et haec remittatur, si recta poenitentia consequatur; sed hinc causa extitit ut a domino illa sententia proferretur, facta mentione spiritus immundi, quem adversus seipsum divisum dominus ostendit propter spiritum sanctum, qui etiam quos colligit efficit indivisos, peccata, quae adversus se divisa sunt, dimittendo; cui dono remissionis non resistit nisi qui duritiam cordis impoenitentis habuerit. Nam alio loco dixerunt Iudaei de domino, quod Daemonium haberet; nec tamen ibi aliquid dixit de blasphemia spiritus sancti: quoniam non ita obiecerunt spiritum immundum ut in se divisus ex ore eorum posset ostendi, sicut Beelzebub, a quo Daemones eici posse dixerunt"
+      }
+    ]
+  },
+  {
+    "lectio": 6,
+    "versos": [
+      31,
+      35
+    ],
+    "itens": [
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Quia propinqui domini venerant tenere eum tamquam in furiam versum, mater eius amoris compassione detenta, venit ad ipsum; unde dicitur et veniunt mater eius, et fratres, et foris stantes miserunt ad eum vocantes eum"
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "",
+        "latim": "Ex hoc autem manifestum fit quod non semper cum eo erant fratres eius et mater: quia vero dilectus erat, ad eum propter reverentiam et affectum veniunt, de foris expectantes; unde sequitur et sedebat circa eum turba; et dicunt ei: ecce mater tua, et fratres tui foris quaerunt te"
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Fratres domini non filii semper virginis Mariae, iuxta Helvidium, nec filii Ioseph ex alia uxore, iuxta quosdam, putandi sunt; sed eius potius intelligendi sunt esse cognati"
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "",
+        "latim": "Alter autem Evangelista dicit, quod fratres eius nondum credebant in eum; cui convenit quod hic dicitur, quod eum quaerebant de foris expectantes; et secundum eamdem intentionem dominus eorum non sicut propinquorum meminit; unde sequitur et respondens eis ait: quae est mater mea, et fratres mei? Hoc autem non dixit, matrem et fratres omnino reprobando, sed ostendens quod super omnem cognationem temporalem oportet propriam animam praehonorare: unde convenienter hoc dicitur his qui vocabant ad propinquorum collocutionem, quasi ad aliquid utilius quam sit doctrina salutis"
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Rogatus ergo officio verbi, dissimulat egredi, non maternae refutans obsequium pietatis; sed paternis se mysteriis amplius quam maternis debere monstrat affectibus. Nec iniuriose fratres contemnit, sed opus spirituale carnis cognationi praeferens, religiosiorem cordium copulam docet esse quam corporum; unde sequitur et circumspiciens eos qui in circuitu eius sedebant, ait: ecce mater mea, et fratres mei"
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "",
+        "latim": "In quo dominus ostendit quod oportet eos qui fidei sunt propinqui, prae omnibus consanguineis honorare. Iesu quidem aliquis mater efficitur praedicando: quasi enim parit dominum quem cordi audientis infuderit"
+      },
+      {
+        "autor": "Hieronymus",
+        "obra": "",
+        "latim": "Sciamus autem nos esse fratres eius et sorores, si voluntatem patris impleverimus, ut coheredes simus eius; unde sequitur qui enim fecerit voluntatem Dei, hic frater meus, et soror mea, et mater est"
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Non ergo negans matrem hoc dixit, sed ostendens quod non solum digna est honore propter hoc quod genuit Christum, sed propter omnem aliam virtutem"
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Mystice autem mater, et fratres Iesu sunt synagoga, ex cuius carne est editus, et populus Iudaeorum, qui, salvatore intus docente, venientes intrare nequeunt, cum spiritualiter intelligere dicta nequeunt. Praeoccupans autem turba ingreditur, quia differente Iudaea, gentilitas fluxit ad Christum: foris enim stantes volunt dominum videre cognati ipsius, cum Iudaei se ad custodiam litterae foris fixerunt, et Christum potius ad carnalia docenda cogunt exire, quam se ad discenda spiritualia consentiunt ingredi. Si ergo foris stantes nec ipsi agnoscuntur parentes, quemadmodum nos agnoscemur, si foris stemus? Intus enim est verbum, intus est lumen"
+      }
+    ]
+  }
+]

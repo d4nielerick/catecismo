@@ -1,0 +1,88 @@
+{
+  "data": "2027-01-21",
+  "evangelho": "Mc 3,7-12",
+  "leituras": "Hb 7,25-8,6 | Sl 39(40),7-8a.8b-9.10.17 (R. cf. 8a.9a) | Mc 3,7-12",
+  "catena": [
+    {
+      "ev": "Mc",
+      "cap": 3,
+      "lectio": 2,
+      "versos": [
+        6,
+        12
+      ]
+    }
+  ],
+  "catecismo": [
+    {
+      "numero": 1504,
+      "comum": [
+        10
+      ],
+      "direto": false,
+      "ref": "Mc 3,10",
+      "frase": "Por seu lado, os doentes procuram tocar-Lhe, «porque saía d'Ele uma força que a todos curava» (Lc 6, 19).",
+      "texto": "Frequentemente, Jesus pede aos doentes que acreditem. Serve-se de sinais para curar: saliva e imposição das mãos, lodo e lavagem. Por seu lado, os doentes procuram tocar-Lhe, «porque saía d'Ele uma força que a todos curava» (Lc 6, 19). Por isso, nos sacramentos, Cristo continua a «tocar-nos» para nos curar.",
+      "local": "Os sacramentos de cura › Artigo 5: A Unção dos Enfermos"
+    }
+  ],
+  "outrasLeituras": [
+    {
+      "rotulo": "1ª Leitura",
+      "referencia": "Hb 7,25-8,6",
+      "catecismo": [
+        {
+          "numero": 1364,
+          "comum": [
+            25
+          ],
+          "direto": false,
+          "ref": "Hb 7,25",
+          "frase": "Quando a Igreja celebra a Eucaristia, faz memória da Páscoa de Cristo, e esta torna-se presente: o sacrifício que Cristo ofereceu na cruz uma vez por todas, continua sempre atual: «Todas as vezes que no altar se celebra o sacrifício da cruz, no qual \"Cristo, nossa Páscoa, foi imolado\", realiza-se a obra da nossa redenção».",
+          "texto": "O memorial recebe um sentido novo no Novo Testamento. Quando a Igreja celebra a Eucaristia, faz memória da Páscoa de Cristo, e esta torna-se presente: o sacrifício que Cristo ofereceu na cruz uma vez por todas, continua sempre atual: «Todas as vezes que no altar se celebra o sacrifício da cruz, no qual \"Cristo, nossa Páscoa, foi imolado\", realiza-se a obra da nossa redenção».",
+          "local": "Os sacramentos da iniciação cristã › Artigo 3: O sacramento da Eucaristia"
+        },
+        {
+          "numero": 2741,
+          "comum": [
+            25
+          ],
+          "direto": false,
+          "ref": "Hb 7,25",
+          "frase": "Todos os nossos pedidos foram reunidos, de uma vez por todas, no seu brado sobre a cruz e atendidos pelo Pai na sua ressurreição; e é por isso que Ele não cessa de interceder por nós junto do Pai.",
+          "texto": "Jesus também ora por nós, em nosso lugar e em nosso favor. Todos os nossos pedidos foram reunidos, de uma vez por todas, no seu brado sobre a cruz e atendidos pelo Pai na sua ressurreição; e é por isso que Ele não cessa de interceder por nós junto do Pai. Se a nossa oração estiver resolutamente unida à de Jesus na confiança e na audácia filial, obteremos tudo o que pedirmos em seu nome e muito mais do que isto ou aquilo: o próprio Espírito Santo que inclui todos os dons.",
+          "local": "A oração na vida cristã › A vida de oração"
+        }
+      ]
+    },
+    {
+      "rotulo": "Salmo",
+      "referencia": "Sl 39(40),7-8a.8b-9.10.17 (R. cf. 8a.9a)",
+      "catecismo": [
+        {
+          "numero": 2824,
+          "comum": [
+            8
+          ],
+          "direto": false,
+          "ref": "Sl 40,8",
+          "frase": "Ao entrar neste mundo, Jesus disse: «Eu venho, [...] ó Deus, para fazer a tua vontade» (Heb 10, 7).",
+          "texto": "Foi em Cristo e pela sua vontade humana que a vontade do Pai se cumpriu perfeitamente e duma vez para sempre. Ao entrar neste mundo, Jesus disse: «Eu venho, [...] ó Deus, para fazer a tua vontade» (Heb 10, 7). Só Jesus pode dizer: «Faço sempre o que é do seu agrado» (Jo 8, 29). Na oração da sua agonia, Ele conforma-Se totalmente com esta vontade: «Não se faça a minha vontade, mas a tua» (Lc 22, 42). Eis por que Jesus «Se entregou pelos nossos pecados [...] consoante a vontade de Deus» (Gl 1, 4). «Em virtude dessa mesma vontade é que nós fomos santificados, pela oferenda do corpo de Jesus Cristo » (Heb 10, 10).",
+          "local": "A oração cristã › A oração do Senhor: «Pai nosso»"
+        }
+      ]
+    }
+  ],
+  "padres": [],
+  "tema": "A retirada para o mar, a barca e os males curados",
+  "destaques": [
+    {
+      "lectio": 2,
+      "i": 2
+    },
+    {
+      "lectio": 2,
+      "i": 5
+    }
+  ]
+}

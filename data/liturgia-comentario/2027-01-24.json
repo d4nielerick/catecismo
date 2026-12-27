@@ -1,0 +1,128 @@
+{
+  "data": "2027-01-24",
+  "evangelho": "Mc 1,14-20",
+  "leituras": "Jn 3,1-5.10 | Sl 24(25),4ab-5ab.6-7bc.8-9 (R. 4a.5a) | 1Cor 7,29-31 | Mc 1,14-20",
+  "catena": [
+    {
+      "ev": "Mc",
+      "cap": 1,
+      "lectio": 6,
+      "versos": [
+        14,
+        15
+      ]
+    },
+    {
+      "ev": "Mc",
+      "cap": 1,
+      "lectio": 7,
+      "versos": [
+        16,
+        20
+      ]
+    }
+  ],
+  "catecismo": [
+    {
+      "numero": 787,
+      "comum": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "direto": false,
+      "ref": "Mc 1,16-20",
+      "frase": "Desde o princípio, Jesus associou os discípulos à sua vida.",
+      "texto": "Desde o princípio, Jesus associou os discípulos à sua vida. Revelou-lhes o mistério do Reino: deu-lhes parte na sua missão, na sua alegria e nos seus sofrimentos. Jesus fala duma comunhão ainda mais íntima entre Ele e os que O seguem: «Permanecei em Mim, como Eu em vós [...]. Eu sou a cepa, vós os ramos» (Jo 15, 4-5). E anuncia uma comunhão misteriosa e real entre o seu próprio Corpo e o nosso: «Quem come a minha Carne e bebe o meu Sangue permanece em Mim e Eu nele» (Jo 6, 56).",
+      "local": "Creio no Espírito Santo › «Creio na santa Igreja Católica»"
+    },
+    {
+      "numero": 1423,
+      "comum": [
+        15
+      ],
+      "direto": false,
+      "ref": "Mc 1,15",
+      "frase": "É chamado sacramento da conversão, porque realiza sacramentalmente o apelo de Jesus à conversão e o esforço de regressar à casa do Pai da qual o pecador se afastou pelo pecado.",
+      "texto": "É chamado sacramento da conversão, porque realiza sacramentalmente o apelo de Jesus à conversão e o esforço de regressar à casa do Pai da qual o pecador se afastou pelo pecado. É chamado sacramento da Penitência, porque consagra uma caminhada pessoal e eclesial de conversão, de arrependimento e de satisfação por parte do cristão pecador.",
+      "local": "Os sacramentos de cura › Artigo 4: O sacramento da Penitência e da Reconciliação"
+    }
+  ],
+  "outrasLeituras": [
+    {
+      "rotulo": "1ª Leitura",
+      "referencia": "Jn 3,1-5.10",
+      "catecismo": [
+        {
+          "numero": 1287,
+          "comum": [
+            1,
+            2
+          ],
+          "direto": false,
+          "ref": "Jo 3,1-2",
+          "frase": "Ora, esta plenitude do Espírito não devia permanecer unicamente no Messias: devia ser comunicada a todo o povo messiânico.",
+          "texto": "Ora, esta plenitude do Espírito não devia permanecer unicamente no Messias: devia ser comunicada a todo o povo messiânico. Repetidas vezes, Cristo prometeu esta efusão do Espírito promessa que cumpriu, primeiro no dia de Páscoa e depois, de modo mais esplêndido, no dia de Pentecostes. Cheios do Espírito Santo, os Apóstolos começaram a proclamar «as maravilhas de Deus» (At 2, 11) e Pedro declarou que esta efusão do Espírito era o sinal dos tempos messiânicos. Aqueles que então acreditaram na pregação apostólica, e se fizeram batizar, receberam, por seu turno, o dom do Espírito Santo.",
+          "local": "Os sacramentos da iniciação cristã › Artigo 2: O sacramento da Confirmação"
+        },
+        {
+          "numero": 691,
+          "comum": [
+            5
+          ],
+          "direto": false,
+          "ref": "Jo 3,5",
+          "frase": "Jesus utiliza precisamente a imagem sensível do vento para sugerir a Nicodemos a novidade transcendente d'Aquele que é pessoalmente o Sopro de Deus, o Espírito divino.",
+          "texto": "«Espírito Santo», tal é o nome próprio d'Aquele que adoramos e glorificamos com o Pai e o Filho. A Igreja recebeu este nome do Senhor e professa-o no Batismo dos seus novos filhos. O termo «Espírito» traduz o termo hebraico « Ruah» que, na sua primeira acepção, significa sopro, ar, vento. Jesus utiliza precisamente a imagem sensível do vento para sugerir a Nicodemos a novidade transcendente d'Aquele que é pessoalmente o Sopro de Deus, o Espírito divino. Por outro lado, Espírito e Santo são atributos divinos comuns às três Pessoas divinas. Mas, juntando os dois termos, a Escritura, a Liturgia e a linguagem teológica designam a Pessoa inefável do Espírito Santo, sem equívoco possível com os outros empregos dos termos «espírito» e «santo».",
+          "local": "Creio no Espírito Santo › «Creio no Espírito Santo»"
+        },
+        {
+          "numero": 720,
+          "comum": [
+            5
+          ],
+          "direto": false,
+          "ref": "Jo 3,5",
+          "frase": "O batismo de João era para o arrependimento: o Batismo na água e no Espírito será um novo nascimento.",
+          "texto": "Finalmente, com João Batista, o Espírito Santo inaugura, em prefiguração, aquilo que vai realizar com e em Cristo: restituir ao homem «a semelhança» divina. O batismo de João era para o arrependimento: o Batismo na água e no Espírito será um novo nascimento.",
+          "local": "Creio no Espírito Santo › «Creio no Espírito Santo»"
+        }
+      ]
+    },
+    {
+      "rotulo": "2ª Leitura",
+      "referencia": "1Cor 7,29-31",
+      "catecismo": [
+        {
+          "numero": 1619,
+          "comum": [
+            31
+          ],
+          "direto": false,
+          "ref": "1Cor 7,31",
+          "frase": "A virgindade por amor do Reino dos céus é um desenvolvimento da graça batismal, um sinal poderoso da preeminência da união com Cristo e da espera fervorosa do seu regresso, um sinal que lembra também que o matrimônio é uma realidade do tempo presente, que é passageiro.",
+          "texto": "A virgindade por amor do Reino dos céus é um desenvolvimento da graça batismal, um sinal poderoso da preeminência da união com Cristo e da espera fervorosa do seu regresso, um sinal que lembra também que o matrimônio é uma realidade do tempo presente, que é passageiro.",
+          "local": "Os sacramentos ao serviço da comunhão › Artigo 7: O sacramento do Matrimônio"
+        }
+      ]
+    }
+  ],
+  "padres": [],
+  "tema": "Pescadores iletrados chamados a pescar homens para a vida",
+  "destaques": [
+    {
+      "lectio": 7,
+      "i": 1
+    },
+    {
+      "lectio": 7,
+      "i": 2
+    },
+    {
+      "lectio": 7,
+      "i": 3
+    }
+  ]
+}

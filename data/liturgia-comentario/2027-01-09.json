@@ -1,0 +1,102 @@
+{
+  "data": "2027-01-09",
+  "evangelho": "Jo 3,22-30",
+  "leituras": "1Jo 5,14-21 | Sl 149,1-2.3-4.5.6a e 9b (R. 4a) | Jo 3,22-30",
+  "catena": [
+    {
+      "ev": "Jo",
+      "cap": 3,
+      "lectio": 8,
+      "versos": [
+        22,
+        26
+      ]
+    },
+    {
+      "ev": "Jo",
+      "cap": 3,
+      "lectio": 9,
+      "versos": [
+        27,
+        30
+      ]
+    }
+  ],
+  "catecismo": [
+    {
+      "numero": 796,
+      "comum": [
+        29
+      ],
+      "direto": false,
+      "ref": "Jo 3,29",
+      "frase": "O tema de Cristo Esposo da Igreja foi preparado pelos profetas e anunciado por João Batista.",
+      "texto": "A unidade de Cristo e da Igreja, Cabeça e membros do Corpo, implica também a distinção entre ambos, numa relação pessoal. Este aspecto é, muitas vezes, expresso pela imagem do esposo e da esposa. O tema de Cristo Esposo da Igreja foi preparado pelos profetas e anunciado por João Batista. O próprio Senhor Se designou como «o Esposo» (Mc 2, 19). E o Apóstolo apresenta a Igreja e cada fiel, membro do seu Corpo, como uma esposa «desposada» com Cristo Senhor, para formar com Ele um só Espírito. Ela é a Esposa imaculada do Cordeiro imaculado que Cristo amou, pela qual Se entregou «para a santificar» (Ef 5, 26), que associou a Si por uma aliança eterna, e à qual não cessa de prestar cuidados como ao Seu próprio Corpo. «Eis o Cristo total, Cabeça e Corpo, um só, formado de muitos [...]. Quer seja a Cabeça que fale, quer sejam os membros, é Cristo que fala: fala desempenhando o papel de Cabeça (ex persona capitis), ou, então, desempenhando o papel do Corpo (ex persona corporis). Conforme ao que está escrito: «Serão os dois uma só carne. É esse um grande mistério; digo-o em relação a Cristo e à Igreja» (Ef 5, 31-32). E o próprio Senhor diz no Evangelho: «Já não são dois, mas uma só carne» (Mt 19, 6). Como vedes, temos, de algum modo, duas pessoas diferentes; no entanto, tornam-se uma só na união esponsal [...] «Diz-se \"Esposo\" enquanto Cabeça e \"esposa\" enquanto Corpo».",
+      "local": "Creio no Espírito Santo › «Creio na santa Igreja Católica»"
+    }
+  ],
+  "outrasLeituras": [
+    {
+      "rotulo": "1ª Leitura",
+      "referencia": "1Jo 5,14-21",
+      "catecismo": [
+        {
+          "numero": 1854,
+          "comum": [
+            16,
+            17
+          ],
+          "direto": false,
+          "ref": "1Jo 5,16-17",
+          "frase": "A distinção entre pecado mortal e pecado venial, já perceptível na Escritura, impôs-se na Tradição da Igreja.",
+          "texto": "Os pecados devem ser julgados segundo a sua gravidade. A distinção entre pecado mortal e pecado venial, já perceptível na Escritura, impôs-se na Tradição da Igreja. A experiência dos homens corrobora-a.",
+          "local": "A dignidade da pessoa humana › Artigo 8: O pecado"
+        },
+        {
+          "numero": 2778,
+          "comum": [
+            14
+          ],
+          "direto": false,
+          "ref": "1Jo 5,14",
+          "frase": "Este poder do Espírito que nos introduz na oração do Senhor é expresso, nas liturgias do Oriente e do Ocidente, pela bela expressão tipicamente cristã: «parrêsía», simplicidade sem desvio, confiança filial, segurança alegre, ousadia humilde, certeza de ser amado.",
+          "texto": "Este poder do Espírito que nos introduz na oração do Senhor é expresso, nas liturgias do Oriente e do Ocidente, pela bela expressão tipicamente cristã: «parrêsía», simplicidade sem desvio, confiança filial, segurança alegre, ousadia humilde, certeza de ser amado.",
+          "local": "A oração cristã › A oração do Senhor: «Pai nosso»"
+        },
+        {
+          "numero": 2827,
+          "comum": [
+            14
+          ],
+          "direto": false,
+          "ref": "1Jo 5,14",
+          "frase": "«Se alguém honrar a Deus e cumprir a sua vontade, Ele o atende» (Jo 9, 31).",
+          "texto": "«Se alguém honrar a Deus e cumprir a sua vontade, Ele o atende» (Jo 9, 31). Tal é o poder da oração da Igreja feita em nome do seu Senhor, sobretudo na Eucaristia; ela é comunhão de intercessão com a santíssima Mãe de Deus e com todos os santos que foram «agradáveis» ao Senhor por não terem querido senão a sua vontade: «Podemos ainda, sem trair a verdade, traduzir estas palavras: \"seja feita a vossa vontade assim na terra como no céu\" por estoutras: na Igreja como em nosso Senhor Jesus Cristo; na esposa que Lhe foi desposada, como no esposo que cumpriu a vontade do Pai».",
+          "local": "A oração cristã › A oração do Senhor: «Pai nosso»"
+        }
+      ]
+    }
+  ],
+  "padres": [
+    {
+      "autor": "Chrysostomus",
+      "numero": 2540,
+      "frase": "Deus será louvado, dir-se-á, pelo fato de o seu servo ter sabido vencer a inveja, pondo a sua alegria nos méritos dos outros»."
+    }
+  ],
+  "tema": "A alegria do amigo do esposo",
+  "destaques": [
+    {
+      "lectio": 9,
+      "i": 8
+    },
+    {
+      "lectio": 9,
+      "i": 12
+    },
+    {
+      "lectio": 9,
+      "i": 16
+    }
+  ]
+}

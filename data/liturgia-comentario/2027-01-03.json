@@ -1,0 +1,117 @@
+{
+  "data": "2027-01-03",
+  "evangelho": "Mt 2,1-12",
+  "leituras": "Is 60,1-6 | Sl 71(72),1-2.7-8.10-11.12-13 (R. cf. 11) | Ef 3,2-3a.5-6 | Mt 2,1-12",
+  "catena": [
+    {
+      "ev": "Mt",
+      "cap": 2,
+      "lectio": 1,
+      "versos": [
+        1,
+        2
+      ]
+    },
+    {
+      "ev": "Mt",
+      "cap": 2,
+      "lectio": 2,
+      "versos": [
+        3,
+        6
+      ]
+    },
+    {
+      "ev": "Mt",
+      "cap": 2,
+      "lectio": 3,
+      "versos": [
+        7,
+        8
+      ]
+    },
+    {
+      "ev": "Mt",
+      "cap": 2,
+      "lectio": 4,
+      "versos": [
+        9,
+        9
+      ]
+    },
+    {
+      "ev": "Mt",
+      "cap": 2,
+      "lectio": 5,
+      "versos": [
+        10,
+        11
+      ]
+    },
+    {
+      "ev": "Mt",
+      "cap": 2,
+      "lectio": 6,
+      "versos": [
+        12,
+        12
+      ]
+    }
+  ],
+  "catecismo": [
+    {
+      "numero": 528,
+      "comum": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "direto": false,
+      "ref": "Mt 2,1-2.4-6",
+      "frase": "Juntamente com o batismo de Jesus no Jordão e as bodas de Caná, a Epifania celebra a adoração de Jesus pelos «magos» vindos do Oriente.",
+      "texto": "A Epifania é a manifestação de Jesus como Messias de Israel, Filho de Deus e salvador do mundo. Juntamente com o batismo de Jesus no Jordão e as bodas de Caná, a Epifania celebra a adoração de Jesus pelos «magos» vindos do Oriente. Nestes «magos», representantes das religiões pagãs circunvizinhas, o Evangelho vê as primícias das nações, que acolhem a Boa-Nova da salvação pela Encarnação. A vinda dos magos a Jerusalém, para «adorar o rei dos judeus», mostra que eles procuram em Israel, à luz messiânica da estrela de David, Aquele que será o rei das nações. A sua vinda significa que os pagãos não podem descobrir Jesus e adorá-Lo como Filho de Deus e Salvador do mundo, senão voltando-se para os Judeus e recebendo deles a sua promessa messiânica, tal como está contida no Antigo Testamento. A Epifania manifesta que «todos os povos entram na família dos patriarcas» e adquire a « israelitica dignitas» – a dignidade própria do povo eleito.",
+      "local": "Creio em Jesus Cristo, Filho único de Deus › «Jesus Cristo foi concebido pelo poder do Espírito Santo e nasceu da Virgem Maria»"
+    },
+    {
+      "numero": 439,
+      "comum": [
+        2
+      ],
+      "direto": false,
+      "ref": "Mt 2,2",
+      "frase": "Numerosos judeus, e mesmo alguns pagãos que partilhavam da sua esperança, reconheceram em Jesus os traços fundamentais do messiânico «filho de David», prometido por Deus a Israel.",
+      "texto": "Numerosos judeus, e mesmo alguns pagãos que partilhavam da sua esperança, reconheceram em Jesus os traços fundamentais do messiânico «filho de David», prometido por Deus a Israel. Jesus aceitou o título de Messias a que tinha direito, mas não sem reservas, uma vez que esse título era compreendido, por numerosos dos seus contemporâneos, segundo um conceito demasiado humano, essencialmente político.",
+      "local": "Creio em Jesus Cristo, Filho único de Deus › «E em Jesus Cristo, seu único Filho, nosso Senhor»"
+    },
+    {
+      "numero": 724,
+      "comum": [
+        11
+      ],
+      "direto": false,
+      "ref": "Mt 2,11",
+      "frase": "Ela é a sarça ardente da teofania definitiva: cheia do Espírito Santo, mostra o Verbo na humildade da sua carne; e é aos pobres e às primícias das nações que Ela O dá a conhecer.",
+      "texto": "Em Maria, o Espírito Santo manifesta o Filho do Pai feito Filho da Virgem. Ela é a sarça ardente da teofania definitiva: cheia do Espírito Santo, mostra o Verbo na humildade da sua carne; e é aos pobres e às primícias das nações que Ela O dá a conhecer.",
+      "local": "Creio no Espírito Santo › «Creio no Espírito Santo»"
+    }
+  ],
+  "outrasLeituras": [],
+  "padres": [],
+  "tema": "As primícias dos gentios e os dons oferecidos ao Rei",
+  "destaques": [
+    {
+      "lectio": 1,
+      "i": 11
+    },
+    {
+      "lectio": 2,
+      "i": 4
+    },
+    {
+      "lectio": 5,
+      "i": 15
+    }
+  ]
+}

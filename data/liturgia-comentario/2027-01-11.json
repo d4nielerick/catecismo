@@ -1,0 +1,97 @@
+{
+  "data": "2027-01-11",
+  "evangelho": "Mc 1,14-20",
+  "leituras": "Hb 1,1-6 | Sl 96(97),1.2b.6e7c.9 (R. cf. 7c) | Mc 1,14-20",
+  "catena": [
+    {
+      "ev": "Mc",
+      "cap": 1,
+      "lectio": 6,
+      "versos": [
+        14,
+        15
+      ]
+    },
+    {
+      "ev": "Mc",
+      "cap": 1,
+      "lectio": 7,
+      "versos": [
+        16,
+        20
+      ]
+    }
+  ],
+  "catecismo": [
+    {
+      "numero": 787,
+      "comum": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "direto": false,
+      "ref": "Mc 1,16-20",
+      "frase": "Desde o princípio, Jesus associou os discípulos à sua vida.",
+      "texto": "Desde o princípio, Jesus associou os discípulos à sua vida. Revelou-lhes o mistério do Reino: deu-lhes parte na sua missão, na sua alegria e nos seus sofrimentos. Jesus fala duma comunhão ainda mais íntima entre Ele e os que O seguem: «Permanecei em Mim, como Eu em vós [...]. Eu sou a cepa, vós os ramos» (Jo 15, 4-5). E anuncia uma comunhão misteriosa e real entre o seu próprio Corpo e o nosso: «Quem come a minha Carne e bebe o meu Sangue permanece em Mim e Eu nele» (Jo 6, 56).",
+      "local": "Creio no Espírito Santo › «Creio na santa Igreja Católica»"
+    },
+    {
+      "numero": 1423,
+      "comum": [
+        15
+      ],
+      "direto": false,
+      "ref": "Mc 1,15",
+      "frase": "É chamado sacramento da conversão, porque realiza sacramentalmente o apelo de Jesus à conversão e o esforço de regressar à casa do Pai da qual o pecador se afastou pelo pecado.",
+      "texto": "É chamado sacramento da conversão, porque realiza sacramentalmente o apelo de Jesus à conversão e o esforço de regressar à casa do Pai da qual o pecador se afastou pelo pecado. É chamado sacramento da Penitência, porque consagra uma caminhada pessoal e eclesial de conversão, de arrependimento e de satisfação por parte do cristão pecador.",
+      "local": "Os sacramentos de cura › Artigo 4: O sacramento da Penitência e da Reconciliação"
+    }
+  ],
+  "outrasLeituras": [
+    {
+      "rotulo": "1ª Leitura",
+      "referencia": "Hb 1,1-6",
+      "catecismo": [
+        {
+          "numero": 102,
+          "comum": [
+            1,
+            2,
+            3
+          ],
+          "direto": false,
+          "ref": "Hb 1,1-3",
+          "frase": "Deus não diz mais que uma só Palavra, o seu Verbo único, em quem totalmente Se diz: «Lembrai-vos de que o discurso de Deus que se desenvolve em todas as Escrituras é um só e um só é o Verbo que Se faz ouvir na boca de todos os escritores sagrados, o qual, sendo no princípio Deus junto de Deus, não tem necessidade de sílabas, pois não está sujeito ao tempo».",
+          "texto": "Através de todas as palavras da Sagrada Escritura. Deus não diz mais que uma só Palavra, o seu Verbo único, em quem totalmente Se diz: «Lembrai-vos de que o discurso de Deus que se desenvolve em todas as Escrituras é um só e um só é o Verbo que Se faz ouvir na boca de todos os escritores sagrados, o qual, sendo no princípio Deus junto de Deus, não tem necessidade de sílabas, pois não está sujeito ao tempo».",
+          "local": "Deus ao encontro do homem › A Sagrada Escritura"
+        },
+        {
+          "numero": 2795,
+          "comum": [
+            3
+          ],
+          "direto": false,
+          "ref": "Hb 1,3",
+          "frase": "Ora, foi em Cristo que o céu e a terra se reconciliaram, porque o Filho «desceu do céu», sozinho, e para lá nos faz subir juntamente consigo, pela sua cruz, ressurreição e ascensão.",
+          "texto": "O símbolo dos céus remete-nos para o mistério da Aliança que nós vivemos, quando rezamos ao Pai. Ele está nos céus: é a sua morada. A casa do Pai é, pois, a nossa «pátria». Foi da terra da Aliança que o pecado nos exilou, e é para o Pai, para o céu, que a conversão do coração nos faz voltar. Ora, foi em Cristo que o céu e a terra se reconciliaram, porque o Filho «desceu do céu», sozinho, e para lá nos faz subir juntamente consigo, pela sua cruz, ressurreição e ascensão.",
+          "local": "A oração cristã › A oração do Senhor: «Pai nosso»"
+        }
+      ]
+    }
+  ],
+  "padres": [],
+  "tema": "O tempo da Lei completado e a chegada do Reino",
+  "destaques": [
+    {
+      "lectio": 6,
+      "i": 4
+    },
+    {
+      "lectio": 6,
+      "i": 7
+    }
+  ]
+}
