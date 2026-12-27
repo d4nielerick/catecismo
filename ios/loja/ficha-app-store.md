@@ -1,19 +1,19 @@
-# Liturgia Diária: ficha da App Store e do TestFlight
+# Liturgia Hoje: ficha da App Store e do TestFlight
 
-Rascunho de 27/12/2026. Copie cada campo para o App Store Connect. Nada foi enviado.
+Rascunho de 27/12/2026. Copie cada campo para o App Store Connect. O app já existe lá; a 1.0 (1) foi enviada ao TestFlight em 27/12/2026.
 
 ## Identificação
 
-- **Nome** (até 30): Liturgia Diária: Evangelho
+- **Nome** (até 30): Liturgia Hoje: Evangelho
 - **Subtítulo** (até 30): Leituras da missa de cada dia
 - **Identificador (bundle ID):** com.danielerick.liturgia
 - **SKU (sugestão):** liturgia-diaria-ios
 - **Idioma principal:** Português (Brasil)
 - **Categoria:** Referência; secundária, Livros
 - **Preço:** grátis, sem compras dentro do app
-- **Versão:** 1.0 (1)
+- **Versão:** 1.0 (2)
 
-O nome precisa estar livre na loja; só dá para saber ao criar a ficha.
+O nome está reservado na conta desde 27/12/2026 ("Liturgia Diária: Evangelho" já era de outro app).
 
 ## Texto promocional (até 170)
 
@@ -80,11 +80,11 @@ Não responda "tenho os direitos" antes de resolver esses pontos.
 
 ## Notas para o revisor (em inglês)
 
-Liturgia Diária shows the Catholic Mass readings for each day, in Brazilian Portuguese. No account or login is needed and all features are free.
+Liturgia Hoje shows the Catholic Mass readings for each day, in Brazilian Portuguese. No account or login is needed and all features are free.
 
 - Audio: tap the headphones icon next to a reading. Background audio is used to keep the reading playing with the screen locked.
 - Notifications: optional. Open the menu (last button on the bottom bar) and tap "Ativar avisos". They are local notifications scheduled on the device.
-- Widget: add "Liturgia Diária" (small or medium) to the Home Screen.
+- Widget: add "Liturgia Hoje" (small or medium) to the Home Screen.
 - Photos: the app only asks for permission to add images, when the user saves a card.
 
 ## TestFlight
@@ -97,4 +97,4 @@ Obrigado por testar! Veja se as leituras de hoje abrem certo, ouça uma delas co
 
 ## Parágrafo para a política de privacidade do site
 
-> **App Liturgia Diária para iPhone.** O app não pede cadastro, não tem anúncios e não usa ferramentas de análise. O tamanho do texto, o ponto em que você parou, os dias baixados e a escolha dos avisos ficam só no seu aparelho. O aviso das 6h é agendado pelo próprio iPhone. Para buscar os textos e os áudios, o app acessa o nosso servidor, como um navegador faz.
+> **App Liturgia Hoje para iPhone.** O app não pede cadastro, não tem anúncios e não usa ferramentas de análise. O tamanho do texto, o ponto em que você parou, os dias baixados e a escolha dos avisos ficam só no seu aparelho. O aviso das 6h é agendado pelo próprio iPhone. Para buscar os textos e os áudios, o app acessa o nosso servidor, como um navegador faz.
