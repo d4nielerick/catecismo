@@ -1,0 +1,65 @@
+{
+  "data": "2027-01-06",
+  "evangelho": "Mc 6,45-52",
+  "leituras": "1Jo 4,11-18 | Sl 71(72),1-2. 10-11. 12-13 (R. Cf. 11) | Mc 6,45-52",
+  "catena": [
+    {
+      "ev": "Mc",
+      "cap": 6,
+      "lectio": 7,
+      "versos": [
+        45,
+        52
+      ]
+    }
+  ],
+  "catecismo": [
+    {
+      "numero": 2602,
+      "comum": [
+        46
+      ],
+      "direto": false,
+      "ref": "Mc 6,46",
+      "frase": "Jesus retira-Se muitas vezes sozinho para a solidão, no cimo da montanha, preferentemente de noite, a fim de orar.",
+      "texto": "Jesus retira-Se muitas vezes sozinho para a solidão, no cimo da montanha, preferentemente de noite, a fim de orar. Na sua oração Ele leva os homens, porquanto Ele próprio assumiu a humanidade na sua encarnação, e oferece-os ao Pai oferecendo-Se a Si mesmo. Ele, o Verbo que «assumiu a carne», na sua oração humana partilha tudo quanto vivem os «seus irmãos»; e compadece-Se das suas fraquezas para os livrar delas. Foi para isso que o Pai O enviou. As suas palavras e as suas obras aparecem então como a manifestação visível da sua oração «no segredo».",
+      "local": "A oração na vida cristã › A revelação da oração"
+    }
+  ],
+  "outrasLeituras": [
+    {
+      "rotulo": "1ª Leitura",
+      "referencia": "1Jo 4,11-18",
+      "catecismo": [
+        {
+          "numero": 735,
+          "comum": [
+            11,
+            12
+          ],
+          "direto": false,
+          "ref": "1Jo 4,11-12",
+          "frase": "Ele dá-nos então as «arras» ou as «primícias» da nossa herança: a própria vida da Santíssima Trindade, que consiste em amar «como Ele nos amou».",
+          "texto": "Ele dá-nos então as «arras» ou as «primícias» da nossa herança: a própria vida da Santíssima Trindade, que consiste em amar «como Ele nos amou». Este amor (a caridade de que se fala em 1 Cor 13) é o princípio da vida nova em Cristo, tornada possível graças ao fato de termos «recebido uma força vinda do alto, a do Espírito Santo»(At 1, 8).",
+          "local": "Creio no Espírito Santo › «Creio no Espírito Santo»"
+        }
+      ]
+    }
+  ],
+  "padres": [],
+  "tema": "A paciência na tribulação e a presença de Cristo na barca",
+  "destaques": [
+    {
+      "lectio": 7,
+      "i": 6
+    },
+    {
+      "lectio": 7,
+      "i": 17
+    },
+    {
+      "lectio": 7,
+      "i": 18
+    }
+  ]
+}

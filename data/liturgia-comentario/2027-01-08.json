@@ -1,0 +1,83 @@
+{
+  "data": "2027-01-08",
+  "evangelho": "Lc 5,12-16",
+  "leituras": "1Jo 5,5-13 | Sl 147(147B),12-13.14-15.19-20 (R. 12a) | Lc 5,12-16",
+  "catena": [
+    {
+      "ev": "Lc",
+      "cap": 5,
+      "lectio": 4,
+      "versos": [
+        12,
+        16
+      ]
+    }
+  ],
+  "catecismo": [
+    {
+      "numero": 2602,
+      "comum": [
+        16
+      ],
+      "direto": false,
+      "ref": "Lc 5,16",
+      "frase": "Jesus retira-Se muitas vezes sozinho para a solidão, no cimo da montanha, preferentemente de noite, a fim de orar.",
+      "texto": "Jesus retira-Se muitas vezes sozinho para a solidão, no cimo da montanha, preferentemente de noite, a fim de orar. Na sua oração Ele leva os homens, porquanto Ele próprio assumiu a humanidade na sua encarnação, e oferece-os ao Pai oferecendo-Se a Si mesmo. Ele, o Verbo que «assumiu a carne», na sua oração humana partilha tudo quanto vivem os «seus irmãos»; e compadece-Se das suas fraquezas para os livrar delas. Foi para isso que o Pai O enviou. As suas palavras e as suas obras aparecem então como a manifestação visível da sua oração «no segredo».",
+      "local": "A oração na vida cristã › A revelação da oração"
+    }
+  ],
+  "outrasLeituras": [
+    {
+      "rotulo": "1ª Leitura",
+      "referencia": "1Jo 5,5-13",
+      "catecismo": [
+        {
+          "numero": 1225,
+          "comum": [
+            6,
+            7,
+            8
+          ],
+          "direto": false,
+          "ref": "1Jo 5,6-8",
+          "frase": "O sangue e a água que manaram do lado aberto de Jesus crucificado são tipos do Batismo e da Eucaristia, sacramentos da vida nova: desde então, é possível «nascer da água e do Espírito» para entrar no Reino de Deus (Jo 3, 5).",
+          "texto": "Foi na sua Páscoa que Cristo abriu a todos os homens as fontes do Batismo. De fato, Ele já tinha falado da sua paixão, que ia sofrer em Jerusalém, como dum «batismo» com que devia ser batizado. O sangue e a água que manaram do lado aberto de Jesus crucificado são tipos do Batismo e da Eucaristia, sacramentos da vida nova: desde então, é possível «nascer da água e do Espírito» para entrar no Reino de Deus (Jo 3, 5). «Repara: Onde é que foste batizado, de onde é que vem o Batismo, senão da cruz de Cristo, da morte de Cristo? Ali está todo o mistério: Ele sofreu por ti. Foi n'Ele que tu foste resgatado, n'Ele que foste salvo».",
+          "local": "Os sacramentos da iniciação cristã › Artigo 1: O sacramento do Batismo"
+        },
+        {
+          "numero": 694,
+          "comum": [
+            8
+          ],
+          "direto": false,
+          "ref": "1Jo 5,8",
+          "frase": "Mas, «batizados num só Espírito», «a todos nos foi dado beber de um único Espírito» (1 Cor 12, 13): portanto, o Espírito é também pessoalmente a Agua viva que brota de Cristo crucificado como da sua fonte, e jorra em nós para a vida eterna.",
+          "texto": "A água. O simbolismo da água é significativo da ação do Espírito Santo no Batismo, pois que, após a invocação do Espírito Santo, ela torna-se o sinal sacramental eficaz do novo nascimento. Do mesmo modo que a gestação do nosso primeiro nascimento se operou na água, assim a água batismal significa realmente que o nosso nascimento para a vida divina nos é dado no Espírito Santo. Mas, «batizados num só Espírito», «a todos nos foi dado beber de um único Espírito» (1 Cor 12, 13): portanto, o Espírito é também pessoalmente a Agua viva que brota de Cristo crucificado como da sua fonte, e jorra em nós para a vida eterna.",
+          "local": "Creio no Espírito Santo › «Creio no Espírito Santo»"
+        }
+      ]
+    }
+  ],
+  "padres": [
+    {
+      "autor": "Gregorius Nazianzenus",
+      "numero": 2697,
+      "frase": "«Devemos lembrar-nos de Deus com mais frequência do que respiramos»."
+    }
+  ],
+  "tema": "A súplica do leproso, o toque do Senhor e a oração",
+  "destaques": [
+    {
+      "lectio": 4,
+      "i": 2
+    },
+    {
+      "lectio": 4,
+      "i": 9
+    },
+    {
+      "lectio": 4,
+      "i": 22
+    }
+  ]
+}

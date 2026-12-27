@@ -211,132 +211,314 @@
       {
         "autor": "Ambrosius",
         "obra": "in Lucam",
-        "latim": "Quarto signo, ex quo in Capharnaum dominus venit leprosus sanatur. Si autem quarto die solem illuminavit, et clariorem ceteris fecit, hoc clarius opus aestimare debemus, de quo dicitur et factum est cum esset in una civitate, et ecce vir plenus lepra. Bene ubi leprosus mundatur, certus non exprimitur locus, ut ostendatur non unum populum specialis alicuius civitatis, sed omnes populos fuisse sanatos"
+        "latim": "Quarto signo, ex quo in Capharnaum dominus venit leprosus sanatur. Si autem quarto die solem illuminavit, et clariorem ceteris fecit, hoc clarius opus aestimare debemus, de quo dicitur et factum est cum esset in una civitate, et ecce vir plenus lepra. Bene ubi leprosus mundatur, certus non exprimitur locus, ut ostendatur non unum populum specialis alicuius civitatis, sed omnes populos fuisse sanatos",
+        "pt": "No quarto sinal, desde que o Senhor veio a Cafarnaum, é curado o leproso. Se, pois, no quarto dia iluminou o sol e o fez mais brilhante que os demais, devemos considerar mais brilhante esta obra, da qual se diz: “E aconteceu que, estando ele numa cidade, eis um homem cheio de lepra”. Com razão, onde o leproso é purificado, não se indica um lugar determinado, para mostrar que não foi curado um só povo de alguma cidade particular, mas todos os povos.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Athanasius",
         "obra": "",
-        "latim": "Adoravit autem leprosus dominum Deum existentem in corpore; et neque propter carnem putavit esse creaturam verbum Dei; nec pro eo quod verbum erat, vilipendit carnem quam vestiebat; immo ut in templo creato adorabat omnium creatorem, in faciem procidens; sequitur enim et videns Iesum et procidens in faciem, rogavit eum"
+        "latim": "Adoravit autem leprosus dominum Deum existentem in corpore; et neque propter carnem putavit esse creaturam verbum Dei; nec pro eo quod verbum erat, vilipendit carnem quam vestiebat; immo ut in templo creato adorabat omnium creatorem, in faciem procidens; sequitur enim et videns Iesum et procidens in faciem, rogavit eum",
+        "pt": "O leproso adorou o Senhor Deus existente no corpo; e nem por causa da carne julgou que o Verbo de Deus fosse criatura; nem, por ser o Verbo, desprezou a carne que ele vestia; antes, como num templo criado, adorava o Criador de todas as coisas, prostrando-se com o rosto em terra; pois segue: “E, vendo Jesus, prostrou-se com o rosto em terra e rogou-lhe”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Ambrosius",
         "obra": "",
-        "latim": "Quod in faciem procidit, humilitatis est et pudoris, ut unusquisque de vitae suae maculis erubescat: sed confessionem verecundia non repressit: ostendit vulnus, remedium postulavit, dicens domine, si vis, potes me mundare. De voluntate domini non quasi pietatis incredulus dubitavit; sed quasi iniquitatis suae conscius non praesumpsit: religionis autem et fidei plena confessio est quae in voluntate domini posuit potestatem"
+        "latim": "Quod in faciem procidit, humilitatis est et pudoris, ut unusquisque de vitae suae maculis erubescat: sed confessionem verecundia non repressit: ostendit vulnus, remedium postulavit, dicens domine, si vis, potes me mundare. De voluntate domini non quasi pietatis incredulus dubitavit; sed quasi iniquitatis suae conscius non praesumpsit: religionis autem et fidei plena confessio est quae in voluntate domini posuit potestatem",
+        "pt": "Prostrar-se com o rosto em terra é próprio da humildade e do pudor, para que cada um se envergonhe das manchas da sua vida; mas o recato não reprimiu a confissão: mostrou a ferida, pediu o remédio, dizendo: “Senhor, se queres, podes purificar-me”. Não duvidou da vontade do Senhor como quem não crê na sua piedade; mas, como cônscio da própria iniquidade, não presumiu; e cheia de religião e de fé é a confissão que pôs o poder na vontade do Senhor.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Cyrillus",
         "obra": "",
-        "latim": "Noverat enim lepram experimentis medicorum non cedere; sed vidit divina maiestate pelli Daemones, et ceteros ab aliis valetudinibus curari, quae coniecit divina dextera fieri"
+        "latim": "Noverat enim lepram experimentis medicorum non cedere; sed vidit divina maiestate pelli Daemones, et ceteros ab aliis valetudinibus curari, quae coniecit divina dextera fieri",
+        "pt": "Sabia que a lepra não cedia aos experimentos dos médicos; mas viu que os demônios eram expulsos pela majestade divina e que outros eram curados de outras enfermidades, coisas que conjecturou serem feitas pela destra divina.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Titus",
         "obra": "",
-        "latim": "Addiscamus etiam ex verbis leprosi corporalium infirmitatum medelam non quaerere, sed divino beneplacito totum committere, qui novit opportuna, et omnia iudicio disposuit"
+        "latim": "Addiscamus etiam ex verbis leprosi corporalium infirmitatum medelam non quaerere, sed divino beneplacito totum committere, qui novit opportuna, et omnia iudicio disposuit",
+        "pt": "Aprendamos também das palavras do leproso a não buscar a cura das enfermidades corporais, mas a entregar tudo ao beneplácito divino, que conhece o que é oportuno e dispôs todas as coisas com juízo.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Ambrosius",
         "obra": "",
-        "latim": "Eo autem sanat genere quo fuerat obsecratus; unde sequitur et extendens Iesus manum, tetigit illum. Lex tangi leprosos prohibet; sed qui dominus legis est, non obsequitur legi, sed legem facit. Non ergo tetigit, quia sine tactu mundare non poterat, sed ut probaret quia subiectus non erat legi, nec contagium timebat ut homines, sed quia contaminari non poterat qui alios liberabat; simul e contrario ut lepra tactu domini fugaretur, quae solebat contaminare tangentem"
+        "latim": "Eo autem sanat genere quo fuerat obsecratus; unde sequitur et extendens Iesus manum, tetigit illum. Lex tangi leprosos prohibet; sed qui dominus legis est, non obsequitur legi, sed legem facit. Non ergo tetigit, quia sine tactu mundare non poterat, sed ut probaret quia subiectus non erat legi, nec contagium timebat ut homines, sed quia contaminari non poterat qui alios liberabat; simul e contrario ut lepra tactu domini fugaretur, quae solebat contaminare tangentem",
+        "pt": "Cura-o do modo pelo qual fora suplicado; por isso segue: “E Jesus, estendendo a mão, tocou-o”. A lei proíbe tocar os leprosos; mas quem é senhor da lei não obedece à lei, antes faz a lei. Não o tocou, portanto, porque não pudesse purificá-lo sem o toque, mas para provar que não estava sujeito à lei e não temia o contágio como os homens, porque não podia ser contaminado aquele que libertava os outros; e ao mesmo tempo, ao contrário, para que a lepra, que costumava contaminar quem tocava, fosse posta em fuga pelo toque do Senhor.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Theophylactus",
         "obra": "",
-        "latim": "Ipsius enim sacra caro est purgativa, et vitam tribuens, sicut existens verbi Dei caro"
+        "latim": "Ipsius enim sacra caro est purgativa, et vitam tribuens, sicut existens verbi Dei caro",
+        "pt": "Pois a sua santa carne é purificadora e doadora de vida, por ser a carne do Verbo de Deus.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Ambrosius",
         "obra": "",
-        "latim": "In hoc autem quod subdit volo, mundare, habes voluntatem, habes et pietatis effectum"
+        "latim": "In hoc autem quod subdit volo, mundare, habes voluntatem, habes et pietatis effectum",
+        "pt": "E no que acrescenta: “Quero, sê purificado”, tens a vontade e tens também o efeito da piedade.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Cyrillus",
         "obra": "",
-        "latim": "A maiestate autem processit imperiosum mandatum. Qualiter igitur in servis computatur unigenitus filius, qui volendo tantummodo cuncta potest? Legitur de Deo patre, quod omnia quaecumque voluit fecit. Qui vero sui patris potestate fungitur, quomodo diversificabitur in natura ab eo? Solent etiam quaecumque sunt eiusdem virtutis, eiusdem esse substantiae. Mirare tamen in his Christum divine et corporaliter operantem: divinum enim est ita velle ut praesto fiant omnia, humanum autem extendere dexteram. Unus itaque Christus ex utrisque perficitur, eo quod verbum caro factum est"
+        "latim": "A maiestate autem processit imperiosum mandatum. Qualiter igitur in servis computatur unigenitus filius, qui volendo tantummodo cuncta potest? Legitur de Deo patre, quod omnia quaecumque voluit fecit. Qui vero sui patris potestate fungitur, quomodo diversificabitur in natura ab eo? Solent etiam quaecumque sunt eiusdem virtutis, eiusdem esse substantiae. Mirare tamen in his Christum divine et corporaliter operantem: divinum enim est ita velle ut praesto fiant omnia, humanum autem extendere dexteram. Unus itaque Christus ex utrisque perficitur, eo quod verbum caro factum est",
+        "pt": "Da majestade procedeu a ordem imperiosa. Como, então, se conta entre os servos o Filho unigênito, que só com o querer tudo pode? Lê-se de Deus Pai que fez tudo quanto quis. Ora, quem exerce o poder de seu Pai, como se diferenciará dele na natureza? Também costumam ser da mesma substância todas as coisas que são da mesma virtude. Admira, porém, nisto a Cristo operando divina e corporalmente: pois é divino querer de tal modo que tudo se faça prontamente, e humano estender a destra. Um só Cristo, portanto, se perfaz de ambas as coisas, porque o Verbo se fez carne.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Gregorius Nyssenus",
         "obra": "",
-        "latim": "Et quia cum utraque hominis particula, anima scilicet et corpore, unita est deitas, per utraque patebant supernae naturae indicia. Corpus enim reconditum in se lumen declarabat, cum palpando praestabat remedia, sed anima praepotenti voluntate divinam ostendebat virtutem: velut enim sensus tactus proprius corporis est, sic et animae voluntarius motus: vult anima, tangit corpus"
+        "latim": "Et quia cum utraque hominis particula, anima scilicet et corpore, unita est deitas, per utraque patebant supernae naturae indicia. Corpus enim reconditum in se lumen declarabat, cum palpando praestabat remedia, sed anima praepotenti voluntate divinam ostendebat virtutem: velut enim sensus tactus proprius corporis est, sic et animae voluntarius motus: vult anima, tangit corpus",
+        "pt": "E porque a divindade está unida a ambas as partes do homem, isto é, à alma e ao corpo, por ambas se manifestavam os indícios da natureza superior. Pois o corpo declarava a luz nele escondida, quando, tocando, proporcionava os remédios; e a alma, por sua vontade todo-poderosa, mostrava a virtude divina: com efeito, assim como o sentido do tato é próprio do corpo, assim o movimento voluntário o é da alma: quer a alma, toca o corpo.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Ambrosius",
         "obra": "",
-        "latim": "Dicit ergo volo, propter Photinum; imperat propter Arium; tangit propter Manichaeum. Nihil autem medium est inter opus Dei atque praeceptum, ut intelligas medentis affectum, virtutem operis; unde sequitur et confestim lepra discessit ab illo. Sed ne lepra transire possit in medicum, unusquisque dominicae humilitatis exemplo iactantiam vitet; nam sequitur et praecepit illi ut nemini diceret: ut scilicet doceret non vulganda nostra beneficia, sed premenda, ut non solum a mercede abstineamus pecuniae, sed etiam gratiae. Aut fortasse illa silentii causa est imperati, quod meliores putabat, qui fide magis spontanea quam speratis beneficiis credidissent"
+        "latim": "Dicit ergo volo, propter Photinum; imperat propter Arium; tangit propter Manichaeum. Nihil autem medium est inter opus Dei atque praeceptum, ut intelligas medentis affectum, virtutem operis; unde sequitur et confestim lepra discessit ab illo. Sed ne lepra transire possit in medicum, unusquisque dominicae humilitatis exemplo iactantiam vitet; nam sequitur et praecepit illi ut nemini diceret: ut scilicet doceret non vulganda nostra beneficia, sed premenda, ut non solum a mercede abstineamus pecuniae, sed etiam gratiae. Aut fortasse illa silentii causa est imperati, quod meliores putabat, qui fide magis spontanea quam speratis beneficiis credidissent",
+        "pt": "Diz, pois, “quero” por causa de Fotino; ordena por causa de Ário; toca por causa de Maniqueu. Nada há de intermédio entre a obra de Deus e o seu preceito, para que entendas o afeto de quem cura e a virtude da obra; por isso segue: “E imediatamente a lepra o deixou”. Mas, para que a lepra não possa passar para o médico, evite cada um a jactância, a exemplo da humildade do Senhor; pois segue: “E ordenou-lhe que a ninguém o dissesse”, a saber, para ensinar que os nossos benefícios não devem ser divulgados, mas calados, para que nos abstenhamos não só da recompensa do dinheiro, mas também da gratidão. Ou talvez a causa do silêncio ordenado seja que ele julgava melhores os que tivessem crido antes por uma fé espontânea do que pelos benefícios esperados.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Cyrillus",
         "obra": "",
-        "latim": "Leproso etiam silente sufficiebat ipsa negotii vox ad narrandum omnibus agnoscentibus per eum potestatem curantis"
+        "latim": "Leproso etiam silente sufficiebat ipsa negotii vox ad narrandum omnibus agnoscentibus per eum potestatem curantis",
+        "pt": "Mesmo calando-se o leproso, bastava a própria voz do fato para narrá-lo a todos os que por meio dele reconheciam o poder daquele que curava.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Chrysostomus",
         "obra": "in Matth",
-        "latim": "Et quia ut plurimum homines, dum aegrotant, Dei sunt memores, ut autem convalescunt hebetantur, mandat ut Deum prae oculis habeat, dans gloriam Deo; unde sequitur sed vade, ostende te sacerdoti: ut scilicet mundatus leprosus committeret se sacerdotis aspectui; ac sic per illius censuram numeraretur inter suos"
+        "latim": "Et quia ut plurimum homines, dum aegrotant, Dei sunt memores, ut autem convalescunt hebetantur, mandat ut Deum prae oculis habeat, dans gloriam Deo; unde sequitur sed vade, ostende te sacerdoti: ut scilicet mundatus leprosus committeret se sacerdotis aspectui; ac sic per illius censuram numeraretur inter suos",
+        "pt": "E porque o mais das vezes os homens, quando estão doentes, se lembram de Deus, mas, quando convalescem, se embotam, manda que tenha Deus diante dos olhos, dando glória a Deus; por isso segue: “Mas vai, mostra-te ao sacerdote”, a saber, para que o leproso purificado se submetesse ao exame do sacerdote; e assim, pela sentença deste, fosse contado entre os seus.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Ambrosius",
         "obra": "",
-        "latim": "Et ut etiam intelligeret sacerdos non legis ordine, sed gratia Dei supra legem esse curatum; et dum mandatur sacrificium secundum praeceptum Moysi, ostendit dominus quia legem non solveret, sed impleret; unde sequitur et offer pro emundatione tua sicut praecepit Moyses"
+        "latim": "Et ut etiam intelligeret sacerdos non legis ordine, sed gratia Dei supra legem esse curatum; et dum mandatur sacrificium secundum praeceptum Moysi, ostendit dominus quia legem non solveret, sed impleret; unde sequitur et offer pro emundatione tua sicut praecepit Moyses",
+        "pt": "E para que também o sacerdote entendesse que ele fora curado não pela ordem da lei, mas pela graça de Deus, que está acima da lei; e, ao mandar o sacrifício segundo o preceito de Moisés, o Senhor mostra que não abolia a lei, mas a cumpria; por isso segue: “E oferece pela tua purificação o que Moisés prescreveu”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Augustinus",
         "obra": "de quaest. Evang",
-        "latim": "Videtur hic approbare sacrificium quod per Moysen praeceptum est, cum id non recipiat Ecclesia: quod ideo iussisse intelligi potest, quia nondum coeperat esse sacrificium sanctum sanctorum, quod corpus eius est: non enim oportebat auferri significativa sacrificia priusquam illud quod significabatur confirmatum esset contestatione apostolorum praedicantium, et fide credentium populorum"
+        "latim": "Videtur hic approbare sacrificium quod per Moysen praeceptum est, cum id non recipiat Ecclesia: quod ideo iussisse intelligi potest, quia nondum coeperat esse sacrificium sanctum sanctorum, quod corpus eius est: non enim oportebat auferri significativa sacrificia priusquam illud quod significabatur confirmatum esset contestatione apostolorum praedicantium, et fide credentium populorum",
+        "pt": "Parece aqui aprovar o sacrifício que foi prescrito por Moisés, embora a Igreja não o aceite; o que se pode entender que ordenou porque ainda não começara a existir o sacrifício santo dos santos, que é o seu corpo: pois não convinha que os sacrifícios significativos fossem abolidos antes que aquilo que era significado fosse confirmado pelo testemunho dos apóstolos que pregavam e pela fé dos povos que criam.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Ambrosius",
         "obra": "",
-        "latim": "Vel quia lex spiritualis est, videtur sacrificium mandasse spirituale; unde dixit sicut praecepit Moyses; denique addidit in testimonium illis"
+        "latim": "Vel quia lex spiritualis est, videtur sacrificium mandasse spirituale; unde dixit sicut praecepit Moyses; denique addidit in testimonium illis",
+        "pt": "Ou, porque a lei é espiritual, parece ter mandado um sacrifício espiritual; por isso disse: “Como Moisés prescreveu”; e por fim acrescentou: “Para lhes servir de testemunho”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Titus",
         "obra": "",
-        "latim": "Haeretici perperam hoc accipiunt, dicentes in opprobrium legis esse dictum. Qualiter autem iuberet offerre pro emundatione secundum praeceptum Moysi?"
+        "latim": "Haeretici perperam hoc accipiunt, dicentes in opprobrium legis esse dictum. Qualiter autem iuberet offerre pro emundatione secundum praeceptum Moysi?",
+        "pt": "Os hereges entendem isto erradamente, dizendo que foi dito para vitupério da lei. Mas como mandaria então oferecer pela purificação segundo o preceito de Moisés?",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Chrysostomus",
         "obra": "in Matthaeum",
-        "latim": "Dicit ergo in testimonium illis, quia ex hoc facto ostenditur Christum incomparabili excellentia Moysi praeferri; quia enim Moyses insufficiens erat a sorore leprae pellere morbum, orabat dominum ut eam liberaret; sed salvator in potestate divina protulit volo, mundare"
+        "latim": "Dicit ergo in testimonium illis, quia ex hoc facto ostenditur Christum incomparabili excellentia Moysi praeferri; quia enim Moyses insufficiens erat a sorore leprae pellere morbum, orabat dominum ut eam liberaret; sed salvator in potestate divina protulit volo, mundare",
+        "pt": "Diz, pois, “para lhes servir de testemunho”, porque por este fato se mostra que Cristo é preferido a Moisés com incomparável excelência; pois, como Moisés era incapaz de afastar de sua irmã a doença da lepra, orava ao Senhor que a livrasse; mas o Salvador, com poder divino, proferiu: “Quero, sê purificado”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Cyrillus",
         "obra": "",
-        "latim": "Vel in testimonium illis, hoc est ad reprehensionem eorum, et ad probationem quod legem revereor. Cum enim te curaverim, mitto te ad sacerdotum experientiam, ut attesteris mihi quod non sum praevaricatus in legem. Et quamvis dominus impendens remedia, moneret nemini dicere, instruens nos evitare superbiam; fama tamen eius volabat, undique installans auditui cunctorum miraculum; unde sequitur perambulabat magis sermo de illo"
+        "latim": "Vel in testimonium illis, hoc est ad reprehensionem eorum, et ad probationem quod legem revereor. Cum enim te curaverim, mitto te ad sacerdotum experientiam, ut attesteris mihi quod non sum praevaricatus in legem. Et quamvis dominus impendens remedia, moneret nemini dicere, instruens nos evitare superbiam; fama tamen eius volabat, undique installans auditui cunctorum miraculum; unde sequitur perambulabat magis sermo de illo",
+        "pt": "Ou “para lhes servir de testemunho”, isto é, para repreensão deles e para prova de que respeito a lei. Pois, tendo-te curado, envio-te ao exame dos sacerdotes, para que me atestes que não sou prevaricador da lei. E, embora o Senhor, ao conceder os remédios, admoestasse a não dizê-lo a ninguém, instruindo-nos a evitar a soberba, a sua fama voava, instilando por toda parte o milagre nos ouvidos de todos; por isso segue: “Cada vez mais se espalhava a sua fama”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "Unius autem perfecta salvatio multas ad dominum cogit turbas: unde sequitur et conveniebant turbae multae, ut audirent et curarentur ab infirmitatibus suis. Ut enim leprosus exterius se sanatum doceret, perceptum beneficium, ut Marcus ait, etiam iussus non tacet"
+        "latim": "Unius autem perfecta salvatio multas ad dominum cogit turbas: unde sequitur et conveniebant turbae multae, ut audirent et curarentur ab infirmitatibus suis. Ut enim leprosus exterius se sanatum doceret, perceptum beneficium, ut Marcus ait, etiam iussus non tacet",
+        "pt": "A salvação perfeita de um só leva muitas multidões ao Senhor; por isso segue: “E acorriam grandes multidões para ouvi-lo e serem curadas de suas enfermidades”. Pois o leproso, para mostrar que fora curado exteriormente, não cala o benefício recebido, como diz Marcos, mesmo tendo ordem de calar.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Gregorius Moralium",
         "obra": "",
-        "latim": "Redemptor autem noster per diem miracula in urbibus exibet, et ad orationis studium in nocte pernoctat: unde sequitur ipse autem secedebat in desertum, et orabat: ut perfectis videlicet praedicatoribus innuat quatenus nec activam amore speculationis funditus deserant, nec contemplationis gaudia operationis nimietate contemnant; sed quieti contemplantes sorbeant quod occupati erga proximos loquentes profundant"
+        "latim": "Redemptor autem noster per diem miracula in urbibus exibet, et ad orationis studium in nocte pernoctat: unde sequitur ipse autem secedebat in desertum, et orabat: ut perfectis videlicet praedicatoribus innuat quatenus nec activam amore speculationis funditus deserant, nec contemplationis gaudia operationis nimietate contemnant; sed quieti contemplantes sorbeant quod occupati erga proximos loquentes profundant",
+        "pt": "Nosso Redentor, durante o dia, mostra os milagres nas cidades, e à noite passa em vigília no empenho da oração; por isso segue: “Ele, porém, retirava-se para o deserto e orava”; para indicar aos pregadores perfeitos que nem abandonem de todo a vida ativa por amor da contemplação, nem desprezem as alegrias da contemplação pelo excesso de ação; mas, contemplando em repouso, sorvam o que, ocupados em falar ao próximo, hão de derramar.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "Quod autem secedit orare, non ei naturae tribuas quae dicit volo, mundare, sed ei quae extendens manum tetigit leprosum: non quod iuxta Nestorium gemina sit filii persona; sed eiusdem personae, sicut naturae, sic et operationes sunt duae"
+        "latim": "Quod autem secedit orare, non ei naturae tribuas quae dicit volo, mundare, sed ei quae extendens manum tetigit leprosum: non quod iuxta Nestorium gemina sit filii persona; sed eiusdem personae, sicut naturae, sic et operationes sunt duae",
+        "pt": "Quanto a retirar-se para orar, não o atribuas àquela natureza que diz “Quero, sê purificado”, mas àquela que, estendendo a mão, tocou o leproso: não que, segundo Nestório, seja dupla a pessoa do Filho; mas, sendo a mesma pessoa, assim como são duas as naturezas, também são duas as operações.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Gregorius Nazianzenus",
         "obra": "",
-        "latim": "Et opera quidem in populo, orationes autem in deserto peragebat ut plurimum; sanciens quod liceat parumper quiescere, ut mente sincera cum Deo colloquamur. Neque enim ipse indigebat remotione, quia non erat in eo quod remitteretur, cum Deus esset: sed ut pateat nobis et operationis hora et altioris solertiae"
+        "latim": "Et opera quidem in populo, orationes autem in deserto peragebat ut plurimum; sanciens quod liceat parumper quiescere, ut mente sincera cum Deo colloquamur. Neque enim ipse indigebat remotione, quia non erat in eo quod remitteretur, cum Deus esset: sed ut pateat nobis et operationis hora et altioris solertiae",
+        "pt": "E realizava as obras no meio do povo, mas as orações, o mais das vezes, no deserto, estabelecendo que é lícito repousar um pouco, para que com mente pura conversemos com Deus. Pois ele mesmo não precisava de retiro, porque, sendo Deus, não havia nele o que se relaxasse; mas para que nos fique claro que há a hora da ação e a hora de um empenho mais elevado.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Beda",
         "obra": "",
-        "latim": "Typice autem leprosus humanum genus languidum peccatis designat, plenum lepra: quia omnes peccaverunt, et egent gratia Dei, ut scilicet extenta manu, idest verbo Dei humanam contingente naturam, a prisci erroris varietate mundentur, et offerant Deo pro emundatione corpora sua hostiam vivam"
+        "latim": "Typice autem leprosus humanum genus languidum peccatis designat, plenum lepra: quia omnes peccaverunt, et egent gratia Dei, ut scilicet extenta manu, idest verbo Dei humanam contingente naturam, a prisci erroris varietate mundentur, et offerant Deo pro emundatione corpora sua hostiam vivam",
+        "pt": "Em figura, o leproso designa o gênero humano, enfermo pelos pecados, cheio de lepra: porque todos pecaram e precisam da graça de Deus, a saber, para que, estendida a mão, isto é, tocando o Verbo de Deus a natureza humana, sejam purificados da variedade do antigo erro e ofereçam a Deus, pela purificação, os seus corpos como hóstia viva.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Ambrosius",
         "obra": "",
-        "latim": "Si autem leprae medicina verbum est, contemptus verbi lepra mentis est"
+        "latim": "Si autem leprae medicina verbum est, contemptus verbi lepra mentis est",
+        "pt": "Se o remédio da lepra é a palavra, o desprezo da palavra é a lepra da mente.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       },
       {
         "autor": "Theophylactus",
         "obra": "",
-        "latim": "Vide autem, quod postquam mundatus est aliquis, tunc dignus est offerre hoc munus, scilicet corpus et sanguinem domini, quod est divinae unitum naturae"
+        "latim": "Vide autem, quod postquam mundatus est aliquis, tunc dignus est offerre hoc munus, scilicet corpus et sanguinem domini, quod est divinae unitum naturae",
+        "pt": "Vê que, depois de alguém ter sido purificado, então é digno de oferecer esta dádiva, a saber, o corpo e o sangue do Senhor, que está unido à natureza divina.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
       }
     ]
   },

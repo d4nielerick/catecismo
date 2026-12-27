@@ -1,0 +1,983 @@
+[
+  {
+    "lectio": 1,
+    "versos": [
+      1,
+      20
+    ],
+    "itens": [
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Licet matrem dominus superius negligere videretur, tamen reveretur eam: propterea namque egreditur circa mare; unde dicitur et iterum coepit docere ad mare",
+        "pt": "Embora o Senhor acima parecesse não dar atenção à mãe, contudo a reverencia: por isso, de fato, sai para a beira do mar; por isso se diz: “e de novo começou a ensinar à beira do mar”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Si enim Evangelium Matthaei inspicimus, patet hanc doctrinam domini ad mare eadem die qua superiorem in domo celebratum esse sermonem: terminato enim primo sermone continuo subiunxit Matthaeus dicens in illo die exiens de domo sedebat ad mare",
+        "pt": "Se examinarmos o Evangelho de Mateus, fica claro que este ensinamento do Senhor à beira do mar foi proferido no mesmo dia que o discurso anterior na casa: pois, terminado o primeiro discurso, Mateus logo acrescentou, dizendo: “naquele dia, saindo de casa, sentou-se à beira do mar”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Hieronymus",
+        "obra": "",
+        "latim": "Coepit autem docere ad mare, ut locus docendi indicet auditores amaros fuisse et instabiles",
+        "pt": "Começou a ensinar à beira do mar, para que o lugar do ensinamento indicasse que os ouvintes eram amargos e instáveis.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Relicta etiam domo coepit docere ad mare quia relicta synagoga ad colligendam per apostolos populi gentilis multitudinem venit; unde sequitur et congregata est ad eum turba multa, ita ut in navim ascendens sederet in mari",
+        "pt": "Deixada também a casa, começou a ensinar à beira do mar porque, abandonada a sinagoga, veio para reunir pelos apóstolos a multidão do povo gentio; por isso se segue: “e reuniu-se junto dele uma grande multidão, de modo que, subindo a uma barca, sentou-se nela no mar”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "",
+        "latim": "Quod non sine causa factum oportet intelligi; sed ut post se neminem dimitteret, sed omnes auditores ante faciem haberet",
+        "pt": "Convém entender que isto não foi feito sem motivo; mas para que não deixasse ninguém atrás de si, e tivesse todos os ouvintes diante do rosto.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Praefigurabat autem haec navis Ecclesiam in medio nationum aedificandam, in qua dominus dilectam sibi consecrat mansionem. Sequitur et dicebat illis in parabolis multa",
+        "pt": "Esta barca prefigurava a Igreja que seria edificada no meio das nações, na qual o Senhor consagra para si uma morada amada. Segue-se: “e ensinava-lhes muitas coisas em parábolas”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Hieronymus",
+        "obra": "",
+        "latim": "Parabola est rerum natura discrepantium sub aliqua similitudine facta comparatio: paravoli, enim Graeco vocabulo dicitur similitudo, quando illud quod intelligi volumus, per comparationes aliquas indicamus. Sic enim ferreum quempiam dicimus, quando durum ac fortem desideramus intelligi: cum velocem, ventis, aut avibus comparamus. Loquitur autem turbis in parabolis more providentiae suae, ut qui caelestia capere non poterant, per similitudinem terrenam audita percipere potuissent",
+        "pt": "Parábola é uma comparação feita, sob alguma semelhança, de coisas diferentes por natureza: pois em grego se chama paravoli a semelhança, quando aquilo que queremos que se entenda indicamos por meio de algumas comparações. Assim, dizemos que alguém é de ferro, quando desejamos que se entenda que é duro e forte; quando é veloz, comparamo-lo aos ventos ou às aves. Fala às multidões em parábolas segundo o costume da sua providência, para que os que não podiam captar as coisas celestes pudessem perceber o que ouviam por meio de uma semelhança terrena.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "in Matth",
+        "latim": "Erigit enim per parabolam audientium mentem, ut manifestiorem sermonem faceret, res visui ostendens",
+        "pt": "Pois pela parábola eleva a mente dos ouvintes, para tornar mais claro o discurso, mostrando as coisas à vista.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Et ut attentiores faceret auditores, primam parabolam proponit de semine, quod est verbum Dei; unde sequitur et dicebat illis in doctrina sua; non Moysi, non prophetarum, quia suum praedicat Evangelium: exiit seminandum. Seminans autem Christus est",
+        "pt": "E, para tornar os ouvintes mais atentos, propõe a primeira parábola sobre a semente, que é a palavra de Deus; por isso se segue: “e dizia-lhes no seu ensinamento”; não no de Moisés, nem no dos profetas, porque prega o seu próprio Evangelho: “saiu a semear”. E o semeador é Cristo.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "in Matth",
+        "latim": "Non autem loco exivit qui praesens existit omnibus, et implet; sed habitu, et dispensatione, qua nobis factus est propinquior per carnis amictum. Quia enim non valebamus ire ad eum, peccatis impedientibus iter nostrum, ipse exiit ad nos. Exiit autem praedicans pietatis seminare sermonem, quem copiose loquebatur. Non autem inculcat sermonem eumdem in eo quod dicit exiit seminans ad seminandum: exit enim aliquando seminans, aut ut faciat novale, aut herbas malas evellat, aut aliquod aliud operetur. Iste autem exiit ad seminandum",
+        "pt": "Não saiu de um lugar aquele que está presente a todos e tudo enche; mas pelo modo de ser e pela economia, pela qual se tornou mais próximo de nós por meio da veste da carne. Pois, como não podíamos ir até ele, porque os pecados impediam o nosso caminho, ele próprio saiu até nós. E saiu pregando, para semear a palavra da piedade, que falava com abundância. E não repete à toa a mesma palavra ao dizer: “o semeador saiu a semear”: pois o semeador às vezes sai ou para arrotear a terra, ou para arrancar as ervas daninhas, ou para fazer algum outro trabalho. Este, porém, saiu para semear.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Vel exiit ad seminandum, cum post vocatam ad fidem suam partem synagogae electam, ad vocationem quoque gentium gratiae suae dona diffudit",
+        "pt": "Ou saiu a semear quando, depois de chamada à sua fé a parte eleita da sinagoga, difundiu os dons da sua graça também para o chamado das nações.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "in Matth",
+        "latim": "Sicut autem seminans non discernit terram subiectam, sed simpliciter, et absque discretione semen mittit, sic et ipse omnes alloquitur; et ad hoc significandum subdit et dum seminat, aliud cecidit circa viam",
+        "pt": "Assim como o semeador não distingue a terra que tem diante de si, mas lança a semente simplesmente e sem discriminação, assim também ele fala a todos; e para significar isto acrescenta: “e, ao semear, uma parte caiu à beira do caminho”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Vide quia non dixit, quod proiecit illud in via, sed quia cecidit: qui enim seminat, quantum in se est, in terram bonam proicit; sed illa, si sit mala, corrumpit verbum. Via autem Christus est; infideles autem sunt circa viam, idest extra Christum",
+        "pt": "Vê que não disse que a lançou no caminho, mas que caiu: pois quem semeia, quanto depende dele, lança em terra boa; mas esta, se for má, corrompe a palavra. O caminho é Cristo; e os infiéis estão à beira do caminho, isto é, fora de Cristo.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Vel via est mens sedulo malarum cogitationum motu trita, ne verbi semen in ea germinare sufficiat. Et ideo quidquid boni seminis vicinia talis viae contigerit, perit, et a Daemonibus rapitur; unde sequitur et venerunt volucres caeli, et comederunt illud. Recte autem Daemones volucres caeli dicuntur, sive quia caelestis spiritualisque sunt naturae, sive quia in aere habitant. Vel qui sunt circa viam, sunt negligentes et desides. Sequitur. Aliud vero cecidit super petrosa. Petram dicit duritiam protervae mentis, terram levitatem animae obedientis, solem fervorem persecutionis saevientis. Altitudo ergo terrae, quae semen Dei debuerat accipere, probitas est animi disciplinis caelestibus exercitati, atque ad obediendum divinis eloquiis regulariter instituti. Petrosa autem loca, quae vim radicis suscipiendae non habent, illa sunt praecordia quae dulcedine tantum auditi sermonis, ac promissis caelestibus ad horam delectantur; sed in tempore tentationis recedunt, quia parum est in eis salutaris desiderii, quod semen vitae concipiat",
+        "pt": "Ou o caminho é a mente pisada pelo contínuo movimento dos maus pensamentos, de modo que a semente da palavra não consegue germinar nela. E por isso tudo o que de boa semente toca a proximidade de tal caminho perece e é arrebatado pelos demônios; por isso se segue: “e vieram as aves do céu e a comeram”. Com razão os demônios são chamados aves do céu, ou porque são de natureza celeste e espiritual, ou porque habitam no ar. Ou os que estão à beira do caminho são os negligentes e preguiçosos. Segue-se. “Outra parte caiu em terreno pedregoso”. Chama pedra a dureza da mente insolente, terra a brandura da alma obediente, sol o ardor da perseguição furiosa. A profundidade da terra, portanto, que devia ter recebido a semente de Deus, é a probidade do espírito exercitado nas disciplinas celestes e instruído regularmente para obedecer às palavras divinas. Os lugares pedregosos, que não têm força para receber a raiz, são aqueles corações que se deleitam por um momento apenas com a doçura da palavra ouvida e com as promessas celestes; mas no tempo da tentação recuam, porque há neles pouco do desejo salutar que conceba a semente da vida.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Vel petrosa sunt qui modicum adhaerentes petrae, idest Christo, inquantum ad tempus verbum recipiunt, postmodum abiciunt recedentes. Sequitur et aliud cecidit inter spinas, per quod significantur animae multa curantes: spinae enim curae sunt",
+        "pt": "Ou os terrenos pedregosos são os que, aderindo um pouco à pedra, isto é, a Cristo, enquanto recebem a palavra por um tempo, depois a rejeitam, afastando-se. Segue-se: “e outra parte caiu entre os espinhos”, pelo que se significam as almas que cuidam de muitas coisas: pois os espinhos são as preocupações.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "in Matth",
+        "latim": "Ulterius vero ponit terram bonam, dicens et aliud cecidit in terram bonam. Secundum enim conditionem terrae est differentia fructuum. Multa est autem dilectio seminantis ad homines: quoniam et primos commendat, et secundos non reicit, et tertiis tribuit locum",
+        "pt": "Por último põe a terra boa, dizendo: “e outra parte caiu em terra boa”. Pois segundo a condição da terra é a diferença dos frutos. Grande é o amor do semeador pelos homens: pois louva os primeiros, não rejeita os segundos e dá lugar aos terceiros.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Vide etiam quomodo mali sunt plurimi et pauci qui salvantur; quarta enim pars seminis invenitur salvata",
+        "pt": "Vê também como os maus são muitíssimos e poucos os que se salvam; pois só a quarta parte da semente se encontra salva.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "in Matth",
+        "latim": "Non tamen maior pars seminis occasione amittitur seminantis, sed terrae recipientis, idest animae audientis. Et quidem materialis agricola hoc modo seminando congrue incusaretur: non enim ignorat lapidem, aut viam, aut terram spinosam, terram pinguem non fieri; in rationalibus vero non est sic: petram enim possibile est fieri terram pinguem, et viam non conculcari, et destrui spinas; quod si fieri non posset, non ibi seminasset. Per hoc ergo nobis tribuit poenitentiae spem. Sequitur et dicebat: qui habet aures audiendi, audiat",
+        "pt": "Contudo, a maior parte da semente não se perde por causa do semeador, mas da terra que a recebe, isto é, da alma que ouve. E, na verdade, um agricultor material que semeasse deste modo seria com razão censurado: pois não ignora que a pedra, o caminho ou a terra espinhosa não se tornam terra fértil; mas com os seres racionais não é assim: pois é possível que a pedra se torne terra fértil, que o caminho deixe de ser pisado e que os espinhos sejam destruídos; e, se isso não pudesse acontecer, não teria semeado ali. Com isto, portanto, concede-nos a esperança da penitência. Segue-se: “e dizia: quem tem ouvidos para ouvir, ouça”.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Hieronymus",
+        "obra": "",
+        "latim": "Quoties haec admonitio in Evangelio, aut in Apocalypsi Ioannis interponitur, mysticum hoc quod dicitur, atque ad audiendum, discendumque insinuatur: aures enim audiendi sunt cordis et sensus interioris aures, obediendi et faciendi quae iussa sunt. Sequitur et cum esset singularis, interrogabant eum hi, qui cum eo erant, duodecim parabolam exponere. Et dicebat eis: vobis datum est scire mysterium regni Dei: illis autem qui foris sunt in parabolis omnia fiunt",
+        "pt": "Todas as vezes que esta advertência é interposta no Evangelho ou no Apocalipse de João, insinua-se que é místico o que se diz, e que deve ser ouvido e aprendido: pois os ouvidos para ouvir são os ouvidos do coração e do sentido interior, ouvidos para obedecer e fazer o que é mandado. Segue-se: “E, quando ficou a sós, os doze que estavam com ele o interrogavam sobre a parábola. E dizia-lhes: A vós é dado conhecer o mistério do reino de Deus; mas aos que estão fora tudo acontece em parábolas”",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Quasi diceret: vos qui estis digni omnia quae ad praedicationem sunt congrua edoceri, parabolarum manifestationem addiscetis. Ad istos autem parabolis usus sum, quia digni non sunt addiscere propter eorum malitiam: qui enim legis quam acceperant, obedientiam non tenebant, iustum fuit ut novi sermonis participationem non haberent; sed ab utroque sint alieni. Ostendit enim per discipulorum obedientiam quod per contrarium indigni facti sunt reliqui mysticae doctrinae. Postea vero inductione vocis propheticae, eorum confundit nequitiam, tamquam a longe confutatam: unde sequitur ut videntes videant et non videant, et audientes audiant et non intelligant; quasi dicat: ut prophetia impleatur quae hoc praedicit",
+        "pt": "Como se dissesse: vós, que sois dignos de ser instruídos em tudo o que convém à pregação, aprendereis a explicação das parábolas. Com aqueles, porém, usei de parábolas, porque não são dignos de aprender por causa de sua malícia: pois aos que não guardavam a obediência da lei que tinham recebido, era justo que não tivessem participação na nova palavra, mas que fossem alheios a ambas. Mostra, pois, pela obediência dos discípulos, que, pelo contrário, os demais se tornaram indignos da doutrina mística. Depois, porém, introduzindo a palavra profética, confunde a maldade deles, como que já refutada de longe: donde se segue: “para que, vendo, vejam e não vejam, e, ouvindo, ouçam e não entendam”; como se dissesse: para que se cumpra a profecia que isto prediz",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Deus enim eos fecit videntes, idest intelligentes bonum; ipsi vero non vident, voluntarie se fingentes non videre, ne convertantur, et corrigant se, tamquam suae saluti inviderent. Sequitur ne quando convertantur et dimittantur eis peccata",
+        "pt": "Deus, com efeito, os fez videntes, isto é, capazes de entender o bem; eles, porém, não veem, fingindo voluntariamente não ver, para que não se convertam e se corrijam, como se tivessem inveja da própria salvação. Segue-se: “para que não se convertam e lhes sejam perdoados os pecados”",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "in Matth",
+        "latim": "Sic ergo vident et non vident, audiunt et non intelligunt: quod enim vident et audiunt, contingit eis ex gratia Dei; sed quod vident, et non intelligunt, contingit eis, quia gratiam recipere nolunt, sed oculos claudunt, et fingunt se non videre, neque dictis acquiescunt; et sic a peccatis non mutantur per hoc quod vident et audiunt, sed contrarium patiuntur",
+        "pt": "Assim, pois, veem e não veem, ouvem e não entendem: porque o verem e ouvirem lhes vem da graça de Deus; mas o verem e não entenderem lhes acontece porque não querem receber a graça, mas fecham os olhos, fingem não ver e não aquiescem às palavras; e assim não se afastam dos pecados pelo que veem e ouvem, mas sofrem o contrário",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Vel potest aliter intelligi, quod reliquis loquebatur in parabolis, ut videntes non videant, et audientes non intelligant. Deus enim dat visum, et intellectum his qui petunt, reliquos autem obcaecat, ne in maiorem redargutionem sit eis, quod cum intelligerent, noluerunt facere quae oportet; unde sequitur ne quando convertantur et dimittantur eis peccata",
+        "pt": "Ou pode-se entender de outro modo que aos demais falava em parábolas, “para que, vendo, não vejam, e, ouvindo, não entendam”. Deus, com efeito, dá a visão e a inteligência aos que pedem, mas cega os demais, para que não lhes seja motivo de maior repreensão o fato de, tendo entendido, não terem querido fazer o que é preciso; donde se segue: “para que não se convertam e lhes sejam perdoados os pecados”",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Augustinus",
+        "obra": "de quaest. Evang",
+        "latim": "Vel hoc intelliguntur peccatis suis meruisse, ut non intelligerent, et tamen hoc ipsum misericorditer eis est factum ut peccata sua cognoscerent, et conversi veniam mererentur",
+        "pt": "Ou entende-se que mereceram por seus pecados não entender, e, contudo, isto mesmo lhes foi feito misericordiosamente, para que reconhecessem os seus pecados e, convertidos, merecessem o perdão",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Illis ergo qui foris sunt, in parabolis omnia fiunt, et facta scilicet, et verba salvatoris: quod neque in his quas operabatur virtutibus, neque in eis quae praedicabat arcanis eum cognoscere Deum valent; ideoque ad remissionem peccatorum attingere non valent",
+        "pt": "Para os que estão fora, portanto, tudo acontece em parábolas, a saber, tanto os feitos como as palavras do Salvador: porque nem nos milagres que operava, nem nos mistérios que pregava, conseguem reconhecê-lo como Deus; e por isso não conseguem chegar à remissão dos pecados",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "",
+        "latim": "Quod autem non loquebatur eis, nisi in parabolis, nec omnino loqui desistebat, demonstrat quod his qui bono propinqui sunt, etsi in seipsis bonum non habeant, occultum tamen eis ostenditur. Cum autem aliquis cum reverentia ac recto corde accedit, occultorum revelationem consequitur abundanter; cum autem non sana sentit, nec his quae multis facilia sunt dignus fiet, nec etiam eorum auditu. Sequitur et ait illis: nescitis parabolam hanc? Et quomodo omnes parabolas cognoscetis?",
+        "pt": "Ora, o fato de que não lhes falava senão em parábolas, e de que, contudo, não deixava de todo de falar, demonstra que aos que estão próximos do bem, ainda que em si mesmos não tenham o bem, ele lhes é, todavia, mostrado de modo oculto. E quando alguém se aproxima com reverência e coração reto, alcança abundantemente a revelação das coisas ocultas; mas quando não tem sentimentos sãos, não se tornará digno nem das coisas que são fáceis para muitos, nem sequer de as ouvir. Segue-se: “E disse-lhes: Não entendeis esta parábola? E como entendereis todas as parábolas?”",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Hieronymus",
+        "obra": "",
+        "latim": "Oportebat siquidem ut illi, quibus in parabolis loquebatur, requirerent quod non intelligerent, et per apostolos, quos contemptos habebant, discerent mysterium regni, quod ipsi non habebant",
+        "pt": "Pois era preciso que aqueles a quem falava em parábolas buscassem o que não entendiam e, por meio dos apóstolos, a quem desprezavam, aprendessem o mistério do reino, que eles próprios não tinham",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Glossa",
+        "obra": "",
+        "latim": "Et ideo dominus haec dicens, ostendit oportere eos et hanc primam, et omnes consequentes parabolas intelligere; propter quod exponens subdit qui seminat, verbum seminat",
+        "pt": "E por isso o Senhor, dizendo estas coisas, mostra que é preciso que eles entendam tanto esta primeira como todas as parábolas seguintes; por isso, explicando-a, acrescenta: “o semeador semeia a palavra”",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "in Matth",
+        "latim": "Et quidem propheta doctrinam populi plantationi vineae comparavit; hic vero seminationi, manifestans per hoc quod brevior est nunc et facilior obedientia, et statim fructum dabit",
+        "pt": "E, na verdade, o profeta comparou a doutrina do povo à plantação de uma vinha; este, porém, a uma sementeira, manifestando com isso que agora a obediência é mais breve e mais fácil, e logo dará fruto",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "In hac autem domini expositione omnes eorum qui audire verba salutis potuerunt, sed ad salutem pervenire nequeunt, distantia comprehenditur. Sunt namque qui verbum quod audiunt, nulla fide, nullo intellectu, nulla saltem tentandae utilitatis occasione percipiunt; de quibus dicit hi autem sunt qui circa viam. Cordibus enim eorum mandatum verbum, confestim immundi spiritus, quasi viae tritae volucres semen, eripiunt. Sunt qui auditi verbi et utilitatem probant, et desiderium gustant; sed ne ad id quod probant perveniant, alios huius vitae adversa terrendo, alios prospera blandiendo retardant; de quorum primis dicitur et hi sunt similiter qui supra petrosa; de aliis dicitur et alii sunt qui in spinis. Spinae autem divitiae vocantur, quia cogitationum suarum punctionibus mentem lacerant; et cum usque ad peccatum pertrahunt, quasi inflicto vulnere cruentant. Dicit autem et aerumnae saeculi, et deceptio divitiarum: quemcumque enim supervacuus divitiarum decipit appetitus, necesse est mox curarum aerumna continuarum affligat. Addit autem et circa reliqua concupiscentiae: quia qui mandatis Dei contemptis, circa reliqua concupiscens aberrat, ad gaudium beatitudinis non potest attingere. Suffocant autem huiusmodi concupiscentiae verbum: quia bonum desiderium, ad quod intrare non sinunt, quasi aditum flatus vitalis necant. Excipiuntur autem ab his hominum differentiis gentiles, qui nec audire verba vitae merentur",
+        "pt": "Nesta explicação do Senhor está compreendida a diferença de todos os que puderam ouvir as palavras da salvação, mas não conseguem chegar à salvação. Pois há os que não percebem a palavra que ouvem com nenhuma fé, com nenhuma inteligência, nem sequer com alguma ocasião de experimentar a sua utilidade; destes diz: “os que estão à beira do caminho são estes”. Pois a palavra confiada aos seus corações, imediatamente os espíritos imundos a arrebatam, como as aves à semente no caminho pisado. Há os que aprovam a utilidade da palavra ouvida e provam o desejo dela; mas, para que não cheguem àquilo que aprovam, a uns retardam as adversidades desta vida, aterrorizando-os, a outros as prosperidades, lisonjeando-os; dos primeiros destes se diz: “semelhantemente, estes são os que foram semeados em terreno pedregoso”; dos outros se diz: “e outros são os que foram semeados entre os espinhos”. Ora, as riquezas são chamadas espinhos, porque dilaceram a mente com as picadas dos seus pensamentos; e, quando arrastam até o pecado, ensanguentam-na como por uma ferida infligida. E diz: “as preocupações do mundo e a sedução das riquezas”: pois a quem quer que o apetite vão das riquezas seduz, é necessário que logo o aflija a fadiga de contínuos cuidados. Acrescenta ainda: “e as concupiscências das outras coisas”: porque quem, desprezados os mandamentos de Deus, se extravia cobiçando as outras coisas, não pode alcançar a alegria da bem-aventurança. E tais concupiscências sufocam a palavra: porque matam o bom desejo, ao qual não permitem entrar, como que obstruindo a entrada do sopro vital. Ficam, porém, excluídos destas diferenças de homens os gentios, que nem sequer merecem ouvir as palavras da vida",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Eorum vero qui semen suscipiunt, convenienter rursus tres sunt gradus; unde sequitur et hi sunt qui super terram bonam seminati sunt. Qui in centum fructificant, sunt qui perfectam, et obedientem habent vitam, ut virgines et eremitae; qui autem in sexaginta, qui mediocriter se habent, ut continentes, et qui in coenobio sunt; qui autem triginta, qui parvi quidem sunt secundum propriam virtutem fructum ferentes, ut laici, et qui in coniugio sunt",
+        "pt": "Por sua vez, são convenientemente três os graus dos que recebem a semente; donde se segue: “e os que foram semeados em terra boa são estes”. Os que frutificam cem por um são os que têm uma vida perfeita e obediente, como as virgens e os eremitas; os que sessenta são os que se portam medianamente, como os continentes e os que estão no cenóbio; os que trinta são os que são pequenos, dando fruto, porém, segundo a própria capacidade, como os leigos e os que vivem no matrimônio",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Vel triginta fructificat, cum aliquis fidem sanctae Trinitatis electorum cordibus insinuat; sexaginta, cum perfectionem docet bonae operationis; centum, cum caelestis regni praemia demonstrat: centum namque computando in dexteram transferuntur: unde recte in significatione ponuntur perpetuae beatitudinis. Terra autem bona est electorum conscientia, quae omnibus praedictis tribus terris contraria facit: quia et commendatum sibi semen verbi libenter excipit, et exceptum inter adversa et prospera constanter ad fructus usque tempora conservat",
+        "pt": "Ou frutifica trinta quando alguém insinua nos corações dos eleitos a fé na santa Trindade; sessenta, quando ensina a perfeição das boas obras; cem, quando mostra os prêmios do reino celeste: pois o número cem, ao ser contado, passa para a mão direita: donde com razão é posto para significar a bem-aventurança perpétua. Ora, a terra boa é a consciência dos eleitos, que faz o contrário de todas as três terras antes mencionadas: porque recebe de bom grado a semente da palavra que lhe é confiada e, tendo-a recebido, a conserva com constância, entre adversidades e prosperidades, até o tempo dos frutos.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente), revisto",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Hieronymus",
+        "obra": "",
+        "latim": "Vel fructus terrae in triginta et sexaginta et centum continetur; hoc est lege et prophetia et Evangelio",
+        "pt": "Ou o fruto da terra está contido no trinta, no sessenta e no cem; isto é, na lei, na profecia e no Evangelho",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      }
+    ]
+  },
+  {
+    "lectio": 2,
+    "versos": [
+      21,
+      25
+    ],
+    "itens": [
+      {
+        "autor": "Chrysostomus",
+        "obra": "",
+        "latim": "Post interrogationem discipulorum de parabola, ac explanationem, bene subiungit et dicebat illis: numquid venit lucerna ut sub modio ponatur, aut sub lecto? Nonne ut super candelabrum ponatur? Quasi dicat: propter hoc parabola dicta est, non ut immanifesta maneat, aut occulta, tamquam sub modio, aut sub lecto, sed ut dignis manifestetur. Lucerna in nobis est intellectualis natura, quae secundum proportionem illuminationis, aut clare apparet, aut obscure. Si enim meditationes quae nutriunt lumen, ac recordationes, in quibus lucerna talis accenditur, negligantur, mox extinguitur",
+        "pt": "Depois da interrogação dos discípulos sobre a parábola e da explicação, bem acrescenta: “E dizia-lhes: Acaso vem a lâmpada para ser posta debaixo do alqueire ou debaixo da cama? Não é para ser posta sobre o candelabro?”. Como se dissesse: a parábola foi dita não para que permaneça obscura ou oculta, como debaixo do alqueire ou debaixo da cama, mas para que se manifeste aos dignos. A lâmpada em nós é a natureza intelectual, que, segundo a proporção da iluminação, aparece clara ou obscuramente. Se, pois, se negligenciam as meditações que nutrem a luz e as lembranças nas quais tal lâmpada se acende, logo ela se extingue.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente), revisto",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Hieronymus",
+        "obra": "",
+        "latim": "Vel lucerna verbum est de tribus seminibus; modius, aut lectus, auditus est inobedientium; candelabrum apostoli sunt, quos illuminavit verbum Dei; unde sequitur non est enim aliquid absconditum. Absconditum et occultum parabola seminis est; in palam vero venit, dum a domino tractatur",
+        "pt": "Ou a lâmpada é a palavra sobre as três sementes; o alqueire ou a cama é o ouvido dos desobedientes; o candelabro são os apóstolos, que a palavra de Deus iluminou; donde se segue: “pois nada há escondido”. O escondido e oculto é a parábola da semente; mas vem à luz quando é tratada pelo Senhor",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Vel hic dominus discipulos monet lucidos esse secundum vitam et conversationem; quasi dicat: sicut lucerna ad lucendum ponitur, sic ad vitam vestram omnes respicient. Itaque studete bonam vitam habere, et non in angulis sedeatis, sed lucerna estote: lucerna enim non sub lecto, sed supra candelabrum posita lucet. Quam quidem lucernam necesse est ponere super candelabrum, idest in altitudine conversationis, quae secundum Deum est, ut et aliis lucere valeat; non sub modio, idest circa gulam; neque sub lecto, idest otio: nemo enim qui escis studet, et requiem diligit, posset esse lucerna omnibus lucens",
+        "pt": "Ou aqui o Senhor adverte os discípulos a serem luminosos na vida e no procedimento; como se dissesse: assim como a lâmpada é posta para iluminar, assim todos olharão para a vossa vida. Esforçai-vos, portanto, por ter uma vida boa, e não vos senteis nos cantos, mas sede uma lâmpada: pois a lâmpada brilha posta não debaixo da cama, mas sobre o candelabro. E é necessário pôr esta lâmpada sobre o candelabro, isto é, na elevação do procedimento que é segundo Deus, para que possa iluminar também os outros; não debaixo do alqueire, isto é, junto à gula; nem debaixo da cama, isto é, no ócio: pois ninguém que se dedica às comidas e ama o repouso pode ser uma lâmpada que ilumine a todos",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Vel quia tempus vitae nostrae sub certa divinae provisionis mensura continetur, recte modio comparatur; lectus vero animae corpus est, in quo temporaliter habitans quiescit. Qui ergo amore vitae temporalis et illecebrarum carnalium occultat verbum Dei, modio vel lecto lucernam operit; supra candelabrum autem ponit lucernam qui corpus suum ministerio verbi Dei subicit: unde his verbis typice figuram docet praedicandi; unde sequitur non enim est absconditum quod non reveletur, neque factum est occultum quod non in palam veniat; quasi dicat: nolite erubescere Evangelium, sed inter tenebras persecutorum, lumen verbi Dei supra corporis vestri candelabrum levate, fixa mente retinentes illum diem quo illuminabit Deus abscondita tenebrarum: tunc enim et vos laus, et adversarios poena manet aeterna",
+        "pt": "Ou, porque o tempo da nossa vida está contido sob uma medida certa da providência divina, é com razão comparado ao alqueire; e a cama da alma é o corpo, no qual ela repousa, habitando temporariamente. Quem, portanto, por amor da vida temporal e dos atrativos carnais, oculta a palavra de Deus, cobre a lâmpada com o alqueire ou com a cama; põe, porém, a lâmpada sobre o candelabro quem submete o seu corpo ao ministério da palavra de Deus: donde com estas palavras ensina em tipo a figura do pregar; donde se segue: “pois não há nada escondido que não seja revelado, nem coisa oculta que não venha à luz”; como se dissesse: não vos envergonheis do Evangelho, mas, no meio das trevas dos perseguidores, levantai a luz da palavra de Deus sobre o candelabro do vosso corpo, retendo com mente firme aquele dia em que Deus iluminará o que está escondido nas trevas: pois então permanece para vós o louvor eterno, e para os adversários a pena eterna",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "",
+        "latim": "Vel aliter. Non est aliquid absconditum; quasi dicat: si vos cum diligentia vitam duxeritis, accusationes lucernam vestram non poterunt obumbrare",
+        "pt": "Ou de outro modo. “Nada há escondido”; como se dissesse: se conduzirdes a vida com diligência, as acusações não poderão obscurecer a vossa lâmpada",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Unusquisque enim nostrum seu bonum aliquid, seu malum in praeterito fecerit, manifestatur in praesenti, et multo magis in futuro. Quid enim est Deo occultius? Sed tamen et ipse manifestatus est in carne. Sequitur si quis habet aures audiendi, audiat",
+        "pt": "Pois o que cada um de nós fez no passado, seja bem, seja mal, manifesta-se no presente, e muito mais no futuro. Que há, com efeito, mais oculto que Deus? E, no entanto, ele próprio se manifestou na carne. Segue-se: “se alguém tem ouvidos para ouvir, ouça”",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Idest, si quis habet sensum intelligendi verbum Dei, non se subtrahat, non auditum ad fabulas convertat; sed his quae veritas dixit, accommodet aurem scrutandi, manus implendi, linguam praedicandi. Sequitur et dicebat illis: videte quid audiatis",
+        "pt": "Isto é, se alguém tem o sentido de entender a palavra de Deus, não se subtraia, não volte o ouvido para as fábulas; mas àquilo que a verdade disse aplique o ouvido para escrutar, as mãos para cumprir, a língua para pregar. Segue-se: “E dizia-lhes: Vede o que ouvis”",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Ut scilicet nihil eorum quae vobis a me dicuntur subterfugiatis. In qua mensura mensi fueritis, remetietur vobis; idest, quantamlibet mensuram intentionis introducetis, tantam recipietis utilitatem",
+        "pt": "Isto é, para que não deixeis escapar nada daquilo que vos é dito por mim. “Com a medida com que medirdes, sereis medidos”; isto é, quanta for a medida de atenção que trouxerdes, tanta utilidade recebereis",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Vel aliter. Si solerter omnia quae valetis, bona facere, ac proximis intimare studueritis, aderit divina pietas, quae vobis et in praesenti sensum altiora capiendi, ac potiora gerendi affectum conferet, et in futuro aeternam retributionem adiciet; et ideo subditur et adicietur vobis",
+        "pt": "Ou de outro modo. Se vos esforçardes com solicitude por fazer todo o bem que podeis e por dá-lo a conhecer ao próximo, estará presente a piedade divina, que vos conferirá, já no presente, o sentido para compreender coisas mais altas e a disposição para realizar coisas melhores, e acrescentará no futuro a retribuição eterna; e por isso se acrescenta: “e vos será acrescentado”",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Hieronymus",
+        "obra": "",
+        "latim": "Vel aliter. Secundum mensuram fidei unicuique dividitur intelligentia mysteriorum, et scientiae etiam adicientur virtutes. Sequitur qui enim habet, dabitur ei; idest, qui fidem habet, habebit virtutem; et qui habet opus verbi, habebit et intelligentiam mysterii; et qui non habet e contra fidem, deficit virtute; et qui non habet opus verbi, eius intelligentia caret; et qui non intelligit, iam auditum perdidit",
+        "pt": "Ou de outro modo. Segundo a medida da fé, a cada um se distribui a inteligência dos mistérios, e à ciência serão também acrescentadas as virtudes. Segue-se: “pois ao que tem, será dado”; isto é, quem tem a fé, terá a virtude; e quem tem a obra da palavra, terá também a inteligência do mistério; e quem, pelo contrário, não tem a fé, carece de virtude; e quem não tem a obra da palavra, está privado da sua inteligência; e quem não entende, já perdeu o ouvir.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente), revisto",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "super Matth",
+        "latim": "Vel aliter. Qui habet, scilicet affectum et voluntatem audiendi, et petendi, dabitur ei; qui vero non habet divini auditus desiderium, et quod contingit habere scriptae legis, auferetur ab eo",
+        "pt": "Ou de outro modo. “Ao que tem”, a saber, o afeto e a vontade de ouvir e de pedir, “será dado”; mas quem não tem o desejo de ouvir as coisas divinas, até o que lhe acontece ter da lei escrita lhe será tirado",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Nonnumquam enim lector ingeniosus negligendo se, privat se sapientia, quam tardus ingenio, studiosius elaborando, degustat",
+        "pt": "Às vezes, com efeito, o leitor engenhoso, por negligenciar-se, priva-se da sabedoria que o tardo de engenho, trabalhando com mais empenho, saboreia",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "",
+        "latim": "Potest autem ideo dici quod non habet, quia veritatem non habet. Dicit autem quod habet, propter hoc quod mendacium habet: putat enim aliquid se habere, qui mendacis intellectus existit",
+        "pt": "Pode-se também dizer que não tem porque não tem a verdade. Diz, porém, que tem, por isto: porque tem a mentira: pois julga ter alguma coisa quem é de entendimento mentiroso",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      }
+    ]
+  },
+  {
+    "lectio": 3,
+    "versos": [
+      26,
+      29
+    ],
+    "itens": [
+      {
+        "autor": "Chrysostomus",
+        "obra": "",
+        "latim": "Posuit supra parabolam de tribus seminibus, diversimode perditis et uno salvato; cuius, secundum proportionem fidei et operationis, tres differentias ostendit: hic vero parabolam ponit solum de salvatis; unde dicit et dicebat: sic est regnum Dei quemadmodum si homo iactet semen in terram",
+        "pt": "Pôs acima a parábola das três sementes perdidas de diversos modos e de uma salva; nesta última, segundo a proporção da fé e das obras, mostrou três diferenças; aqui, porém, põe a parábola somente dos que se salvam; por isso diz: “E dizia: O reino de Deus é como um homem que lança a semente na terra”",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Hieronymus",
+        "obra": "",
+        "latim": "Regnum Dei Ecclesia est, quae regitur a Deo, et ipsa regit homines, et contrarias virtutes, et vitia calcat",
+        "pt": "O reino de Deus é a Igreja, que é governada por Deus, e ela própria governa os homens e calca aos pés as potências adversas e os vícios",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "",
+        "latim": "Vel regnum Dei dicit fidem, quae est in ipsum, ac dispensationem humanitatis; quod quidem regnum est sicut si iaciat sementem homo: ipse enim existens Deus, et Dei filius, homo incommutabiliter factus pro nobis, terram seminavit; idest, totum mundum verbo divinae cognitionis illuminavit",
+        "pt": "Ou chama reino de Deus à fé que há nele e à dispensação da humanidade; este reino é, de fato, como se um homem lançasse a semente: pois ele mesmo, sendo Deus e Filho de Deus, feito homem por nós sem mudança, semeou a terra; isto é, iluminou o mundo inteiro com a palavra do conhecimento divino",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Hieronymus",
+        "obra": "",
+        "latim": "Semen enim verbum vitae est; terra corda humana; et dormitio hominis mors est salvatoris. Exurgit semen nocte ac die: quia post somnum Christi, numerus credentium per adversa et prospera magis magisque germinavit in fide, et crevit in opere",
+        "pt": "Pois a semente é a palavra da vida; a terra são os corações humanos; e o sono do homem é a morte do Salvador. A semente brota noite e dia: porque depois do sono de Cristo, o número dos que creem, por entre adversidades e prosperidades, germinou mais e mais na fé e cresceu nas obras.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente), revisto",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "",
+        "latim": "Vel exurgit ipse Christus, qui sedebat, expectans per longanimitatem, quod recipientes semen fructificarent. Surgit autem, idest benevolentiae suae verbo ad fructificationem nos erigens per arma iustitiae a dextris, quibus significatur dies, et a sinistris, quibus significatur nox persecutionum: per haec enim semen germinat, nec arescit",
+        "pt": "Ou levanta-se o próprio Cristo, que estava sentado, esperando com longanimidade que os que recebem a semente frutificassem. Levanta-se, pois, isto é, pela palavra da sua benevolência erguendo-nos para a frutificação mediante as armas da justiça à direita, pelas quais se significa o dia, e à esquerda, pelas quais se significa a noite das perseguições: pois por meio destas a semente germina e não seca",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Vel aliter. Christus dormit, idest ascendit in caelum, ubi licet dormire videatur, surgit tamen nocte cum per tentationes nos erigit in suam cognitionem; die vero cum propter orationes nostram disponit salutem",
+        "pt": "Ou de outro modo. Cristo dorme, isto é, subiu ao céu, onde, embora pareça dormir, levanta-se todavia de noite, quando por meio das tentações nos ergue para o seu conhecimento; e de dia, quando, por causa das nossas orações, dispõe a salvação",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Hieronymus",
+        "obra": "",
+        "latim": "Quod autem dicit dum nescit ille, tropica est locutio; idest, nescire nos facit, quis fructus usque in finem afferat",
+        "pt": "Quanto ao que diz, “sem que ele saiba”, é uma locução figurada; isto é, faz-nos não saber quem produzirá fruto até o fim",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "",
+        "latim": "Vel dicit nescit ille, ut ostendat liberam voluntatem eorum qui verbum suscipiunt: voluntati enim nostrae committit opus, et non totum ipse solus operatur, ne bonum involuntarium videatur; unde subdit ultro enim terra fructificat; idest, non necessitate coacta contra propriam voluntatem, sed voluntate adducitur ad fructificandum. Primum herbam",
+        "pt": "Ou diz “sem que ele saiba” para mostrar a livre vontade daqueles que recebem a palavra: pois confia a obra à nossa vontade, e não opera tudo ele sozinho, para que o bem não pareça involuntário; por isso acrescenta: “pois a terra por si mesma frutifica”; isto é, não coagida pela necessidade contra a própria vontade, mas pela vontade é levada a frutificar. “Primeiro a erva”",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Hieronymus",
+        "obra": "",
+        "latim": "Idest timorem: initium enim sapientiae timor domini. Deinde spicam, idest poenitentiam lacrymosam; deinde plenum fructum in spica, idest caritatem: plenitudo enim legis est caritas",
+        "pt": "Isto é, o temor: pois o princípio da sabedoria é o temor do Senhor. “Depois a espiga”, isto é, a penitência lacrimosa; “depois o grão cheio na espiga”, isto é, a caridade: pois a plenitude da lei é a caridade",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "",
+        "latim": "Vel primo herbam fructificat in lege naturae, paulatim ad profectum crescens, postmodum producit spicas in manipulum colligendas, et in altari domino offerendas, in lege scilicet Moysi; postea plenum fructum in Evangelio: vel quia non solum oportet nos frondere per obedientiam, sed esse prudentes, et quasi arundinis spicas erectos persistere, de ventis agitantibus non curantes. Oportet nos etiam animam curare per assiduitatem memoriae, ut tamquam spicae fructum gestemus; idest, operationem virtutis completam demonstremus",
+        "pt": "Ou primeiro produz a erva na lei da natureza, crescendo pouco a pouco para o progresso; depois produz as espigas que serão reunidas em feixes e oferecidas ao Senhor sobre o altar, a saber, na lei de Moisés; depois o fruto pleno no Evangelho. Ou porque não só é preciso que nos cubramos de folhas pela obediência, mas que sejamos prudentes e permaneçamos eretos como espigas sobre a haste, sem nos preocupar com os ventos que agitam. É preciso também cuidarmos da alma pela assiduidade da lembrança, para que, como espigas, carreguemos fruto; isto é, demonstremos a operação completa da virtude",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Herbam enim germinamus, cum principium boni ostendimus; deinde spicam, cum resistere tentationibus possumus; deinde fructum, cum perfectum quis operatur. Sequitur et cum ex se produxerit fructus, statim mittit falcem, quoniam adest messis",
+        "pt": "Pois germinamos a erva quando mostramos o princípio do bem; depois a espiga, quando podemos resistir às tentações; depois o fruto, quando alguém opera o que é perfeito. Segue-se: “e quando o fruto se produz por si, logo mete a foice, porque chegou a colheita”",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Hieronymus",
+        "obra": "",
+        "latim": "Falx est mors, vel iudicium, quod secat omnia; messis est consummatio saeculi",
+        "pt": "A foice é a morte, ou o juízo, que corta tudo; a colheita é a consumação do mundo",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Gregorius Moralium",
+        "obra": "",
+        "latim": "Vel aliter. Semen homo iactat in terram, cum cordi suo bonam intentionem inserit; dormit autem qui iam in spe boni operis quiescit; nocte vero exurgit, ac die, quia inter adversa et prospera proficit, dum ille nescit qui adhuc metiri incrementa sua non valet, et tamen concepta virtus ad perfectum ducitur. Cum igitur desideria bona concipimus, semen in terram mittimus; cum recte operari incipimus, herba sumus; cum ad profectum boni operis crescimus, ad spicam pervenimus; cum in eiusdem operis perfectione solidamur, iam plenum frumentum in spica proferimus",
+        "pt": "Ou de outro modo. O homem lança a semente na terra quando insere no seu coração uma boa intenção; dorme quando já repousa na esperança da boa obra; e levanta-se de noite e de dia, porque progride entre adversidades e prosperidades, enquanto não o sabe aquele que ainda não consegue medir os seus progressos, e, contudo, a virtude uma vez concebida é levada à perfeição. Quando, pois, concebemos bons desejos, lançamos a semente na terra; quando começamos a agir retamente, somos erva; quando crescemos para o progresso da boa obra, chegamos à espiga; quando nos consolidamos na perfeição da mesma obra, já produzimos o trigo cheio na espiga.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente), revisto",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      }
+    ]
+  },
+  {
+    "lectio": 4,
+    "versos": [
+      30,
+      34
+    ],
+    "itens": [
+      {
+        "autor": "Glossa",
+        "obra": "",
+        "latim": "Postquam posuit parabolam de fructificatione seminis Evangelii, hic subiungit aliam parabolam ad ostendendam excellentiam doctrinae evangelicae ad omnes alias doctrinas; unde dicitur et dicebat: cui assimilabimus regnum Dei?",
+        "pt": "Depois de ter proposto a parábola da frutificação da semente do Evangelho, acrescenta aqui outra parábola para mostrar a excelência da doutrina evangélica sobre todas as outras doutrinas; por isso se diz: “E dizia: A que compararemos o reino de Deus?”",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Parvissimum quidem est fidei verbum. Crede in Deum, et salvus eris. Sed sparsa super terram praedicatio dilatata est et augmentata, ita ut caeli volatilia, idest contemplativi homines, et alti intellectu, et cognitione, sub eo habitent. Quanti enim sapientes gentilium relinquentes sapientiam, sub praedicatione Evangelii requieverunt? Omnium igitur maior praedicatio facta est",
+        "pt": "Pequeníssima, na verdade, é a palavra da fé: “Crê em Deus, e serás salvo”. Mas a pregação espalhada sobre a terra dilatou-se e cresceu, de modo que as aves do céu, isto é, os homens contemplativos e elevados pela inteligência e pelo conhecimento, habitam sob ela. Pois quantos sábios dos gentios, abandonando a sabedoria, repousaram sob a pregação do Evangelho? Tornou-se, portanto, a pregação maior que todas.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente), revisto",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "",
+        "latim": "Et etiam quia quod fuit hominibus in brevibus sermonibus nuntiatum, sapientia quae inter perfectos dicitur, dilatavit super omnes sermones: quia nihil maius est hac veritate",
+        "pt": "E também porque aquilo que foi anunciado aos homens em breves palavras, a sabedoria que se diz entre os perfeitos o dilatou acima de todos os discursos: porque nada é maior que esta verdade",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Ramos autem magnos fecit: quidam enim apostolorum in Romam, et quidam in Indiam, et quidam in alias terrae partes sunt divisi sicut rami",
+        "pt": "Fez também grandes ramos: pois alguns dos apóstolos se dividiram, como ramos, indo uns para Roma, outros para a Índia, outros para outras partes da terra",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Hieronymus",
+        "obra": "",
+        "latim": "Vel semen istud minimum est timore, magnum autem in caritate, quae est maior omnibus oleribus, quia Deus caritas est, et omnis caro foenum. Fecit autem ramos misericordiae et compassionis, cum sub umbra pauperes Christi, qui sunt caeli animalia, delectantur habitare",
+        "pt": "Ou esta semente é mínima no temor, mas grande na caridade, que é maior que todas as hortaliças, porque Deus é caridade, e toda carne é feno. Fez também ramos de misericórdia e de compaixão, visto que sob a sua sombra os pobres de Cristo, que são os animais do céu, se deleitam em habitar",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Homo autem qui seminat a plerisque salvator ipse intelligitur, ab aliis autem ipse homo seminans in corde suo",
+        "pt": "Pelo homem que semeia, muitos entendem o próprio Salvador; outros, porém, o próprio homem que semeia no seu coração",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "",
+        "latim": "Postea vero Marcus brevitate gaudens, ostendens parabolarum naturam, subiungit et talibus multis parabolis loquebatur eis verbum, prout poterant audire",
+        "pt": "Depois, porém, Marcos, que se alegra com a brevidade, mostrando a natureza das parábolas, acrescenta: “E com muitas parábolas semelhantes lhes falava a palavra, conforme podiam ouvir”",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Quoniam enim turbae erant indoctae, a comestibilibus, et consuetis nominibus instruit eas; et propter hoc subdit sine parabola autem non loquebatur eis, ut scilicet moverentur ad accedendum et interrogandum. Sequitur seorsum autem discipulis suis disserebat omnia, scilicet de quibus interrogabant ut ignorantes, non simpliciter omnia tam manifesta, quam immanifesta",
+        "pt": "Como, com efeito, as multidões eram incultas, instrui-as a partir de coisas comestíveis e de nomes habituais; e por isso acrescenta: “e sem parábola não lhes falava”, a saber, para que fossem movidas a aproximar-se e interrogar. Segue-se: “mas, a sós, explicava tudo aos seus discípulos”, isto é, as coisas sobre as quais interrogavam como ignorantes, e não simplesmente todas, tanto as manifestas como as não manifestas",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Hieronymus",
+        "obra": "",
+        "latim": "Illi enim digni erant seorsum audire mysteria in penetrali, in timore sapientiae qui remoti a cogitationum malarum tumultibus in solitudine virtutum permanebant: sapientia enim in tempore otii percipitur",
+        "pt": "Pois eram dignos de ouvir à parte os mistérios no íntimo, no temor da sabedoria, aqueles que, afastados dos tumultos dos maus pensamentos, permaneciam na solidão das virtudes: pois a sabedoria se apreende no tempo do sossego",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      }
+    ]
+  },
+  {
+    "lectio": 5,
+    "versos": [
+      35,
+      41
+    ],
+    "itens": [
+      {
+        "autor": "Hieronymus",
+        "obra": "",
+        "latim": "Post doctrinam dehinc ad mare venerunt, et fluctibus turbantur; unde dicitur et ait illis in illa die, cum sero esset factum: transeamus contra",
+        "pt": "Depois da doutrina, vieram em seguida ao mar e são perturbados pelas ondas; por isso se diz: “E disse-lhes naquele dia, ao cair da tarde: Passemos para a outra margem”",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Remigius",
+        "obra": "",
+        "latim": "Tria enim legitur dominus habuisse refugia, scilicet navis, montis et deserti; quoties a turbis comprimebatur, ad aliquod istorum refugiebat. Cum ergo vidit dominus turbas multas circa se, earum importunitatem quasi homo volens declinare, iussit discipulos suos transfretare. Sequitur et dimittentes turbam, assumunt eum, ita ut erat in navi",
+        "pt": "Pois lê-se que o Senhor teve três refúgios, a saber: a barca, o monte e o deserto; todas as vezes que era apertado pelas multidões, refugiava-se em algum deles. Vendo, pois, o Senhor muitas multidões ao redor de si, querendo, como homem, esquivar-se à importunação delas, mandou que os seus discípulos passassem à outra margem. Segue-se: “e, despedindo a multidão, levam-no consigo, assim como estava, na barca”",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "",
+        "latim": "Discipulos quidem assumpsit dominus, ut visores fierent futuri miraculi; sed solum ipsos assumit, ne alii cognoscerent ipsos esse tam modicae fidei; unde ad ostendendum quod separatim alii transfretabant, subiungit et aliae naves erant cum illo. Ne autem superbirent discipuli quod eos solos assumpserat, periclitari eos permittit, et ut etiam per hoc discerent tentationes viriliter sustinere; unde sequitur et facta est procella magna. Ut autem futuri miraculi maiorem eis imprimat sensum, dat tempus timori, dormiendo; unde sequitur et erat ipse in puppi super cervical dormiens. Si enim vigilasset, aut non timuissent, neque rogassent tempestate orta; aut eum aliquid tale facere non putassent",
+        "pt": "O Senhor tomou consigo os discípulos, para que fossem testemunhas do futuro milagre; mas toma somente a eles, para que outros não soubessem que eram de tão pouca fé; por isso, para mostrar que outros atravessavam separadamente, acrescenta: “e outras barcas iam com ele”. E para que os discípulos não se ensoberbecessem por tê-los tomado só a eles, permite que corram perigo, e para que também por isso aprendessem a suportar virilmente as tentações; donde se segue: “e levantou-se uma grande tempestade”. E para imprimir neles um sentimento maior do futuro milagre, dá tempo ao temor, dormindo; donde se segue: “e ele estava na popa, dormindo sobre o travesseiro”. Pois, se estivesse acordado, ou não teriam temido, nem teriam rogado quando surgiu a tempestade, ou não teriam pensado que ele fizesse algo semelhante",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Dimisit ergo eos incidere in timore periclitationis, ut eius virtutem in seipsis cognoscerent, qui alios ab eo beneficiatos videbant. Dormiebat autem super cervical navis, ligneum siquidem",
+        "pt": "Deixou, pois, que caíssem no temor do perigo, para que conhecessem em si mesmos o poder daquele que viam beneficiar os outros. Dormia, porém, sobre o travesseiro da barca, que era de madeira",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Chrysostomus",
+        "obra": "",
+        "latim": "Ostendens suam humilitatem, et ex hoc multam sapientiam docens. Nondum autem discipuli, qui circa eum existebant, eius gloriam cognoscebant; et quidem quod surgens poterat ventis imperare credebant, sed quod quiescens, seu dormiens nequaquam; et ideo sequitur et excitant eum, et dicunt ei: magister, non ad te pertinet quia perimus?",
+        "pt": "Mostrando a sua humildade, e com isso ensinando muita sabedoria. Mas os discípulos que estavam ao redor dele ainda não conheciam a sua glória; e, na verdade, acreditavam que, levantando-se, podia mandar nos ventos, mas de modo nenhum enquanto repousava ou dormia; e por isso se segue: “e despertam-no e dizem-lhe: Mestre, não te importa que pereçamos?”",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Ipse autem exurgens, comminatur primo quidem vento, qui maris tempestatem et fluctus faciebat; et hoc est quod subditur et exurgens comminatus est vento; deinde praecipit mari; unde sequitur et dixit mari: tace, obmutesce",
+        "pt": "Ele, porém, levantando-se, ameaça primeiro o vento, que causava a tempestade do mar e as ondas; e é isto o que se acrescenta: “e, levantando-se, ameaçou o vento”; depois dá ordem ao mar; donde se segue: “e disse ao mar: Cala-te, emudece”",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Glossa",
+        "obra": "",
+        "latim": "Ex commotione enim maris quidam sonitus consurgit, qui videtur esse quaedam maris locutio periculum comminantis; et ideo convenienter sub quadam metaphora tranquillitatem imperat taciturnitatis vocabulo; sicut et in cohibitione ventorum, qui sua violentia mare conturbant, comminationem nominavit. Solent enim potestatem habentes, eos qui violentia pacem hominum conturbant, comminatione poenarum refrenare. Per hoc ergo datur intelligi quod sicut rex aliquis potest comminatione violentos comprimere, et suis edictis murmur subiecti populi mitigare, ita Christus rex universae creaturae existens, sua comminatione ventorum cohibuit violentiam, et mari taciturnitatem indixit: et statim est effectus secutus; sequitur enim et cessavit ventus, cui scilicet fuerat comminatus, et facta est tranquillitas magna; scilicet in mari, cui taciturnitatem indixerat",
+        "pt": "Pois da agitação do mar levanta-se um certo som, que parece ser como que uma fala do mar que ameaça perigo; e por isso convenientemente, sob certa metáfora, ordena a tranquilidade com a palavra do silêncio; assim como na repressão dos ventos, que com a sua violência perturbam o mar, falou de ameaça. Costumam, com efeito, os que têm poder refrear com a ameaça de penas aqueles que com violência perturbam a paz dos homens. Por isso se dá a entender que, assim como um rei pode reprimir os violentos com a ameaça e abrandar com os seus editos o murmúrio do povo súdito, assim Cristo, sendo rei de toda criatura, com a sua ameaça reprimiu a violência dos ventos e impôs silêncio ao mar; e logo se seguiu o efeito; pois segue-se: “e o vento cessou”, a saber, aquele a quem tinha ameaçado, “e fez-se uma grande bonança”, a saber, no mar, ao qual tinha imposto silêncio",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Theophylactus",
+        "obra": "",
+        "latim": "Comminatus est etiam et discipulis tamquam fidem non habentibus; sequitur enim et ait illis: quid timidi estis? Necdum habetis fidem? Si enim habuissent fidem, credidissent quod etiam dormiens servare eos potuisset incolumes. Sequitur et timuerunt timore magno, et dicebant ad alterutrum: quis, putas, est iste, quia venti et mare obediunt ei? Etenim dubie habebant se erga eum; inquantum enim iussu mare placavit, non baculo, ut Moyses, non precibus, ut Eliseus Iordanem, neque arca, ut Iesus Nave, secundum hoc vere Deus eis videbatur, secundum vero quod dormiebat, homo",
+        "pt": "Ameaçou também os discípulos, como não tendo fé; pois segue-se: “e disse-lhes: Por que sois medrosos? Ainda não tendes fé?”. Pois, se tivessem fé, teriam crido que, mesmo dormindo, ele os podia conservar incólumes. Segue-se: “e temeram com grande temor, e diziam uns aos outros: Quem pensas que é este, que o vento e o mar lhe obedecem?”. Com efeito, portavam-se com dúvida a respeito dele; pois, enquanto com uma ordem aplacou o mar, não com um bastão, como Moisés, nem com preces, como Eliseu ao Jordão, nem com a arca, como Josué, filho de Nun, segundo isto parecia-lhes verdadeiramente Deus; mas, segundo o fato de que dormia, homem.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente), revisto",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Hieronymus",
+        "obra": "",
+        "latim": "Mystice vero puppis Ecclesiae est initium, in qua dominus corporaliter dormit, quia nunquam dormit qui custodit Israel; puppis enim mortuis pellibus vivos continet, et fluctus arcet, et ligno solidatur; idest, cruce et morte domini Ecclesia salvatur. Cervical corpus domini est, cui divinitas sicut caput inclinata est. Ventus autem et mare Daemones et persecutores sunt; quibus dicit tace, quando compescit edicta regum iniquorum, ut voluerit. Tranquillitas magna est pax Ecclesiae post pressuram, sive theorica post vitam activam",
+        "pt": "Misticamente, porém, a popa é o início da Igreja, na qual o Senhor dorme corporalmente, porque nunca dorme aquele que guarda Israel; pois a popa, com peles mortas, contém os vivos e afasta as ondas, e é firmada pela madeira; isto é, pela cruz e pela morte do Senhor a Igreja é salva. O travesseiro é o corpo do Senhor, sobre o qual a divindade, como uma cabeça, se reclinou. O vento e o mar são os demônios e os perseguidores; a eles diz “cala-te” quando reprime, como quer, os editos dos reis iníquos. A grande bonança é a paz da Igreja depois da opressão, ou a vida contemplativa depois da vida ativa.",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente), revisto",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      },
+      {
+        "autor": "Beda",
+        "obra": "",
+        "latim": "Vel navicula quam ascendit, passionis arbor intelligitur, per quam fideles ad securitatem securi littoris perveniunt. Aliae naves quae fuisse dicuntur cum domino, illos significant qui fide dominicae crucis imbuti sunt, non tamen turbine tribulationum pulsati; vel post tentationum procellas serenitate pacis utuntur. Discipulis autem navigantibus Christus obdormivit, quia fidelibus futuri regni quietem meditantibus, tempus dominicae passionis advenit: unde hoc sero factum fuisse perhibetur, ut veri solis occubitum non sola domini dormitio, sed ipsa descendentis lucis hora significet. Ascendente autem illo in puppim crucis, fluctus blasphemantium persecutorum assurgunt daemoniacis excitati procellis; quibus tamen non ipsius patientia turbatur, sed discipulorum imbecillitas concutitur. Excitant autem discipuli dominum: quia cuius mortem viderant, maximis votis resurrectionem quaerebant. Vento exurgens comminatus est: quia resurrectione celebrata, Diaboli superbiam stravit. Mare silere praecepit: quia Iudaeorum rabiem resurgendo deiecit. Discipuli autem arguuntur: quia post resurrectionem exprobavit eis incredulitatem eorum. Et nos quoque cum signo dominicae crucis imbuti saeculum relinquere disponimus, navem cum Iesu conscendimus, mare transire conamur; sed nobis navigantibus inter aequoris fremitus obdormit, quando inter medios virtutum usus, vel immundorum spirituum, vel hominum pravorum, vel ipsarum nostrarum cogitationum impetus, amoris flamma refrigescit. Verum inter huiusmodi procellas illum sedulo excitemus; mox tempestatem compescet, refundet tranquillitatem, portum salutis indulgebit",
+        "pt": "Ou pela pequena barca em que subiu entende-se o madeiro da paixão, por meio do qual os fiéis chegam à segurança de uma praia tranquila. As outras barcas que se diz terem estado com o Senhor significam os que foram instruídos na fé da cruz do Senhor, mas não foram, contudo, abalados pelo turbilhão das tribulações; ou que, depois das procelas das tentações, gozam da serenidade da paz. Enquanto os discípulos navegavam, Cristo adormeceu, porque, enquanto os fiéis meditavam no repouso do reino futuro, chegou o tempo da paixão do Senhor: por isso se refere que isto aconteceu à tarde, para que não só o sono do Senhor, mas a própria hora da luz que declina significasse o ocaso do verdadeiro sol. E, quando ele subiu à popa da cruz, levantam-se as ondas dos perseguidores blasfemos, excitadas pelas procelas demoníacas; por elas, porém, não se perturba a paciência dele, mas é abalada a fraqueza dos discípulos. Os discípulos despertam o Senhor: porque, tendo visto a morte dele, buscavam com os maiores votos a ressurreição. Levantando-se, ameaçou o vento: porque, celebrada a ressurreição, prostrou a soberba do diabo. Mandou o mar calar-se: porque, ressuscitando, abateu a raiva dos judeus. Os discípulos são repreendidos: porque depois da ressurreição lhes censurou a incredulidade. Também nós, quando, marcados com o sinal da cruz do Senhor, nos dispomos a deixar o mundo, embarcamos com Jesus e tentamos atravessar o mar; mas, enquanto navegamos, ele adormece entre os bramidos das águas quando, em meio ao exercício das virtudes, a chama do amor se arrefece sob o ímpeto dos espíritos imundos, ou dos homens maus, ou dos nossos próprios pensamentos. Mas, no meio de tais procelas, despertemo-lo com diligência; logo ele aplacará a tempestade, restituirá a tranquilidade e concederá o porto da salvação",
+        "traducao": {
+          "de": "latim",
+          "por": "claude-sonnet (subagente)",
+          "em": "2026-12-27",
+          "revisado": false
+        }
+      }
+    ]
+  }
+]

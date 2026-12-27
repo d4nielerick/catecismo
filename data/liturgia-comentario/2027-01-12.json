@@ -1,0 +1,131 @@
+{
+  "data": "2027-01-12",
+  "evangelho": "Mc 1,21b-28",
+  "leituras": "Hb 2,5-12 | Sl 8,2a e 5.6-7.8-9 (R. cf. 7) | Mc 1,21b-28",
+  "catena": [
+    {
+      "ev": "Mc",
+      "cap": 1,
+      "lectio": 8,
+      "versos": [
+        21,
+        22
+      ]
+    },
+    {
+      "ev": "Mc",
+      "cap": 1,
+      "lectio": 9,
+      "versos": [
+        23,
+        28
+      ]
+    }
+  ],
+  "catecismo": [
+    {
+      "numero": 1673,
+      "comum": [
+        25,
+        26
+      ],
+      "direto": false,
+      "ref": "Mc 1,25-26",
+      "frase": "Jesus praticou-o - e é d'Ele que a Igreja obtém o poder e encargo de exorcizar.",
+      "texto": "Quando a Igreja pede publicamente e com autoridade, em nome de Jesus Cristo, que uma pessoa ou objeto seja protegido contra a ação do Maligno e subtraído ao seu domínio, fala-se de exorcismo. Jesus praticou-o - e é d'Ele que a Igreja obtém o poder e encargo de exorcizar. Sob uma forma simples, faz-se o exorcismo na celebração do Batismo. O exorcismo solene, chamado «grande exorcismo», só pode ser feito por um presbítero e com licença do bispo. Deve proceder-se a ele com prudência, observando estritamente as regras estabelecidas pela Igreja. O exorcismo tem por fim expulsar os demônios ou libertar do poder diabólico, e isto em virtude da autoridade espiritual que Jesus confiou à sua Igreja. Muito diferente é o caso das doenças, sobretudo psíquicas, cujo tratamento depende da ciência médica. Por isso, antes de se proceder ao exorcismo, é importante ter a certeza de que se trata duma presença diabólica e não duma doença.",
+      "local": "As outras celebrações litúrgicas › Artigo 1: Os sacramentais"
+    },
+    {
+      "numero": 438,
+      "comum": [
+        24
+      ],
+      "direto": false,
+      "ref": "Mc 1,24",
+      "frase": "As suas obras e palavras dá-lo-ão a conhecer como «o santo de Deus».",
+      "texto": "A consagração messiânica de Jesus manifesta a sua missão divina. «Aliás, é o que indica o seu próprio nome; porque no nome de Cristo está subentendido Aquele que ungiu. Aquele que foi ungido e a própria Unção com que foi ungido. Aquele que ungiu é o Pai, Aquele que foi ungido é o Filho, e foi-o no Espírito que é a Unção». A sua eterna consagração messiânica revelou-se no tempo da sua vida terrena, quando do seu batismo por João, altura em que «Deus O ungiu com o Espírito Santo e poder» (At 10, 38), «para que se manifestasse a Israel» (Jo 1, 31) como seu Messias. As suas obras e palavras dá-lo-ão a conhecer como «o santo de Deus».",
+      "local": "Creio em Jesus Cristo, Filho único de Deus › «E em Jesus Cristo, seu único Filho, nosso Senhor»"
+    },
+    {
+      "numero": 2173,
+      "comum": [
+        21
+      ],
+      "direto": false,
+      "ref": "Mc 1,21",
+      "frase": "Mas Jesus nunca viola a santidade deste dia.",
+      "texto": "O Evangelho relata numerosos incidentes em que Jesus é acusado de violar a lei do sábado. Mas Jesus nunca viola a santidade deste dia. É com autoridade que Ele dá a sua interpretação autêntica desta lei: «O sábado foi feito para o homem e não o homem para o sábado» (Mc 2, 27). Cheio de compaixão, Cristo autoriza-Se, em dia de sábado, a fazer o bem em vez do mal, a salvar uma vida antes que perdê-la. O sábado é o dia do Senhor das misericórdias e da honra de Deus. «O Filho do Homem é Senhor do próprio sábado» (Mc 2, 28). «Este é o dia que o Senhor fez: exultemos e cantemos de alegria» (Sl 118, 24).",
+      "local": "«Amarás o Senhor teu Deus com todo o teu coração, com toda a tua alma e com todas as tuas forças» › Artigo 3: O terceiro mandamento"
+    }
+  ],
+  "outrasLeituras": [
+    {
+      "rotulo": "1ª Leitura",
+      "referencia": "Hb 2,5-12",
+      "catecismo": [
+        {
+          "numero": 609,
+          "comum": [
+            10
+          ],
+          "direto": false,
+          "ref": "Hb 2,10",
+          "frase": "Assim, no sofrimento e na morte, a sua humanidade tornou-se instrumento livre e perfeito do seu amor divino, que quer a salvação dos homens.",
+          "texto": "Ao partilhar, no seu coração humano, o amor do Pai para com os homens, Jesus «amou-os até ao fim» (Jo 13, 1), «pois não há maior amor do que dar a vida por aqueles que se ama» (Jo 15, 13). Assim, no sofrimento e na morte, a sua humanidade tornou-se instrumento livre e perfeito do seu amor divino, que quer a salvação dos homens. Com efeito, Ele aceitou livremente a sua paixão e morte por amor do Pai e dos homens a quem o Pai quer salvar: «Ninguém Me tira a vida. Sou Eu que a dou espontaneamente» (Jo 10, 18). Daí, a liberdade soberana do Filho de Deus, quando Ele próprio vai ao encontro da morte.",
+          "local": "Creio em Jesus Cristo, Filho único de Deus › «Jesus Cristo padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado»"
+        },
+        {
+          "numero": 629,
+          "comum": [
+            9
+          ],
+          "direto": false,
+          "ref": "Hb 2,9",
+          "frase": "Para benefício de todos os homens, Jesus experimentou a morte.",
+          "texto": "Para benefício de todos os homens, Jesus experimentou a morte. Foi, de verdade, o Filho de Deus feito homem que morreu e foi sepultado.",
+          "local": "Creio em Jesus Cristo, Filho único de Deus › «Jesus Cristo padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado»"
+        },
+        {
+          "numero": 2602,
+          "comum": [
+            12
+          ],
+          "direto": false,
+          "ref": "Hb 2,12",
+          "frase": "Ele, o Verbo que «assumiu a carne», na sua oração humana partilha tudo quanto vivem os «seus irmãos»; e compadece-Se das suas fraquezas para os livrar delas.",
+          "texto": "Jesus retira-Se muitas vezes sozinho para a solidão, no cimo da montanha, preferentemente de noite, a fim de orar. Na sua oração Ele leva os homens, porquanto Ele próprio assumiu a humanidade na sua encarnação, e oferece-os ao Pai oferecendo-Se a Si mesmo. Ele, o Verbo que «assumiu a carne», na sua oração humana partilha tudo quanto vivem os «seus irmãos»; e compadece-Se das suas fraquezas para os livrar delas. Foi para isso que o Pai O enviou. As suas palavras e as suas obras aparecem então como a manifestação visível da sua oração «no segredo».",
+          "local": "A oração na vida cristã › A revelação da oração"
+        }
+      ]
+    },
+    {
+      "rotulo": "Salmo",
+      "referencia": "Sl 8,2a e 5.6-7.8-9 (R. cf. 7)",
+      "catecismo": [
+        {
+          "numero": 2566,
+          "comum": [
+            2
+          ],
+          "direto": false,
+          "ref": "Sl 8,2",
+          "frase": "Coroado de glória e esplendor, o homem, depois dos anjos, é capaz de reconhecer «que o nome do Senhor é grande em toda a terra».",
+          "texto": "O homem anda à procura de Deus. Pela criação, Deus chama todos os seres do nada à existência. Coroado de glória e esplendor, o homem, depois dos anjos, é capaz de reconhecer «que o nome do Senhor é grande em toda a terra». Mesmo depois de, pelo pecado, ter perdido a semelhança com Deus, o homem continua a ser à imagem do seu Criador. Conserva o desejo d'Aquele que o chama à existência. Todas as religiões testemunham esta busca essencial do homem.",
+          "local": "A oração na vida cristã › A revelação da oração"
+        }
+      ]
+    }
+  ],
+  "padres": [],
+  "tema": "A autoridade do Senhor e o silêncio imposto ao demônio",
+  "destaques": [
+    {
+      "lectio": 8,
+      "i": 2
+    },
+    {
+      "lectio": 9,
+      "i": 8
+    }
+  ]
+}
