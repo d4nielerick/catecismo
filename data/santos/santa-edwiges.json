@@ -12,7 +12,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Marcin_Por%C4%99bski_%28%3F%29_-_Obraz_%C5%9Bw._Jadwigi.jpg/500px-Marcin_Por%C4%99bski_%28%3F%29_-_Obraz_%C5%9Bw._Jadwigi.jpg",
         "largura": 500,
-        "altura": 759
+        "altura": 759,
+        "licenca": "Public domain"
       }
     }
   ]

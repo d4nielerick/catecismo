@@ -12,7 +12,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Pope-peter_pprubens.jpg/500px-Pope-peter_pprubens.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 632
+        "altura": 632,
+        "licenca": "Public domain"
       }
     },
     {
@@ -25,7 +26,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Giovanni_Francesco_Barbieri_-_Saint_Paul.jpg/500px-Giovanni_Francesco_Barbieri_-_Saint_Paul.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 655
+        "altura": 655,
+        "licenca": "Public domain"
       }
     }
   ]

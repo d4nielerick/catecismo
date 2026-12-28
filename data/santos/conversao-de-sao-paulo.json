@@ -10,7 +10,8 @@
       "imagem": {
         "src": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Saint_Paul.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "largura": 438,
-        "altura": 600
+        "altura": 600,
+        "licenca": "Public domain"
       }
     }
   ]

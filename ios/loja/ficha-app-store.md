@@ -11,7 +11,7 @@ Rascunho de 27/12/2026. Copie cada campo para o App Store Connect. O app já exi
 - **Idioma principal:** Português (Brasil)
 - **Categoria:** Referência; secundária, Livros
 - **Preço:** grátis, sem compras dentro do app
-- **Versão:** 1.0 (2)
+- **Versão:** 1.0 (3)
 
 O nome está reservado na conta desde 27/12/2026 ("Liturgia Diária: Evangelho" já era de outro app).
 
@@ -65,18 +65,20 @@ missa,leituras,salmo,católico,bíblia,santo do dia,catena,oração,catecismo,ig
 
 ## Classificação etária
 
-Responder "não" ou "nenhum" a todas as perguntas de conteúdo sensível. O resultado esperado é o mais baixo.
+Decisão de 28/12/2026: "raro" (Infrequent) para referências a álcool e para violência, porque as leituras citam vinho e martírios; "não" ou "nenhum" no resto.
 
 ## Direitos de conteúdo
 
 A Apple pergunta se o app mostra conteúdo de terceiros e se você tem os direitos. Ele mostra:
 
-- as leituras (CNBB): **autorização ainda pendente**;
-- parágrafos do Catecismo (Libreria Editrice Vaticana): autorização a confirmar;
+- as leituras (CNBB): autorização confirmada pelo Daniel em 28/12/2026;
+- parágrafos do Catecismo (Libreria Editrice Vaticana): autorização confirmada pelo Daniel em 28/12/2026;
 - resumos da Wikipédia (CC BY-SA 4.0), com crédito no app;
-- pinturas dos santos: origem e licença ainda não conferidas uma a uma.
+- imagens dos santos: licença de cada uma conferida no Wikimedia Commons; as que pedem crédito mostram autor e licença no app.
 
-Não responda "tenho os direitos" antes de resolver esses pontos.
+## Países e copyright
+
+Todos os países, menos a União Europeia por enquanto (pede a declaração de comerciante). Copyright: 2026 Santa Doutrina.
 
 ## Notas para o revisor (em inglês)
 
@@ -97,4 +99,4 @@ Obrigado por testar! Veja se as leituras de hoje abrem certo, ouça uma delas co
 
 ## Parágrafo para a política de privacidade do site
 
-> **App Liturgia Hoje para iPhone.** O app não pede cadastro, não tem anúncios e não usa ferramentas de análise. O tamanho do texto, o ponto em que você parou, os dias baixados e a escolha dos avisos ficam só no seu aparelho. O aviso das 6h é agendado pelo próprio iPhone. Para buscar os textos e os áudios, o app acessa o nosso servidor, como um navegador faz.
+> **App Liturgia Hoje para iPhone.** O app não pede cadastro, não tem anúncios e não usa ferramentas de análise. O tamanho do texto, o ponto em que você parou, os dias baixados e a escolha dos avisos ficam só no seu aparelho. O aviso das 6h é agendado pelo próprio iPhone. Para buscar os textos e os áudios, o app acessa o nosso servidor, como um navegador faz; as imagens dos santos vêm do Wikimedia Commons.

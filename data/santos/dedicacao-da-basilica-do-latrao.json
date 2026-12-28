@@ -11,7 +11,11 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/San_Giovanni_in_Laterano_2021.jpg/500px-San_Giovanni_in_Laterano_2021.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 360
+        "altura": 360,
+        "licenca": "CC BY-SA 4.0",
+        "autor": "NikonZ7II",
+        "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:San_Giovanni_in_Laterano_2021.jpg"
       }
     }
   ]

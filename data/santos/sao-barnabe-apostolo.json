@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://upload.wikimedia.org/wikipedia/commons/0/0a/San_Barnaba.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "largura": 494,
-        "altura": 701
+        "altura": 701,
+        "licenca": "Public domain"
       }
     }
   ]

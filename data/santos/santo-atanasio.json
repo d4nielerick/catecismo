@@ -10,7 +10,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Ikone_Athanasius_von_Alexandria.jpg/500px-Ikone_Athanasius_von_Alexandria.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 644
+        "altura": 644,
+        "licenca": "Public domain"
       }
     }
   ]

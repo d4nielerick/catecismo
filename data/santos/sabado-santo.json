@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Kalvarienbergkapelle_%28Millstatt%29_13.JPG/500px-Kalvarienbergkapelle_%28Millstatt%29_13.JPG?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 720
+        "altura": 720,
+        "licenca": "Public domain"
       }
     }
   ]

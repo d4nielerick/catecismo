@@ -12,7 +12,11 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Bust_of_Andrew_Kim_Taegon_outside_Myeongdong_Cathedral.jpg/500px-Bust_of_Andrew_Kim_Taegon_outside_Myeongdong_Cathedral.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 720
+        "altura": 720,
+        "licenca": "CC BY-SA 4.0",
+        "autor": "Ethan Doyle White",
+        "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Bust_of_Andrew_Kim_Taegon_outside_Myeongdong_Cathedral.jpg"
       }
     }
   ]

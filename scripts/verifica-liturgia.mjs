@@ -126,6 +126,10 @@ for (const [celebracao, s] of Object.entries(santos)) {
   if (!ok) erros.push(`santos: ${s}.json ausente ou sem resumo/link`);
   else for (const art of JSON.parse(fs.readFileSync(arq, 'utf8')).artigos) {
     for (const d of defeitos(art.titulo, art.resumo, ajustesSantos)) erros.push(`santos: ${s}.json, "${art.titulo}": ${d} (data/santos-ajustes.json e node scripts/build-santos.mjs --ajustes)`);
+    const i = art.imagem;
+    if (i && !i.src.startsWith('https://santadoutrina.com/') && (!i.licenca || (/^CC BY/i.test(i.licenca) && !(i.autor && i.fonte && i.licencaUrl)))) {
+      erros.push(`santos: ${s}.json, "${art.titulo}": imagem sem licença ou crédito (node scripts/build-santos.mjs --licencas)`);
+    }
   }
 }
 

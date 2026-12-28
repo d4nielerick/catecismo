@@ -11,7 +11,11 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/%D0%A1%D0%B2_%D0%99%D0%BE%D1%81%D0%B0%D1%84%D0%B0%D1%82.JPG/500px-%D0%A1%D0%B2_%D0%99%D0%BE%D1%81%D0%B0%D1%84%D0%B0%D1%82.JPG?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 360
+        "altura": 360,
+        "licenca": "CC BY-SA 2.5",
+        "autor": "babizhet",
+        "licencaUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+        "fonte": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B2_%D0%99%D0%BE%D1%81%D0%B0%D1%84%D0%B0%D1%82.JPG"
       }
     }
   ]

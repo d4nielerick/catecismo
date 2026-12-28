@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Santa_Teresa_en_gloria_%28Novelli%29.jpg/500px-Santa_Teresa_en_gloria_%28Novelli%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 605
+        "altura": 605,
+        "licenca": "Public domain"
       }
     }
   ]

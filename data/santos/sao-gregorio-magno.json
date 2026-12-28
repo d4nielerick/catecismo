@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Gregorius_I.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "largura": 126,
-        "altura": 120
+        "altura": 120,
+        "licenca": "Public domain"
       }
     }
   ]

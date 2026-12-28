@@ -11,7 +11,11 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/St._Barholomew_icon_in_Saint_Michael_Archangel_church_in_Baku.JPG/500px-St._Barholomew_icon_in_Saint_Michael_Archangel_church_in_Baku.JPG?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 700
+        "altura": 700,
+        "licenca": "CC BY-SA 3.0",
+        "autor": "Urek Meniashvili",
+        "licencaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:St._Barholomew_icon_in_Saint_Michael_Archangel_church_in_Baku.JPG"
       }
     }
   ]

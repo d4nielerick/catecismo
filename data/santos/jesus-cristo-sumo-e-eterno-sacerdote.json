@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/El_Salvador_con_la_Eucarist%C3%ADa_entre_Melquisedec_y_Aar%C3%B3n_%28Museo_del_Prado%29.jpg/500px-El_Salvador_con_la_Eucarist%C3%ADa_entre_Melquisedec_y_Aar%C3%B3n_%28Museo_del_Prado%29.jpg",
         "largura": 500,
-        "altura": 783
+        "altura": 783,
+        "licenca": "Public domain"
       }
     }
   ]

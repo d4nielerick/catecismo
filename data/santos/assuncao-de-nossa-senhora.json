@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Peter_Paul_Rubens_-_L%27assomption_de_la_vierge.jpg/500px-Peter_Paul_Rubens_-_L%27assomption_de_la_vierge.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 692
+        "altura": 692,
+        "licenca": "Public domain"
       }
     }
   ]

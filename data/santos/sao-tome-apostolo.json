@@ -10,7 +10,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Santo_Tom%C3%A1s%2C_por_Diego_Vel%C3%A1zquez.JPG/500px-Santo_Tom%C3%A1s%2C_por_Diego_Vel%C3%A1zquez.JPG?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 619
+        "altura": 619,
+        "licenca": "Public domain"
       }
     }
   ]

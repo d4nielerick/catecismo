@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Raffaello_Sanzio_Auferstehung_Christi_Sao_Paulo.jpg/500px-Raffaello_Sanzio_Auferstehung_Christi_Sao_Paulo.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 586
+        "altura": 586,
+        "licenca": "Public domain"
       }
     }
   ]

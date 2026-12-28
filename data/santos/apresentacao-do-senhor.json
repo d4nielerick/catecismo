@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Symeon_i_Nikolai_kyrka.jpg/500px-Symeon_i_Nikolai_kyrka.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 571
+        "altura": 571,
+        "licenca": "CC0"
       }
     }
   ]

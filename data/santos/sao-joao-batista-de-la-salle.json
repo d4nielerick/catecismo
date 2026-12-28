@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://upload.wikimedia.org/wikipedia/commons/0/05/Jean_baptiste_de_la_Salle.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "largura": 232,
-        "altura": 345
+        "altura": 345,
+        "licenca": "Public domain"
       }
     }
   ]

@@ -11,7 +11,11 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Bamberg_St_Martin_Figur_Paul_Miki.jpg/500px-Bamberg_St_Martin_Figur_Paul_Miki.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 778
+        "altura": 778,
+        "licenca": "CC BY 3.0",
+        "autor": "Andreas Praefcke",
+        "licencaUrl": "https://creativecommons.org/licenses/by/3.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Bamberg_St_Martin_Figur_Paul_Miki.jpg"
       }
     }
   ]

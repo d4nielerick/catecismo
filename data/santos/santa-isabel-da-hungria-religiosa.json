@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Francisco_de_Zurbar%C3%A1n_-_Saint_Elizabeth_of_Thuringia_-_Google_Art_Project.jpg/500px-Francisco_de_Zurbar%C3%A1n_-_Saint_Elizabeth_of_Thuringia_-_Google_Art_Project.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 597
+        "altura": 597,
+        "licenca": "Public domain"
       }
     }
   ]

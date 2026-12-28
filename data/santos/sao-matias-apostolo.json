@@ -12,7 +12,11 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Wehr%28Eifel%29_St.Potentinus275.JPG/500px-Wehr%28Eifel%29_St.Potentinus275.JPG?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 719
+        "altura": 719,
+        "licenca": "CC BY-SA 3.0",
+        "autor": "GFreihalter",
+        "licencaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Wehr(Eifel)_St.Potentinus275.JPG"
       }
     }
   ]

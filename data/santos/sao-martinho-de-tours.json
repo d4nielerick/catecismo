@@ -10,7 +10,11 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Sao_Martinho_Tours.JPG/500px-Sao_Martinho_Tours.JPG?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 764
+        "altura": 764,
+        "licenca": "CC BY 3.0",
+        "autor": "José Goncalves",
+        "licencaUrl": "https://creativecommons.org/licenses/by/3.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Sao_Martinho_Tours.JPG"
       }
     }
   ]

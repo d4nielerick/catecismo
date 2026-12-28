@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Duccio_di_Buoninsegna_029.jpg/500px-Duccio_di_Buoninsegna_029.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 905
+        "altura": 905,
+        "licenca": "Public domain"
       }
     }
   ]

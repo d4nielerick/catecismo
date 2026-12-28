@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://upload.wikimedia.org/wikipedia/commons/9/97/Harold_Copping_Jesus_at_the_home_of_Martha_and_Mary_400.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "largura": 400,
-        "altura": 630
+        "altura": 630,
+        "licenca": "Public domain"
       }
     },
     {
@@ -23,7 +24,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Johannes_%28Jan%29_Vermeer_-_Christ_in_the_House_of_Martha_and_Mary_-_Google_Art_Project.jpg/500px-Johannes_%28Jan%29_Vermeer_-_Christ_in_the_House_of_Martha_and_Mary_-_Google_Art_Project.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 555
+        "altura": 555,
+        "licenca": "Public domain"
       }
     },
     {
@@ -36,7 +38,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Juan_de_Flandes_001.jpg/500px-Juan_de_Flandes_001.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 682
+        "altura": 682,
+        "licenca": "Public domain"
       }
     }
   ]

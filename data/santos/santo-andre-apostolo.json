@@ -11,7 +11,11 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/St_Andrew_the_Apostle_-_Bulgarian_icon.jpg/500px-St_Andrew_the_Apostle_-_Bulgarian_icon.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 702
+        "altura": 702,
+        "licenca": "CC BY-SA 3.0",
+        "autor": "MrPanyGoff",
+        "licencaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:St_Andrew_the_Apostle_-_Bulgarian_icon.jpg"
       }
     }
   ]

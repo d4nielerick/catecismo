@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Francisco_de_Zurbar%C3%A1n%2C_Saint_Lucy%2C_c._1625-1630%2C_NGA_12209.jpg/500px-Francisco_de_Zurbar%C3%A1n%2C_Saint_Lucy%2C_c._1625-1630%2C_NGA_12209.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 648
+        "altura": 648,
+        "licenca": "CC0"
       }
     }
   ]

@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Feast_of_the_Cross.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "largura": 410,
-        "altura": 470
+        "altura": 470,
+        "licenca": "Public domain"
       }
     }
   ]

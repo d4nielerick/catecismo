@@ -10,7 +10,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/The_Evangelist_Matthew_Inspired_by_an_Angel.jpg/500px-The_Evangelist_Matthew_Inspired_by_an_Angel.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 613
+        "altura": 613,
+        "licenca": "Public domain"
       }
     }
   ]

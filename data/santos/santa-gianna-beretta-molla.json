@@ -11,7 +11,11 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Covent_Garden%2C_Corpus_Christi_Catholic_Church%2C_statue_of_St_Gianna_Beretta_Molla_%282%29.jpg/500px-Covent_Garden%2C_Corpus_Christi_Catholic_Church%2C_statue_of_St_Gianna_Beretta_Molla_%282%29.jpg",
         "largura": 480,
-        "altura": 721
+        "altura": 721,
+        "licenca": "CC BY-SA 4.0",
+        "autor": "AndyScott",
+        "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Covent_Garden,_Corpus_Christi_Catholic_Church,_statue_of_St_Gianna_Beretta_Molla_(2).jpg"
       }
     }
   ]

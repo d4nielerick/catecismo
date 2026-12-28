@@ -11,7 +11,11 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Getaria_-_Iglesia_del_Salvador_26.jpg/500px-Getaria_-_Iglesia_del_Salvador_26.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 640
+        "altura": 640,
+        "licenca": "CC BY 3.0",
+        "autor": "Zarateman",
+        "licencaUrl": "https://creativecommons.org/licenses/by/3.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Getaria_-_Iglesia_del_Salvador_26.jpg"
       }
     }
   ]

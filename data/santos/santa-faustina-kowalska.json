@@ -12,7 +12,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Maria_Faustyna_Kowalska.jpg/500px-Maria_Faustyna_Kowalska.jpg",
         "largura": 480,
-        "altura": 638
+        "altura": 638,
+        "licenca": "Public domain"
       }
     }
   ]

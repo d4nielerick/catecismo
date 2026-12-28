@@ -11,7 +11,11 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Gara%2C_r%C3%B3mai_katolikus_templom_bels%C5%91_tere_%E2%80%93_02_%C3%A9szaki_kereszthaj%C3%B3_2024_09.jpg/500px-Gara%2C_r%C3%B3mai_katolikus_templom_bels%C5%91_tere_%E2%80%93_02_%C3%A9szaki_kereszthaj%C3%B3_2024_09.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 720
+        "altura": 720,
+        "licenca": "CC BY-SA 4.0",
+        "autor": "Pasztilla aka Attila Terbócs",
+        "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Gara,_r%C3%B3mai_katolikus_templom_bels%C5%91_tere_%E2%80%93_02_%C3%A9szaki_kereszthaj%C3%B3_2024_09.jpg"
       }
     }
   ]

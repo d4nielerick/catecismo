@@ -10,7 +10,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Borgia_Apartment_012.jpg/500px-Borgia_Apartment_012.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 450
+        "altura": 450,
+        "licenca": "Public domain"
       }
     }
   ]

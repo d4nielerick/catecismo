@@ -10,7 +10,11 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Cathedral_of_Saint_Mary_of_the_Immaculate_Conception_%28Peoria%2C_Illinois%29_-_statue_of_Christ_the_King.jpg/500px-Cathedral_of_Saint_Mary_of_the_Immaculate_Conception_%28Peoria%2C_Illinois%29_-_statue_of_Christ_the_King.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 674
+        "altura": 674,
+        "licenca": "CC BY-SA 4.0",
+        "autor": "Nheyob",
+        "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Cathedral_of_Saint_Mary_of_the_Immaculate_Conception_(Peoria,_Illinois)_-_statue_of_Christ_the_King.jpg"
       }
     }
   ]

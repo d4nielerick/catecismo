@@ -10,7 +10,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Peter_Paul_Rubens_-_St_James_the_Apostle_-_WGA20192.jpg/500px-Peter_Paul_Rubens_-_St_James_the_Apostle_-_WGA20192.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 630
+        "altura": 630,
+        "licenca": "Public domain"
       }
     }
   ]

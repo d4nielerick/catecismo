@@ -12,7 +12,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/San_Luis_Gonzaga_%28Goya%29.jpg/500px-San_Luis_Gonzaga_%28Goya%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 841
+        "altura": 841,
+        "licenca": "Public domain"
       }
     }
   ]

@@ -10,7 +10,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Botticelli%2C_annunciazione_del_Metropolitan.jpg/500px-Botticelli%2C_annunciazione_del_Metropolitan.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 298
+        "altura": 298,
+        "licenca": "Public domain"
       }
     }
   ]

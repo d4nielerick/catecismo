@@ -12,7 +12,11 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/The_Martyrdom_of_St._Lawrence_by_Rubens_%281614%29_-_Alte_Pinakothek_-_Munich_-_Germany_2017.jpg/500px-The_Martyrdom_of_St._Lawrence_by_Rubens_%281614%29_-_Alte_Pinakothek_-_Munich_-_Germany_2017.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 680
+        "altura": 680,
+        "licenca": "CC BY-SA 4.0",
+        "autor": "José Luiz",
+        "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:The_Martyrdom_of_St._Lawrence_by_Rubens_(1614)_-_Alte_Pinakothek_-_Munich_-_Germany_2017.jpg"
       }
     }
   ]

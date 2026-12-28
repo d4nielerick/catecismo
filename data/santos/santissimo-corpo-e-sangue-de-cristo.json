@@ -10,7 +10,11 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Fronleichnam_in_Moosburg_Nr_1.jpg/500px-Fronleichnam_in_Moosburg_Nr_1.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 640
+        "altura": 640,
+        "licenca": "CC BY 2.0",
+        "autor": "Björn Laczay",
+        "licencaUrl": "https://creativecommons.org/licenses/by/2.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Fronleichnam_in_Moosburg_Nr_1.jpg"
       }
     }
   ]

@@ -12,7 +12,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Saint_Boniface_by_Cornelis_Bloemaert.jpg/500px-Saint_Boniface_by_Cornelis_Bloemaert.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 720
+        "altura": 720,
+        "licenca": "Public domain"
       }
     }
   ]
