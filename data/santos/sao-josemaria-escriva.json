@@ -10,7 +10,11 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Josemaria_Escriva.jpg/500px-Josemaria_Escriva.jpg",
         "largura": 480,
-        "altura": 602
+        "altura": 602,
+        "licenca": "CC BY-SA 2.0",
+        "autor": "Oficina de Información de la Prelatura del Opus Dei en España",
+        "licencaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Josemaria_Escriva.jpg"
       }
     }
   ]

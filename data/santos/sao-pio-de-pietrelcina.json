@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Padre_Pio_portraitFXD.jpg/500px-Padre_Pio_portraitFXD.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 598
+        "altura": 598,
+        "licenca": "Public domain"
       }
     }
   ]

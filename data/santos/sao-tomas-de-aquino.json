@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/St-thomas-aquinasFXD.jpg/500px-St-thomas-aquinasFXD.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 719
+        "altura": 719,
+        "licenca": "Public domain"
       }
     }
   ]

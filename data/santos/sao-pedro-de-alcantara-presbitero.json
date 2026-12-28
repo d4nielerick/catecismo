@@ -10,7 +10,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Luca_Giordano_-_The_apparition_of_St_John_of_Capistrano_to_St_Peter_of_Alcantara.jpg/500px-Luca_Giordano_-_The_apparition_of_St_John_of_Capistrano_to_St_Peter_of_Alcantara.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 681
+        "altura": 681,
+        "licenca": "Public domain"
       }
     }
   ]

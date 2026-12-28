@@ -11,7 +11,11 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Martyrs_of_Tonkin.jpg/500px-Martyrs_of_Tonkin.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 777
+        "altura": 777,
+        "licenca": "CC BY 2.0",
+        "autor": "Alex Maynardo Castro",
+        "licencaUrl": "https://creativecommons.org/licenses/by/2.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Martyrs_of_Tonkin.jpg"
       }
     }
   ]

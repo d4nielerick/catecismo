@@ -10,7 +10,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Francisco_de_Zurbar%C3%A1n_041.jpg/500px-Francisco_de_Zurbar%C3%A1n_041.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 894
+        "altura": 894,
+        "licenca": "CC0"
       }
     }
   ]

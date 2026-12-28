@@ -10,7 +10,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Andrej_Rubl%C3%ABv_001.jpg/500px-Andrej_Rubl%C3%ABv_001.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 592
+        "altura": 592,
+        "licenca": "Public domain"
       }
     }
   ]

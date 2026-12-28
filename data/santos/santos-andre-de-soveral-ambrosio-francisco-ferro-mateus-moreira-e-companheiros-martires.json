@@ -11,7 +11,11 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Monumento_aos_M%C3%A1rtires%2C_S%C3%A3o_Gon%C3%A7alo_do_Amarante_%28RN%29.jpg/500px-Monumento_aos_M%C3%A1rtires%2C_S%C3%A3o_Gon%C3%A7alo_do_Amarante_%28RN%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 360
+        "altura": 360,
+        "licenca": "CC BY 2.0",
+        "autor": "Carla Salgueiro",
+        "licencaUrl": "https://creativecommons.org/licenses/by/2.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Monumento_aos_M%C3%A1rtires,_S%C3%A3o_Gon%C3%A7alo_do_Amarante_(RN).jpg"
       }
     }
   ]

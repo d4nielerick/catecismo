@@ -10,7 +10,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Fra_Angelico_031.jpg/500px-Fra_Angelico_031.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 585
+        "altura": 585,
+        "licenca": "Public domain"
       }
     }
   ]

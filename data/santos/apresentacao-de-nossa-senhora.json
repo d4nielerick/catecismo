@@ -11,7 +11,11 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Young_Mary_presented_to_the_Temple_-_Palazzo_Reale_-_Milan_2014.jpg/500px-Young_Mary_presented_to_the_Temple_-_Palazzo_Reale_-_Milan_2014.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 320
+        "altura": 320,
+        "licenca": "CC BY-SA 3.0",
+        "autor": "José Luiz",
+        "licencaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Young_Mary_presented_to_the_Temple_-_Palazzo_Reale_-_Milan_2014.jpg"
       }
     }
   ]

@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Assisi-frescoes-entry-into-jerusalem-pietro_lorenzetti.jpg/500px-Assisi-frescoes-entry-into-jerusalem-pietro_lorenzetti.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 415
+        "altura": 415,
+        "licenca": "Public domain"
       }
     }
   ]

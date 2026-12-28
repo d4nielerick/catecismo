@@ -12,7 +12,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Virgilio_Tojetti_1877_Our_Lady_of_Lourdes.jpg/500px-Virgilio_Tojetti_1877_Our_Lady_of_Lourdes.jpg",
         "largura": 500,
-        "altura": 582
+        "altura": 582,
+        "licenca": "Public domain"
       }
     }
   ]

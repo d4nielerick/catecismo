@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Saint_Fran%C3%A7ois_de_Sales.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "largura": 470,
-        "altura": 700
+        "altura": 700,
+        "licenca": "Public domain"
       }
     }
   ]

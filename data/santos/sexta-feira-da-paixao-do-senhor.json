@@ -12,7 +12,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Cristo_crucificado.jpg/500px-Cristo_crucificado.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 716
+        "altura": 716,
+        "licenca": "Public domain"
       }
     }
   ]

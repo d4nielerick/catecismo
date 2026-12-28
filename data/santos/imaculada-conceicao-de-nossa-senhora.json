@@ -10,7 +10,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Juan_Antonio_de_Fr%C3%ADas_y_Escalante._Inmaculada_Concepci%C3%B3n.jpg/500px-Juan_Antonio_de_Fr%C3%ADas_y_Escalante._Inmaculada_Concepci%C3%B3n.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 569
+        "altura": 569,
+        "licenca": "Public domain"
       }
     }
   ]

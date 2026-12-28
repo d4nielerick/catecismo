@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Giovanni_bellini%2C_trasfigurazione_di_napoli_01.jpg/500px-Giovanni_bellini%2C_trasfigurazione_di_napoli_01.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 382
+        "altura": 382,
+        "licenca": "Public domain"
       }
     }
   ]

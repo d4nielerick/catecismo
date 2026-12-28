@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Kazimirowski_Eugeniusz%2C_Divine_Mercy%2C_1934.jpg/500px-Kazimirowski_Eugeniusz%2C_Divine_Mercy%2C_1934.jpg",
         "largura": 500,
-        "altura": 1067
+        "altura": 1067,
+        "licenca": "Public domain"
       }
     }
   ]

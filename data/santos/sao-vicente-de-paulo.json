@@ -10,7 +10,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Vincent_de_Paul.PNG/500px-Vincent_de_Paul.PNG?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 582
+        "altura": 582,
+        "licenca": "Public domain"
       }
     }
   ]

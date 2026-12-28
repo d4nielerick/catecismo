@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/GuidoReni_MichaelDefeatsSatan.jpg/500px-GuidoReni_MichaelDefeatsSatan.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 707
+        "altura": 707,
+        "licenca": "Public domain"
       }
     },
     {
@@ -24,7 +25,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Archangels.JPG/500px-Archangels.JPG?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 585
+        "altura": 585,
+        "licenca": "Public domain"
       }
     },
     {
@@ -37,7 +39,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Saint_Raphael.JPG/500px-Saint_Raphael.JPG?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 710
+        "altura": 710,
+        "licenca": "Public domain"
       }
     }
   ]

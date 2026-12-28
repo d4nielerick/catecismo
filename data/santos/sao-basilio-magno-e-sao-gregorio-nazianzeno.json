@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://upload.wikimedia.org/wikipedia/commons/9/92/Basil-the-Great.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "largura": 305,
-        "altura": 450
+        "altura": 450,
+        "licenca": "Public domain"
       }
     },
     {
@@ -24,7 +25,8 @@
       "imagem": {
         "src": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Icon_02036_Svyatiteli_Ioann_Zlatoust_i_Grigorij_Bogoslov._Ikona_XVIII_v._Rossiya.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "largura": 369,
-        "altura": 424
+        "altura": 424,
+        "licenca": "Public domain"
       }
     }
   ]

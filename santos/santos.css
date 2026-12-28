@@ -111,6 +111,8 @@ body { font-family: var(--font-leitura); color: var(--sd-texto); line-height: 1.
 }
 .sd-artigo h3 { font-size: 1.05rem; font-weight: 700; color: var(--sd-tinta); margin: 0 0 0.4rem; }
 .sd-artigo p { font-size: 1.02rem; margin: 0 0 0.9rem; }
+.sd-artigo .sd-foto-credito { font-size: 0.78rem; color: var(--sd-suave); margin: 0.7rem 0 0; }
+.sd-foto-credito a { color: inherit; }
 .sd-artigo + .sd-artigo { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px dotted rgba(0, 0, 0, 0.28); }
 .sd-artigo-img {
   float: right; width: 38%; max-width: 200px; height: auto; margin: 0.25rem 0 0.75rem 1.25rem;

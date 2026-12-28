@@ -496,6 +496,9 @@ struct SobreView: View {
                     .modifier(BotaoVidro())
                     .accessibilityHint("Abre o artigo \(a.titulo) no navegador")
                     .padding(.top, 6)
+                    if let i = a.imagem, !semImagem.contains(i.src), let c = creditoDaImagem(i) {
+                        Text(c).font(Estilo.sans(12)).foregroundStyle(Estilo.suave).tint(Estilo.suave)
+                    }
                 }
                 .padding(.bottom, 28)
                 if k == 0 { frase }
@@ -562,6 +565,15 @@ struct SobreView: View {
                     if let img { imagens[i.src] = img } else { semImagem.insert(i.src) }
                 }
             }
+    }
+
+    /// O crédito da foto: autor (com o arquivo no Wikimedia Commons) e licença, ou o aviso de pintura feita com IA.
+    private func creditoDaImagem(_ i: Sobre.Artigo.Imagem) -> AttributedString? {
+        if let n = i.nota { return AttributedString(n) }
+        guard let autor = i.autor, let licenca = i.licenca else { return nil }
+        var a = AttributedString(autor); a.link = i.fonte.flatMap(URL.init(string:)); a.underlineStyle = .single
+        var l = AttributedString(licenca); l.link = i.licencaUrl.flatMap(URL.init(string:)); l.underlineStyle = .single
+        return AttributedString("Imagem: ") + a + AttributedString(", ") + l + AttributedString(".")
     }
 
     /// O crédito que a licença pede, com os dois links. "Adaptado" porque o texto vem resumido e corrigido.

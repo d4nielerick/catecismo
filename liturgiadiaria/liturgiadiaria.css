@@ -882,6 +882,8 @@ html.lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lp-sobre-link:hover { text-decoration: underline; }
 .lp-sobre-credito { font-size: 0.64rem; line-height: 1.5; color: var(--lp-suave); margin: 1.1rem 0 0; }
 .lp-sobre-credito a { color: inherit; }
+.lp-sobre-artigo .lp-sobre-foto-credito { font-size: 0.64rem; line-height: 1.5; color: var(--lp-suave); margin: 0.6rem 0 0; }
+.lp-sobre-foto-credito a { color: inherit; }
 
 /* Celular: "Saiba mais" miúdo ao lado do nome, abre o modal */
 .nome-dia-mais-sempre.nome-dia-mais { display: inline; }
@@ -960,6 +962,8 @@ html:has(.lp-modal[open]) { overflow: hidden; }
   border-top: 1px solid var(--lp-linha);
 }
 .lp-modal-credito a { color: inherit; }
+.lp-modal-artigo .lp-modal-foto-credito { font-size: 0.72rem; color: var(--lp-suave); margin: 0.8rem 0 0; }
+.lp-modal-foto-credito a { color: inherit; }
 .lp-modal-carregando { font-style: italic; color: var(--lp-suave); }
 
 @media (max-width: 760px) {

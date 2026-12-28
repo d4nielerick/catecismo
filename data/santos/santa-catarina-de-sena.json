@@ -10,7 +10,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Dolci%2C_Carlo_-_St._Catherine_of_Siena_-_Google_Art_Project.jpg/500px-Dolci%2C_Carlo_-_St._Catherine_of_Siena_-_Google_Art_Project.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 590
+        "altura": 590,
+        "licenca": "Public domain"
       }
     }
   ]

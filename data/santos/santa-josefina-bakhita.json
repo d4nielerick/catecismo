@@ -12,7 +12,8 @@
       "imagem": {
         "src": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Photo_-_Portrait_der_Josefine_Bakhita.jpg",
         "largura": 500,
-        "altura": 693
+        "altura": 693,
+        "licenca": "Public domain"
       }
     }
   ]

@@ -12,7 +12,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Marco_Palmezzano_-_Saint_Sebastian.jpg/500px-Marco_Palmezzano_-_Saint_Sebastian.jpg",
         "largura": 480,
-        "altura": 628
+        "altura": 628,
+        "licenca": "Public domain"
       }
     }
   ]

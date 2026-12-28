@@ -11,7 +11,11 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Martyr_Saints_of_China.jpg/500px-Martyr_Saints_of_China.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 360
+        "altura": 360,
+        "licenca": "CC BY-SA 3.0",
+        "autor": "Fayhoo",
+        "licencaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Martyr_Saints_of_China.jpg"
       }
     }
   ]

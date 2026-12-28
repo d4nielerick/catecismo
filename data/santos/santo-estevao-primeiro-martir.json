@@ -10,7 +10,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Cath%C3%A9drale_Saint-%C3%89tienne_de_Toulouse_-_La_lapidation_de_saint_Etienne_par_Charles_Th%C3%A9venin_en_1829_PalissyPM31001488.jpg/500px-Cath%C3%A9drale_Saint-%C3%89tienne_de_Toulouse_-_La_lapidation_de_saint_Etienne_par_Charles_Th%C3%A9venin_en_1829_PalissyPM31001488.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 537
+        "altura": 537,
+        "licenca": "Public domain"
       }
     }
   ]

@@ -11,7 +11,11 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Capela_do_Divino_Esp%C3%ADrito_Santo_em_Porto_Alegre_011-aa.JPG/500px-Capela_do_Divino_Esp%C3%ADrito_Santo_em_Porto_Alegre_011-aa.JPG?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 764
+        "altura": 764,
+        "licenca": "CC BY-SA 3.0",
+        "autor": "Eugenio Hansen, OFS",
+        "licencaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Capela_do_Divino_Esp%C3%ADrito_Santo_em_Porto_Alegre_011-aa.JPG"
       }
     }
   ]

@@ -12,7 +12,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/S.Rita_da_Cascia.jpg/500px-S.Rita_da_Cascia.jpg",
         "largura": 480,
-        "altura": 696
+        "altura": 696,
+        "licenca": "Public domain"
       }
     }
   ]

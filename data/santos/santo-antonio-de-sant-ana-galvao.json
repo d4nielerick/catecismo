@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Freigalvao.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "largura": 397,
-        "altura": 524
+        "altura": 524,
+        "licenca": "Public domain"
       }
     }
   ]

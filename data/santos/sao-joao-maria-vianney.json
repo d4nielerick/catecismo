@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Jean-Marie_Vianney.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "largura": 500,
-        "altura": 739
+        "altura": 739,
+        "licenca": "Public domain"
       }
     }
   ]

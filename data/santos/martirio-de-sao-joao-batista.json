@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Benedito_Calixto_-_Degola%C3%A7%C3%A3o_de_S%C3%A3o_Jo%C3%A3o_Batista.jpg/500px-Benedito_Calixto_-_Degola%C3%A7%C3%A3o_de_S%C3%A3o_Jo%C3%A3o_Batista.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 578
+        "altura": 578,
+        "licenca": "Public domain"
       }
     }
   ]

@@ -12,7 +12,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Bicci_di_Lorenzo_-_St._Blaise_-_24.10_-_Indianapolis_Museum_of_Art.jpg/500px-Bicci_di_Lorenzo_-_St._Blaise_-_24.10_-_Indianapolis_Museum_of_Art.jpg",
         "largura": 500,
-        "altura": 989
+        "altura": 989,
+        "licenca": "Public domain"
       }
     }
   ]

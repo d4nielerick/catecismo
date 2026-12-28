@@ -10,7 +10,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Justin_Martyr.jpg/500px-Justin_Martyr.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 580
+        "altura": 580,
+        "licenca": "Public domain"
       }
     }
   ]

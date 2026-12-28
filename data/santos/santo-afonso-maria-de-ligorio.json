@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/AlphonsusLiguori.jpg/500px-AlphonsusLiguori.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 576
+        "altura": 576,
+        "licenca": "Public domain"
       }
     }
   ]

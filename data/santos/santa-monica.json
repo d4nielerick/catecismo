@@ -12,7 +12,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Saint_Augustine_and_Saint_Monica.jpg/500px-Saint_Augustine_and_Saint_Monica.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 618
+        "altura": 618,
+        "licenca": "Public domain"
       }
     }
   ]

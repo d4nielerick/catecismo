@@ -11,6 +11,7 @@ import {
   esc, pad, hojeLocal, abasHtml, cabecalhoDoDia, conteudoDoDia, diasHtml, itensDasAbas, urlDoDia, NOME_COR,
   comentarioHtml, lectioHtml, referenciasDoDia as assinaturaDoDia,
   referenciasDoDia, somarDias, tituloDoDia,
+  creditoDaImagem,
 } from '/liturgiadiaria/render.mjs';
 import { icone, iconeDaLeitura } from '/liturgiadiaria/icones-leituras.mjs';
 import { iniciarMenu, atualizarDias, ICONE_MENU } from '/liturgiadiaria/menu.mjs';
@@ -568,6 +569,7 @@ function htmlDosArtigos(dados, classe) {
       ${varios ? `<h3>${esc(a.titulo)}</h3>` : ''}
       ${a.resumo.map(p => `<p>${esc(p)}</p>`).join('')}
       <a class="${classe}-link" href="${esc(a.url)}" target="_blank" rel="noopener">Ler o artigo completo na Wikipédia ↗</a>
+      ${creditoDaImagem(a.imagem, `${classe}-foto-credito`)}
     </section>`).join('');
 }
 

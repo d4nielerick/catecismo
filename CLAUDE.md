@@ -213,6 +213,7 @@ script; ele falha em título inexistente ou desambiguação. Com nomes de celebr
 cortado, fato errado) se corrige em `data/santos-ajustes.json` (`artigo`, `de`, `para`, `motivo`, `fonte`) e
 `node scripts/build-santos.mjs --ajustes` (sem rede); o verificador falha se sobrar defeito. Com `texto` (parágrafos) no lugar de
 `de`/`para`, o ajuste troca o resumo inteiro. A pintura, quando a da Wikipédia falta ou não serve, vem de `data/santos-imagens.json`.
+Cada imagem leva a licença do Wikimedia Commons e, quando ela pede, autor e links, que o site e o app mostram; `node scripts/build-santos.mjs --licencas` refaz só isso, e o verificador cobra.
 Todo santo marcado no calendário (`DEVOCOES_FIXAS` no build da liturgia) precisa de texto: o verificador cobra. O CI confere que toda celebração do
 índice existe no calendário e tem resumo e link.
 

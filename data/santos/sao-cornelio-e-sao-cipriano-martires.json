@@ -10,7 +10,11 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Pope_Cornelius_%E2%80%93_Santa_Maria_in_Trastevere.jpg/500px-Pope_Cornelius_%E2%80%93_Santa_Maria_in_Trastevere.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 820
+        "altura": 820,
+        "licenca": "CC BY-SA 4.0",
+        "autor": "Hugo DK",
+        "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Pope_Cornelius_%E2%80%93_Santa_Maria_in_Trastevere.jpg"
       }
     },
     {
@@ -22,7 +26,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Heiliger_Cyprianus.jpg/500px-Heiliger_Cyprianus.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 1048
+        "altura": 1048,
+        "licenca": "Public domain"
       }
     }
   ]

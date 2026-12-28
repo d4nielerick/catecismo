@@ -17,7 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { esc, pad, hojeLocal, COR_PONTO, COR_CALENDARIO, COR_TITULO, NOME_COR, urlDoDia } from '../liturgiadiaria/render.mjs';
+import { esc, pad, hojeLocal, COR_PONTO, COR_CALENDARIO, COR_TITULO, NOME_COR, urlDoDia, creditoDaImagem } from '../liturgiadiaria/render.mjs';
 
 const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://santadoutrina.com';
@@ -158,14 +158,17 @@ function leiturasHtml(dt, dia, { titulo }) {
     </section>`;
 }
 
-function artigosHtml(dados) {
+function artigosHtml(dados, pintura) {
+  // a pintura do acervo já abre a página: não repete no texto
+  const repetida = a => pintura && a.imagem?.src.endsWith(`/${pintura.id}.webp`);
   const varios = dados.artigos.length > 1;
   return dados.artigos.map(a => `
       <article class="sd-artigo">
-        ${a.imagem ? `<img class="sd-artigo-img" src="${esc(a.imagem.src)}" width="${a.imagem.largura}" height="${a.imagem.altura}" alt="${esc(a.titulo)}" loading="lazy" referrerpolicy="no-referrer">` : ''}
+        ${a.imagem && !repetida(a) ? `<img class="sd-artigo-img" src="${esc(a.imagem.src)}" width="${a.imagem.largura}" height="${a.imagem.altura}" alt="${esc(a.titulo)}" loading="lazy" referrerpolicy="no-referrer">` : ''}
         ${varios ? `<h3>${esc(a.titulo)}</h3>` : ''}
         ${a.resumo.map(p => `<p>${esc(p)}</p>`).join('\n        ')}
         <a class="sd-link" href="${esc(a.url)}" target="_blank" rel="noopener">Ler o artigo completo na Wikipédia ↗</a>
+        ${creditoDaImagem(a.imagem, 'sd-foto-credito')}
       </article>`).join('');
 }
 
@@ -325,7 +328,7 @@ export function paginaDoSanto(s, ctx) {
   </header>
 ${pinturaHtml(s)}
   <section class="sd-vida" aria-labelledby="sd-vida-titulo">
-    <h2 id="sd-vida-titulo">Sobre a celebração</h2>${artigosHtml(s.dados)}
+    <h2 id="sd-vida-titulo">Sobre a celebração</h2>${artigosHtml(s.dados, s.pintura)}
     <p class="sd-credito">${CREDITO_WIKIPEDIA}</p>
   </section>
 ${leiturasHtml(s.principal, s.dia, { titulo: `As leituras da missa de ${extenso(s.principal)}` })}${outrosAnosHtml}${outrasHtml}

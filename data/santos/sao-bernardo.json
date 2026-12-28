@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Saint_Bernard_Philippe_de_Champaigne_%28d%27apr%C3%A8s%29_Saint_Etienne_du_Mont.jpg/500px-Saint_Bernard_Philippe_de_Champaigne_%28d%27apr%C3%A8s%29_Saint_Etienne_du_Mont.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 597
+        "altura": 597,
+        "licenca": "Public domain"
       }
     }
   ]

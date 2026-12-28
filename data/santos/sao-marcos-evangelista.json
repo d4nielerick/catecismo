@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Grandes_Heures_Anne_de_Bretagne_Saint_Marc.jpg/500px-Grandes_Heures_Anne_de_Bretagne_Saint_Marc.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 728
+        "altura": 728,
+        "licenca": "Public domain"
       }
     }
   ]

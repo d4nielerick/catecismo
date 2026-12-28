@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/SStanis%C5%82aw.JPG/500px-SStanis%C5%82aw.JPG?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 653
+        "altura": 653,
+        "licenca": "Public domain"
       }
     }
   ]

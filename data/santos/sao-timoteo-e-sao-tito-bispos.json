@@ -10,7 +10,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Rembrandt_Harmensz._van_Rijn_153.jpg/500px-Rembrandt_Harmensz._van_Rijn_153.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 620
+        "altura": 620,
+        "licenca": "Public domain"
       }
     },
     {
@@ -22,7 +23,8 @@
       "imagem": {
         "src": "https://upload.wikimedia.org/wikipedia/commons/d/da/Saint_Titus_%28Kosovo%2C_14th_c._Pech_Patriarch.%2C_S._Nicholas_church%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "largura": 402,
-        "altura": 479
+        "altura": 479,
+        "licenca": "Public domain"
       }
     }
   ]

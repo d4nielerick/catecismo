@@ -10,7 +10,8 @@
       "imagem": {
         "src": "https://upload.wikimedia.org/wikipedia/commons/9/9a/AmbroseOfMilan.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "largura": 312,
-        "altura": 600
+        "altura": 600,
+        "licenca": "Public domain"
       }
     }
   ]

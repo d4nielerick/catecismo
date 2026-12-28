@@ -10,7 +10,8 @@
       "imagem": {
         "src": "https://upload.wikimedia.org/wikipedia/commons/7/78/Roque_Gonz%C3%A1lez_de_Santa_Cruz.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "largura": 307,
-        "altura": 384
+        "altura": 384,
+        "licenca": "Public domain"
       }
     }
   ]

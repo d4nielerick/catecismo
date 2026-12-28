@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Murillo_immaculate_conception.jpg/500px-Murillo_immaculate_conception.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 704
+        "altura": 704,
+        "licenca": "Public domain"
       }
     }
   ]

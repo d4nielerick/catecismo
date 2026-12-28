@@ -12,7 +12,11 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Frari_%28Venice%29_-_Sacristy_-_Saint_Philip_Neri.jpg/500px-Frari_%28Venice%29_-_Sacristy_-_Saint_Philip_Neri.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 616
+        "altura": 616,
+        "licenca": "CC BY-SA 4.0",
+        "autor": "Didier Descouens",
+        "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Frari_(Venice)_-_Sacristy_-_Saint_Philip_Neri.jpg"
       }
     }
   ]

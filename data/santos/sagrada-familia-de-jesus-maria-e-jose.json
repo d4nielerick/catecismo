@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Sagrada_Familia_del_pajarito_%28Murillo%29.jpg/500px-Sagrada_Familia_del_pajarito_%28Murillo%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 360
+        "altura": 360,
+        "licenca": "Public domain"
       }
     }
   ]

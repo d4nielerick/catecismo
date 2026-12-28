@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Guido_Reni_-_Massacre_of_the_Innocents_-_Pinacoteca_Nazionale_Bologna.jpg/500px-Guido_Reni_-_Massacre_of_the_Innocents_-_Pinacoteca_Nazionale_Bologna.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 752
+        "altura": 752,
+        "licenca": "Public domain"
       }
     }
   ]

@@ -12,7 +12,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/St_Luke_the_Evangelist.jpg/500px-St_Luke_the_Evangelist.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 488
+        "altura": 488,
+        "licenca": "Public domain"
       }
     }
   ]

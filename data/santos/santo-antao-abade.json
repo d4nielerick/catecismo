@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Saint_Anthony_%28Damaskinos%29.png/500px-Saint_Anthony_%28Damaskinos%29.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 616
+        "altura": 616,
+        "licenca": "Public domain"
       }
     }
   ]

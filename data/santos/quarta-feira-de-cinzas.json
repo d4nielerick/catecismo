@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Crossofashes.jpg/500px-Crossofashes.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 343
+        "altura": 343,
+        "licenca": "Public domain"
       }
     }
   ]

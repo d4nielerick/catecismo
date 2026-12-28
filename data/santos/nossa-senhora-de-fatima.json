@@ -12,7 +12,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/First_Sculpture_of_Our_Lady_of_Fatima.jpg/500px-First_Sculpture_of_Our_Lady_of_Fatima.jpg",
         "largura": 480,
-        "altura": 824
+        "altura": 824,
+        "licenca": "Public domain"
       }
     }
   ]

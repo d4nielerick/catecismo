@@ -12,7 +12,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Cosmas_and_Damian.jpg/500px-Cosmas_and_Damian.jpg",
         "largura": 480,
-        "altura": 660
+        "altura": 660,
+        "licenca": "Public domain"
       }
     }
   ]

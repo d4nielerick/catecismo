@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Bernardo_parentino%2C_santa_scolastica%2C_1496_ca.jpg/500px-Bernardo_parentino%2C_santa_scolastica%2C_1496_ca.jpg",
         "largura": 500,
-        "altura": 653
+        "altura": 653,
+        "licenca": "Public domain"
       }
     }
   ]

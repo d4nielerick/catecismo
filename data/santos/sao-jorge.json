@@ -12,7 +12,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Stgeorge-dragon.jpg/500px-Stgeorge-dragon.jpg",
         "largura": 480,
-        "altura": 710
+        "altura": 710,
+        "licenca": "Public domain"
       }
     }
   ]

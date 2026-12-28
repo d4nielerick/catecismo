@@ -78,6 +78,8 @@ struct Sobre: Decodable {
     struct Artigo: Decodable, Identifiable {
         struct Imagem: Decodable {
             let src: String; let largura: Double?; let altura: Double?
+            /// O crédito que a licença da foto pede (CC BY e CC BY-SA), ou o aviso de pintura feita com IA.
+            var licenca: String? = nil; var autor: String? = nil; var licencaUrl: String? = nil; var fonte: String? = nil; var nota: String? = nil
             /// A mesma pintura com 960 px de largura (a do JSON tem 500), para abrir a folha de ponta a ponta.
             var grande: String { src.replacingOccurrences(of: #"/\d+px-"#, with: "/960px-", options: .regularExpression) }
         }

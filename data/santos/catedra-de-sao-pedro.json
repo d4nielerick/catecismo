@@ -10,7 +10,11 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Cathedrapetri%2Bgloria.jpg/500px-Cathedrapetri%2Bgloria.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 359
+        "altura": 359,
+        "licenca": "CC BY-SA 3.0",
+        "autor": "Ricardo André Frantz",
+        "licencaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Cathedrapetri%2Bgloria.jpg"
       }
     }
   ]

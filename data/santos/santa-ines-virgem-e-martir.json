@@ -12,7 +12,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Sant-Agnese-Vergine-e-martire.jpg/500px-Sant-Agnese-Vergine-e-martire.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 639
+        "altura": 639,
+        "licenca": "Public domain"
       }
     }
   ]

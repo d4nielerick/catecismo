@@ -16,6 +16,13 @@ export function hojeLocal() {
 export const esc = s => String(s ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+/** Crédito da imagem do santo, quando a licença pede (data/santos/<slug>.json, de scripts/build-santos.mjs). */
+export function creditoDaImagem(i, classe) {
+  if (i?.nota) return `<p class="${classe}">${esc(i.nota)}</p>`;
+  if (!i?.autor) return '';
+  return `<p class="${classe}">Imagem: <a href="${esc(i.fonte)}" target="_blank" rel="noopener">${esc(i.autor)}</a>, <a href="${esc(i.licencaUrl)}" target="_blank" rel="noopener license">${esc(i.licenca)}</a>.</p>`;
+}
+
 export const COR_PONTO = { roxo: '#7c3aed', branco: '#b8972e', verde: '#15803d', vermelho: '#dc2626', rosa: '#db2777', preto: '#44403c' };
 export const COR_FUNDO = { roxo: '#f0ecf8', branco: '#faf7ee', verde: '#edf5ef', vermelho: '#f8edeb', rosa: '#f8edf2', preto: '#eeeceb' };
 

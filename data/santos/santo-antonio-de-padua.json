@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Kessler_Antonius_von_Padua.jpg/500px-Kessler_Antonius_von_Padua.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 697
+        "altura": 697,
+        "licenca": "Public domain"
       }
     }
   ]

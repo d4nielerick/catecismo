@@ -12,7 +12,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Pietro_Novelli_Our_Lady_of_Carmel_and_Saints.JPG/500px-Pietro_Novelli_Our_Lady_of_Carmel_and_Saints.JPG",
         "largura": 480,
-        "altura": 729
+        "altura": 729,
+        "licenca": "Public domain"
       }
     }
   ]

@@ -12,7 +12,8 @@
       "imagem": {
         "src": "https://upload.wikimedia.org/wikipedia/commons/8/8a/NS_Aparecida.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
         "largura": 320,
-        "altura": 443
+        "altura": 443,
+        "licenca": "Public domain"
       }
     }
   ]

@@ -11,7 +11,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/San_Sim%C3%B3n%2C_de_Francisco_de_Herrera_el_Viejo_%28Museo_de_Bellas_Artes_de_C%C3%B3rdoba%29.jpg/500px-San_Sim%C3%B3n%2C_de_Francisco_de_Herrera_el_Viejo_%28Museo_de_Bellas_Artes_de_C%C3%B3rdoba%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 605
+        "altura": 605,
+        "licenca": "Public domain"
       }
     },
     {
@@ -23,7 +24,8 @@
       "imagem": {
         "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Anthonis_van_Dyck%2C_Kunsthistorisches_Museum_Wien%2C_Gem%C3%A4ldegalerie_-_Apostel_Judas_Thadd%C3%A4us_-_GG_6809_-_Kunsthistorisches_Museum.jpg/500px-Anthonis_van_Dyck%2C_Kunsthistorisches_Museum_Wien%2C_Gem%C3%A4ldegalerie_-_Apostel_Judas_Thadd%C3%A4us_-_GG_6809_-_Kunsthistorisches_Museum.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
         "largura": 480,
-        "altura": 600
+        "altura": 600,
+        "licenca": "Public domain"
       }
     }
   ]
